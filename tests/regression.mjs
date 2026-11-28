@@ -710,6 +710,104 @@ group("爵士課與三門課的串接");
   for (const x of [p, q, r, f, z]) await x.context().close();
 }
 
+/* ---------- J2. 閱讀寬度、深色主題、深入一點 ---------- */
+group("版面與內容深度");
+{
+  // 一行的中文字數＝段落寬度 ÷ 字級。超過 48 字就很難換行找到下一行的開頭
+  const perLine = () => {
+    const el = [...document.querySelectorAll("#content p")].find((x) => x.offsetParent && x.textContent.length > 120);
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    return { chars: el.getBoundingClientRect().width / fs, main: document.querySelector(".main").getBoundingClientRect().width };
+  };
+  for (const w of [1440, 1920]) {
+    const p = await page({ ctx: { viewport: { width: w, height: 900 } } });
+    await go(p, "#week-12");
+    const m = await p.evaluate(perLine);
+    ok(`${w}px 寬螢幕：一行不超過 48 個字`, m.chars <= 48, m.chars.toFixed(1));
+    await p.context().close();
+  }
+  {
+    // 字調到最大時欄位跟著變寬，一行的字數不會被擠到剩十幾個
+    const p = await page({ ctx: { viewport: { width: 1920, height: 900 } }, state: { fs: 1.75 } });
+    await go(p, "#week-12");
+    const m = await p.evaluate(perLine);
+    ok("最大字級：欄位跟著變寬，一行仍有 30 字以上", m.chars >= 30 && m.main > 1000, `${m.chars.toFixed(1)} 字／欄寬 ${Math.round(m.main)}`);
+    await p.context().close();
+  }
+
+  {
+    const p = await page({ mobile: true, state: { fs: 1.5 } });
+    await go(p, "");
+    const s = await p.evaluate(() => {
+      const t = [...document.querySelectorAll(".stats .stat")].map((e) => e.getBoundingClientRect());
+      return { n: t.length, row: Math.round(t[0].top) === Math.round(t[1].top), fs: getComputedStyle(document.querySelector(".stat b")).fontSize };
+    });
+    ok("手機首頁的數字方塊兩兩一排，不再四個疊成一長條", s.n === 4 && s.row);
+    ok("數字方塊跟著字級放大（原本寫死 26px）", s.fs === "39px", s.fs);
+    await p.context().close();
+  }
+
+  {
+    // 深色主題：強調色是淺金色，上面的字要用深色，否則 KKBOX 按鈕幾乎看不清楚
+    const p = await page({ ctx: { colorScheme: "dark" } });
+    await go(p, "#week-1");
+    await p.evaluate(() => document.querySelector(".work .ttl").click());
+    const c = await p.evaluate(() => {
+      const lum = (s) => {
+        const [r, g, b] = s.match(/[\d.]+/g).slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const ratio = (e) => { const cs = getComputedStyle(e); const a = lum(cs.color), b = lum(cs.backgroundColor); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
+      return {
+        theme: document.documentElement.getAttribute("data-theme"),
+        play: ratio(document.querySelector(".work .play:not(.alt)")),
+        tab: ratio(document.querySelector(".cbtn.on"))
+      };
+    });
+    ok("深色主題：主要播放按鈕的字與底色對比 ≥ 4.5", c.theme === "dark" && c.play >= 4.5, c.play.toFixed(2));
+    ok("深色主題：目前課程的分頁按鈕對比 ≥ 4.5", c.tab >= 4.5, c.tab.toFixed(2));
+    await p.click("#setBtn"); await p.waitForTimeout(300);
+    const gap = await p.evaluate(() => parseFloat(getComputedStyle(document.querySelectorAll("#drawer h3")[1]).marginTop));
+    ok("設定面板的段落標題和上一段之間有留白", gap >= 20, gap);
+    await p.context().close();
+  }
+
+  {
+    const p = await page();
+    await go(p, "#week-8");
+    const d = await p.evaluate(() => {
+      const f = document.querySelector(".theory details.f-deep");
+      return f && { open: f.open, n: f.querySelectorAll(".deep").length, label: f.querySelector("summary").textContent, h4: !!f.querySelector(".deep h4 .tier") };
+    });
+    ok("古典課每週的概念區底下有「深入一點」", d && d.n >= 3 && /深入一點/.test(d.label), d && d.label);
+    ok("「深入一點」預設收起，不加長預設畫面", d && d.open === false);
+    ok("每則筆記都有小標與史／析／選標記", d && d.h4);
+    const weeks = [];
+    for (let n = 1; n <= 24; n++) {
+      await go(p, "#week-" + n);
+      if (!(await p.evaluate(() => document.querySelectorAll(".theory .deep").length))) weeks.push(n);
+    }
+    ok("24 週全部都有「深入一點」", !weeks.length, weeks.join(","));
+    for (const v of ["#jazz/unit-10", "#taiwan/unit-7"]) {
+      await go(p, v);
+      ok(`另外兩門課也有：${v}`, (await p.evaluate(() => document.querySelectorAll(".theory .deep").length)) >= 2);
+    }
+    // 搜得到「深入一點」裡的詞：搜 rubato 應該找到講彈性速度的第 12 週
+    await go(p, "");
+    await p.fill("#q", "rubato"); await p.waitForTimeout(400);
+    ok("搜尋也涵蓋「深入一點」的內容", !!(await p.$('#content [data-go="week-12"]')));
+    await p.fill("#q", ""); await p.waitForTimeout(300);
+
+    // 首頁的使用說明原本叫人找「播放前先讀」那一格，但那一格早就改名成「本週任務」了
+    const guide = await p.evaluate(() => document.querySelector("#content .banner").textContent);
+    await go(p, "#week-1");
+    await p.evaluate(() => document.querySelector(".work .ttl").click());
+    const fold = await p.evaluate(() => document.querySelector(".work details.f-task summary").textContent);
+    ok("首頁說明提到的格子名稱，曲目裡真的找得到", !/播放前先讀/.test(guide) && /本週任務/.test(guide) && /本週任務/.test(fold), guide.slice(0, 40));
+    await p.context().close();
+  }
+}
+
 /* ---------- K. 單一檔案版 ---------- */
 group("單一檔案版（dist/）");
 {

@@ -8,7 +8,7 @@
    PRECACHE 是第一次開啟時就先存好的檔案，確保「裝好之後馬上斷網」也能用。
    index.html 裡新增任何 <script>／<link> 都要加進來——
    tests/regression.mjs 會檢查兩邊有沒有對上。 */
-var CACHE = "lc-v3";
+var CACHE = "lc-v4";
 var PRECACHE = [
   "./",
   "index.html",
@@ -21,6 +21,7 @@ var PRECACHE = [
   "assets/data-instruments.js",
   "assets/data-links.js",
   "assets/data-asks.js",
+  "assets/data-deep.js",
   "assets/tw/data-tw-core.js",
   "assets/tw/data-tw-instruments.js",
   "assets/tw/data-tw-works.js",

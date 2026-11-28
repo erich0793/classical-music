@@ -169,6 +169,22 @@ let html = read("index.html");
           problems.push(`data-asks.js ${cid} ${key}：任務原文裡找不到「${a.match}」——任務編號可能位移了。這一項目前是：「${strip(task).slice(0, 40)}…」`);
       }
     }
+
+    // 深入一點（data-deep.js）：以單元編號掛在單元底下。編號寫錯會默默不顯示，所以逐一核對
+    new Function("window", read("assets/data-deep.js"))(box.window);
+    for (const [cid, units] of Object.entries(box.window.DEEP || {})) {
+      const weeks = weeksOf[cid];
+      if (!weeks) { problems.push(`data-deep.js：沒有「${cid}」這門課`); continue; }
+      for (const [n, items] of Object.entries(units)) {
+        if (!weeks.some((w) => w.n === Number(n))) problems.push(`data-deep.js ${cid}：沒有第 ${n} 單元`);
+        (items || []).forEach((d, i) => {
+          if (!d.h || !d.t) problems.push(`data-deep.js ${cid} ${n}-${i + 1}：缺少小標（h）或內文（t）`);
+          if (d.tier && !/^[史析選]+$/.test(d.tier)) problems.push(`data-deep.js ${cid} ${n}-${i + 1}：tier 只能是「史／析／選」的組合`);
+          if ((String(d.t).match(/<b>/g) || []).length !== (String(d.t).match(/<\/b>/g) || []).length)
+            problems.push(`data-deep.js ${cid} ${n}-${i + 1}：<b> 沒有成對關閉`);
+        });
+      }
+    }
   }
 
   if (problems.length) {

@@ -21,7 +21,7 @@
       intro: "24 週、每週 15–90 分鐘可調整的自學路徑。每首曲目都附<b>經過挑選的著名版本</b>，並依 <b>Hi-Res &gt; Hi-Fi &gt; 歷史錄音</b> 排序，可直接連往 KKBOX 或 YouTube。",
       stats: [["24", "週單元"], ["$works", "首曲目"], ["$versions", "個版本推薦"], ["$hires", "個 Hi-Res 優先版本"]],
       guide: "<b>每一週怎麼用（三步驟）</b><br>" +
-        "1. 展開曲目 → <b>先讀「播放前先讀」那一格</b>，知道這次要聽什麼<br>" +
+        "1. 展開曲目 → <b>先打開「本週任務」那一格</b>，知道這次要聽什麼<br>" +
         "2. 版本清單<b>選一個就好</b>（最上面那個是建議首選），點播放連結<br>" +
         "3. 聽完回來勾掉任務。時間不夠就<b>只做每首的第一項「必做」</b>，然後前進到下一週——" +
         "<b>課程的連續性比單週的完整性重要。</b>",
@@ -495,6 +495,19 @@
     clearTimeout(rzT); rzT = setTimeout(markScrollables, 150);
   });
 
+  function deepItems(wk) {
+    var D = window.DEEP && window.DEEP[COURSE.id];
+    return (D && D[wk.n]) || [];
+  }
+  function deepCount(wk) { return deepItems(wk).length; }
+  function deepFor(wk) {
+    var items = deepItems(wk);
+    if (!items.length) return "";
+    return items.map(function (d) {
+      return '<div class="deep"><h4>' + tierTags(d.tier) + esc(d.h) + "</h4><p>" + d.t + "</p></div>";
+    }).join("");
+  }
+
   function weekHTML(wk) {
     var mod = CORE.modules.filter(function (m) { return m.id === wk.m; })[0];
     var h = "";
@@ -519,6 +532,10 @@
     if (wk.table) thy += tableHTML(wk.table);
     if (wk.key) thy += '<div class="banner">' + wk.key + "</div>";
     if (wk.note) thy += '<div class="note">' + tierTags(wk.note.tier) + wk.note.t + "</div>";
+    // 深入一點：收在概念區最後面的摺疊裡，不加長預設畫面（資料見 data-deep.js）。
+    // 這個單元若沒有其他概念內容，就直接攤開，免得「點開概念區，裡面又只有一個要點開的東西」。
+    var dp = deepFor(wk);
+    if (dp) thy += thy ? foldHTML("f-deep", "▸ <b>深入一點</b>" + '<span class="hint">' + deepCount(wk) + " 則延伸筆記</span>", dp) : dp;
     if (thy) {
       h += '<details class="theory" data-theory="' + ck(wk.n) + '"' + (S.theory[ck(wk.n)] === false ? "" : " open") + ">" +
         "<summary>本" + COURSE.unitWord + "概念與背景<span class=\"hint\">（重聽時可收起，直接跳到曲目）</span></summary>" +
@@ -737,7 +754,7 @@
       '<div class="enttl">' + esc(CORE.meta.subtitle) + " · " + esc(CORE.meta.version) + "</div>";
     if (H.intro) h += "<p>" + H.intro + "</p>";
     if (H.stats) {
-      h += '<div class="grid2" style="margin:16px 0">' + H.stats.map(function (st) {
+      h += '<div class="stats">' + H.stats.map(function (st) {
         return stat(String(count[st[0]] !== undefined ? count[st[0]] : st[0]), st[1]);
       }).join("") + "</div>";
     }
@@ -865,10 +882,9 @@
 
     return h;
   }
+  /* 原本是行內樣式、字級寫死 26px／12px，是全站唯一不跟著「字級」設定放大的地方 */
   function stat(n, l) {
-    return '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)">' +
-      '<div style="font-size:26px;font-weight:700;line-height:1.2;color:var(--acc)">' + n + "</div>" +
-      '<div style="font-size:12px;color:var(--mut)">' + l + "</div></div>";
+    return '<div class="stat"><b>' + n + "</b><span>" + l + "</span></div>";
   }
 
   /* ---------------- 導覽列 ---------------- */
@@ -1234,8 +1250,10 @@
       .filter(function (id) { return searchIndex(id).indexOf(q) > -1; })
       .sort(function (a, b) { return (WORK_WEEKS[a] || [99])[0] - (WORK_WEEKS[b] || [99])[0]; });
     var weeks = WEEKS.filter(function (w) {
+      // 「深入一點」也搜得到：搜 rubato、卡農這類詞，應該找到講它的那一週
       var t = (w.title + " " + (w.en || "") + " " +
-        (w.concept || []).map(function (c) { return c.t; }).join(" ")).toLowerCase();
+        (w.concept || []).map(function (c) { return c.t; }).join(" ") + " " +
+        deepItems(w).map(function (d) { return d.h + " " + d.t; }).join(" ")).toLowerCase();
       return t.indexOf(q) > -1;
     });
     return { works: works, weeks: weeks };

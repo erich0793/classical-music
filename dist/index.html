@@ -37,6 +37,9 @@
   --fs:1;
   --bg:#f7f5f1; --bg2:#fffdfa; --fg:#22201d; --mut:#6d6760; --line:#e2ddd4;
   --acc:#8a5a2b; --acc2:#b8813f; --sel:#f0e6d6;
+  /* 疊在強調色上的字。淺色主題是白字；深色主題的強調色是淺金色，白字在上面
+     對比只有約 2:1（KKBOX 按鈕幾乎看不清楚），所以改用深色字。 */
+  --onacc:#fff;
   --hires:#1c6b52; --hiresBg:#dff0e8; --hifi:#2f5d8a; --hifiBg:#dde9f4;
   --hist:#7a5b2e; --histBg:#f0e6d2;
   --t-shi:#2f5d8a; --t-xi:#6b4a86; --t-xuan:#8a5a2b;
@@ -46,7 +49,7 @@
 }
 [data-theme="dark"]{
   --bg:#16151a; --bg2:#1e1d23; --fg:#e9e6e1; --mut:#9c968e; --line:#33313a;
-  --acc:#d6a35f; --acc2:#e0b878; --sel:#2b2731;
+  --acc:#d6a35f; --acc2:#e0b878; --sel:#2b2731; --onacc:#1b1408;
   --hires:#6fd3ac; --hiresBg:#16342a; --hifi:#8bbde8; --hifiBg:#1a2c3d;
   --hist:#d3ae70; --histBg:#332a1a;
   --t-shi:#8bbde8; --t-xi:#c3a5e0; --t-xuan:#d6a35f;
@@ -72,6 +75,12 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
   border-right:1px solid var(--line);background:var(--bg2);
 }
 .main{padding:24px 30px 100px;min-width:0}
+/* 閱讀寬度。不設上限時，1440px 螢幕上一行有 68 個中文字，讀完一行很難找到下一行的開頭；
+   中文舒適的行長大約 35–45 字。上限跟著 --fs 放大：字調大時欄位跟著變寬（直到螢幕寬度為止），
+   一行的字數維持不變，而不是字越大、每行越擠。 */
+@media(min-width:901px){
+  .main{width:100%;max-width:calc(840px*var(--fs));justify-self:center}
+}
 
 /* ---------- header ---------- */
 .brand{font-weight:700;font-size:calc(17px*var(--fs));letter-spacing:-.01em;margin-bottom:2px}
@@ -95,7 +104,7 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
   padding:7px 13px;font-size:calc(13px*var(--fs));white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s;
 }
 .iconbtn:hover{border-color:var(--acc);color:var(--acc)}
-.iconbtn.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.iconbtn.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 
 /* ---------- 課程切換器 ----------
    一次只顯示一門課的單元，側邊欄才不會被兩門課灌爆。 */
@@ -107,7 +116,7 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
   border-radius:7px;font-size:calc(12.5px*var(--fs));font-weight:600;color:var(--mut);
   transition:background-color .15s,color .15s;min-height:40px;line-height:1.25}
 .cbtn:hover{color:var(--acc)}
-.cbtn.on{background:var(--acc);color:#fff}
+.cbtn.on{background:var(--acc);color:var(--onacc)}
 .cbtn .ci{font-size:calc(13px*var(--fs))}
 
 /* ---------- nav ---------- */
@@ -125,7 +134,7 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
   display:grid;place-items:center;font-size:calc(11px*var(--fs));font-weight:700;color:var(--mut);
   font-variant-numeric:tabular-nums;
 }
-.navitem.active .wn,.navitem.done .wn{background:var(--acc);color:#fff}
+.navitem.active .wn,.navitem.done .wn{background:var(--acc);color:var(--onacc)}
 .navitem.done .wn::after{content:"✓";font-size:calc(12px*var(--fs))}
 .navitem.done .wn span{display:none}
 .navitem .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -142,7 +151,7 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 .card h3::before{content:"";width:3px;height:15px;background:var(--acc);border-radius:2px}
 .eyebrow{font-size:calc(12px*var(--fs));color:var(--mut);letter-spacing:.04em;margin-bottom:6px}
 .enttl{font-size:calc(13px*var(--fs));color:var(--mut);font-style:italic;margin-bottom:14px}
-.flag{display:inline-block;background:var(--acc);color:#fff;font-size:calc(11px*var(--fs));font-weight:700;padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.flag{display:inline-block;background:var(--acc);color:var(--onacc);font-size:calc(11px*var(--fs));font-weight:700;padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:middle}
 .banner{background:var(--sel);border-left:3px solid var(--acc);padding:11px 15px;border-radius:0 8px 8px 0;margin:12px 0;font-size:calc(14px*var(--fs))}
 
 /* ---------- tier tags ---------- */
@@ -206,7 +215,7 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
   font-size:calc(11.5px*var(--fs));font-weight:700;padding:1px 7px;border-radius:5px;
   background:var(--sel);color:var(--acc);white-space:nowrap;
 }
-.wlink:hover{background:var(--acc);color:#fff}
+.wlink:hover{background:var(--acc);color:var(--onacc)}
 .pinTag{background:var(--hiresBg);color:var(--hires);font-weight:700}
 .qline{font-size:calc(11.5px*var(--fs));color:var(--mut);margin-top:6px;line-height:1.6;word-break:break-word}
 .qline code{font-size:calc(11.5px*var(--fs));background:var(--sel);padding:1px 5px}
@@ -221,12 +230,12 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 .qbadge.historic{color:var(--hist);background:var(--histBg)}
 .tag{display:inline-block;font-size:calc(10.5px*var(--fs));padding:1px 6px;border-radius:5px;background:var(--sel);color:var(--mut);margin-right:4px}
 .play{
-  display:block;text-align:center;background:var(--acc);color:#fff;font-size:calc(12.5px*var(--fs));font-weight:600;
+  display:block;text-align:center;background:var(--acc);color:var(--onacc);font-size:calc(12.5px*var(--fs));font-weight:600;
   /* 透明外框：讓實心與 .alt 外框兩種按鈕的高度完全一致，不會差那 2px */
   padding:6px 14px;border:1px solid transparent;border-radius:7px;white-space:nowrap;
   transition:background-color .15s,color .15s;
 }
-.play:hover{background:var(--acc2);text-decoration:none;color:#fff}
+.play:hover{background:var(--acc2);text-decoration:none;color:var(--onacc)}
 .copy{border:1px solid var(--line);border-radius:7px;padding:5px 14px;font-size:calc(12px*var(--fs));color:var(--mut);background:var(--bg)}
 .copy:hover{border-color:var(--acc);color:var(--acc)}
 .copy.ok{border-color:var(--hires);color:var(--hires)}
@@ -238,7 +247,7 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 .chk input{margin-top:6px;flex:none;width:15px;height:15px;accent-color:var(--acc);cursor:pointer}
 /* 只對任務文字本身（label 裡那個 span）。寫成 .chk li.must span 的話，任務底下作答欄裡的
    每個 span 也會被蓋上「必做」、勾完任務時連你寫的答案都被劃掉。 */
-.chk li.must>label>span::before{content:"必做";font-size:calc(10.5px*var(--fs));font-weight:700;background:var(--acc);color:#fff;padding:1px 6px;border-radius:5px;margin-right:7px;vertical-align:2px}
+.chk li.must>label>span::before{content:"必做";font-size:calc(10.5px*var(--fs));font-weight:700;background:var(--acc);color:var(--onacc);padding:1px 6px;border-radius:5px;margin-right:7px;vertical-align:2px}
 .chk li.dn>label>span,.chk li.dn>span{opacity:.5;text-decoration:line-through}
 
 /* ---------- 可摺疊概念區 ---------- */
@@ -274,6 +283,12 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 .fold:hover>summary b{color:var(--acc)}
 .fold[open]>summary{border-bottom:1px solid var(--line)}
 .foldbd{padding:12px 13px 14px}
+/* 深入一點：每則一個小標＋一段，小標之間留出呼吸，讀起來像一張張筆記卡 */
+.deep+.deep{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px}
+.deep h4{margin:0 0 4px;font-size:calc(14px*var(--fs));line-height:1.5}
+.deep h4 .tier{margin-right:6px}
+.deep p{margin:0}
+.theory .f-deep{margin:16px 0 4px}
 .foldbd>*:first-child{margin-top:0}
 .foldbd>*:last-child{margin-bottom:0}
 
@@ -379,6 +394,12 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 /* ---------- misc ---------- */
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:calc(12px*var(--fs));border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:var(--bg2);color:var(--mut)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+/* 首頁的數字方塊。手機上原本一個一列、四個疊起來佔掉將近一整屏；改成兩兩一排 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.stat{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--bg);min-width:0}
+.stat b{display:block;font-size:calc(26px*var(--fs));line-height:1.2;color:var(--acc)}
+.stat span{display:block;font-size:calc(12px*var(--fs));color:var(--mut);line-height:1.45}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .note{font-size:calc(13px*var(--fs));color:var(--mut);border-left:2px solid var(--line);padding-left:12px;margin:12px 0}
 .rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
 /* .iconbtn 預設 white-space:nowrap，長標籤（「複製本週全部搜尋字串（建 W01 播放清單用）」）
@@ -395,7 +416,8 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
   transform:translateX(100%);transition:transform .25s;z-index:60;overflow-y:auto;padding:20px 22px 60px;
 }
 .drawer.open{transform:none}
-.drawer h3{margin-top:0}
+.drawer h3{margin:30px 0 8px}
+.drawer h3:first-of-type{margin-top:0}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s;z-index:55}
 .scrim.on{opacity:1;pointer-events:auto}
 .fld{margin:14px 0}
@@ -534,7 +556,7 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
    平常看不見，按 Tab 第一下時才出現在左上角。 */
 .skip{
   position:absolute;left:12px;top:-60px;z-index:90;
-  background:var(--acc);color:#fff;padding:10px 16px;border-radius:9px;
+  background:var(--acc);color:var(--onacc);padding:10px 16px;border-radius:9px;
   font-weight:700;font-size:calc(14px*var(--fs));text-decoration:none;
 }
 .skip:focus{top:calc(10px + env(safe-area-inset-top, 0px))}
@@ -3212,6 +3234,355 @@ window.ASKS = {
 
 </script>
 <script>
+/* 深入一點：核心概念之外的延伸——聽的訣竅、常見誤解、歷史脈絡。
+
+   為什麼另外收在一個摺疊裡，而不是直接加進「本週核心概念」：
+   概念區第一次進來時是展開的，再多三段會把曲目和播放鈕推得更遠。
+   課程的原則是「版面先簡單，細節點開才有」——想深入的人點一下就有，
+   只想照任務聽的人完全不受影響。
+
+   格式：DEEP[課程 id][單元編號] = [{ h: 小標, t: 內文（可含 <b>）, tier: "史"／"析"／"選" 的組合 }]
+   tier 的意義與全站一致：史＝史實、析＝分析與通說、選＝編者的建議。
+   傳聞一律寫「據說」，有爭議的寫明「有爭議」，不把軼事當史實。 */
+window.DEEP = {
+  classical: {
+    1: [
+      { h: "同一個音，為什麼聽得出是誰在吹？", tier: "析",
+        t: "樂器發出的每個音，其實是一個基音加上一串泛音（overtones）；各種樂器的泛音比例不同，起音那一瞬間的雜音、音尾消失的方式也不同，合起來就是「音色」。聽覺實驗常見的發現是：把錄音裡每個音的開頭剪掉，很多樂器就變得難以分辨——所以練習時，<b>特別注意每個音「開始的那一下」</b>。" },
+      { h: "先問三個問題，家族就出來了", tier: "析",
+        t: "1. <b>句子之間有沒有換氣？</b>有的話是吹的（木管或銅管）。<br>2. <b>有沒有金屬的光澤與穿透力？</b>有的話多半是銅管。<br>3. <b>一個音能不能拉得很長、幾乎聽不到斷點？</b>弦樂用弓可以，換弓的瞬間很難察覺。<br>先分家族、再分音域高低，最後才分是哪一件樂器。" },
+      { h: "常見誤解：看材質分家族", tier: "史",
+        t: "分家族看的是<b>發聲方式</b>，不是材質。長笛是金屬做的，卻屬於木管（氣流吹過吹口邊緣發聲）；薩克斯風也是金屬管，但用簧片發聲，同樣是木管。銅管的定義是<b>嘴唇在號嘴裡振動</b>——所以法國號再圓潤，也是銅管。" }
+    ],
+    2: [
+      { h: "織體是「這一段」的性質，不是整首的標籤", tier: "析",
+        t: "同一首曲子裡，織體會一直變。巴赫的合唱作品裡，四個聲部同節奏唱歌詞的段落是主音織體，接下來的賦格段卻是複音；流行歌的主歌是主音，副歌加進對唱與和聲線，也可能短暫變成複音。<b>判斷時以 10–20 秒為單位</b>，不要一首曲子只貼一個標籤。" },
+      { h: "常見誤解：人多就是複音", tier: "析",
+        t: "一百人的合唱團齊唱同一條旋律，仍然是單音織體；男聲和女聲相差八度唱同一條旋律，也還是單音。反過來，兩把小提琴各拉各的旋律就已經是複音。<b>關鍵是「有幾條獨立的線」，不是「有幾個人在發聲」</b>。" },
+      { h: "為什麼要先學這件事：織體是時代座標", tier: "史析",
+        t: "西方音樂史可以粗略地用織體來看：葛利果聖歌是單音；文藝復興到巴洛克，複音寫作達到高峰，巴赫是代表；古典時期轉向以主音織體為主——清楚的旋律加伴奏；之後的作曲家再把兩者混合使用。<b>學會分辨織體，等於拿到一把時代座標</b>，第 6、8、9 週都會用到。" }
+    ],
+    3: [
+      { h: "聽曲式靠的是記憶", tier: "析",
+        t: "曲式是時間上的建築，你永遠不會「同時」看到全貌——只能靠記住前面聽過什麼，才知道現在是「回來了」還是「新的」。所以<b>第一遍聽不出曲式非常正常</b>，第二、三遍有了記憶才會浮現。這也是課程要求同一首聽 4–6 次的原因。" },
+      { h: "怎麼判斷換段了", tier: "析",
+        t: "段落交界通常同時出現好幾個訊號：前一句收在「講完了」的終止感、短暫停頓或拉長、換了樂器、音量突然改變、從大調轉到小調。<b>一次聽到兩個以上的訊號，幾乎可以確定換段了</b>。" },
+      { h: "變奏時，什麼會保留下來", tier: "析",
+        t: "主題與變奏裡，作曲家通常保留一些東西、改掉其他東西。最常被保留的是<b>和聲的骨架與樂句的長度</b>——所以旋律就算被裝飾到認不出來，你仍會覺得「段落的形狀」沒變。Haydn 第 94 號第二樂章的變奏主要改的是配器、力度、大小調與裝飾，正是任務一要你記下的項目。" }
+    ],
+    4: [
+      { h: "「家」是怎麼建立的", tier: "析",
+        t: "調性音樂有一個中心音（主音），其他的音與和弦都朝它「傾斜」。最強的傾斜是屬和弦回到主和弦（V→I），這就是終止式的核心。<b>你不必知道和弦的名稱</b>，只要感覺「快到了……到了」：一首歌如果停在不是主音的地方，聽起來就像話沒講完。" },
+      { h: "常見誤解：大調＝快樂、小調＝悲傷", tier: "析",
+        t: "大調明亮、小調黯淡是可靠的入門線索，但不是規則。Mozart 第 40 號是 g 小調，開頭卻是急促不安，而不是悲慟；Schubert 最令人心碎的段落，常常寫在大調裡。<b>把大小調當作「顏色」，而不是「情緒」</b>，比較不會被誤導。" },
+      { h: "張力就是「離家多遠」", tier: "析",
+        t: "轉到越遠的調、不協和的聲音越多，張力就越高；回到主調、回到協和的和弦，張力就釋放。古典時期的大型樂章幾乎都走這條弧線：<b>建立家 → 離開 → 迷路 → 回家</b>。第 8 週的奏鳴曲式，就是把這條弧線做成制度。" }
+    ],
+    5: [
+      { h: "怎麼聽出 ritornello 回來了", tier: "析",
+        t: "Ritornello 回來時，<b>整個樂團一起奏、音量變大、樂句是你聽過的</b>。但除了開頭與結尾，中間的回歸常常只奏一部分，而且換到別的調上。所以要抓的不是「一模一樣」，而是「那個合奏的招牌樂句又出現了」。《四季》〈春〉第一樂章是最好的練習對象。" },
+      { h: "大協奏曲與獨奏協奏曲", tier: "史",
+        t: "巴洛克有兩種協奏曲：<b>大協奏曲（concerto grosso）</b>是一小組獨奏者對上整個合奏，Corelli Op. 6 是典型；<b>獨奏協奏曲</b>是一位獨奏者對上合奏，Vivaldi 是最多產的代表。巴赫的六首《布蘭登堡協奏曲》每首用不同的獨奏組合，幾乎是一場配器的展覽。" },
+      { h: "背景裡一直叮叮噹噹的是什麼", tier: "史",
+        t: "巴洛克合奏幾乎一定有<b>數字低音（basso continuo）</b>：一件低音旋律樂器（大提琴、低音管）加上一件彈和弦的樂器（大鍵琴、管風琴、魯特琴），從頭到尾鋪底。《布蘭登堡第 5 號》第一樂章裡，大鍵琴從鋪底的角色走到台前，獨自彈了一段很長的獨奏——在當時是相當新的做法。" }
+    ],
+    6: [
+      { h: "答題為什麼「一樣又不一樣」", tier: "析",
+        t: "第二個聲部進來時，通常把主題移到五度上（主題從 C 開始，答題就從 G 開始），所以它是同一條旋律，只是高了或低了一截。<b>要抓的是旋律的「形狀」而不是音高</b>：同樣的節奏、同樣的上下起伏一出現，就算一次進入。" },
+      { h: "《郭德堡》裡藏著九首卡農", tier: "史析",
+        t: "《郭德堡變奏曲》從第 3 變奏到第 27 變奏，每三首就有一首卡農：兩個聲部奏同一條旋律，後一個延遲進入，而且兩者的音程從同度、二度一路增加到九度。<b>卡農是最嚴格的模仿</b>，賦格則是比較自由的模仿——這週的曲子剛好是光譜的兩端。" },
+      { h: "一把大提琴也能對位", tier: "析",
+        t: "無伴奏大提琴一次多半只拉一個音，但巴赫讓旋律快速地在高音區與低音區之間來回跳動，聽者的耳朵會自動把它拆成兩條線：一條低音、一條旋律。這叫<b>隱含複音（implied polyphony）</b>。聽第一號組曲〈前奏曲〉時，試著只跟每一拍最低的那個音。" }
+    ],
+    7: [
+      { h: "神劇和歌劇差在哪", tier: "史",
+        t: "神劇（oratorio）用歌劇的手法——宣敘調、詠嘆調、合唱——講宗教題材，但<b>不演、不穿戲服、沒有布景</b>，在音樂廳或教堂演唱。Handel 在倫敦把英文神劇做成大受歡迎的公共娛樂；《彌賽亞》則是 1742 年在都柏林首演。" },
+      { h: "Da capo 的 A 段，第二次會不一樣", tier: "史析",
+        t: "Da capo 詠嘆調寫成 ABA，但樂譜上第二次的 A 只寫一句「從頭再來」。巴洛克歌手的慣例是<b>在回來的 A 段即興加上裝飾</b>，所以第二次通常比第一次華麗。比較不同版本時，這是最容易聽出歌手功力的地方。" },
+      { h: "合唱一下在戲裡、一下在戲外", tier: "史析",
+        t: "歌劇以獨唱者為中心，神劇與受難曲則大量使用合唱。巴赫《馬太受難曲》裡，合唱有時是高喊「釘他十字架」的群眾，有時是代表會眾的聖詠（chorale）——同一個合唱團，在故事裡和故事外來回切換。<b>聽到簡單、四部同節奏的合唱，通常就是聖詠</b>。" }
+    ],
+    8: [
+      { h: "奏鳴曲式是後人整理出來的", tier: "史析",
+        t: "「奏鳴曲式」這個名稱，以及三大段的教科書描述，是 19 世紀的理論家（例如 A. B. Marx）根據 Haydn、Mozart、Beethoven 的作品歸納出來的，作曲家寫的時候手上並沒有這張表。所以<b>很多樂章不完全符合教科書</b>——不是作曲家寫錯，而是表格本來就是簡化。" },
+      { h: "真正的戲劇在調性", tier: "析",
+        t: "呈示部的第一主題在主調，第二主題在另一個調（大調樂章通常是屬調，小調樂章通常是關係大調），兩個調之間形成拉鋸。再現部的關鍵是<b>第二主題也被搬回主調</b>：衝突解決了。聽再現部時注意第二主題——同一段旋律，但感覺更安定。" },
+      { h: "開頭整段又來一遍，不是播放器出錯", tier: "史",
+        t: "古典時期的樂譜大多要求呈示部完整反覆一次。現代演出有的照做、有的省略——<b>這也是不同版本的長度可以差好幾分鐘的原因之一</b>。聽到開頭整段重來，正好用來確認：你剛才聽到的確實是呈示部。" }
+    ],
+    9: [
+      { h: "為什麼說 Haydn 是「交響曲之父」", tier: "史析",
+        t: "交響曲不是 Haydn 發明的，但他寫了一百多首，在四十年間把它從宮廷裡的娛樂，變成音樂會的主菜。<b>四個樂章、第三樂章放小步舞曲的配置，是在他手上成為常態的</b>，Mozart 與 Beethoven 都從這裡出發。" },
+      { h: "〈驚愕〉的玩笑為什麼有效", tier: "史析",
+        t: "第 94 號第二樂章先以極弱的音量奏出天真的主題，重複時突然來一記全團的強奏和弦——「驚愕」的暱稱由此而來。這個玩笑之所以有效，是因為<b>古典風格讓聽眾形成了非常清楚的預期</b>。你如果也嚇一跳，代表你已經在用風格「預測」音樂了。" },
+      { h: "第三樂章：從小步舞曲到詼諧曲", tier: "史",
+        t: "小步舞曲（minuet）源自宮廷舞，三拍子、中等速度，採「小步舞曲—中段（trio）—小步舞曲」的 ABA 結構。Beethoven 後來常把它換成更快、更激烈的<b>詼諧曲（scherzo）</b>：一樣是三拍、一樣是 ABA，個性完全不同——第 11 週會聽到。" }
+    ],
+    10: [
+      { h: "獨奏者第一次進場的那一刻", tier: "析",
+        t: "Mozart 協奏曲的第一樂章，通常先由樂團把主要主題完整奏一遍，然後獨奏者才進來，用自己的方式再呈示一次。<b>注意獨奏者登場的瞬間</b>——那是整個樂章的戲劇轉折。Mozart 常讓獨奏者用一段樂團沒奏過的新旋律登場，K. 466 就是如此。" },
+      { h: "裝飾奏是誰寫的", tier: "史",
+        t: "裝飾奏原本由獨奏者即興，所以很多 Mozart 協奏曲沒有留下作曲家本人寫的裝飾奏。K. 466 就是一例：最常被演奏的，是 Beethoven 為它寫的版本。<b>同一首協奏曲，不同錄音的裝飾奏可能完全不同</b>，是比較版本時的好觀察點。" },
+      { h: "七個人同時唱，每個人說的都不一樣", tier: "史析",
+        t: "歌劇裡最難寫的，是好幾個角色同時唱、而且各自說不同的事。《費加洛婚禮》第二幕的終場從兩個人開始，一路累積到七個人同時在台上，<b>每個角色的旋律仍保有自己的個性</b>——清楚的主音織體與複音技巧，在這裡合而為一。" }
+    ],
+    11: [
+      { h: "四個音撐起一整個樂章", tier: "析",
+        t: "第五號開頭的「短短短—長」只有四個音，卻幾乎貫穿整個第一樂章：它出現在主題裡、伴奏裡、過渡段裡，甚至在第二主題底下的低音裡。這種<b>從極小的素材發展出大結構</b>的手法，是 Beethoven 對後世影響最大的地方之一。" },
+      { h: "〈英雄〉為什麼是轉捩點", tier: "史",
+        t: "第三號交響曲（1803–04）的長度遠超過 Haydn、Mozart 的典型交響曲，第一樂章的發展部本身就比許多交響曲的整個樂章還長。現存的樂譜抄本封面上，拿破崙的名字被用力刮掉、留下了破洞；「得知拿破崙稱帝後憤而撕掉題獻」的情節，則來自學生 Ries 的回憶。" },
+      { h: "晚期作品聽不懂，是正常的", tier: "史析",
+        t: "晚期弦樂四重奏打破了四樂章的慣例：Op. 131 有七個樂章、中間不停頓，還以一首緩慢的賦格開場。<b>第一次聽覺得「不知道在講什麼」很正常</b>，當時的聽眾也這麼覺得。建議先聽第 4 樂章——一組主題與變奏，用第 3 週的工具就能切入。" }
+    ],
+    12: [
+      { h: "彈性速度：伴奏穩、旋律呼吸", tier: "史析",
+        t: "浪漫鋼琴音樂最重要的表情手段是彈性速度（rubato）：旋律稍微拖慢或催快，像說話的語氣。Chopin 的學生記錄他的教法是<b>左手保持穩定、右手自由</b>。聽夜曲時注意：伴奏有沒有跟著旋律一起晃？不同鋼琴家在這一點上差異很大。" },
+      { h: "練習曲也可以是音樂會作品", tier: "史",
+        t: "練習曲（étude）原本是練技巧的教材。Chopin 的兩冊練習曲（Op. 10、Op. 25）每首針對一個技術難題，卻同時是完整的音樂作品——從此「音樂會練習曲」成為一種體裁。〈離別〉、〈革命〉這些標題都是後人加的，不是 Chopin 取的。" },
+      { h: "Schumann 的兩個分身", tier: "史",
+        t: "Schumann 在樂評與作品裡虛構了兩個角色：熱情外向的 Florestan 與沉思內向的 Eusebius，代表他自己性格的兩面。《兒時情景》13 首小品各有標題，但他說標題是<b>寫完之後才加上的</b>，是給演奏者的提示，而不是要講的故事。" }
+    ],
+    13: [
+      { h: "先讀詩，再聽歌", tier: "選",
+        t: "藝術歌曲是詩與音樂的結合，作曲家為每一個字安排音樂。<b>聽之前花兩分鐘讀中譯歌詞</b>，效果比多聽三遍還好。〈魔王〉有四個角色——敘事者、父親、孩子、魔王——都由同一位歌手演唱；孩子每次呼救，音都比上一次更高、更驚恐。" },
+      { h: "鋼琴在說什麼", tier: "析",
+        t: "〈魔王〉的鋼琴右手從頭到尾敲著急促的三連音八度——那是奔馳的馬蹄，也是父親的心跳。<b>最後馬蹄停下的那一刻，鋼琴也停了</b>，歌手幾乎是用說的唸出結局。這是「鋼琴不是伴奏」最清楚的一個例子。" },
+      { h: "聯篇歌曲要從頭聽到尾", tier: "史選",
+        t: "《冬之旅》與《詩人之戀》是聯篇歌曲（song cycle）：一組詩連成一個故事或一種心境。《冬之旅》作於 1827 年，24 首、全長七十多分鐘，一個失戀的旅人在冬天裡越走越遠。<b>建議至少完整、依序聽一次</b>，中間不要跳。" }
+    ],
+    14: [
+      { h: "固定樂思怎麼變形", tier: "析",
+        t: "Berlioz《幻想交響曲》的固定樂思代表藝術家心中的戀人，每個樂章都會出現，但面貌不同：第二樂章在舞會的圓舞曲裡飄過；到了第五樂章，它被扭曲成尖酸刺耳的單簧管曲調——<b>同一個人，在噩夢裡變成了妖怪</b>。追蹤它，就是聽這首曲子的主線。" },
+      { h: "交響詩：形式跟著故事走", tier: "史",
+        t: "Liszt 創造了「交響詩」（symphonic poem）這個名稱：單一樂章的管弦樂曲，以詩、畫或傳說為題材，形式跟著內容走，不必遵守交響曲的四樂章。《前奏曲》是他最常被演奏的一首，<b>全曲由同一個主題變形而來</b>——時而溫柔、時而像戰鬥號角。" },
+      { h: "〈漫步〉：在畫廊裡走路", tier: "史",
+        t: "《展覽會之畫》原是 Mussorgsky 1874 年為紀念亡友、畫家 Hartmann 的遺作展而寫的鋼琴曲，最常聽到的管弦樂版是 Ravel 1922 年的配器。畫與畫之間的〈漫步〉主題代表參觀者自己，拍子在五拍與六拍之間交替，<b>像走路時腳步不太均勻</b>。" },
+      { h: "標題要知道多少？", tier: "選",
+        t: "標題音樂常被質疑「不知道標題就聽不懂」。其實這些作品大多也能當純音樂聽；標題的作用像電影片名，<b>給你一個方向，而不是逐秒的劇情說明</b>。建議第一遍先讀標題，第二遍忘掉它，聽音樂本身怎麼組織。" }
+    ],
+    15: [
+      { h: "Brahms 身後的巨人", tier: "史",
+        t: "Brahms 花了二十多年才完成第一號交響曲（1876 年首演），一般認為是 Beethoven 留下的壓力太大。終樂章的主題和〈快樂頌〉相似，有人當面指出時，Brahms 據說回了一句：「這任何驢子都聽得出來。」" },
+      { h: "第四號的終樂章：一個古老的形式", tier: "史析",
+        t: "Brahms 第四號的第四樂章是一首帕薩卡利亞（passacaglia）：同一段 8 小節的主題反覆約 30 次，上面不斷變奏。這是巴洛克的寫法，被 Brahms 放進浪漫交響曲的結尾。<b>用第 3 週的變奏工具聽，數數看你能跟到第幾次</b>。" },
+      { h: "最有名的開頭，只出現一次", tier: "史析",
+        t: "Tchaikovsky 第一號鋼琴協奏曲開頭那段由鋼琴大和弦伴奏、弦樂唱出的宏偉旋律，<b>在整首協奏曲裡再也沒有回來</b>——這在協奏曲裡相當少見。所以聽到後面時別等它，它已經是序奏的事了。" },
+      { h: "〈悲愴〉為什麼以慢板結束", tier: "史析",
+        t: "交響曲的終樂章傳統上快而明亮，Tchaikovsky 第六號卻以一個緩慢、逐漸消逝的樂章結束。首演後九天他就過世，作品因此常和他的死亡連在一起——但死因至今仍有爭議，<b>聽的時候不必把傳記帶進來</b>。" }
+    ],
+    16: [
+      { h: "第一次聽歌劇的順序", tier: "選",
+        t: "先挑一段詠嘆調反覆聽到熟，再讀那一幕的劇情，最後找一個有字幕的完整演出影片。<b>歌劇是看的，不只是聽的</b>——第一次完整接觸，影片比錄音容易進入得多。" },
+      { h: "樂團常常比歌詞說得更多", tier: "析",
+        t: "Wagner 為人物、物件與概念各寫一個短小的音樂標記（主導動機），讓它們在樂團裡不斷出現、組合、變形。所以<b>角色嘴上說一件事，樂團的動機可能透露他心裡想的另一件事</b>。〈女武神的騎行〉那個衝鋒般的主題，就是女武神們的動機。" },
+      { h: "崔斯坦和弦：遲遲不回家", tier: "史析",
+        t: "《崔斯坦與伊索德》前奏曲第二小節的那個和弦，懸而不決、遲遲不回到主和弦，常被視為通往 20 世紀調性解體的起點之一。整部歌劇的和聲一直「快到家了卻沒到」，直到最後的〈愛之死〉才終於落地——這是第 4 週「張力＝離家多遠」的極端版本，也預告了第 20 週。" }
+    ],
+    17: [
+      { h: "民族色彩從哪裡聽", tier: "析",
+        t: "最容易聽出的是<b>舞曲節奏</b>（例如波希米亞的波卡）與<b>大小調以外的音階</b>（五聲音階、教會調式）。Dvořák〈新世界〉第二樂章那段英國管旋律以五聲音階為基礎——這也是它聽起來像民謠、後來被填詞傳唱的原因。" },
+      { h: "〈新世界〉是美國的，還是捷克的？", tier: "史析",
+        t: "Dvořák 在紐約擔任音樂院院長期間（1892–1895）寫了第九號交響曲，並公開表示美國作曲家應該從非裔美國人與美洲原住民的音樂裡尋找素材。但許多聽眾在曲中聽到的是濃濃的波希米亞鄉愁。<b>兩種解讀並存，作品本身沒有標準答案</b>。" },
+      { h: "音樂也是政治宣言", tier: "史",
+        t: "Sibelius《芬蘭頌》1899 年寫成時，芬蘭在俄羅斯統治下；曲子激起強烈的民族情緒，據說有時必須改用別的曲名才能演出。Smetana〈莫爾道河〉則沿著河流，穿過波希米亞的森林、村莊與古堡。<b>國民樂派的作品常常同時是音樂，也是身分的宣示</b>。" }
+    ],
+    18: [
+      { h: "「印象派」這個名稱", tier: "史析",
+        t: "這個詞借自 Monet 等畫家，最初帶有貶意，Debussy 本人也不喜歡被這樣稱呼。<b>把它當作方便的標籤就好</b>：Debussy 與 Ravel 其實差別很大——Debussy 更模糊、流動；Ravel 的線條與形式更清晰、精確。" },
+      { h: "全音音階為什麼聽起來在漂浮", tier: "析",
+        t: "一般的大小調音階有全音也有半音，於是有「往主音靠」的拉力；全音音階的六個音彼此距離全部相等，<b>沒有任何一個音特別像「家」</b>，音樂就失去了方向感。Debussy 用它製造朦朧、懸浮的效果。" },
+      { h: "《波麗露》其實是一堂音色課", tier: "史析",
+        t: "Ravel 形容《波麗露》是「沒有音樂的管弦樂織物」：兩段旋律輪流反覆、同一個小鼓節奏從頭打到尾，約 15 分鐘裡唯一的變化是配器與音量，直到最後才突然轉調。<b>正好拿來複習第 1 週的樂器辨識</b>——每一輪換了誰，你都聽得出來嗎？" }
+    ],
+    19: [
+      { h: "《春之祭》首演的騷動", tier: "史",
+        t: "1913 年在巴黎首演時，觀眾席爆發喧鬧與爭吵，是音樂史上最著名的首演事件之一。原因至今仍有討論——音樂、Nijinsky 的編舞、觀眾裡不同派系的對立都有份。<b>一年後以音樂會形式（沒有舞蹈）演出時，則大獲成功</b>。" },
+      { h: "打不下去的拍子", tier: "析",
+        t: "試著跟著打拍子：大多數古典音樂可以一直「1-2-3-4」打下去；到了《春之祭》最後的〈獻祭之舞〉，拍子一直在換，重音的位置無法預測。<b>打不下去的那種挫折感就是重點</b>——Stravinsky 刻意打破你對「下一個重拍」的預期。" },
+      { h: "Bartók：把民歌吃進去", tier: "史析",
+        t: "Bartók 帶著錄音設備到匈牙利、羅馬尼亞等地的鄉間，收集了數千首民歌。他後來的作品很少直接引用民謠旋律，而是吸收其中的節奏、音階與<b>不對稱的拍子</b>，化成自己的語言。和第 17 週的國民樂派相比，這是更深一層的「民族風格」。" }
+    ],
+    20: [
+      { h: "無調性不等於隨便", tier: "析",
+        t: "第二維也納樂派的作品寫得極度嚴謹，只是不再圍繞一個主音。聽起來刺耳，主要是因為<b>耳朵一直在找「家」，而這些音樂刻意不給</b>。先不要評價好不好聽，試著聽動機、音色與力度怎麼組織。" },
+      { h: "這條路是一步一步走過去的", tier: "史",
+        t: "Schoenberg 的《昇華之夜》（1899）仍是調性的晚期浪漫風格，和 Wagner 一脈相承；大約十年後他才走向無調性，《月光小丑》寫於 1912 年。<b>先聽《昇華之夜》、再聽《月光小丑》</b>，會感覺到這是一步一步走過去的，不是突然跳過去的。" },
+      { h: "十二音也可以抒情：Berg 的小提琴協奏曲", tier: "史析",
+        t: "Berg 這首協奏曲（1935）是為紀念早逝的少女 Manon Gropius 而寫。他刻意把音列排成含有大小三和弦的形狀，所以聽起來比一般的十二音音樂溫暖；結尾還引用了巴赫的聖詠〈夠了〉（Es ist genug）。<b>這是最適合入門的十二音作品之一</b>。" },
+      { h: "Webern：用顯微鏡聽音樂", tier: "析",
+        t: "Webern《五首管弦樂小品》Op. 10 最短的一首不到半分鐘，常常一件樂器只奏幾個音就換下一件。<b>用第 1 週的耳朵聽（是誰在發聲？什麼音色？），比用找旋律的耳朵聽容易得多</b>。" }
+    ],
+    21: [
+      { h: "Shostakovich 的兩層語言", tier: "史析",
+        t: "1936 年，Shostakovich 的歌劇在《真理報》上遭到嚴厲批判，處境危險。第五號交響曲（1937）以凱旋式的終樂章為他恢復了名譽——但那份凱旋是真心還是被迫，至今爭論不休。<b>表面一層、底下另一層的曖昧，是他許多作品的魅力所在</b>。" },
+      { h: "神聖極簡：聽一種狀態，不是聽旋律", tier: "史析",
+        t: "Pärt 的「鐘鳴」（tintinnabuli）技法：一個聲部沿著音階慢慢移動，另一個聲部只用主和弦的三個音，像鐘聲一樣環繞。<b>素材極少、速度極慢</b>，要用「進入一種狀態」的方式聽。Górecki 第三號交響曲 1992 年的錄音賣出超過百萬張，是極少數打進流行排行榜的當代古典作品。" },
+      { h: "過程音樂：等的不是旋律", tier: "析",
+        t: "Reich 的作品常讓一個「過程」自己展開：短小的音型不斷反覆、極慢地改變。《18 位音樂家的音樂》以 11 個和弦的循環為骨架，每個和弦撐起幾分鐘的一段。<b>不用等旋律出現</b>，注意細小的變化怎麼慢慢累積成大的改變。" }
+    ],
+    22: [
+      { h: "一次只比一件事", tier: "選",
+        t: "比較版本最常見的困境是「兩個都好聽，說不出差別」。方法是<b>一次只比一個維度</b>：先只比開頭 30 秒的速度，再只比某一個樂句怎麼處理。把同一段落的兩個版本連續播放，比整首各聽一次有效得多。" },
+      { h: "別讓音質替你下判斷", tier: "選析",
+        t: "1950 年代的單聲道錄音和今天的數位錄音，差別不只是音質：麥克風擺位、錄音場地的殘響，甚至演奏者為了錄音而調整的演奏方式都不同。<b>比較詮釋時，盡量把錄音年代相近的版本放在一起</b>，比較不會被音質牽著走。" },
+      { h: "Beethoven 的節拍器標記之爭", tier: "史析",
+        t: "Beethoven 是最早使用節拍器標記速度的作曲家之一，但他標的速度有不少被認為快得難以演奏。該不該照做，演奏家至今看法不一——<b>這正是同一首曲子快慢版本可以差上好幾分鐘的原因之一</b>。" }
+    ],
+    23: [
+      { h: "「本真」這個詞為什麼被放棄", tier: "史析",
+        t: "這個運動早期常被稱為「本真演奏」（authentic performance）。但我們不可能真正知道兩百年前的聲音，這個說法引來激烈爭論，後來多半改稱「歷史知情演奏」——<b>重點是參考歷史證據，而不是宣稱還原了唯一正確的答案</b>。" },
+      { h: "聽起來「比較快」，常常其實是「比較輕」", tier: "析",
+        t: "古樂器團的速度常比 20 世紀中期的大型樂團快。一個原因是樂團小、羊腸弦音量較小、少用揉弦，聲音輕盈，快的段落比較不會糊成一團；另一個原因是對當時速度標記與舞曲節奏的研究。" },
+      { h: "不只巴洛克：古樂器版的 Beethoven", tier: "史選",
+        t: "古樂器運動從巴洛克出發，後來一路延伸到 Mozart、Beethoven，甚至 Brahms 與 Berlioz。Gardiner、Norrington 等指揮都用時代樂器錄過 Beethoven 交響曲全集——<b>可以拿第 22 週聽過的第五號，加一個古樂器版本一起比</b>。" }
+    ],
+    24: [
+      { h: "三條延伸的路", tier: "選",
+        t: "從一首你喜歡的曲子出發，有三個方向可以走：<b>同一位作曲家的其他作品</b>（往深處）、<b>同時代的其他作曲家</b>（往旁邊）、<b>同一位演奏家的其他錄音</b>（跟著人走）。三條路交替使用，就不會一直在同一個小圈子裡打轉。" },
+      { h: "曲目解說是最便宜的老師", tier: "選",
+        t: "唱片內頁、音樂會節目單、樂團網站上的曲目解說，大多由音樂學者撰寫，是最便宜也最可靠的延伸讀物。<b>聽之前讀一次，聽之後再讀一次</b>——第二次會看懂很多第一次看不懂的句子。" },
+      { h: "熟悉的曲子，去現場聽", tier: "選",
+        t: "錄音和現場最大的差別是空間感與音量的落差：管弦樂團從極弱到極強的距離，耳機很難完整重現。挑一場曲目裡有你這 24 週聽過的作品的音樂會——<b>熟悉的作品在現場聽，收穫最大</b>。" }
+    ]
+  },
+
+  jazz: {
+    1: [
+      { h: "搖擺沒有固定的比例", tier: "析",
+        t: "教科書常把搖擺寫成「三連音的前兩個加起來＋第三個」，也就是長短約 2:1。但實際錄音的比例會隨速度改變：慢的時候更「長—短」，快到一個程度就幾乎變回平均。<b>搖擺是一種感覺，不是一個比例</b>——所以只能靠聽學會，讀譜學不會。" },
+      { h: "Basie 彈得很少", tier: "析",
+        t: "Count Basie 的鋼琴以「彈得少」出名：一個樂句常常只有幾個音，其餘的空間留給樂團與節奏組。〈April in Paris〉結尾他喊「One more time」，樂團就再來一次——<b>聽 Basie，留意他沒彈的地方</b>，那些留白也是音樂的一部分。" }
+    ],
+    2: [
+      { h: "藍調音不在鋼琴的鍵上", tier: "析",
+        t: "藍調音常被寫成降三、降五、降七音，但歌手與管樂手實際唱奏的音，常常落在鋼琴兩個鍵<b>之間</b>——比大調低一點、又不到小調。鋼琴只能用滑音或同時按兩個相鄰的鍵來模仿。所以學藍調音最好的教材是人聲。" },
+      { h: "跟 Bessie Smith 對話的短號手", tier: "史",
+        t: "Bessie Smith 1925 年錄的〈St. Louis Blues〉裡，在她每句歌詞的空檔填進回應的短號手，是年輕的 Louis Armstrong——單元 5 的主角。<b>歌聲停、短號答</b>，這是藍調最基本的呼叫與回應。" },
+      { h: "Rollins：圍著主題即興", tier: "史析",
+        t: "〈Blue 7〉（1956）有名的原因，是 Sonny Rollins 的即興一再回到主題的小片段上變化，而不只是沿著和弦跑音。作曲家兼學者 Gunther Schuller 1958 年專文分析這段獨奏，稱之為「主題式即興」——<b>爵士即興被當成作品嚴肅分析的經典例子</b>。" }
+    ],
+    3: [
+      { h: "幾乎不吹原旋律的暢銷曲", tier: "史",
+        t: "Coleman Hawkins 1939 年錄的〈Body and Soul〉，只有開頭短短幾小節接近原本的旋律，接下來全是即興——卻成了暢銷唱片。<b>它讓一般聽眾聽見：爵士樂手可以把一首歌重新寫過一遍</b>。" },
+      { h: "數 A 段，找橋段", tier: "析",
+        t: "數小節太難的話，就數旋律：<b>同一段旋律出現兩次之後，接下來不一樣的那段，就是橋段</b>；橋段結束，熟悉的 A 又回來。橋段通常換到別的調、旋律走向也不同，聽起來像「出門繞一下」。獨奏時旋律不見了，但這個「繞出去又回來」的感覺還在。" }
+    ],
+    4: [
+      { h: "一次只跟一件樂器", tier: "選",
+        t: "小號（短號）吹主旋律，聲音最直、最清楚；單簧管音域高、音符多，在上方繞來繞去；長號在下方用滑音補低音與和聲。<b>第一遍只跟小號、第二遍只跟單簧管、第三遍只跟長號</b>，第四遍再試著同時聽兩條線。" },
+      { h: "早期錄音為什麼聽起來擠", tier: "史",
+        t: "1920 年代中期以前是機械錄音：沒有麥克風，樂手對著喇叭狀的收音筒演奏，低音與鼓很難錄清楚。King Oliver 1923 年的錄音裡，鼓手 Baby Dodds 多半只敲木魚。<b>音質差不是演奏差</b>，把注意力放在線條之間的互動上。" }
+    ],
+    5: [
+      { h: "Armstrong 的「時間感」", tier: "析",
+        t: "Armstrong 對後世最大的影響，除了技巧與高音，是他<b>把音符放在哪裡</b>：常常稍微晚一點進來、把句子拉過小節線，聽起來從容卻有推進力。這種時間感後來成了所有爵士獨奏者的共同語言。" },
+      { h: "鋼琴也開始像小號", tier: "史析",
+        t: "〈West End Blues〉的鋼琴手是 Earl Hines。他用右手彈八度，讓鋼琴的旋律線像管樂器一樣穿透樂團，被稱為「小號式鋼琴」。<b>這張錄音裡有兩位改變了自己樂器的人</b>：聽完小號，再回頭專心聽一次鋼琴。" }
+    ],
+    6: [
+      { h: "〈Take the \"A\" Train〉不是 Ellington 寫的", tier: "史",
+        t: "這首曲子是 Ellington 樂團的作曲家兼編曲家 Billy Strayhorn 寫的，後來成為樂團的招牌曲。兩人合作將近三十年，很多作品很難分清誰寫了哪一部分——<b>「Ellington 的聲音」其實是兩個人的</b>。" },
+      { h: "〈Strange Fruit〉不能當背景音樂聽", tier: "史",
+        t: "這首歌描寫美國南方對黑人的私刑，作詞作曲是紐約教師 Abel Meeropol（筆名 Lewis Allan）。Billie Holiday 1939 年要錄音時，她的唱片公司不願發行，最後由小廠 Commodore 出版。<b>聽之前先讀歌詞的中譯</b>。" }
+    ],
+    7: [
+      { h: "第一次聽，先放慢", tier: "選",
+        t: "比波普的旋律又快又密，第一次常常只聽到一團音符。YouTube 可以調成 0.75 倍速而不變調，先慢速聽兩遍主題，再回到原速。或者先只聽鼓與低音——<b>時間的骨架穩住了，旋律才有地方放</b>。" },
+      { h: "鼓手也在即興", tier: "析",
+        t: "搖擺時代的鼓手多用 hi-hat 或小鼓維持拍子；比波普鼓手（Kenny Clarke、Max Roach）把穩定的拍子移到右手的 ride 鈸上，空出大鼓與小鼓不規則地「插話」，俗稱 dropping bombs。<b>聽起來，鼓手也在跟獨奏者對話</b>。" }
+    ],
+    8: [
+      { h: "《Kind of Blue》幾乎沒有排練", tier: "史",
+        t: "據參與者回憶，Miles Davis 錄音前只給樂手簡單的音階與旋律草稿，許多曲子錄下的是第一次完整的演出——專輯的新鮮感部分來自於此。它也是史上最暢銷的爵士專輯之一。" },
+      { h: "〈Blue in Green〉是誰寫的", tier: "史",
+        t: "唱片上掛的作者是 Miles Davis，但鋼琴手 Bill Evans 一直表示主要是他寫的，作者歸屬至今仍有爭議。<b>聽的時候注意鋼琴</b>：整首曲子的和聲色彩，很大一部分來自 Evans。" },
+      { h: "5 拍怎麼數", tier: "析",
+        t: "〈Take Five〉的 5 拍其實分成 3＋2：「1-2-3、4-5」。跟著鋼琴反覆的伴奏型拍手，會發現它其實很好跟。這首曲子是薩克斯風手 Paul Desmond 寫的，不是 Brubeck。" }
+    ],
+    9: [
+      { h: "〈Moanin'〉：教會的一問一答", tier: "析",
+        t: "主題一開始就是呼叫與回應：鋼琴獨自彈一句，整個樂團齊聲回兩個和弦，像會眾在回「阿—門」。這首曲子是樂團的鋼琴手 Bobby Timmons 寫的。<b>數數看主題裡問答了幾次</b>。" },
+      { h: "〈Song for My Father〉的低音線", tier: "史",
+        t: "Horace Silver 的父親來自維德角，他說這首曲子的靈感部分來自一趟巴西之旅與那裡的節奏。開頭的低音固定音型後來被搖滾樂借用——Steely Dan〈Rikki Don't Lose That Number〉開頭的低音幾乎一模一樣。" }
+    ],
+    10: [
+      { h: "〈Giant Steps〉為什麼難", tier: "史析",
+        t: "一般歌曲的和弦在相近的調之間移動；〈Giant Steps〉卻在三個相距大三度的調之間快速跳動，每一兩拍就換一個調，後來被稱為 Coltrane changes。錄音裡鋼琴手 Tommy Flanagan 的獨奏明顯吃力——<b>連頂尖樂手第一次碰到都很難</b>。" },
+      { h: "《A Love Supreme》在「朗誦」", tier: "史",
+        t: "第四部分〈Psalm〉裡，Coltrane 的薩克斯風是在演奏一首他寫在唱片內頁的禱詩：旋律一個音對一個音節，像不出聲地朗誦。<b>找到那首詩的文字，對照著聽</b>，會聽到他在「說話」。" },
+      { h: "自由，不是沒有規則", tier: "析",
+        t: "《The Shape of Jazz to Come》的曲子仍有主題、有輪流獨奏，拿掉的是固定的和弦進行，不是所有結構。〈Lonely Woman〉裡，鼓手打的速度比緩慢的旋律快得多，<b>兩層時間同時存在</b>——試著先只聽鼓，再只聽薩克斯風。" }
+    ],
+    11: [
+      { h: "Chano Pozo 的點子", tier: "史",
+        t: "Chano Pozo 不讀樂譜，靠哼唱與 Gillespie 合作，〈Manteca〉開頭的低音與節奏型就是他的點子。他在 1948 年底遇害身亡，兩人的合作只有一年多，卻讓古巴節奏從此留在爵士裡。" },
+      { h: "〈Ipanema〉為什麼一半是葡萄牙文", tier: "史",
+        t: "《Getz/Gilberto》裡，João Gilberto 先用葡萄牙文唱，接著由他當時的妻子 Astrud 用英文唱——她當時不是職業歌手。單曲版剪掉了葡語段落，只留英文，結果成為全球暢銷曲，並拿下葛萊美年度唱片。" }
+    ],
+    12: [
+      { h: "〈Chameleon〉的低音是合成器", tier: "史",
+        t: "Herbie Hancock〈Chameleon〉（1973）開頭那條低音線是用類比合成器（ARP Odyssey）彈的，不是電貝斯。《Head Hunters》是當時最暢銷的爵士專輯之一，<b>把爵士帶進了放克（funk）的舞池</b>。" },
+      { h: "〈Birdland〉在向誰致敬", tier: "史",
+        t: "Weather Report 的〈Birdland〉（1977）由 Joe Zawinul 作曲，曲名取自紐約那間以 Charlie Parker（綽號 Bird）命名的爵士俱樂部——單元 7 的比波普。電貝斯手 Jaco Pastorius 在曲中用泛音奏出旋律，<b>聽起來像鐘聲的那段就是</b>。" }
+    ]
+  },
+
+  taiwan: {
+    1: [
+      { h: "先聽拍板落在哪裡", tier: "析",
+        t: "南管的節拍稱為「撩拍」：「拍」是演唱者擊拍板的重拍，「撩」是兩拍之間的弱拍。拍板很稀疏，兩次之間可能隔很久——<b>這就是南管聽起來慢的原因</b>。先找到拍板，再聽洞簫與琵琶在兩拍之間怎麼走。" },
+      { h: "從館閣到劇場", tier: "史",
+        t: "南音在 2009 年被聯合國教科文組織列入人類非物質文化遺產代表作名錄（由中國以泉州南音申報）。在台灣，除了傳統館閣，漢唐樂府、心心南管樂坊等團體把南管帶進了當代劇場——<b>傳統的館閣演唱與劇場製作，可以各找一段對照著聽</b>。" }
+    ],
+    2: [
+      { h: "嗩吶的長音為什麼不斷", tier: "析",
+        t: "許多嗩吶手會用循環換氣：用鼻子吸氣的同時，靠臉頰裡存的氣繼續吹，所以長音可以一直延續、聽不到換氣的空隙。<b>對照單元 1 的洞簫</b>——那邊的換氣是音樂的一部分，這邊則刻意讓聲音不斷。" },
+      { h: "北管就在你身邊", tier: "史析",
+        t: "北管的鑼鼓與嗩吶，是台灣廟會、迎神遶境與陣頭最常見的聲音，也長期是布袋戲與部分戲曲的後場音樂。<b>下次經過廟會，停下來聽一分鐘</b>：你聽到的很可能就是北管。" }
+    ],
+    3: [
+      { h: "陳達之後", tier: "史",
+        t: "陳達之後，朱丁順、張日貴等藝人接續傳唱，並獲政府認定為恆春民謠的重要保存者；恆春當地也有民謠協會與學校的傳承課程。<b>同一個曲調，不同歌者唱出來的詞與味道都不一樣</b>，正是「曲調填詞」的活例子。" },
+      { h: "聽歌詞在說什麼", tier: "選",
+        t: "恆春民謠以台語演唱，即興的歌詞常是勸世、思鄉，或敘述自己的身世。聽陳達時，<b>找一份附歌詞的資料對照</b>——他唱的，常常就是他自己的人生。" }
+    ],
+    4: [
+      { h: "後場：文場與武場", tier: "析",
+        t: "歌仔戲的伴奏樂隊稱為「後場」：文場是殼仔弦、大廣弦、月琴、笛等旋律樂器，跟著唱腔走；武場是鑼鼓，負責動作、上下場與情緒轉折。<b>注意鑼鼓什麼時候響起</b>，就知道台上發生了什麼事。" },
+      { h: "從戲台到客廳，再到劇場", tier: "史",
+        t: "1960 年代起，電視歌仔戲每週播出、收視極高，楊麗花等演員家喻戶曉，歌仔戲從廟口戲台走進了客廳；1980 年代之後，明華園、唐美雲歌仔戲團等劇團則把它帶進大型劇場。<b>同一齣戲，野台版與劇場版可以各找一段比較</b>。" }
+    ],
+    5: [
+      { h: "七言四句，一問一答", tier: "析",
+        t: "客家山歌的歌詞多為七言四句，第一、二、四句押韻，和歌仔戲的七字調、恆春民謠一樣，是「固定曲調＋即興填詞」。對唱常是男女之間的鬥智：一方出題、另一方接招，<b>接得巧不巧，是聽眾最在意的地方</b>。" },
+      { h: "山歌走進流行音樂", tier: "史",
+        t: "當代的客家音樂人——例如林生祥（交工樂隊、生祥樂隊）、謝宇威——常把山歌的旋律與唱腔放進民謠或搖滾的編制裡。<b>聽完老山歌，找一首現代客家歌對照</b>，聽看看哪些東西被保留了下來。" }
+    ],
+    6: [
+      { h: "吹場與弦索", tier: "析",
+        t: "客家八音大致分兩種形式：以嗩吶為主的「吹場」，與以弦樂、笛為主的「弦索」。熱鬧的迎送與行進多用吹場；需要靜下來聆賞的場合，則較常用弦索。<b>先判斷主奏是嗩吶還是弦</b>，就知道是哪一種。" },
+      { h: "喜事與喪事", tier: "析",
+        t: "在傳統客家庄，從滿月、娶親、壽誕到喪禮，都有八音的位置；同一個團在喜事與喪事中演奏的曲目完全不同。<b>聽八音時問自己：這是喜事還是喪事？</b>曲調的明亮或哀戚通常很好分辨。" }
+    ],
+    7: [
+      { h: "唱得越和諧，小米長得越好", tier: "史",
+        t: "Pasibutbut（祈禱小米豐收歌）在小米播種的時節演唱，族人相信歌聲越和諧，當年的小米就長得越好。所以它不是表演，而是祭儀——<b>和聲本身就是祈禱的內容</b>。" },
+      { h: "郭英男事件的後續", tier: "史",
+        t: "郭英男夫婦得知歌聲被取樣後提出訴訟，1999 年與唱片公司達成和解，此後的〈Return to Innocence〉都註明了他們的名字。這件事讓「傳統音樂的權利屬於誰」成為國際間討論的議題。" },
+      { h: "排灣族的雙管鼻笛", tier: "史析",
+        t: "排灣族的鼻笛用鼻孔吹奏，常見的雙管鼻笛一管有按孔、吹出旋律，另一管沒有按孔、持續一個長音，<b>一件樂器同時有旋律與持續音</b>。它的聲音細而微弱，傳統上與思念、哀傷的情感連在一起。" }
+    ],
+    8: [
+      { h: "去哪裡聽現場", tier: "選",
+        t: "台灣的傳統音樂最好在現場聽：廟會與遶境、客家庄的節慶、國立傳統藝術中心（宜蘭傳藝園區）與各地文化局的演出。原住民族祭典則要尊重部落的規範——<b>有些祭儀不對外開放，事先查清楚再前往</b>。" },
+      { h: "傳統不是凍結的", tier: "析",
+        t: "這門課聽到的每一個樂種都還在改變：南管進了劇場、歌仔戲上了電視、客家山歌加上搖滾樂團、原住民族的歌被重新編曲。<b>「傳統」比較像一條河，不是一座博物館</b>——今天聽到的，就是它此刻的樣子。" }
+    ]
+  }
+};
+
+</script>
+<script>
 /*! qrcode-generator 2.0.4 (https://github.com/kazuhikoarase/qrcode-generator)
    Copyright (c) 2009 Kazuhiko Arase — MIT License.
    "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
@@ -5693,7 +6064,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       intro: "24 週、每週 15–90 分鐘可調整的自學路徑。每首曲目都附<b>經過挑選的著名版本</b>，並依 <b>Hi-Res &gt; Hi-Fi &gt; 歷史錄音</b> 排序，可直接連往 KKBOX 或 YouTube。",
       stats: [["24", "週單元"], ["$works", "首曲目"], ["$versions", "個版本推薦"], ["$hires", "個 Hi-Res 優先版本"]],
       guide: "<b>每一週怎麼用（三步驟）</b><br>" +
-        "1. 展開曲目 → <b>先讀「播放前先讀」那一格</b>，知道這次要聽什麼<br>" +
+        "1. 展開曲目 → <b>先打開「本週任務」那一格</b>，知道這次要聽什麼<br>" +
         "2. 版本清單<b>選一個就好</b>（最上面那個是建議首選），點播放連結<br>" +
         "3. 聽完回來勾掉任務。時間不夠就<b>只做每首的第一項「必做」</b>，然後前進到下一週——" +
         "<b>課程的連續性比單週的完整性重要。</b>",
@@ -6167,6 +6538,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     clearTimeout(rzT); rzT = setTimeout(markScrollables, 150);
   });
 
+  function deepItems(wk) {
+    var D = window.DEEP && window.DEEP[COURSE.id];
+    return (D && D[wk.n]) || [];
+  }
+  function deepCount(wk) { return deepItems(wk).length; }
+  function deepFor(wk) {
+    var items = deepItems(wk);
+    if (!items.length) return "";
+    return items.map(function (d) {
+      return '<div class="deep"><h4>' + tierTags(d.tier) + esc(d.h) + "</h4><p>" + d.t + "</p></div>";
+    }).join("");
+  }
+
   function weekHTML(wk) {
     var mod = CORE.modules.filter(function (m) { return m.id === wk.m; })[0];
     var h = "";
@@ -6191,6 +6575,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (wk.table) thy += tableHTML(wk.table);
     if (wk.key) thy += '<div class="banner">' + wk.key + "</div>";
     if (wk.note) thy += '<div class="note">' + tierTags(wk.note.tier) + wk.note.t + "</div>";
+    // 深入一點：收在概念區最後面的摺疊裡，不加長預設畫面（資料見 data-deep.js）。
+    // 這個單元若沒有其他概念內容，就直接攤開，免得「點開概念區，裡面又只有一個要點開的東西」。
+    var dp = deepFor(wk);
+    if (dp) thy += thy ? foldHTML("f-deep", "▸ <b>深入一點</b>" + '<span class="hint">' + deepCount(wk) + " 則延伸筆記</span>", dp) : dp;
     if (thy) {
       h += '<details class="theory" data-theory="' + ck(wk.n) + '"' + (S.theory[ck(wk.n)] === false ? "" : " open") + ">" +
         "<summary>本" + COURSE.unitWord + "概念與背景<span class=\"hint\">（重聽時可收起，直接跳到曲目）</span></summary>" +
@@ -6409,7 +6797,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<div class="enttl">' + esc(CORE.meta.subtitle) + " · " + esc(CORE.meta.version) + "</div>";
     if (H.intro) h += "<p>" + H.intro + "</p>";
     if (H.stats) {
-      h += '<div class="grid2" style="margin:16px 0">' + H.stats.map(function (st) {
+      h += '<div class="stats">' + H.stats.map(function (st) {
         return stat(String(count[st[0]] !== undefined ? count[st[0]] : st[0]), st[1]);
       }).join("") + "</div>";
     }
@@ -6537,10 +6925,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     return h;
   }
+  /* 原本是行內樣式、字級寫死 26px／12px，是全站唯一不跟著「字級」設定放大的地方 */
   function stat(n, l) {
-    return '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)">' +
-      '<div style="font-size:26px;font-weight:700;line-height:1.2;color:var(--acc)">' + n + "</div>" +
-      '<div style="font-size:12px;color:var(--mut)">' + l + "</div></div>";
+    return '<div class="stat"><b>' + n + "</b><span>" + l + "</span></div>";
   }
 
   /* ---------------- 導覽列 ---------------- */
@@ -6906,8 +7293,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       .filter(function (id) { return searchIndex(id).indexOf(q) > -1; })
       .sort(function (a, b) { return (WORK_WEEKS[a] || [99])[0] - (WORK_WEEKS[b] || [99])[0]; });
     var weeks = WEEKS.filter(function (w) {
+      // 「深入一點」也搜得到：搜 rubato、卡農這類詞，應該找到講它的那一週
       var t = (w.title + " " + (w.en || "") + " " +
-        (w.concept || []).map(function (c) { return c.t; }).join(" ")).toLowerCase();
+        (w.concept || []).map(function (c) { return c.t; }).join(" ") + " " +
+        deepItems(w).map(function (d) { return d.h + " " + d.t; }).join(" ")).toLowerCase();
       return t.indexOf(q) > -1;
     });
     return { works: works, weeks: weeks };
