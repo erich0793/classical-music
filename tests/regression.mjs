@@ -837,6 +837,9 @@ group("KKBOX AI 歌單與現場指南");
   const clip = await p.evaluate(() => navigator.clipboard.readText());
   const want = await p.evaluate(() => window.AI.tasks.classical["4:2"].prompt);
   ok("按一下就複製整段指令", clip === want && /大調 10 首、小調 10 首/.test(clip), clip.slice(0, 30));
+  // 第二次實測：AI 把大小調交替排列、還選了課程裡聽過的曲子（Mozart 第 40 號就是這一週的曲目）
+  ok("大小調指令要求完全打亂、避開課程裡聽過的曲子", /不要大調小調一首一首交替/.test(clip) && /第 40 號/.test(clip) && /給愛麗絲/.test(clip));
+  ok("使用說明提醒：先別看 AI 的回覆、用隨機播放", await p.$eval('.aibtn[data-aicopy="4:2"] ~ details.aimore', (d) => /先別細看 AI 的回覆/.test(d.textContent) && /隨機播放/.test(d.textContent)));
   ok("複製後提示要貼到哪裡", /AI 歌單/.test(await p.$eval("#toast", (t) => t.textContent)));
   ok("指令都寫成一段（手機輸入框可能把換行當成送出）", await p.evaluate(() =>
     Object.values(window.AI.tasks.classical).every((a) => !/[\r\n]/.test(a.prompt))));
@@ -849,7 +852,7 @@ group("KKBOX AI 歌單與現場指南");
     const d = [...document.querySelectorAll("details.f-page")].find((x) => /AI 歌單/.test(x.querySelector("summary").textContent));
     return d && { tips: d.querySelectorAll("ol li").length, table: !!d.querySelector("table") };
   });
-  ok("〈KKBOX 操作實務〉有 AI 歌單一段：適合／不適合、五個訣竅", g && g.tips === 5 && g.table, JSON.stringify(g));
+  ok("〈KKBOX 操作實務〉有 AI 歌單一段：適合／不適合、六個訣竅", g && g.tips === 6 && g.table, JSON.stringify(g));
 
   // 第一次去現場聽：三門課的側邊欄都有，網址各自帶課程前綴
   for (const [c, home, last] of [["", "", "#week-24"], ["jazz/", "#jazz", "#jazz/unit-12"], ["taiwan/", "#taiwan", "#taiwan/unit-8"]]) {
