@@ -170,6 +170,23 @@ let html = read("index.html");
       }
     }
 
+    // AI 歌單指令（data-ai.js）：和作答欄一樣以「週次:任務序號」掛在任務底下，同樣核對任務原文
+    new Function("window", read("assets/data-ai.js"))(box.window);
+    for (const [cid, tasks] of Object.entries((box.window.AI || {}).tasks || {})) {
+      const weeks = weeksOf[cid];
+      if (!weeks) { problems.push(`data-ai.js：沒有「${cid}」這門課`); continue; }
+      for (const [key, a] of Object.entries(tasks)) {
+        const [n, i] = key.split(":").map(Number);
+        const wk = weeks.find((w) => w.n === n);
+        const task = wk && (wk.tasks || [])[i];
+        if (!task) { problems.push(`data-ai.js ${cid} ${key}：找不到這一項任務`); continue; }
+        if (!a.match || !strip(task).includes(a.match))
+          problems.push(`data-ai.js ${cid} ${key}：任務原文裡找不到「${a.match}」——任務編號可能位移了。這一項目前是：「${strip(task).slice(0, 40)}…」`);
+        if (!a.prompt || !a.label) problems.push(`data-ai.js ${cid} ${key}：缺少 prompt（指令）或 label（清單名稱）`);
+        else if (/[\r\n]/.test(a.prompt)) problems.push(`data-ai.js ${cid} ${key}：指令不能換行（手機輸入框可能把換行當成送出）`);
+      }
+    }
+
     // 深入一點（data-deep.js）：以單元編號掛在單元底下。編號寫錯會默默不顯示，所以逐一核對
     new Function("window", read("assets/data-deep.js"))(box.window);
     for (const [cid, units] of Object.entries(box.window.DEEP || {})) {

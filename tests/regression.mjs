@@ -247,7 +247,7 @@ group("字級");
   const bad = [];
   for (const w of [320, 390]) for (const [f] of STEPS) {
     const p = await page({ mobile: true, width: w, state: { fs: f } });
-    for (const v of ["", "#week-1", "#p-orch", "#taiwan/unit-1", "#p-glossary", "#jazz", "#jazz/unit-3", "#jazz/p-inst"]) {
+    for (const v of ["", "#week-1", "#week-4", "#p-orch", "#taiwan/unit-1", "#p-glossary", "#jazz", "#jazz/unit-3", "#jazz/p-inst", "#p-live"]) {
       await go(p, v);
       const o = await p.evaluate(() => {
         const de = document.documentElement;
@@ -806,6 +806,69 @@ group("版面與內容深度");
     ok("首頁說明提到的格子名稱，曲目裡真的找得到", !/播放前先讀/.test(guide) && /本週任務/.test(guide) && /本週任務/.test(fold), guide.slice(0, 40));
     await p.context().close();
   }
+}
+
+/* ---------- J3. KKBOX AI 歌單、第一次去現場聽 ---------- */
+group("KKBOX AI 歌單與現場指南");
+{
+  const p = await page();
+  await p.context().grantPermissions(["clipboard-read", "clipboard-write"], { origin: U.replace(/\/$/, "") });
+  // 只有三項需要隨機曲目的練習有 AI 指令；其他任務、另外兩門課都沒有
+  const where = [];
+  for (let n = 1; n <= 24; n++) {
+    await go(p, "#week-" + n);
+    for (const k of await p.$$eval(".aibox .aibtn", (b) => b.map((x) => x.getAttribute("data-aicopy")))) where.push(k);
+  }
+  ok("古典課只有第 2、3、4 週的隨機練習有 AI 歌單指令", where.join(",") === "2:2,3:2,4:2", where.join(","));
+  let others = 0;
+  for (const v of ["#jazz/unit-1", "#jazz/unit-3", "#taiwan/unit-2", "#taiwan/unit-7"]) {
+    await go(p, v); others += await p.$$eval(".aibox", (b) => b.length);
+  }
+  ok("爵士、台灣課還沒實測，先不放 AI 指令", others === 0, others);
+
+  await go(p, "#week-4");
+  const order = await p.$eval('.aibtn[data-aicopy="4:2"]', (b) => {
+    const li = b.closest("li"), kids = [...li.children].map((c) => c.className);
+    return { label: /判定大調或小調/.test(li.querySelector("label").textContent), ai: kids.indexOf("aibox"), ask: kids.findIndex((c) => /askbox/.test(c)) };
+  });
+  ok("AI 指令掛在對的任務底下，排在作答欄前面（先做清單、再寫答案）", order.label && order.ai > -1 && order.ai < order.ask, JSON.stringify(order));
+  ok("指令內容預設收起", await p.$eval('.aibtn[data-aicopy="4:2"] ~ details.aimore', (d) => !d.open));
+  await p.click('.aibtn[data-aicopy="4:2"]'); await p.waitForTimeout(250);
+  const clip = await p.evaluate(() => navigator.clipboard.readText());
+  const want = await p.evaluate(() => window.AI.tasks.classical["4:2"].prompt);
+  ok("按一下就複製整段指令", clip === want && /大調 10 首、小調 10 首/.test(clip), clip.slice(0, 30));
+  ok("複製後提示要貼到哪裡", /AI 歌單/.test(await p.$eval("#toast", (t) => t.textContent)));
+  ok("指令都寫成一段（手機輸入框可能把換行當成送出）", await p.evaluate(() =>
+    Object.values(window.AI.tasks.classical).every((a) => !/[\r\n]/.test(a.prompt))));
+  await p.emulateMedia({ media: "print" });
+  ok("列印時不印 AI 指令", await p.evaluate(() => [...document.querySelectorAll(".aibox")].every((b) => getComputedStyle(b).display === "none")));
+  await p.emulateMedia({ media: "screen" });
+
+  await go(p, "#p-kkbox");
+  const g = await p.evaluate(() => {
+    const d = [...document.querySelectorAll("details.f-page")].find((x) => /AI 歌單/.test(x.querySelector("summary").textContent));
+    return d && { tips: d.querySelectorAll("ol li").length, table: !!d.querySelector("table") };
+  });
+  ok("〈KKBOX 操作實務〉有 AI 歌單一段：適合／不適合、五個訣竅", g && g.tips === 5 && g.table, JSON.stringify(g));
+
+  // 第一次去現場聽：三門課的側邊欄都有，網址各自帶課程前綴
+  for (const [c, home, last] of [["", "", "#week-24"], ["jazz/", "#jazz", "#jazz/unit-12"], ["taiwan/", "#taiwan", "#taiwan/unit-8"]]) {
+    await go(p, home);
+    ok(`${c || "classical/"}：側邊欄有「第一次去現場聽」`, !!(await p.$('#nav .navitem[data-go="p-live"]')));
+    await go(p, last);
+    await p.click('#content .iconbtn[data-go="p-live"]'); await p.waitForTimeout(200);
+    const r = await p.evaluate(() => ({ hash: location.hash, rows: document.querySelectorAll("#p-live .tw.fit tbody tr").length }));
+    ok(`${c || "classical/"}：最後一個單元的按鈕帶到 #${c}p-live`, r.hash === "#" + c + "p-live" && r.rows === 6, JSON.stringify(r));
+  }
+  await go(p, "#all");
+  ok("「顯示全部」也包含現場指南（列印用）", (await p.$$eval("#content #p-live", (x) => x.length)) === 1);
+  await p.context().close();
+
+  const m = await page({ mobile: true });
+  await go(m, "#jazz/p-live");
+  const fit = await m.evaluate(() => { const w = document.querySelector("#p-live .tw.fit"); return w.scrollWidth - w.clientWidth; });
+  ok("手機上「什麼時候拍手」整張表看得到，不必左右滑", fit <= 1, fit);
+  await m.context().close();
 }
 
 /* ---------- K. 單一檔案版 ---------- */

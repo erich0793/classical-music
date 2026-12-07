@@ -342,7 +342,7 @@
         var k = ck(wk.n) + ":" + i, on = !!S.tasks[k];
         return '<li class="' + (i === 0 ? "must " : "") + (on ? "dn" : "") + '">' +
           '<label><input type="checkbox" data-task="' + k + '"' + (on ? " checked" : "") + ">" +
-          "<span>" + wk.tasks[i] + "</span></label>" + askHTML(k) + "</li>";
+          "<span>" + wk.tasks[i] + "</span></label>" + aiHTML(k) + askHTML(k) + "</li>";
       }).join("") + "</ul>";
   }
 
@@ -373,6 +373,27 @@
     return ((window.ASKS || {})[m[1] || "classical"] || {})[m[2] + ":" + m[3]] || null;
   }
   function nl2br(s) { return s.replace(/\n/g, "<br>"); }
+
+  /* KKBOX「AI 歌單」指令（資料在 data-ai.js）。鍵與作答欄相同：「[課程:]週次:任務序號」。
+     放在作答欄前面：先用 AI 做出練習清單，再把判斷寫進作答欄。 */
+  function aiByKey(key) {
+    var m = String(key).match(ASK_KEY);
+    if (!m || !window.AI) return null;
+    return ((window.AI.tasks || {})[m[1] || "classical"] || {})[m[2] + ":" + m[3]] || null;
+  }
+  function aiHTML(key) {
+    var a = aiByKey(key);
+    if (!a) return "";
+    return '<div class="aibox">' +
+      '<button class="aibtn" data-aicopy="' + key + '"><b>✦ 複製 AI 歌單指令</b><span>用 KKBOX 做一份' + esc(a.label) + "</span></button>" +
+      '<details class="aimore"><summary>怎麼用？看指令內容</summary>' +
+        "<ol><li>按上面的按鈕，複製指令</li><li>" + esc(window.AI.where) + "</li>" +
+        "<li>貼上、送出；滿意的話按「建立歌單」存起來</li></ol>" +
+        '<div class="aiq">' + esc(a.prompt) + "</div>" +
+        (a.tip ? '<div class="hint">' + a.tip + "</div>" : "") +
+        '<div class="hint">AI 每次給的歌都不一樣，不滿意就再做一次。這是練習用的清單，<b>不取代本站推薦的版本</b>。</div>' +
+      "</details></div>";
+  }
 
   function askHTML(key) {
     var a = askByKey(key);
@@ -463,8 +484,10 @@
   function flushAnswers() { if (answerT) { clearTimeout(answerT); answerT = null; save(); } }
 
   /* ---------------- 渲染：週 ---------------- */
+  /* t.fit：兩欄、以文字為主的表格，在手機上直接縮到螢幕寬度，不強制左右滑動
+     （其他表格在手機上有 min-width，寧可滑動也不要把欄位擠到一欄只剩兩個字）。 */
   function tableHTML(t) {
-    return '<div class="tw"><table><thead><tr>' + t.head.map(function (h) { return "<th>" + h + "</th>"; }).join("") +
+    return '<div class="tw' + (t.fit ? " fit" : "") + '"><table><thead><tr>' + t.head.map(function (h) { return "<th>" + h + "</th>"; }).join("") +
       "</tr></thead><tbody>" + t.rows.map(function (r) {
         return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>";
       }).join("") + "</tbody></table></div>";
@@ -572,7 +595,7 @@
         var k = ck(wk.n) + ":" + i, on = !!S.tasks[k];
         return '<li class="' + (i === 0 ? "must " : "") + (on ? "dn" : "") + '">' +
           '<label><input type="checkbox" data-task="' + k + '"' + (on ? " checked" : "") + "><span>" + t + "</span></label>" +
-          askHTML(k) + "</li>";
+          aiHTML(k) + askHTML(k) + "</li>";
       }).join("") + "</ul>";
     }
     if (wk.checks && wk.checks.length) {
@@ -596,6 +619,10 @@
         ["主要場館", esc(CORE.local.venues)], ["主要樂團", esc(CORE.local.orchestras)], ["售票平台", esc(CORE.local.tickets)] ] });
     }
     if (wk.after) h += '<div class="banner">' + wk.after + "</div>";
+    if (window.LIVE && wk === WEEKS[WEEKS.length - 1]) {
+      h += '<div class="rowbtns"><button class="iconbtn on" data-go="' + window.LIVE.id + '">🎫 ' + esc(window.LIVE.title) +
+        "：買票、座位、什麼時候拍手 →</button></div>";
+    }
 
     // 底部操作
     var done = !!S.done[ck(wk.n)];
@@ -831,9 +858,11 @@
   function pKkboxHTML() {
     // 四段都是「需要時才查」的操作說明，不是要一路讀下來的正文——各自收起來
     var h = '<div class="card" id="p-kkbox"><h2>KKBOX 操作實務</h2>' +
-      '<div class="enttl">四段都是需要時再查的操作說明，點開即可</div>' +
+      '<div class="enttl">五段都是需要時再查的操作說明，點開即可</div>' +
       foldHTML("f-page", "▸ <b>搜尋策略</b> " + tierTags("選"),
         "<ol>" + CORE.practice.search.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ol>") +
+      (window.AI ? foldHTML("f-page", "▸ <b>AI 歌單</b><span class=\"hint\">適合做什麼、不適合做什麼、怎麼寫指令</span> " + tierTags("選"),
+        blocksHTML(window.AI.guide)) : "") +
       foldHTML("f-page", "▸ <b>播放清單管理</b><span class=\"hint\">W01～W24 ＋ 重聽區</span>",
         "<p><b>建議建立 24 個播放清單</b>，命名為 <code>古典課程 W01</code>～<code>W24</code>，每週開始時先建好當週清單。此舉的價值不在整理，而在於<b>課程結束後，你會擁有一份自己的、有結構的個人曲庫</b>。</p>" +
         "<p>另建一份 <code>古典課程｜重聽區</code>，凡是聽了有感覺的曲目立即丟進去。本站右上角的 <b>★ 重聽區</b> 即對應此用途，可一鍵匯出全部搜尋字串。</p>") +
@@ -933,6 +962,8 @@
         "</span></span><span class=\"tx\">" + esc(r[2]) + "</span></button>";
     });
     h += '<div class="navmod">其他</div>';
+    if (window.LIVE) h += '<button class="navitem" data-go="' + window.LIVE.id + '"><span class="wn"><span>' + esc(window.LIVE.icon) +
+      '</span></span><span class="tx">' + esc(window.LIVE.title) + "</span></button>";
     h += '<button class="navitem" data-go="all"><span class="wn"><span>全</span></span><span class="tx">顯示全部（列印用）</span></button>';
     return h;
   }
@@ -1075,6 +1106,8 @@
     (c.pages || []).forEach(function (pg) {
       m[pg.id] = function () { return pageHTML(pg); };
     });
+    // 三門課共用的頁面：每門課的側邊欄都有，網址各自帶課程前綴（#p-live、#jazz/p-live）
+    if (window.LIVE) m[window.LIVE.id] = function () { return pageHTML(window.LIVE); };
     return m;
   }
   function PAGE(v) { return pagesFor(COURSE)[v]; }
@@ -1195,7 +1228,8 @@
       var extras = COURSE.id === "classical"
         ? [homeHTML(), dp, geographyHTML(), instrumentsHTML(), pHiresHTML(), pMethodHTML(), pKkboxHTML()].join("")
         : homeHTML() + dp;
-      var tail = COURSE.id === "classical" ? pTiersHTML() + pGlossaryHTML() + pCaveatsHTML() : "";
+      var tail = (COURSE.id === "classical" ? pTiersHTML() + pGlossaryHTML() + pCaveatsHTML() : "") +
+        (window.LIVE ? pageHTML(window.LIVE) : "");
       body = '<div class="banner" style="margin-bottom:16px"><b>顯示全部</b>：整門課程在同一頁，適合一路瀏覽或列印。' +
         "要回到單" + COURSE.unitWord + "檢視，點左側任一" + COURSE.unitWord + "次即可。</div>" +
         extras + WEEKS.map(weekHTML).join("") + tail;
@@ -1766,6 +1800,12 @@
       }
       if ($("#q").value) $("#q").value = "";
       setView(id);
+      return;
+    }
+    var ai = find("data-aicopy");
+    if (ai) {
+      var aq = aiByKey(ai.getAttribute("data-aicopy"));
+      if (aq) { copyText(aq.prompt); toast("已複製指令，到 KKBOX 的「AI 歌單」貼上"); }
       return;
     }
     var cp = find("data-copy");

@@ -516,6 +516,10 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
   /* min-width:400px 在 390px 螢幕上會把欄位擠到剩幾十像素，連 "Thomas"
      都被硬斷成兩行。寧可讓表格明確地寬一點、明確地要求橫向捲動。 */
   table{min-width:620px}
+  .tw.fit table{min-width:0}
+  /* 第一欄是短標籤（最長五個字，較長的在資料裡自己用 <br> 斷好）：不換行，
+     免得「古典音樂會」被拆成「古典音樂／會」。最大字級下也只佔約半個螢幕寬。 */
+  .tw.fit td:first-child,.tw.fit th:first-child{white-space:nowrap}
   .tw td,.tw th{padding-left:10px;padding-right:10px}
 }
 
@@ -579,6 +583,25 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 .askfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
 .askfoot .hint{margin:0}
 @media(max-width:520px){ .askbox{margin-left:32px} }
+
+/* ---------- KKBOX「AI 歌單」指令 ----------
+   和作答欄對齊、同一套圓角，但用實線框與 ✦ 區分：作答欄是「寫」，這裡是「拿去用」。 */
+.aibox{margin:6px 0 4px 25px}
+.aibtn{
+  display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;
+  border:1px solid var(--acc2);border-radius:9px;background:var(--sel);color:var(--acc);
+  padding:7px 12px;min-height:40px;font-size:calc(13px*var(--fs));line-height:1.5;
+}
+.aibtn b{font-weight:700}
+.aibtn span{color:var(--mut);font-size:calc(12px*var(--fs))}
+.aibtn:hover{background:var(--bg2)}
+.aimore{margin-top:4px;font-size:calc(13px*var(--fs))}
+.aimore>summary{cursor:pointer;color:var(--mut);font-size:calc(12px*var(--fs));padding:3px 0}
+.aimore>summary:hover{color:var(--acc)}
+.aimore ol{margin:6px 0;padding-left:1.4em}
+.aiq{background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:8px 11px;margin:8px 0;line-height:1.7;word-break:break-word}
+@media(max-width:520px){ .aibox{margin-left:32px} }
+@media print{ .aibox{display:none!important} }
 
 /* 對照表最上方的「你寫的」 */
 .yours{border:1.5px solid var(--acc2);border-radius:10px;padding:12px 14px;margin:0 0 16px;background:var(--bg)}
