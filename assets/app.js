@@ -203,6 +203,36 @@
   }
 
   /* ---------------- 渲染：版本 ---------------- */
+  /* ---------------- 認識演奏家（資料在 data-artists.js） ----------------
+     版本的演奏者欄位（"Herbert von Karajan / Berlin Phil"）裡含有 m 的任何一個字串，就算是這一位。 */
+  function artistGroups() {
+    var A = window.ARTISTS && window.ARTISTS[COURSE.id];
+    return (A && A.groups) || [];
+  }
+  function artistList() {
+    return artistGroups().reduce(function (all, g) { return all.concat(g.list); }, []);
+  }
+  function artistsIn(text) {
+    if (!text) return [];
+    return artistList().filter(function (a) {
+      return a.m.some(function (s) { return text.indexOf(s) > -1; });
+    });
+  }
+  function artistById(id) { return artistList().filter(function (a) { return a.id === id; })[0] || null; }
+  function artistName(a) { return a.zh || a.n; }
+  /* 版本清單裡的「👤 演奏者是誰」。和「⋯ 搜尋字串與釘選」一樣收起來：
+     想知道的人點開，只想按播放的人完全不受影響。 */
+  function whoHTML(text) {
+    var list = artistsIn(text);
+    if (!list.length) return "";
+    return '<details class="vmore who"><summary>👤 演奏者是誰</summary>' + list.map(function (a) {
+      return '<div class="whoi"><b>' + esc(a.n) + "</b>" + (a.zh ? '<span class="azh">' + esc(a.zh) + "</span>" : "") +
+        (a.y || a.from ? '<span class="ameta">' + esc([a.y, a.from].filter(Boolean).join("．")) + "</span>" : "") +
+        "<p>" + a.d + "</p>" +
+        '<button class="alink" data-artist="' + a.id + '">' + esc(artistName(a)) + " 在本站的其他錄音 →</button></div>";
+    }).join("") + "</details>";
+  }
+
   function versionHTML(v) {
     var q = CORE.quality[v.qa];
     var tags = (v.t || []).map(function (t) { return '<span class="tag">' + esc(TAGNAME[t] || t) + "</span>"; }).join("");
@@ -219,6 +249,7 @@
         '<div class="sub"><span class="qbadge ' + v.qa + '" title="' + esc(q.desc) + '">' + esc(q.label) + "</span>" +
           esc(v.l) + (v.y ? " · " + v.y : "") + " " + tags + "</div>" +
         (v.w ? '<div class="why">' + esc(v.w) + "</div>" : "") +
+        whoHTML(v.p) +
         '<details class="vmore"><summary>⋯ 搜尋字串與釘選</summary>' +
           '<div class="qline' + (pin ? " muted" : "") + '">' +
             (pin ? "🔗 KKBOX 直接開啟已釘選連結，不經過搜尋　｜　搜尋字串：" : "🔍 ") +
@@ -582,6 +613,16 @@
           "</details></div>" +
           '<div class="acts">' + playLinksHTML(p.q) + "</div></li>";
       }).join("") + "</ul>";
+      // 比較之前先認識他們：指定比較的版本標籤裡認得出的演奏者，各給一顆按鈕
+      var who = [];
+      wk.compare.picks.forEach(function (p) {
+        artistsIn(p.label).forEach(function (a) { if (who.indexOf(a) < 0) who.push(a); });
+      });
+      if (who.length) {
+        h += '<div class="rowbtns whorow"><span class="hint">比較之前，先認識他們：</span>' + who.map(function (a) {
+          return '<button class="iconbtn" data-artist="' + a.id + '">👤 ' + esc(artistName(a)) + "</button>";
+        }).join("") + "</div>";
+      }
     }
     if (wk.extraWorks && wk.extraWorks.length) {
       h += "<h3>延伸（深化）</h3>" + wk.extraWorks.map(function (id) { return workHTML(id, wk); }).join("");
@@ -880,6 +921,57 @@
     return h;
   }
 
+  /* 每位演奏家在本站的錄音：掃一遍全部曲目的版本，比對演奏者欄位。結果依課程快取。 */
+  var ARTIST_RECS = {};
+  function artistRecs(a) {
+    var key = COURSE.id;
+    if (!ARTIST_RECS[key]) {
+      var map = {};
+      artistList().forEach(function (x) { map[x.id] = []; });
+      Object.keys(WORKS).forEach(function (wid) {
+        (WORKS[wid].versions || []).forEach(function (v) {
+          artistsIn(v.p).forEach(function (x) { map[x.id].push({ work: wid, v: v }); });
+        });
+      });
+      ARTIST_RECS[key] = map;
+    }
+    return ARTIST_RECS[key][a.id] || [];
+  }
+  function pArtistsHTML() {
+    var A = window.ARTISTS && window.ARTISTS[COURSE.id];
+    if (!A) return homeHTML();
+    var total = 0, known = 0;
+    Object.keys(WORKS).forEach(function (wid) {
+      (WORKS[wid].versions || []).forEach(function (v) { total++; if (artistsIn(v.p).length) known++; });
+    });
+    var h = '<div class="card" id="p-artists"><h2>認識演奏家</h2><div class="enttl">Who\'s Playing</div>' +
+      "<p>" + tierTags("選") + A.intro + "</p>" +
+      '<div class="banner">本站推薦的 <b>' + total + "</b> 個版本裡，有 <b>" + known + "</b> 個（" + Math.round(known / total * 100) +
+        "%）的演奏者在這一頁找得到。在曲目的版本清單裡點 <b>👤 演奏者是誰</b>，也會直接帶你到這裡。</div>";
+    h += A.groups.map(function (g) {
+      var names = g.list.map(artistName);
+      var sum = "▸ <b>" + esc(g.t) + "</b>" + '<span class="hint">' + g.list.length + " 位．" +
+        esc(names.slice(0, 5).join("、")) + (names.length > 5 ? "……" : "") + "</span>";
+      return foldHTML("f-page agroup", sum, g.list.map(artistCardHTML).join(""));
+    }).join("");
+    if (A.abbr) h += foldHTML("f-page", "▸ <b>版本名稱裡的縮寫</b><span class=\"hint\">SO、Phil、CO……是什麼意思</span>", tableHTML(A.abbr));
+    return h + "</div>";
+  }
+  function artistCardHTML(a) {
+    var recs = artistRecs(a);
+    return '<div class="artist" id="a-' + a.id + '">' +
+      '<div class="ahd"><b>' + esc(a.n) + "</b>" + (a.zh ? '<span class="azh">' + esc(a.zh) + "</span>" : "") + "</div>" +
+      (a.y || a.from ? '<div class="ameta">' + esc([a.y, a.from].filter(Boolean).join("．")) + "</div>" : "") +
+      "<p>" + a.d + "</p>" +
+      (a.ear ? '<p class="aear"><b>聽的時候</b>' + a.ear + "</p>" : "") +
+      (recs.length ? '<details class="vmore arecs"><summary>本站推薦的 ' + recs.length + " 個錄音</summary><ul>" + recs.map(function (r) {
+        var w = WORKS[r.work], n = (WORK_WEEKS[r.work] || [])[0];
+        return "<li>" + (n ? '<button class="alink" data-gowork="' + esc(r.work) + '">第 ' + n + " " + COURSE.unitWord + "．" : "<span>") +
+          esc(w.title) + (r.v.y ? "（" + esc(String(r.v.y)) + "）" : "") + (n ? "</button>" : "</span>") + "</li>";
+      }).join("") + "</ul></details>" : "") +
+      "</div>";
+  }
+
   function pTiersHTML() {
     var h = '<div class="card" id="p-tiers"><h2>內容性質分類宣告</h2>' +
       '<div class="enttl">Content-Nature Classification Declaration</div>' +
@@ -933,7 +1025,7 @@
         .map(function (pg) { return [pg.id, pg.icon, pg.title]; });
     };
     (COURSE.id === "classical"
-      ? [["p-orch", "器", "樂器圖鑑"], ["p-hires", "HR", "Hi-Res 挑選指南"],
+      ? [["p-orch", "器", "樂器圖鑑"], ["p-artists", "人", "認識演奏家"], ["p-hires", "HR", "Hi-Res 挑選指南"],
          ["p-method", "法", "課程設計原則"], ["p-kkbox", "K", "KKBOX 操作實務"],
          ["p-geo", "圖", "音樂地圖（地理軸）"], ["p-inst", "演", "樂器的演變（樂器軸）"]]
       : dataPages(false)
@@ -1089,6 +1181,7 @@
     "p-hires": pHiresHTML,
     "p-method": pMethodHTML,
     "p-kkbox": pKkboxHTML,
+    "p-artists": pArtistsHTML,
     "p-geo": geographyHTML,
     "p-inst": instrumentsHTML,
     "p-tiers": pTiersHTML,
@@ -1226,7 +1319,7 @@
       var pages = pagesFor(COURSE);
       var dp = (COURSE.pages || []).map(function (pg) { return pageHTML(pg); }).join("");
       var extras = COURSE.id === "classical"
-        ? [homeHTML(), dp, geographyHTML(), instrumentsHTML(), pHiresHTML(), pMethodHTML(), pKkboxHTML()].join("")
+        ? [homeHTML(), dp, pArtistsHTML(), geographyHTML(), instrumentsHTML(), pHiresHTML(), pMethodHTML(), pKkboxHTML()].join("")
         : homeHTML() + dp;
       var tail = (COURSE.id === "classical" ? pTiersHTML() + pGlossaryHTML() + pCaveatsHTML() : "") +
         (window.LIVE ? pageHTML(window.LIVE) : "");
@@ -1802,6 +1895,10 @@
       setView(id);
       return;
     }
+    var art = find("data-artist");
+    if (art) { showArtist(art.getAttribute("data-artist")); return; }
+    var gw = find("data-gowork");
+    if (gw) { showWork(gw.getAttribute("data-gowork")); return; }
     var ai = find("data-aicopy");
     if (ai) {
       var aq = aiByKey(ai.getAttribute("data-aicopy"));
@@ -1974,6 +2071,31 @@
       return;
     }
   });
+
+  /* 跳到〈認識演奏家〉的某一位：展開他所在的那一組，捲到他的卡片並短暫標示。
+     「顯示全部」模式下頁面已經在同一頁上，不切換檢視。 */
+  function showArtist(id) {
+    if (!artistById(id)) return;
+    if (view !== "all" && view !== "p-artists") setView("p-artists");
+    var el = document.getElementById("a-" + id);
+    if (!el) return;
+    var g = el.closest("details");
+    if (g) g.open = true;
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+    el.scrollIntoView({ block: "start" });
+  }
+  /* 跳到某一首曲目：到它第一次出現的那一週，展開卡片、捲過去 */
+  function showWork(id) {
+    var n = (WORK_WEEKS[id] || [])[0];
+    if (!n) return;
+    setView(unitView(n));
+    var w = document.querySelector('.work[data-work="' + id + '"]');
+    if (!w) return;
+    w.classList.add("open");
+    var ttl = w.querySelector(".ttl"); if (ttl) ttl.setAttribute("aria-expanded", "true");
+    markScrollables();
+    w.scrollIntoView({ block: "start" });
+  }
 
   /* <details> 的 toggle 不會冒泡，必須用捕獲階段監聽 */
   document.addEventListener("toggle", function (e) {

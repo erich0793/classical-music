@@ -247,7 +247,7 @@ group("字級");
   const bad = [];
   for (const w of [320, 390]) for (const [f] of STEPS) {
     const p = await page({ mobile: true, width: w, state: { fs: f } });
-    for (const v of ["", "#week-1", "#week-4", "#p-orch", "#taiwan/unit-1", "#p-glossary", "#jazz", "#jazz/unit-3", "#jazz/p-inst", "#p-live"]) {
+    for (const v of ["", "#week-1", "#week-4", "#p-orch", "#taiwan/unit-1", "#p-glossary", "#jazz", "#jazz/unit-3", "#jazz/p-inst", "#p-live", "#p-artists"]) {
       await go(p, v);
       const o = await p.evaluate(() => {
         const de = document.documentElement;
@@ -872,6 +872,57 @@ group("KKBOX AI 歌單與現場指南");
   const fit = await m.evaluate(() => { const w = document.querySelector("#p-live .tw.fit"); return w.scrollWidth - w.clientWidth; });
   ok("手機上「什麼時候拍手」整張表看得到，不必左右滑", fit <= 1, fit);
   await m.context().close();
+}
+
+/* ---------- J4. 認識演奏家 ---------- */
+group("認識演奏家");
+{
+  const p = await page();
+  await go(p, "");
+  ok("古典課側邊欄有「認識演奏家」", !!(await p.$('#nav .navitem[data-go="p-artists"]')));
+  await go(p, "#p-artists");
+  const pg = await p.evaluate(() => {
+    const m = document.querySelector("#p-artists .banner").textContent.match(/(\d+) 個版本裡，有 (\d+) 個/);
+    return { groups: document.querySelectorAll("#p-artists details.agroup").length, cards: document.querySelectorAll("#p-artists .artist").length,
+      closed: [...document.querySelectorAll("#p-artists details.agroup")].every((d) => !d.open),
+      pct: m ? +m[2] / +m[1] : 0,
+      norecs: [...document.querySelectorAll("#p-artists .artist")].filter((a) => !a.querySelector(".arecs")).map((a) => a.id) };
+  });
+  ok("七組、七十位以上，預設全部收起", pg.groups === 7 && pg.cards >= 70 && pg.closed, JSON.stringify({ g: pg.groups, c: pg.cards }));
+  ok("推薦版本裡七成以上的演奏者在這一頁找得到", pg.pct >= 0.7, Math.round(pg.pct * 100) + "%");
+  ok("每一位都列出他在本站的錄音", !pg.norecs.length, pg.norecs.join(","));
+
+  // 從版本清單出發：第 1 週 Britten 的首選版本是 Rattle
+  await go(p, "#week-1");
+  await p.evaluate(() => document.querySelector('.work[data-work="britten-ypg"] .ttl').click());
+  const who = await p.$eval('.work[data-work="britten-ypg"] .vlist.top .who', (d) => ({ open: d.open, text: d.textContent }));
+  ok("版本清單裡有「👤 演奏者是誰」，預設收起", !who.open && /演奏者是誰/.test(who.text) && /Rattle/.test(who.text));
+  await p.evaluate(() => { const d = document.querySelector('.work[data-work="britten-ypg"] .vlist.top .who'); d.open = true; d.querySelector('[data-artist="rattle"]').click(); });
+  await p.waitForTimeout(250);
+  const j = await p.evaluate(() => { const a = document.querySelector("#a-rattle"); return { hash: location.hash, open: a.closest("details").open, flash: a.classList.contains("flash"), top: Math.round(a.getBoundingClientRect().top) }; });
+  ok("點「其他錄音」跳到〈認識演奏家〉、打開那一組、捲到那一位", j.hash === "#p-artists" && j.open && j.flash, JSON.stringify(j));
+  ok("跳過去之後卡片沒有被頂端搜尋列蓋住", j.top >= 60, j.top);
+
+  // 從演奏家出發：打開 Karajan 的 Beethoven 第 5 號，應該到第 8 週並展開那首曲子
+  await p.evaluate(() => { const a = document.querySelector("#a-karajan"); a.closest("details").open = true; a.querySelector(".arecs").open = true; });
+  await p.click('#a-karajan [data-gowork="beethoven-5"]'); await p.waitForTimeout(250);
+  const w = await p.evaluate(() => ({ hash: location.hash, open: !!document.querySelector('.work[data-work="beethoven-5"].open') }));
+  ok("點錄音清單裡的曲目：到那一週、直接展開那首曲子", w.hash === "#week-8" && w.open, JSON.stringify(w));
+
+  // 第 22 週的指定比較：先認識三位指揮
+  await go(p, "#week-22");
+  const btns = await p.$$eval(".whorow [data-artist]", (b) => b.map((x) => x.getAttribute("data-artist")));
+  ok("第 22 週的版本比較旁有「先認識他們」", ["ckleiber", "karajan", "gardiner"].every((x) => btns.includes(x)), btns.join(","));
+
+  await p.emulateMedia({ media: "print" });
+  ok("列印時不印版本旁的演奏者介紹", await p.evaluate(() => [...document.querySelectorAll(".who,.whorow")].every((e) => getComputedStyle(e).display === "none")));
+  await p.emulateMedia({ media: "screen" });
+
+  await go(p, "#all");
+  ok("「顯示全部」也包含〈認識演奏家〉", (await p.$$eval("#content #p-artists", (x) => x.length)) === 1);
+  await go(p, "#jazz/unit-3");
+  ok("爵士課沒有這一頁，版本清單也不出現演奏者介紹", !(await p.$('#nav [data-go="p-artists"]')) && !(await p.$(".who")));
+  await p.context().close();
 }
 
 /* ---------- K. 單一檔案版 ---------- */

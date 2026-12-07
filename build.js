@@ -187,6 +187,28 @@ let html = read("index.html");
       }
     }
 
+    // 認識演奏家（data-artists.js）：名字拼錯就會對不到任何版本、默默失效，所以每一位都要對得到
+    new Function("window", read("assets/data-artists.js"))(box.window);
+    {
+      const wb = { window: {} };
+      for (const f of ["assets/data-works-a.js", "assets/data-works-b.js"]) new Function("window", read(f))(wb.window);
+      // 比對範圍：每個版本的演奏者欄位，加上週次裡「指定比較」的版本標籤（第 22 週寫的是德文團名）
+      const performers = Object.values(wb.window.WORKS || {}).flatMap((w) => (w.versions || []).map((v) => v.p))
+        .concat((box.window.WEEKS || []).flatMap((w) => ((w.compare || {}).picks || []).map((p) => p.label)));
+      const seen = new Set();
+      for (const g of ((box.window.ARTISTS || {}).classical || {}).groups || []) {
+        for (const a of g.list) {
+          if (seen.has(a.id)) problems.push(`data-artists.js：id「${a.id}」重複`);
+          seen.add(a.id);
+          if (!a.n || !a.d || !(a.m || []).length) problems.push(`data-artists.js ${a.id}：缺少名字（n）、介紹（d）或比對字串（m）`);
+          for (const s of a.m || []) if (!performers.some((p) => p.includes(s)))
+            problems.push(`data-artists.js ${a.id}：「${s}」對不到任何一個版本的演奏者或指定比較——名字拼錯了嗎？`);
+          if ((String(a.d).match(/<b>/g) || []).length !== (String(a.d).match(/<\/b>/g) || []).length)
+            problems.push(`data-artists.js ${a.id}：<b> 沒有成對關閉`);
+        }
+      }
+    }
+
     // 深入一點（data-deep.js）：以單元編號掛在單元底下。編號寫錯會默默不顯示，所以逐一核對
     new Function("window", read("assets/data-deep.js"))(box.window);
     for (const [cid, units] of Object.entries(box.window.DEEP || {})) {
