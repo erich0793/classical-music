@@ -165,7 +165,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     versions: [
       { p: "François-Xavier Roth / Les Siècles", l: "Harmonia Mundi", y: 2019, qa: "hires", t: ["period", "ref"], q: "Berlioz Symphonie fantastique Les Siecles Roth", w: "使用 1830 年代樂器，鐘、英國管、蛇形號的音色與現代樂團完全不同。近年高解析錄音。" },
       { p: "John Eliot Gardiner / ORR", l: "Philips", y: 1991, qa: "hifi", t: ["period", "ref"], q: "Berlioz Symphonie fantastique Gardiner", w: "古樂器版的先行者，第五樂章的怪誕感最強。" },
-      { p: "Charles Munch / Boston SO", l: "RCA", y: 1962, qa: "hifi", t: ["ref"], q: "Berlioz Symphonie fantastique Munch Boston", w: "長年公認的第一參考，速度激烈。RCA Living Stereo 有 24bit 重製。" },
+      { p: "Charles Munch / Boston SO", l: "RCA", y: 1962, qa: "hifi", t: ["ref"], q: "Berlioz Symphonie fantastique Munch Boston", w: "長年公認的第一參考，速度激烈。" },
       { p: "Colin Davis / Concertgebouw", l: "Philips", y: 1974, qa: "hifi", t: ["ref"], q: "Berlioz Symphonie fantastique Colin Davis", w: "Berlioz 專家的代表錄音，結構最清楚。" },
       { p: "Leonard Bernstein / Orchestre National de France", l: "EMI", y: 1976, qa: "hifi", t: [], q: "Berlioz Symphonie fantastique Bernstein", w: "極端誇張的讀法，作為對照組很有效。" }
     ]
@@ -220,11 +220,11 @@ window.WORKS = Object.assign(window.WORKS || {}, {
         "回來的不只是旋律，而是<b>一個被剛才看到的東西改變了的人</b>。"
     },
     versions: [
-      { p: "Fritz Reiner / Chicago SO", l: "RCA", y: 1957, qa: "hifi", t: ["ref"], q: "Mussorgsky Pictures at an Exhibition Reiner", w: "Living Stereo 名盤，配器細節極清楚，有 24bit 重製。" },
+      { p: "Fritz Reiner / Chicago SO", l: "RCA", y: 1957, qa: "hires", t: ["ref"], q: "Mussorgsky Pictures at an Exhibition Reiner", w: "Living Stereo 名盤，配器細節極清楚，有 24bit 重製。" },
       { p: "Valery Gergiev / Vienna Phil", l: "Philips", y: 2000, qa: "hires", t: [], q: "Mussorgsky Pictures at an Exhibition Gergiev", w: "近年數位錄音，高解析機率高。" },
       { p: "Herbert von Karajan / Berlin Phil", l: "DG", y: 1965, qa: "hifi", t: ["ref"], q: "Mussorgsky Pictures at an Exhibition Karajan", w: "音色最豐厚的版本。" },
       { p: "Georg Solti / Chicago SO", l: "Decca", y: 1980, qa: "hifi", t: [], q: "Mussorgsky Pictures at an Exhibition Solti", w: "動態極大，銅管有壓迫感。" },
-      { p: "Sviatoslav Richter（鋼琴原版）", l: "Philips", y: 1958, qa: "historic", t: ["ref"], q: "Mussorgsky Pictures at an Exhibition Richter piano", w: "鋼琴原版的傳奇實況，可與 Ravel 配器版對比「同一素材、兩種音響」。" }
+      { p: "Sviatoslav Richter（鋼琴原版）", l: "Philips", y: 1958, qa: "historic", t: ["ref"], q: "Mussorgsky Pictures at an Exhibition Richter piano", w: "鋼琴原版的傳奇實況（單聲道），可與 Ravel 配器版對比「同一素材、兩種音響」。" }
     ]
   },
 
@@ -239,7 +239,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
       { p: "Riccardo Chailly / Gewandhausorchester", l: "Decca", y: 2013, qa: "hires", t: ["ref"], q: "Brahms Symphony 1 Chailly", w: "近年數位錄音，內聲部清楚，高解析首選。" },
       { p: "Andris Nelsons / Boston SO", l: "DG", y: 2016, qa: "hires", t: [], q: "Brahms Symphony 1 Nelsons Boston", w: "最新錄音之一，規格最穩。" },
       { p: "Herbert von Karajan / Berlin Phil", l: "DG", y: 1978, qa: "hifi", t: ["ref"], q: "Brahms Symphony 1 Karajan", w: "音色最厚重的經典讀法。" },
-      { p: "Bruno Walter / Columbia SO", l: "Sony", y: 1959, qa: "historic", t: ["ref"], q: "Brahms Symphony 1 Bruno Walter", w: "歌唱性讀法的代表，早期立體聲。" }
+      { p: "Bruno Walter / Columbia SO", l: "Sony", y: 1959, qa: "hifi", t: ["ref"], q: "Brahms Symphony 1 Bruno Walter", w: "歌唱性讀法的代表，早期立體聲。" }
     ]
   },
 
@@ -335,7 +335,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     versions: [
       { p: "Herbert von Karajan / Berlin Phil", l: "Decca", y: 1972, qa: "hires", t: ["ref"], q: "Puccini La boheme Karajan Pavarotti Freni", w: "公認的第一參考（Freni／Pavarotti）。Decca 有 24bit 重製，是本週最值得優先找 Hi-Res 的一張。" },
       { p: "Antonio Pappano / Santa Cecilia", l: "Warner", y: 2018, qa: "hires", t: [], q: "Puccini La boheme Pappano", w: "近年錄音，規格最新。" },
-      { p: "Thomas Beecham / RCA Victor SO", l: "EMI／Warner", y: 1956, qa: "hifi", t: ["ref"], q: "Puccini La boheme Beecham", w: "de los Ángeles／Björling，長年並列首選。" },
+      { p: "Thomas Beecham / RCA Victor SO", l: "EMI／Warner", y: 1956, qa: "historic", t: ["ref"], q: "Puccini La boheme Beecham", w: "de los Ángeles／Björling，長年並列首選。單聲道。" },
       { p: "Tullio Serafin / La Scala（Maria Callas）", l: "EMI／Warner", y: 1956, qa: "historic", t: [], q: "Puccini La boheme Callas Serafin", w: "Callas 的咪咪，單聲道。" }
     ]
   },
@@ -465,7 +465,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     bg: "1888 年作。四個樂章各對應《一千零一夜》的片段，但 <b>Rimsky-Korsakov 後來刻意刪去了原本的樂章標題</b>——他不希望聽眾把它當成情節音樂，說那些標題只是「引導想像的方向」。他同時是俄國最重要的配器法教師（Stravinsky 即其學生），此曲長年被當作配器教材使用。",
     versions: [
       { p: "Valery Gergiev / Kirov Orchestra", l: "Philips", y: 2001, qa: "hires", t: [], q: "Rimsky-Korsakov Scheherazade Gergiev", w: "近年數位錄音，配器細節豐富。" },
-      { p: "Fritz Reiner / Chicago SO", l: "RCA", y: 1960, qa: "hifi", t: ["ref"], q: "Rimsky-Korsakov Scheherazade Reiner", w: "Living Stereo 名盤，長年公認第一參考，有 24bit 重製。" },
+      { p: "Fritz Reiner / Chicago SO", l: "RCA", y: 1960, qa: "hires", t: ["ref"], q: "Rimsky-Korsakov Scheherazade Reiner", w: "Living Stereo 名盤，長年公認第一參考，有 24bit 重製。" },
       { p: "Kirill Kondrashin / Concertgebouw", l: "Philips", y: 1979, qa: "hifi", t: ["ref"], q: "Rimsky-Korsakov Scheherazade Kondrashin", w: "俄式張力 + 荷蘭音色，錄音極佳。" },
       { p: "Charles Dutoit / Montréal SO", l: "Decca", y: 1983, qa: "hifi", t: [], q: "Rimsky-Korsakov Scheherazade Dutoit", w: "音色透明，配器層次最清楚。" }
     ]
@@ -602,7 +602,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
       { p: "Pierre Boulez / Cleveland Orchestra", l: "DG", y: 1969, qa: "hifi", t: ["ref"], q: "Stravinsky Rite of Spring Boulez Cleveland", w: "節奏精準度的標竿，長年第一參考。" },
       { p: "Igor Stravinsky / Columbia SO", l: "Sony", y: 1960, qa: "hifi", t: ["ref"], q: "Stravinsky Rite of Spring Stravinsky conducts", w: "作曲家親自指揮，具文獻價值。" },
       { p: "Riccardo Muti / Philadelphia Orchestra", l: "EMI", y: 1978, qa: "hifi", t: [], q: "Stravinsky Rite of Spring Muti Philadelphia", w: "音量與衝擊力極強。" },
-      { p: "Pierre Monteux / Paris Conservatoire", l: "Decca", y: 1956, qa: "historic", t: [], q: "Stravinsky Rite of Spring Monteux", w: "首演指揮者的錄音，歷史價值高。" }
+      { p: "Pierre Monteux / Paris Conservatoire", l: "Decca", y: 1956, qa: "hifi", t: [], q: "Stravinsky Rite of Spring Monteux", w: "首演指揮者的錄音，歷史價值高。" }
     ]
   },
 
@@ -644,7 +644,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     bg: "1936 年受瑞士指揮 Paul Sacher 委託而作。編制刻意分成<b>兩組弦樂團，左右對稱擺放</b>，中間放打擊樂與鋼片琴——聲音會在左右之間來回穿梭。第一樂章的賦格主題從中音 A 出發，以半音向兩側擴張，各聲部的進入依五度循環排列，結構精密到近乎數學。庫柏力克在電影《鬼店》中使用了第三樂章。",
     versions: [
       { p: "Iván Fischer / Budapest Festival Orchestra", l: "Channel Classics", y: 2004, qa: "hires", t: ["ref"], q: "Bartok Music for Strings Percussion Celesta Ivan Fischer", w: "Channel Classics 高解析錄音，匈牙利樂團的語法最道地。" },
-      { p: "Fritz Reiner / Chicago SO", l: "RCA", y: 1958, qa: "hifi", t: ["ref"], q: "Bartok Music for Strings Percussion Celesta Reiner", w: "長年公認第一參考，有 24bit 重製。" },
+      { p: "Fritz Reiner / Chicago SO", l: "RCA", y: 1958, qa: "hires", t: ["ref"], q: "Bartok Music for Strings Percussion Celesta Reiner", w: "長年公認第一參考，有 24bit 重製。" },
       { p: "Pierre Boulez / Chicago SO", l: "DG", y: 1994, qa: "hires", t: [], q: "Bartok Music for Strings Percussion Celesta Boulez", w: "第一樂章的賦格聲部進入最好追蹤。" },
       { p: "Georg Solti / Chicago SO", l: "Decca", y: 1989, qa: "hifi", t: [], q: "Bartok Music for Strings Percussion Celesta Solti", w: "動態極大。" }
     ]

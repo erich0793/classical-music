@@ -153,7 +153,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
       { p: "Pierre-Laurent Aimard（鋼琴）", l: "DG", y: 2008, qa: "hires", t: ["ref"], q: "Bach Art of Fugue Aimard", w: "鋼琴版，聲部以觸鍵分層，最容易追蹤個別旋律線。高解析首選。" },
       { p: "Akademie für Alte Musik Berlin（合奏）", l: "Harmonia Mundi", y: 2019, qa: "hires", t: ["period"], q: "Bach Art of Fugue Akademie fur Alte Musik", w: "以不同樂器承擔各聲部，四條線分得最開，本週任務最好懂的版本。" },
       { p: "Angela Hewitt（鋼琴）", l: "Hyperion", y: 2014, qa: "hires", t: [], q: "Bach Art of Fugue Hewitt", w: "咬字清楚、速度中庸，教學上非常可靠。" },
-      { p: "Glenn Gould", l: "Sony", y: 1962, qa: "historic", t: [], q: "Bach Art of Fugue Gould", w: "管風琴／鋼琴片段錄音，詮釋極具個性，但非本週首選。" }
+      { p: "Glenn Gould", l: "Sony", y: 1962, qa: "hifi", t: [], q: "Bach Art of Fugue Gould", w: "管風琴／鋼琴片段錄音，詮釋極具個性，但非本週首選。" }
     ]
   },
 
@@ -247,7 +247,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
       { p: "Karl Böhm / Berlin Phil", l: "DG", y: 1962, qa: "hifi", t: ["ref", "modern"], q: "Mozart Symphony 40 Bohm", w: "課程指定版之一。速度穩、結構清楚，最適合第 8 週找再現部。" },
       { p: "Nikolaus Harnoncourt / Concentus Musicus Wien", l: "Sony", y: 2014, qa: "hires", t: ["period", "ref"], q: "Mozart Symphony 40 Harnoncourt", w: "課程指定版之一。重音與articulation 極為刻意，主題輪廓最鮮明。近年錄音，高解析首選。" },
       { p: "Teodor Currentzis / MusicAeterna", l: "Sony", y: 2016, qa: "hires", t: ["period"], q: "Mozart Symphony 40 Currentzis", w: "極端對比、速度激烈，是「小調緊張感」最戲劇化的示範。" },
-      { p: "Bruno Walter / Columbia SO", l: "Sony", y: 1959, qa: "historic", t: [], q: "Mozart Symphony 40 Bruno Walter", w: "歌唱性的經典讀法，音質為早期立體聲。" }
+      { p: "Bruno Walter / Columbia SO", l: "Sony", y: 1959, qa: "hifi", t: [], q: "Mozart Symphony 40 Bruno Walter", w: "歌唱性的經典讀法，音質為早期立體聲。" }
     ]
   },
 
@@ -278,7 +278,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
       { p: "Sviatoslav Richter", l: "RCA／Melodiya", y: 1973, qa: "hifi", t: ["ref"], q: "Bach Well-Tempered Clavier Richter", w: "課程指定版之一。速度沉穩、觸鍵中性，最適合觀察和聲的穩定與推進。" },
       { p: "Angela Hewitt", l: "Hyperion", y: 2008, qa: "hires", t: ["ref"], q: "Bach Well-Tempered Clavier Hewitt", w: "重錄版本，錄音規格最好，高解析首選。" },
       { p: "András Schiff", l: "ECM", y: 2012, qa: "hires", t: [], q: "Bach Well-Tempered Clavier Schiff ECM", w: "現場錄音，聲響通透。" },
-      { p: "Glenn Gould", l: "Sony", y: 1963, qa: "historic", t: [], q: "Bach Well-Tempered Clavier Gould", w: "課程指定版之一。極具個性，速度與分句都非常規，宜作對照而非入門。" }
+      { p: "Glenn Gould", l: "Sony", y: 1963, qa: "hifi", t: [], q: "Bach Well-Tempered Clavier Gould", w: "課程指定版之一。極具個性，速度與分句都非常規，宜作對照而非入門。" }
     ]
   },
 
@@ -411,7 +411,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
       { p: "Sviatoslav Richter", l: "RCA／Melodiya", y: 1973, qa: "hifi", t: ["ref"], q: "Bach Well-Tempered Clavier Richter", w: "課程指定版。聲部平均，數主題進入最不容易漏。" },
       { p: "Angela Hewitt", l: "Hyperion", y: 2008, qa: "hires", t: ["ref"], q: "Bach Well-Tempered Clavier Hewitt", w: "主題每次進入都用觸鍵稍微突顯，教學上最友善。高解析首選。" },
       { p: "András Schiff", l: "ECM", y: 2012, qa: "hires", t: [], q: "Bach Well-Tempered Clavier Schiff ECM", w: "現場錄音，層次感佳。" },
-      { p: "Glenn Gould", l: "Sony", y: 1963, qa: "historic", t: [], q: "Bach Well-Tempered Clavier Gould", w: "課程指定版。聲部獨立性驚人，但速度極端，建議數完主題後再聽。" }
+      { p: "Glenn Gould", l: "Sony", y: 1963, qa: "hifi", t: [], q: "Bach Well-Tempered Clavier Gould", w: "課程指定版。聲部獨立性驚人，但速度極端，建議數完主題後再聽。" }
     ]
   },
 
@@ -463,7 +463,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
       { p: "John Eliot Gardiner / English Baroque Soloists", l: "Philips", y: 1982, qa: "hifi", t: ["period", "ref"], q: "Handel Messiah Gardiner", w: "古樂器演奏的長年基準，速度輕快。" },
       { p: "Trevor Pinnock / The English Concert", l: "DG Archiv", y: 1988, qa: "hifi", t: ["period"], q: "Handel Messiah Pinnock", w: "另一部古樂器代表版。" },
       { p: "Colin Davis / London SO", l: "Philips", y: 1966, qa: "hifi", t: ["modern"], q: "Handel Messiah Colin Davis", w: "現代樂器大編制版，宣敘調與詠嘆調的切換極為清楚。" },
-      { p: "Thomas Beecham / RPO", l: "RCA", y: 1959, qa: "historic", t: [], q: "Handel Messiah Beecham", w: "使用 Goossens 的大型現代管弦樂配器，與原作差距大，屬歷史趣味。" }
+      { p: "Thomas Beecham / RPO", l: "RCA", y: 1959, qa: "hifi", t: [], q: "Handel Messiah Beecham", w: "使用 Goossens 的大型現代管弦樂配器，與原作差距大，屬歷史趣味。" }
     ]
   },
 
@@ -494,7 +494,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
       { p: "Philippe Herreweghe / Collegium Vocale Gent", l: "Harmonia Mundi", y: 1998, qa: "hires", t: ["period", "ref"], q: "Bach St Matthew Passion Herreweghe", w: "〈Erbarme dich〉由 Andreas Scholl 演唱，是最常被推薦的一版。" },
       { p: "John Eliot Gardiner / English Baroque Soloists", l: "DG Archiv", y: 1988, qa: "hifi", t: ["period", "ref"], q: "Bach St Matthew Passion Gardiner", w: "戲劇推進最強。" },
       { p: "Otto Klemperer / Philharmonia", l: "EMI", y: 1961, qa: "hifi", t: ["modern"], q: "Bach St Matthew Passion Klemperer", w: "速度極慢、規模巨大的現代樂器讀法，與古樂器版差異極端。" },
-      { p: "Karl Richter / Munich Bach Orchestra", l: "DG Archiv", y: 1958, qa: "historic", t: ["ref"], q: "Bach St Matthew Passion Karl Richter", w: "二十世紀最具影響力的錄音之一，早期立體聲。" }
+      { p: "Karl Richter / Munich Bach Orchestra", l: "DG Archiv", y: 1958, qa: "hifi", t: ["ref"], q: "Bach St Matthew Passion Karl Richter", w: "二十世紀最具影響力的錄音之一，早期立體聲。" }
     ]
   },
 
@@ -542,7 +542,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
       { p: "Mitsuko Uchida / Cleveland Orchestra", l: "Decca", y: 2010, qa: "hires", t: ["ref"], q: "Mozart Piano Concerto 20 Uchida Cleveland", w: "近年錄音，鋼琴與樂團的層次極清楚，裝飾奏進出點一聽就知道。高解析首選。" },
       { p: "Murray Perahia / English Chamber Orchestra", l: "Sony", y: 1980, qa: "hifi", t: ["ref"], q: "Mozart Piano Concerto 20 Perahia", w: "身兼指揮與獨奏，句法統一，全集長年被視為基準。" },
       { p: "Maria João Pires / Claudio Abbado", l: "DG", y: 1993, qa: "hifi", t: [], q: "Mozart Piano Concerto 20 Pires Abbado", w: "抒情性強，第二樂章極美。" },
-      { p: "Clara Haskil / Igor Markevitch", l: "Philips", y: 1960, qa: "historic", t: ["ref"], q: "Mozart Piano Concerto 20 Clara Haskil", w: "歷史名演，早期立體聲。" }
+      { p: "Clara Haskil / Igor Markevitch", l: "Philips", y: 1960, qa: "hifi", t: ["ref"], q: "Mozart Piano Concerto 20 Clara Haskil", w: "歷史名演，早期立體聲。" }
     ]
   },
 

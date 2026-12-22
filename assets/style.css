@@ -150,8 +150,7 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 .star{flex:none;font-size:calc(17px*var(--fs));line-height:1;padding:2px 4px;color:var(--mut);transition:color .15s}
 .star:hover{transform:scale(1.15)}
 .star.on{color:var(--acc2)}
-.chev{flex:none;color:var(--mut);font-size:calc(12px*var(--fs));transition:transform .2s;padding-top:4px}
-.work.open .chev{transform:rotate(90deg)}
+.chev{color:var(--mut);width:.55em;height:.55em;margin:.55em 2px 0 0}
 .workbd{display:none;padding:0 15px 14px;border-top:1px dashed var(--line)}
 .work.open .workbd{display:block}
 .meta{font-size:calc(13px*var(--fs));color:var(--mut);margin:10px 0 4px}
@@ -225,8 +224,17 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
   list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:44px;
 }
 .theory>summary::-webkit-details-marker{display:none}
-.theory>summary::before{content:"▶";font-size:calc(10px*var(--fs));color:var(--mut);transition:transform .15s}
-.theory[open]>summary::before{transform:rotate(90deg)}
+/* 全站的摺疊列用同一個箭頭：收起朝右、打開朝下。原本有四種——文字寫死的 ▸（打開也不轉）、
+   ▶、▸／▾，以及 🔒／👤／⋯ 這類完全沒有箭頭的。狀態符號（✓、🔒、👤）留在文字裡。 */
+.theory>summary::before,.fold:not(.instfold)>summary::before,.vmore>summary::before,.aimore>summary::before,
+.instfold>summary::after,.chev{
+  content:"";display:inline-block;flex:none;width:.42em;height:.42em;box-sizing:border-box;
+  border-right:2px solid currentColor;border-bottom:2px solid currentColor;
+  transform:rotate(-45deg);transition:transform .15s;opacity:.75}
+.theory>summary::before,.fold:not(.instfold)>summary::before,.vmore>summary::before,.aimore>summary::before{
+  margin:0 .6em 0 .15em;vertical-align:.1em}
+.theory[open]>summary::before,.fold:not(.instfold)[open]>summary::before,.vmore[open]>summary::before,
+.aimore[open]>summary::before,.instfold[open]>summary::after,.work.open .chev{transform:rotate(45deg)}
 .theory>summary .hint{font-weight:400}
 /* 窄螢幕上這行提示會擠成第二行，把收起後的區塊撐高一倍；▶ 三角本身已足夠表意 */
 @media(max-width:640px){.theory>summary .hint{display:none}}
@@ -281,6 +289,10 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 .vmore>summary::-webkit-details-marker{display:none}
 .vmore>summary:hover{color:var(--acc)}
 .vmore .rowbtns{margin-top:8px}
+/* 版本列底下那一排（👤 演奏者是誰、搜尋字串與釘選）：橫跨整列、放在播放鈕後面。
+   關著時並排，打開的那個佔滿整行 */
+.v .vx{grid-column:1/-1;display:flex;flex-wrap:wrap;column-gap:18px;margin-top:-6px}
+.v .vx>details[open]{flex-basis:100%}
 .vmore .qline{margin-top:6px}
 
 /* 首選版本：去掉外框，讓它讀起來像卡片本身的一部分而不是清單的第一項 */
@@ -338,8 +350,7 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 .instfold>summary .iname{font-size:calc(15px*var(--fs));font-weight:700;color:var(--fg)}
 .instfold:hover>summary .iname{color:var(--acc)}
 /* 這種摘要列開頭是圖不是 ▸，右側補一個記號才看得出可以點開 */
-.instfold>summary::after{content:"▸";margin-left:auto;padding-left:8px;color:var(--mut)}
-.instfold[open]>summary::after{content:"▾"}
+.instfold>summary::after{margin-left:auto;margin-right:4px;color:var(--mut)}
 
 .cmpbody{display:flex;align-items:center;gap:12px}
 .cmpside{flex:1;min-width:0;text-align:center}
@@ -369,6 +380,19 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 .stat span{display:block;font-size:calc(12px*var(--fs));color:var(--mut);line-height:1.45}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .note{font-size:calc(13px*var(--fs));color:var(--mut);border-left:2px solid var(--line);padding-left:12px;margin:12px 0}
+/* 跨課程對照：每組都寫「像在哪裡／不像在哪裡」 */
+.cmp{margin:12px 0;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.cmp>div{padding:9px 13px}
+.cmp>div+div{border-top:1px solid var(--line)}
+.cmp dt{font-weight:700;font-size:calc(12.5px*var(--fs));color:var(--acc)}
+.cmp dd{margin:3px 0 0}
+/* 古典課的週：另外兩門課的同一件事 */
+.cross{margin:14px 0;padding:11px 14px;border:1px dashed var(--acc2);border-radius:9px}
+.cross h4{margin:0 0 4px;font-size:calc(14px*var(--fs))}
+.cross ul{margin:0;padding:0;list-style:none}
+.cross li+li{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.cross .xlink{display:inline-flex;align-items:center;min-height:36px;font-weight:650}
+@media(max-width:640px){.cross .xlink{min-height:44px}}
 .rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
 /* .iconbtn 預設 white-space:nowrap，長標籤（「複製本週全部搜尋字串（建 W01 播放清單用）」）
    在 flex 裡撐不下也不會縮，就直接推出畫面。這裡讓成排的按鈕可以折行——
@@ -378,12 +402,20 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 .hidden{display:none!important}
 
 /* ---------- drawer ---------- */
+/* 關著的時候整個藏起來（visibility:hidden）：原本只是推到畫面外，陰影會在右緣留下一條灰帶，
+   而且按 Tab 還會跑進看不見的抽屜裡。延遲到滑出動畫結束才藏，動畫不受影響。 */
 .drawer{
   position:fixed;top:0;right:0;width:min(430px,92vw);height:100vh;background:var(--bg2);
-  border-left:1px solid var(--line);box-shadow:-8px 0 40px -12px rgba(0,0,0,.3);
-  transform:translateX(100%);transition:transform .25s;z-index:60;overflow-y:auto;padding:20px 22px 60px;
+  border-left:1px solid var(--line);
+  transform:translateX(100%);transition:transform .25s,visibility 0s linear .25s;visibility:hidden;
+  z-index:60;overflow-y:auto;padding:20px 22px 60px;
 }
-.drawer.open{transform:none}
+.drawer.open{transform:none;visibility:visible;transition:transform .25s;box-shadow:-8px 0 40px -12px rgba(0,0,0,.3)}
+/* 會清掉東西的按鈕：紅框，和一般按鈕分開，不會一順手就按到 */
+.iconbtn.danger{border-color:var(--yt);color:var(--yt)}
+.iconbtn.danger:hover{background:var(--yt);color:#fff;border-color:var(--yt)}
+.drawer .f-adv{margin-top:26px}
+.drawer .f-adv h3:first-child{margin-top:0}
 .drawer h3{margin:30px 0 8px}
 .drawer h3:first-of-type{margin-top:0}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s;z-index:55}
@@ -425,8 +457,9 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 
 @media(max-width:900px){
   .wrap{grid-template-columns:1fr}
-  .side{position:fixed;left:0;top:0;width:265px;z-index:70;transform:translateX(-100%);transition:transform .25s}
-  .side.open{transform:none;box-shadow:8px 0 40px -12px rgba(0,0,0,.35)}
+  .side{position:fixed;left:0;top:0;width:265px;z-index:70;transform:translateX(-100%);
+    transition:transform .25s,visibility 0s linear .25s;visibility:hidden}
+  .side.open{transform:none;visibility:visible;transition:transform .25s;box-shadow:8px 0 40px -12px rgba(0,0,0,.35)}
   .sideclose{display:inline-flex;align-items:center;min-height:44px;float:right;margin:-6px -4px 6px 8px}
   .main{padding:18px 16px 90px}
   .menubtn{display:inline-block}
@@ -521,10 +554,20 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
   .weeknav .iconbtn{max-width:100%;min-width:0;min-height:44px}
 }
 @media(max-width:640px){
-  /* min-width:400px 在 390px 螢幕上會把欄位擠到剩幾十像素，連 "Thomas"
-     都被硬斷成兩行。寧可讓表格明確地寬一點、明確地要求橫向捲動。 */
-  table{min-width:620px}
-  .tw.fit table{min-width:0}
+  /* 手機上的表格。原本一律 min-width:620px，59 張表幾乎每張都要左右滑——
+     但其中 48 張只有兩三欄，縮到螢幕寬就放得下。現在預設縮到螢幕寬，
+     四欄以上（.wide）才保留最小寬度、明確地橫向捲動（欄數由 app.js 的 tableCls 標記）。 */
+  table{min-width:0}
+  .tw.wide table{min-width:620px}
+  /* 字調大（特大以上）時，三欄擠在手機寬度裡一欄只剩三四個字：寧可橫向捲動 */
+  html.bigtext .tw.c3 table{min-width:560px}
+  /* 兩欄的表在大字時改成上下排：左欄當小標，右欄接在下面 */
+  html.bigtext .tw.c2 table,html.bigtext .tw.c2 tbody,html.bigtext .tw.c2 tr,
+  html.bigtext .tw.c2 th,html.bigtext .tw.c2 td{display:block;width:auto}
+  html.bigtext .tw.c2 thead{display:none}
+  html.bigtext .tw.c2 tr{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;overflow:hidden}
+  html.bigtext .tw.c2 th,html.bigtext .tw.c2 td{border:0}
+  html.bigtext .tw.c2 tr>:first-child{background:var(--sel);font-weight:700;white-space:normal}
   /* 第一欄是短標籤（最長五個字，較長的在資料裡自己用 <br> 斷好）：不換行，
      免得「古典音樂會」被拆成「古典音樂／會」。最大字級下也只佔約半個螢幕寬。 */
   .tw.fit td:first-child,.tw.fit th:first-child{white-space:nowrap}
@@ -631,6 +674,8 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 .aibtn b{font-weight:700}
 .aibtn span{color:var(--mut);font-size:calc(12px*var(--fs))}
 .aibtn:hover{background:var(--bg2)}
+.aibtn.ok{border-color:var(--hires)}
+.aibtn.ok b{color:var(--hires)}
 .aimore{margin-top:4px;font-size:calc(13px*var(--fs))}
 .aimore>summary{cursor:pointer;color:var(--mut);font-size:calc(12px*var(--fs));padding:3px 0}
 .aimore>summary:hover{color:var(--acc)}

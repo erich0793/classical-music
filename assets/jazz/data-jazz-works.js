@@ -14,7 +14,7 @@
     title: "〈One O'Clock Jump〉", en: "Decca · 1937", composer: "Count Basie Orchestra",
     q: "Count Basie One O'Clock Jump",
     bg: "Count Basie 樂團的招牌曲，1937 年 7 月為 Decca 錄製。這首是 <b>12 小節藍調</b>，結構很特別：<b>開頭是 Basie 的鋼琴與節奏組，中間是一段接一段的獨奏，大家最熟的那段旋律反而在最後才出現</b>。它不是先寫好的曲子，而是樂團在演出中靠耳朵慢慢「長」出來的幾個重複短樂句（riff），稱為 head arrangement。",
-    pick: "<b>這首要聽的不是旋律，是背景。</b>獨奏者換了一個又一個，但底下的低音提琴、吉他、鼓從頭到尾沒有變——那就是搖擺。",
+    pick: "<b>先聽過〈April in Paris〉再來。</b>這首要聽的不是旋律，是背景：獨奏者換了一個又一個，底下的節奏組從頭到尾沒有變。1937 年的錄音低音很淡，改跟吉他「刷、刷、刷、刷」的每一拍。",
     form: "12 小節藍調",
     answer: {
       label: "🔒 <b>聽點對照</b>",
@@ -36,7 +36,7 @@
     title: "〈April in Paris〉", en: "April in Paris · 1955", composer: "Count Basie Orchestra",
     q: "Count Basie April in Paris",
     bg: "原為 Vernon Duke 1932 年的百老匯歌曲，Basie 樂團 1955 年的版本（編曲 Wild Bill Davis）讓它成為搖擺大樂團的代表作之一。<b>結尾 Basie 喊了一聲「One more time!」，樂團就把結尾再奏一次</b>——這種當場的決定，正是爵士與古典最不同的地方：樂譜上沒有寫，但每個人都知道該怎麼接。",
-    pick: "和〈One O'Clock Jump〉連著聽：相隔 18 年，同一個樂團、同一種節奏組，錄音技術差很多——<b>這次你應該聽得清楚低音提琴了</b>。",
+    pick: "<b>本單元先聽這首。</b>1955 年的錄音，低音提琴、吉他、鼓都聽得清楚；聽熟了再去聽 18 年前的〈One O'Clock Jump〉——同一個樂團、同一種節奏組，錄音技術差很多。",
     form: "32 小節（標準曲）",
     versions: [
       { p: "Count Basie Orchestra", l: "Clef／Verve", y: 1955, qa: "hifi", t: ["ref", "entry"], q: "Count Basie April in Paris 1955", w: "原始錄音，搖擺大樂團入門最友善的一首。" },
@@ -103,14 +103,14 @@
     q: "Miles Davis So What",
     bg: "《Kind of Blue》（1959 年 3、4 月錄音，Columbia）的第一首。這張專輯是史上最暢銷的爵士專輯之一，樂手陣容本身就是一部爵士史：<b>Miles Davis（小號）、John Coltrane（次中音薩克斯風）、Cannonball Adderley（中音薩克斯風）、Bill Evans（鋼琴）、Paul Chambers（低音提琴）、Jimmy Cobb（鼓）</b>。據說 Davis 錄音前幾乎沒有排練，只給樂手簡單的音階草稿。",
     life: "常出現在電影、廣告與咖啡館的背景音樂裡——這可能是你聽過、卻不知道名字的那首爵士樂。",
-    pick: "主題是一問一答：<b>低音提琴先「問」一句，管樂用兩個音回答</b>，節奏就像在說「so what」。",
+    pick: "主題是一問一答：<b>低音提琴先「問」一句，鋼琴或管樂用兩個音回答</b>，節奏就像在說「so what」。",
     form: "32 小節 AABA（調式）",
     answer: {
       label: "🔒 <b>段落地圖（答案）</b>",
       head: ["段落", "誰", "聽什麼"],
       rows: [
         ["前奏", "鋼琴＋低音提琴", "沒有固定節拍，像在暖身"],
-        ["主題", "全體", "低音提琴問、管樂答。<b>A 段 8 小節 ×2 → B 段（整個升高半音）8 小節 → A 段 8 小節</b>"],
+        ["主題", "全體", "低音提琴問，鋼琴與管樂答。<b>A 段 8 小節 ×2 → B 段（整個升高半音）8 小節 → A 段 8 小節</b>"],
         ["獨奏 1", "Miles Davis　小號", "音很少、空間很多"],
         ["獨奏 2", "John Coltrane　次中音薩克斯風", "音密得多，一口氣往上衝"],
         ["獨奏 3", "Cannonball Adderley　中音薩克斯風", "比較明亮、帶藍調味"],
@@ -153,7 +153,7 @@
         ["單簧管", "在上面繞", "最高、音最多，像在旋律周圍飛"],
         ["長號", "在下面推", "最低，常用滑音把一句推向下一句"]
       ],
-      note: "三條線<b>同時即興、各走各的</b>，卻不會互相打架——因為每個人都知道自己的位置。<b>這就是複音</b>：古典課第 2 週的巴赫是寫好的複音，這裡是當場生出來的複音。"
+      note: "三條線<b>同時即興、各走各的</b>，卻不會互相打架——因為每個人都知道自己的位置。<b>這也是複音</b>：古典課第 2 週的巴赫是寫好的複音，這裡是當場生出來的複音。不同的是，賦格的各聲部地位平等、互相模仿；這裡每件樂器各守自己的角色。"
     },
     versions: [
       { p: "King Oliver's Creole Jazz Band", l: "Gennett", y: 1923, qa: "historic", t: ["ref"], q: "King Oliver Creole Jazz Band Dipper Mouth Blues 1923", w: "原始錄音（4 月 Gennett 版）。" },
@@ -164,7 +164,7 @@
   "morton-blackbottom": {
     title: "〈Black Bottom Stomp〉", en: "Victor · 1926", composer: "Jelly Roll Morton's Red Hot Peppers",
     q: "Jelly Roll Morton Black Bottom Stomp",
-    bg: "1926 年 9 月為 Victor 錄製。Jelly Roll Morton 自稱「爵士的發明者」——這當然是誇大，但他常被視為<b>第一位重要的爵士作曲家</b>：他在集體即興之中<b>事先安排好</b>誰在什麼時候獨奏、樂團什麼時候突然停住（斷奏，stop-time）、什麼時候換段落。Victor 那時已改用電氣錄音，音質比單元裡的 Oliver 好得多。",
+    bg: "1926 年 9 月為 Victor 錄製。Jelly Roll Morton 自稱「爵士的發明者」——這當然是誇大，但他常被視為<b>第一位重要的爵士作曲家</b>：他在集體即興之中<b>事先安排好</b>誰在什麼時候獨奏、樂團什麼時候突然停住、只留一件樂器填空（break）、什麼時候換段落。Victor 那時已改用電氣錄音，音質比單元裡的 Oliver 好得多。",
     pick: "和〈Dipper Mouth Blues〉連著聽：一樣是紐奧良的集體即興，<b>這首聽起來更「有設計」</b>——哪裡讓你有這種感覺？",
     texture: "集體即興＋編排",
     versions: [
@@ -201,9 +201,9 @@
   "armstrong-potatohead": {
     title: "〈Potato Head Blues〉", en: "Okeh · 1927", composer: "Louis Armstrong and His Hot Seven",
     q: "Louis Armstrong Potato Head Blues",
-    bg: "1927 年 5 月的 Hot Seven 錄音。最有名的是後段的<b>斷奏獨奏</b>（stop-time chorus）：樂團每隔一下才打一個和弦就停住，<b>把整個空間讓給 Armstrong</b>，他一個人在空檔裡把旋律串起來。",
+    bg: "1927 年 5 月的 Hot Seven 錄音。最有名的是後段的<b>停頓伴奏獨奏</b>（stop-time chorus）：樂團每隔一下才打一個和弦就停住，<b>把整個空間讓給 Armstrong</b>，他一個人在空檔裡把旋律串起來。",
     life: "Woody Allen 的電影《曼哈頓》（1979）裡，主角列舉「讓人生值得活下去的事」，其中一項就是 Armstrong 的〈Potato Head Blues〉。",
-    form: "斷奏（stop-time）",
+    form: "停頓伴奏（stop-time）",
     versions: [
       { p: "Louis Armstrong and His Hot Seven", l: "Okeh", y: 1927, qa: "historic", t: ["ref"], q: "Louis Armstrong Hot Seven Potato Head Blues 1927", w: "原始錄音。" }
     ]
@@ -223,7 +223,7 @@
   "ellington-atrain": {
     title: "〈Take the 'A' Train〉", en: "Victor · 1941", composer: "Duke Ellington Orchestra",
     q: "Duke Ellington Take the A Train",
-    bg: "Billy Strayhorn 作曲，1941 年 2 月由 Duke Ellington 樂團為 Victor 錄製，成為樂團的招牌曲。「A 線」是紐約的地鐵路線，通往哈林區。<b>Ellington 樂團寫曲的方式與眾不同：Ellington 和他的長期搭檔 Strayhorn 依照每一位團員獨特的音色來寫</b>——不是寫給「小號」，而是寫給「這一位小號手」。這可以和古典課第 18 週拉威爾〈波麗露〉的配器思維對照。",
+    bg: "Billy Strayhorn 作曲，1941 年 2 月由 Duke Ellington 樂團為 Victor 錄製，成為樂團的招牌曲。「A 線」是紐約的地鐵路線，通往哈林區。<b>Ellington 樂團寫曲的方式與眾不同：Ellington 和他的長期搭檔 Strayhorn 依照每一位團員獨特的音色來寫</b>——不是寫給「小號」，而是寫給「這一位小號手」。這可以和古典課第 18 週拉威爾〈波麗露〉對照：那邊換的是樂器的種類，這裡寫的是個人的音色。",
     pick: "<b>這首聽的是聲部之間的對話</b>：薩克斯風一組、銅管一組，輪流說話。",
     form: "32 小節 AABA",
     versions: [
@@ -284,7 +284,7 @@
         ["鼓", "Max Roach", "短暫的鼓獨奏"],
         ["尾奏", "Parker＋Gillespie", "回到前奏的材料，收掉"]
       ],
-      note: "<b>整首沒有一刻在奏〈Cherokee〉的旋律。</b>比波普樂手常這樣做：借一首舊曲的和弦，寫一條新的旋律（稱為 contrafact）。對照台灣課的歌仔戲「一曲多用」：那邊是同一個曲調配新的詞，這邊是同一組和弦配新的旋律——<b>方向相反，原理相同</b>。"
+      note: "<b>整首沒有一刻在奏〈Cherokee〉的旋律。</b>比波普樂手常這樣做：借一首舊曲的和弦，寫一條新的旋律（稱為 contrafact）。對照台灣課的歌仔戲「一曲多用」：那邊是同一個曲調框架配新的詞，這邊是同一組和弦配新的旋律——<b>方向相反，原理相近</b>。"
     },
     versions: [
       { p: "Charlie Parker's Re-Boppers", l: "Savoy", y: 1945, qa: "historic", t: ["ref"], q: "Charlie Parker Ko-Ko 1945 Savoy", w: "原始錄音。" },
@@ -371,7 +371,7 @@
         ["B（橋段）", "管樂齊奏另一段旋律", "——"],
         ["A", "鋼琴", "管樂"]
       ],
-      note: "對照台灣課單元 5 的客家山歌對唱：同樣是一問一答，<b>一邊來自教會，一邊來自隔著山谷的兩個人</b>。"
+      note: "對照台灣課單元 5 的客家山歌對唱：同樣是你來我往，但山歌是一方唱完一整段、另一方再接一段；<b>這裡是很短的樂句一句一句來回</b>。"
     },
     versions: [
       { p: "Art Blakey and the Jazz Messengers", l: "Blue Note《Moanin'》", y: 1958, qa: "hires", t: ["ref", "entry"], q: "Art Blakey Jazz Messengers Moanin 1958 Blue Note", w: "原始錄音，Blue Note 有高解析重製。" }

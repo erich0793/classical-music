@@ -13,7 +13,7 @@
       { h3: "第一輪：三個最好的入口", tier: "選" },
       { picks: [
         { label: "1　Dave Brubeck〈Take Five〉", sub: "1959 · 5/4 拍。<b>旋律多數人一聽就認得</b>，先從這裡開始", q: "Dave Brubeck Quartet Take Five Time Out 1959", qa: "hires" },
-        { label: "2　Miles Davis〈So What〉", sub: "1959 ·《Kind of Blue》。低音提琴問、管樂答——<b>史上最暢銷的爵士專輯之一的第一首</b>", q: "Miles Davis So What Kind of Blue", qa: "hires" },
+        { label: "2　Miles Davis〈So What〉", sub: "1959 ·《Kind of Blue》。低音提琴問，鋼琴與管樂答——<b>史上最暢銷的爵士專輯之一的第一首</b>", q: "Miles Davis So What Kind of Blue", qa: "hires" },
         { label: "3　Stan Getz & João Gilberto〈The Girl from Ipanema〉", sub: "1963 · bossa nova。輕、慢、低聲細語", q: "Stan Getz Joao Gilberto Astrud Gilberto The Girl from Ipanema", qa: "hires" }
       ] },
       { note: "這三首刻意選得彼此不同：<b>一個奇數拍、一個調式、一個巴西節奏</b>。它們的共同點只有一個：都很好聽，而且都是當場即興出來的。" },
@@ -84,41 +84,55 @@
   {
     id: "p-cross", icon: "橋", title: "與另外兩門課的對照", en: "Cross-Course Listening",
     blocks: [
-      { p: "三門課放在同一個網站，理由在這一頁。<b>古典課教的四項聆聽工具（音色、織體、曲式、調性）在爵士裡全部用得上</b>，台灣課的「一曲多用」與「對唱」在這裡也找得到對應。下面七組最值得連著聽——兩首接著聽，中間不要停。" },
+      { p: "三門課放在同一個網站，理由在這一頁。<b>古典課教的四項聆聽工具（音色、織體、曲式、調性）在爵士裡都用得上</b>，台灣課的「一曲多用」與「對唱」在這裡也找得到對應——但沒有一組是「一模一樣」。下面七組各寫了<b>像在哪裡、不像在哪裡</b>；兩首接著聽，中間不要停。" },
       { folds: [
         { t: "1　複音：巴赫 vs. 紐奧良爵士", sub: "最推薦從這組開始", blocks: [
-          { p: "古典課<b>第 2 週</b>：多條地位平等的旋律線同時進行。<b>紐奧良的集體即興是同一個概念</b>——差別只在巴赫是寫好的，King Oliver 的樂團是當場生出來的。台灣課單元 7 的 Pasibutbut 則是第三種解法：連旋律都沒有，只剩聲部之間的關係。" },
+          { p: "古典課<b>第 2 週</b>的巴赫、本課單元 4 的紐奧良爵士、台灣課單元 7 的 Pasibutbut：三首都是好幾個聲部同時進行。" },
+          { cmp: { same: "都不是「一個主角加伴奏」，要你同時聽好幾條線。",
+            diff: "巴赫的各聲部地位平等、互相模仿，而且是寫好的。紐奧良的三件樂器各有固定角色（小號帶旋律、單簧管在上面繞、長號在底下補），是當場即興的。Pasibutbut 的聲部則是疊成和弦、<b>一起</b>往上推，重點是合起來的和諧，不是各自的旋律。" } },
           { picks: [
             { label: "Bach《賦格的藝術》", sub: "古典課第 2 週", q: "Bach Art of Fugue Contrapunctus 1", qa: "hifi" },
             { label: "King Oliver〈Dipper Mouth Blues〉", sub: "本課單元 4", q: "King Oliver Creole Jazz Band Dipper Mouth Blues 1923", qa: "historic" },
             { label: "布農族〈Pasibutbut〉", sub: "台灣課單元 7", q: "布農族 Pasibutbut 祈禱小米豐收歌", qa: "historic" } ] } ] },
         { t: "2　反覆的框架：帕薩卡利亞 vs. 藍調", blocks: [
-          { p: "Brahms 第 4 號末樂章（古典課<b>第 15 週</b>）把同一段 8 小節的主題反覆 30 多次，每一次在上面寫新的變奏。<b>藍調的 chorus 是一模一樣的原理</b>：同一個 12 小節的框架反覆，每一輪有人在上面即興。" },
+          { p: "Brahms 第 4 號末樂章（古典課<b>第 15 週</b>）把同一段 8 小節的主題反覆 30 多次，每一次在上面寫新的變奏。藍調的 chorus 也是同一個 12 小節的框架反覆，每一輪有人在上面即興。" },
+          { cmp: { same: "都是<b>固定長度的框架一遍遍反覆</b>，聽的人可以數著它前進，每一輪上面都不一樣。",
+            diff: "帕薩卡利亞反覆的是一段<b>旋律</b>，變奏是作曲家寫好的；藍調反覆的是一組<b>和弦進行</b>，上面的旋律是樂手當場即興的。" } },
           { picks: [
             { label: "Brahms 第 4 號交響曲 末樂章", sub: "古典課第 15 週", q: "Brahms Symphony 4 Kleiber", qa: "hires" },
             { label: "Sonny Rollins〈Blue Seven〉", sub: "本課單元 2", q: "Sonny Rollins Blue Seven Saxophone Colossus 1956", qa: "hifi" } ] } ] },
         { t: "3　舊骨架填新東西：七字調 vs. 比波普", blocks: [
-          { p: "歌仔戲的<b>七字調</b>（台灣課單元 4）是同一個曲調配上新的詞，一個曲調可以唱一輩子。比波普反過來：<b>同一組和弦配上新的旋律</b>——Charlie Parker 的〈Ko-Ko〉就是把〈Cherokee〉的和弦拿來重寫。方向相反，原理相同：<b>骨架是公共財，填進去的才是當下的創作。</b>" },
+          { p: "歌仔戲的<b>七字調</b>（台灣課單元 4）是同一個曲調框架配上新的詞，一個曲調可以唱一輩子。比波普反過來：<b>同一組和弦配上新的旋律</b>——Charlie Parker 的〈Ko-Ko〉就是把〈Cherokee〉的和弦拿來重寫。" },
+          { cmp: { same: "<b>骨架是公共財，填進去的才是當下的創作</b>：聽的人認得出骨架，才聽得出新東西在哪裡。",
+            diff: "方向相反：七字調留下曲調、換掉詞，旋律細節也會跟著新詞調整；比波普留下和弦、把原本的旋律整個換掉——整首〈Ko-Ko〉沒有一刻在奏〈Cherokee〉的旋律。" } },
           { picks: [
             { label: "歌仔戲〈七字調〉", sub: "台灣課單元 4", q: "歌仔戲 七字調", qa: "hifi" },
             { label: "Charlie Barnet〈Cherokee〉→ Charlie Parker〈Ko-Ko〉", sub: "本課單元 7（先聽原曲）", q: "Charlie Parker Ko-Ko 1945 Savoy", qa: "historic" } ] } ] },
         { t: "4　配器：〈波麗露〉vs. Ellington", blocks: [
           { p: "拉威爾〈波麗露〉（古典課<b>第 18 週</b>）旋律不變，靠換樂器推進整首曲子。<b>Duke Ellington（和他的搭檔 Billy Strayhorn）的寫法更進一步：他們不是寫給「一把小號」，而是寫給「這一位小號手」</b>，每個團員的個人音色本身就是配器的材料。" },
+          { cmp: { same: "都把<b>音色</b>當成作曲的主要材料，而不只是包裝旋律。",
+            diff: "《波麗露》換的是樂器的種類，換一個樂團照樣成立。Ellington 樂團的譜是寫給特定的人：換了一位小號手，聲音就不對了。" } },
           { picks: [
             { label: "Ravel《波麗露》", sub: "古典課第 18 週", q: "Ravel Bolero", qa: "hires" },
-            { label: "Duke Ellington〈Take the 'A' Train〉", sub: "本課單元 6", q: "Duke Ellington Take the A Train 1941", qa: "historic" } ] } ] },
+            { label: "Duke Ellington〈Concerto for Cootie〉", sub: "1940 · 為小號手 Cootie Williams 量身寫的（本課單元 6 的延伸）", q: "Duke Ellington Concerto for Cootie 1940", qa: "historic" } ] } ] },
         { t: "5　懸浮的和聲：Debussy vs. Bill Evans", sub: "兩者的關聯屬【析】層", blocks: [
           { p: "Bill Evans 深受 Debussy 與 Ravel 影響，這是樂評的通說。<b>〈Blue in Green〉那種模糊、沒有方向的和聲</b>，和古典課<b>第 18 週</b>《牧神的午後前奏曲》是同一個家族——都在拿掉「往哪裡去」的感覺，讓聲音懸在空中。" },
+          { cmp: { same: "和弦不急著解決，拿掉了「往哪裡去」的感覺。",
+            diff: "Debussy 的每個音都寫在譜上，管弦樂的配器本身就是聲音的一部分；〈Blue in Green〉是小編制，鋼琴的和弦怎麼排是 Bill Evans 當場彈出來的，上面還有小號與薩克斯風的即興。" } },
           { picks: [
             { label: "Debussy《牧神的午後前奏曲》", sub: "古典課第 18 週", q: "Debussy Prelude a l'apres-midi d'un faune", qa: "hires" },
             { label: "Miles Davis〈Blue in Green〉", sub: "本課單元 8", q: "Miles Davis Blue in Green Kind of Blue", qa: "hires" } ] } ] },
         { t: "6　拿掉一套系統：Schoenberg vs. Ornette Coleman", blocks: [
-          { p: "古典課<b>第 20 週</b>的 Schoenberg 拿掉了調性；Ornette Coleman（本課單元 10）拿掉了和弦。<b>兩者相隔 50 年，做的是同一件事，引起的反應也一樣兩極。</b>" },
+          { p: "古典課<b>第 20 週</b>的 Schoenberg 拿掉了調性；Ornette Coleman（本課單元 10）拿掉了固定的和弦進行。兩者相隔將近 50 年。" },
+          { cmp: { same: "都拿掉了一套當時人人視為理所當然的規則，引起的反應也一樣兩極。",
+            diff: "拿掉的不是同一套：《月光小丑》連調性中心都沒有，每個音都寫在譜上；〈Lonely Woman〉的旋律仍聽得出調性中心，被拿掉的是底下的和弦進行，樂手改成彼此聆聽、隨時轉向。" } },
           { picks: [
             { label: "Schoenberg《月光小丑》", sub: "古典課第 20 週", q: "Schoenberg Pierrot Lunaire", qa: "hires" },
             { label: "Ornette Coleman〈Lonely Woman〉", sub: "本課單元 10", q: "Ornette Coleman Lonely Woman Shape of Jazz to Come 1959", qa: "hires" } ] } ] },
         { t: "7　一問一答：客家山歌 vs. 硬式比波普", blocks: [
-          { p: "客家山歌（台灣課<b>單元 5</b>）原是隔著山谷的對唱：一個人唱一句，另一個人回一句。〈Moanin'〉（本課單元 9）的主題也是一問一答，來源是非裔美國人的教會——牧師說一句，會眾回一句。<b>兩個完全沒有關聯的傳統，長出了同一種形狀。</b>" },
+          { p: "客家山歌（台灣課<b>單元 5</b>）原是隔著山谷的對唱。〈Moanin'〉（本課單元 9）的主題也是一問一答，來源是非裔美國人的教會——牧師說一句，會眾回一句。兩個完全沒有關聯的傳統。" },
+          { cmp: { same: "都是<b>兩方你來我往</b>，回答的一方和提問的一方一樣重要。",
+            diff: "山歌對唱是一方唱完一整段（常見七言四句）、另一方再接一段，詞是即興的，像在鬥嘴；〈Moanin'〉的一問一答是很短的樂句：鋼琴一句、管樂回一聲「阿們」，旋律是固定的。" } },
           { picks: [
             { label: "客家〈老山歌〉", sub: "台灣課單元 5", q: "客家 老山歌", qa: "hifi" },
             { label: "Art Blakey〈Moanin'〉", sub: "本課單元 9", q: "Art Blakey Jazz Messengers Moanin 1958 Blue Note", qa: "hires" } ] } ] }

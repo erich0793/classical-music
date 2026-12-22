@@ -47,6 +47,19 @@ let html = read("index.html");
     }
   }
 
+  // 古典課的音質標記規則（README〈音質標記怎麼判定〉）。原本同是單聲道，有的標 Hi-Fi、有的標歷史；
+  // 同樣寫著「有 24bit 重製」，有的標 Hi-Res、有的標 Hi-Fi——這裡把規則寫死，標錯就擋下來。
+  for (const [id, w] of Object.entries(sandbox.window.WORKS)) for (const v of w.versions) {
+    const t = (v.w || "") + " " + (v.l || "");
+    const mono = /單聲道|mono/i.test(t);
+    if (mono && v.qa !== "historic")
+      problems.push(`${id} / ${v.p}：寫了單聲道，音質標記卻是 ${v.qa}（單聲道一律標「歷史錄音」）`);
+    if (v.qa === "historic" && v.y >= 1955 && !mono)
+      problems.push(`${id} / ${v.p}：${v.y} 年的錄音標為歷史錄音，說明要寫明「單聲道」（立體聲應標 Hi-Fi）`);
+    if (v.qa === "hifi" && /24 ?bit/i.test(t))
+      problems.push(`${id} / ${v.p}：寫了有 24bit 發行卻標 Hi-Fi（應標 Hi-Res，或拿掉這句）`);
+  }
+
   // 台灣傳統音樂課程：多數曲目沒有個人作者，所以「搜尋字串含作曲家姓氏」的規則
   // 不適用。改為驗證：每個版本要有搜尋字串、同一曲目下不得重複、且必須包含
   // 樂種關鍵字之一——否則「將軍令」之類的曲牌名會搜到完全不同的音樂。
@@ -224,6 +237,30 @@ let html = read("index.html");
         });
       }
     }
+
+    // 「另外兩門課的同一件事」（cross）：連結指到不存在的單元或頁面，點下去只會落回首頁，所以逐一核對。
+    // 對照頁的 cmp 一定要同時寫「像在哪裡」與「不像在哪裡」——只寫像的，又會回到「就是同一件事」的老毛病。
+    new Function("window", read("assets/tw/data-tw-pages.js"))(box.window);
+    new Function("window", read("assets/jazz/data-jazz-pages.js"))(box.window);
+    const viewOK = (cid, v) => {
+      const c = cid === "classical" ? { weeks: box.window.WEEKS, pages: [] } : box.window.COURSES[cid];
+      if (!c) return false;
+      const m = /^(?:week|unit)-(\d+)$/.exec(v);
+      if (m) return (c.weeks || []).some((w) => w.n === Number(m[1]));
+      return (c.pages || []).some((p) => p.id === v);
+    };
+    for (const [cid, weeks] of Object.entries(weeksOf)) {
+      for (const w of weeks || []) for (const x of w.cross || []) {
+        if (!x.c || !x.v || !x.to || !x.t) problems.push(`${cid} 第 ${w.n} 單元 cross：缺少 c／v／to／t`);
+        else if (x.c === cid) problems.push(`${cid} 第 ${w.n} 單元 cross：連到自己這門課（應該是另外兩門課）`);
+        else if (!viewOK(x.c, x.v)) problems.push(`${cid} 第 ${w.n} 單元 cross：「${x.c}/${x.v}」不存在`);
+      }
+    }
+    const walk = (blocks, where) => (blocks || []).forEach((b) => {
+      if (b.cmp && (!b.cmp.same || !b.cmp.diff)) problems.push(`${where}：cmp 要同時有 same（像在哪裡）與 diff（不像在哪裡）`);
+      (b.folds || []).forEach((f) => walk(f.blocks, where + " › " + f.t));
+    });
+    for (const cid of ["taiwan", "jazz"]) for (const pg of (box.window.COURSES[cid] || {}).pages || []) walk(pg.blocks, `${cid}/${pg.id}`);
   }
 
   if (problems.length) {
@@ -231,6 +268,16 @@ let html = read("index.html");
     problems.forEach((x) => console.error("  " + x));
     process.exit(1);
   }
+}
+
+// 每一支 script 都要能解析：少一個引號，整個網站就是一片空白，而上面的資料檢查不會跑到 app.js。
+// new Function 只編譯、不執行，所以不會有副作用。
+{
+  const bad = [];
+  for (const m of html.matchAll(/<script src="([^"]+)"><\/script>/g)) {
+    try { new Function(read(m[1])); } catch (e) { bad.push(m[1] + "：" + e.message); }
+  }
+  if (bad.length) { console.error("有 script 無法解析（語法錯誤）：\n  " + bad.join("\n  ")); process.exit(1); }
 }
 
 // 離線快取（sw.js）的預存清單必須涵蓋 index.html 載入的每一支 script 與樣式表，

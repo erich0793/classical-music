@@ -1024,6 +1024,149 @@ group("檢視後修正：手機選單、搜尋、對答案的地方");
   await p.context().close();
 }
 
+/* ---------- 第二批檢視修正 ---------- */
+group("第二批：跨課程比較、拍與小節、手機表格、摺疊、設定、音質標記");
+{
+  const p = await page();
+  // 古典課原本 24 週沒有一處連到另外兩門課
+  await go(p, "#week-2");
+  const w2 = await p.evaluate(() => ({
+    links: [...document.querySelectorAll("#week-2 .cross a.xlink")].map((a) => a.getAttribute("href")),
+    table: document.querySelector("#week-2 .tw").textContent
+  }));
+  ok("古典第 2 週有「另外兩門課的同一件事」，連到南管、Pasibutbut、紐奧良",
+    ["#taiwan/unit-1", "#taiwan/unit-7", "#jazz/unit-4"].every((h) => w2.links.includes(h)), w2.links.join(" "));
+  ok("第 2 週的織體表多了第四種「支聲」（南管就是）", /支聲/.test(w2.table) && /Heterophony/.test(w2.table));
+  await p.click('#week-2 .cross a.xlink[href="#taiwan/unit-1"]'); await p.waitForTimeout(400);
+  const sw = await p.evaluate(() => ({ hash: location.hash, brand: document.querySelector(".brand").textContent, h2: document.querySelector("#content h2").textContent, title: document.title }));
+  ok("點連結就換到台灣課那一單元，側邊欄標題也一起換", sw.hash === "#taiwan/unit-1" && /台灣傳統音樂/.test(sw.brand) && /南管/.test(sw.h2) && /台灣傳統/.test(sw.title), JSON.stringify(sw));
+  ok("南管單元說明上四管是「支聲」：琵琶彈骨幹、洞簫加花", await p.evaluate(() => /支聲/.test(document.querySelector("#content .theory").textContent) && /骨譜/.test(document.querySelector("#content .theory").textContent)));
+
+  // 對照頁：每一組都寫「像在哪裡／不像在哪裡」
+  for (const [v, n] of [["#taiwan/p-cross", 6], ["#jazz/p-cross", 7]]) {
+    await go(p, v);
+    const r = await p.evaluate(() => ({ folds: document.querySelectorAll("#content .fold").length, cmp: document.querySelectorAll("#content .cmp").length,
+      ok: [...document.querySelectorAll("#content .cmp")].every((c) => /像在哪裡/.test(c.textContent) && /不像在哪裡/.test(c.textContent)) }));
+    ok(`${v.split("/")[0].slice(1)} 課的對照頁 ${n} 組都寫了「像在哪裡／不像在哪裡」`, r.folds === n && r.cmp === n && r.ok, JSON.stringify(r));
+  }
+  const words = await p.evaluate(() => JSON.stringify([window.WEEKS, window.WORKS, window.COURSES]));
+  ok("不再說 Pasibutbut「連旋律都沒有」、也不再說別的傳統和古典「是同一個概念」",
+    !/連旋律都沒有/.test(words) && !/是同一個概念/.test(words) && !/一模一樣的原理/.test(words));
+  ok("七字調不再說成「旋律骨架幾乎不動」", !/旋律骨架幾乎不動/.test(words));
+
+  // 拍與小節
+  await go(p, "#p-glossary");
+  const gl = await p.evaluate(() => document.querySelector("#p-glossary").textContent);
+  ok("古典名詞表有拍、小節、樂章、聲部、和弦、支聲", ["拍", "小節", "樂章", "聲部", "和弦", "支聲"].every((t) => gl.includes(t)));
+  await go(p, "#jazz/p-glossary");
+  const jg = await p.evaluate(() => document.querySelector("#content").textContent);
+  ok("爵士名詞表有拍、小節、和弦，以及 stop-time 與 break 的區別", ["拍", "小節（bar）", "和弦（chord）", "停頓伴奏（stop-time）", "break"].every((t) => jg.includes(t)));
+  ok("stop-time 不再叫「斷奏」（中文的斷奏是 staccato）", !/斷奏（stop-time）|斷奏獨奏/.test(words));
+  await go(p, "#jazz/unit-2");
+  ok("爵士單元 2 教怎麼數小節", await p.evaluate(() => /怎麼數小節/.test(document.querySelector("#content .theory").textContent)));
+  await go(p, "#jazz/unit-11");
+  ok("clave 拍手附格子圖，Ipanema 提醒找專輯版", await p.evaluate(() => /■□□■□□■□/.test(document.body.textContent) && /專輯版/.test(document.body.textContent)));
+
+  // 爵士單元 1：先聽低音聽得清楚的 1955 年錄音
+  await go(p, "#jazz/unit-1");
+  ok("爵士單元 1 的第一首是〈April in Paris〉（1955），1937 年那首排第二",
+    await p.$$eval("#content .work", (w) => w.map((x) => x.getAttribute("data-work")).join(",")) === "basie-aprilparis,basie-oneoclock");
+  await go(p, "#jazz");
+  ok("爵士課首頁的「從這裡開始」也是〈April in Paris〉", await p.evaluate(() => /April in Paris/.test(document.querySelector(".thisweek").textContent)));
+
+  // ▶ 只在主要平台那一顆
+  await go(p, "#week-1");
+  const pl = await p.evaluate(() => ({ kk: document.querySelector(".play.kkbox").textContent, yt: document.querySelector(".play.yt").textContent }));
+  ok("KKBOX 為主時，▶ 在 KKBOX 鈕上、不在 YouTube 鈕上", /^▶/.test(pl.kk) && !/▶/.test(pl.yt), JSON.stringify(pl));
+
+  // 摺疊列：同一個箭頭，打開會轉；文字裡不再寫死「▸」
+  await p.click("#content .work .ttl"); await p.waitForTimeout(200);
+  const rotA = await p.evaluate(() => {
+    const d = document.querySelector("#content .work.open details.fold");
+    const a = getComputedStyle(d.querySelector("summary"), "::before").transform; d.open = true; return a;
+  });
+  await p.waitForTimeout(350);   // 箭頭轉向有 0.15 秒的動畫，等它跑完再量
+  const rot = await p.evaluate((a) => {
+    const s = document.querySelector("#content .work.open details.fold summary");
+    const hard = [...document.querySelectorAll("#content summary")].filter((x) => /^\s*▸/.test(x.textContent)).length;
+    return { a, b: getComputedStyle(s, "::before").transform, hard };
+  }, rotA);
+  ok("摺疊列的箭頭打開時會轉向", rot.a !== rot.b && rot.a !== "none", rot.a + " → " + rot.b);
+  ok("摘要文字裡不再寫死「▸」", rot.hard === 0, rot.hard);
+
+  // 音質標記規則
+  const qa = await p.evaluate(() => {
+    const f = (id, re) => window.WORKS[id].versions.find((v) => re.test(v.p)).qa;
+    return { beecham: f("puccini-boheme", /Beecham/), gould: f("bach-wtc1-fugue", /Gould/), reiner: f("rimsky-scheherazade", /Reiner/), munch: f("berlioz-fantastique", /Munch/) };
+  });
+  ok("音質標記照同一套規則：單聲道＝歷史、立體聲＝Hi-Fi、確認有 24bit＝Hi-Res",
+    qa.beecham === "historic" && qa.gould === "hifi" && qa.reiner === "hires" && qa.munch === "hifi", JSON.stringify(qa));
+  await p.context().close();
+
+  // 手機：表格、版本列、設定面板
+  const m = await page({ mobile: true });
+  await go(m, "#week-2");
+  await m.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
+  const tb = await m.evaluate(() => { const t = document.querySelector("#week-2 .tw.c3"); return t.scrollWidth - t.clientWidth; });
+  ok("手機上三欄的表直接放得下，不必左右滑", tb <= 1, tb);
+  await go(m, "#p-geo");
+  ok("五欄的表（音樂地圖）仍可左右滑，並有提示", await m.evaluate(() => document.querySelector("#p-geo .tw.wide").classList.contains("scrollable") && !!document.querySelector("#p-geo .twhint")));
+  await go(m, "#week-8");
+  await m.click("#content .work .ttl"); await m.waitForTimeout(200);
+  const push = await m.evaluate(() => {
+    const li = document.querySelector("#content .work.open .vlist.top > li"), play = li.querySelector(".acts .play");
+    const y0 = play.getBoundingClientRect().top; const who = li.querySelector("details.who");
+    if (who) who.open = true;
+    return { has: !!who, moved: Math.round(play.getBoundingClientRect().top - y0), after: !!li.querySelector(".acts ~ .vx") };
+  });
+  ok("手機上展開「👤 演奏者是誰」，播放鈕不會被往下推", push.has && push.moved === 0 && push.after, JSON.stringify(push));
+  await m.click("#setBtn,[data-open=settings]"); await m.waitForTimeout(350);
+  const st = await m.evaluate(() => {
+    const d = document.querySelector("#drawer"), adv = d.querySelector(".f-adv");
+    const outside = [...d.children].filter((c) => !c.classList.contains("f-adv")).map((c) => c.textContent).join(" ");
+    return { adv: !!adv && !adv.open, danger: d.querySelector("#setReset").classList.contains("danger"),
+      jargon: /push|data-links\.js|JSON|localStorage/.test(outside), focus: document.activeElement && document.activeElement.id,
+      label: /隱藏歷史錄音（單聲道）/.test(d.textContent) };
+  });
+  ok("設定面板：維護者用的說明收進「進階設定」，外面沒有 push／JSON／程式檔名", st.adv && !st.jargon, JSON.stringify(st));
+  ok("「清除全部進度」是紅框，和其他按鈕分開", st.danger);
+  ok("打開設定時，焦點移到抽屜裡的「✕ 關閉」", st.focus === "drawerClose", st.focus);
+  await m.keyboard.press("Escape"); await m.waitForTimeout(400);
+  ok("抽屜關上後整個藏起來：Tab 不會跑進看不見的抽屜，右緣也不留陰影",
+    await m.evaluate(() => getComputedStyle(document.querySelector("#drawer")).visibility === "hidden"));
+  ok("手機選單關著時也藏起來，Tab 不會跑進去", await m.evaluate(() => getComputedStyle(document.querySelector("#side")).visibility === "hidden"));
+  ok("提示訊息讀螢幕軟體唸得到（aria-live）", await m.evaluate(() => document.querySelector("#toast").getAttribute("aria-live") === "polite"));
+  await m.context().close();
+
+  // 字調「最大」：兩欄的表改成上下排
+  const big = await page({ mobile: true, state: { fs: 1.75 } });
+  await go(big, "#jazz/p-glossary");
+  const st2 = await big.evaluate(() => { const t = document.querySelector("#content .tw.c2"); return { d: getComputedStyle(t.querySelector("tr")).display, over: t.scrollWidth - t.clientWidth, cls: document.documentElement.classList.contains("bigtext") }; });
+  ok("字調「最大」時，兩欄的表在手機上改成上下排、不必左右滑", st2.cls && st2.d === "block" && st2.over <= 1, JSON.stringify(st2));
+  await big.context().close();
+
+  // AI 歌單：按下去看得出已經複製了
+  const a = await page();
+  await a.context().grantPermissions(["clipboard-read", "clipboard-write"], { origin: U.replace(/\/$/, "") });
+  await go(a, "#week-3");
+  await a.click('#content > .card .chk .aibtn[data-aicopy="3:2"]'); await a.waitForTimeout(300);
+  const ab = await a.evaluate(() => { const b = document.querySelector('#content > .card .chk .aibtn[data-aicopy="3:2"]');
+    return { txt: b.querySelector("b").textContent, ok: b.classList.contains("ok"), open: b.parentNode.querySelector(".aimore").open }; });
+  ok("按「複製 AI 歌單指令」後，按鈕顯示「已複製」並攤開下一步", ab.ok && /已複製/.test(ab.txt) && ab.open, JSON.stringify(ab));
+  await a.context().close();
+
+  // 深色主題：在 app.js 載入之前就套上，不會先閃一下白畫面
+  const dk = await page({ ctx: { colorScheme: "dark" } });
+  let release;
+  await dk.route("**/assets/app.js", async (r) => { await new Promise((res) => (release = res)); await r.continue(); });
+  const nav = dk.goto(U);
+  await dk.waitForFunction(() => document.body !== null);
+  const early = await dk.evaluate(() => document.documentElement.getAttribute("data-theme"));
+  release(); await nav;
+  ok("深色主題在程式載入前就套上（不閃白）", early === "dark", early);
+  await dk.context().close();
+}
+
 /* ---------- K. 單一檔案版 ---------- */
 group("單一檔案版（dist/）");
 {

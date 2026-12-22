@@ -124,15 +124,16 @@
   function playLinksHTML(q, opts) {
     opts = opts || {};
     var pin = pinned(q);
-    var kkLabel = opts.short ? (pin ? "▶ KKBOX App" : "KKBOX")
-                             : (pin ? "▶ 開啟 KKBOX App" : "在 KKBOX 開啟");
-    var ytLabel = opts.short ? "YouTube" : "在 YouTube 開啟";
     var yt = S.platform === "youtube";
+    // ▶ 只標在主要平台（實心）那一顆。原本 ▶ 一律在 YouTube 鈕上，KKBOX 為主時反而是次要那顆帶著播放符號
+    var kkLabel = (yt ? "" : "▶ ") + (opts.short ? (pin ? "KKBOX App" : "KKBOX")
+                                                 : (pin ? "開啟 KKBOX App" : "在 KKBOX 開啟"));
+    var ytLabel = (yt ? "▶ " : "") + (opts.short ? "YouTube" : "在 YouTube 開啟");
     // .alt = 次要平台，用外框樣式。不包 wrapper 元素，否則會打斷外層的 flex／grid。
     var kkBtn = '<a class="play kkbox' + (yt ? " alt" : "") + '" data-q="' + esc(q) + '" href="' + esc(kk(q)) +
       '" target="_blank" rel="noopener">' + kkLabel + "</a>";
     var ytBtn = '<a class="play yt' + (yt ? "" : " alt") + '" data-q="' + esc(q) + '" href="' + esc(ytUrl(q)) +
-      '" target="_blank" rel="noopener">▶ ' + ytLabel + "</a>";
+      '" target="_blank" rel="noopener">' + ytLabel + "</a>";
     return yt ? ytBtn + kkBtn : kkBtn + ytBtn;
   }
 
@@ -156,12 +157,13 @@
   var toastT;
   function toast(msg) {
     var t = $("#toast"); t.textContent = msg; t.classList.add("on");
-    clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove("on"); }, 1800);
+    clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove("on"); }, 2800);
   }
-  function copyText(txt, btn) {
+  function copyText(txt, btn, after) {
     var done = function () {
       if (btn) { var o = btn.textContent; btn.textContent = "已複製"; btn.classList.add("ok");
         setTimeout(function () { btn.textContent = o; btn.classList.remove("ok"); }, 1400); }
+      if (after) after();
     };
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(txt).then(done, function () { fallback(txt, done); });
@@ -249,8 +251,12 @@
         '<div class="sub"><span class="qbadge ' + v.qa + '" title="' + esc(q.desc) + '">' + esc(q.label) + "</span>" +
           esc(v.l) + (v.y ? " · " + v.y : "") + " " + tags + "</div>" +
         (v.w ? '<div class="why">' + esc(v.w) + "</div>" : "") +
-        whoHTML(v.p) +
-        '<details class="vmore"><summary>⋯ 搜尋字串與釘選</summary>' +
+      "</div>" +
+      '<div class="acts">' + playLinksHTML(v.q) + "</div>" +
+      /* 👤 與搜尋字串放在播放鈕「後面」：原本在說明文字底下，手機上展開 👤，
+         播放鈕會被推到 200px 以下。關著的時候兩個摘要排在同一行，打開的那個佔滿整行。 */
+      '<div class="vx">' + whoHTML(v.p) +
+        '<details class="vmore"><summary>搜尋字串與釘選</summary>' +
           '<div class="qline' + (pin ? " muted" : "") + '">' +
             (pin ? "🔗 KKBOX 直接開啟已釘選連結，不經過搜尋　｜　搜尋字串：" : "🔍 ") +
             "<code>" + esc(v.q) + "</code></div>" +
@@ -258,8 +264,7 @@
             '<button class="copy" data-copy="' + esc(v.q) + '">複製搜尋字串</button>' +
             '<button class="copy" data-pin="' + esc(v.q) + '">' + (pin === "local" ? "換／清除連結" : "🔗 貼上分享連結") + "</button>" +
           "</div></details>" +
-      "</div>" +
-      '<div class="acts">' + playLinksHTML(v.q) + "</div></li>";
+      "</div></li>";
   }
 
   /* ---------------- 渲染：曲目 ---------------- */
@@ -271,6 +276,8 @@
   function foldHTML(cls, summary, body, opts) {
     if (!body) return "";
     opts = opts || {};
+    // 箭頭由 CSS 畫（打開會轉向）。呼叫端歷來在文字開頭寫「▸ 」，這裡統一拿掉，免得出現兩個箭頭
+    summary = summary.replace(/^▸\s*/, "");
     return '<details class="fold ' + cls + '"' + (opts.open ? " open" : "") + ">" +
       "<summary>" + summary + "</summary><div class=\"foldbd\">" + body + "</div></details>";
   }
@@ -321,7 +328,7 @@
         /* .ttl 必須是 button：原本的 <div> 無法聚焦，鍵盤使用者根本展不開曲目。
            不把整個 .workhd 變成 button，否則會嵌套 .star。 */
         '<button class="ttl" aria-expanded="false"><b>' + esc(w.title) + "</b><em>" + esc(w.en || "") + " · " + esc(w.composer) + "</em></button>" +
-        '<span class="chev">▶</span>' +
+        '<span class="chev" aria-hidden="true"></span>' +
       "</div>" +
       '<div class="workbd">' +
         (top ? '<ul class="vlist top">' + versionHTML(top) + "</ul>" : "") +
@@ -384,9 +391,11 @@
       var boxes = $$("input[data-task]", d);
       var left = boxes.filter(function (x) { return !x.checked; }).length;
       var sum = d.querySelector("summary");
+      // 沿用原本的名稱（首頁那張寫的是「必做任務」），不要一勾就被改成「本週任務」
+      var name = ((sum && sum.querySelector("b")) || {}).textContent || "本週任務";
       if (sum) sum.innerHTML = left
-        ? "▸ <b>本週任務</b>　還有 " + left + " 項"
-        : "✓ <b>本週任務</b>　已完成";
+        ? "<b>" + esc(name) + "</b>　還有 " + left + " 項"
+        : "✓ <b>" + esc(name) + "</b>　已完成";
       d.classList.toggle("done", !left);
     });
   }
@@ -515,10 +524,14 @@
   function flushAnswers() { if (answerT) { clearTimeout(answerT); answerT = null; save(); } }
 
   /* ---------------- 渲染：週 ---------------- */
-  /* t.fit：兩欄、以文字為主的表格，在手機上直接縮到螢幕寬度，不強制左右滑動
-     （其他表格在手機上有 min-width，寧可滑動也不要把欄位擠到一欄只剩兩個字）。 */
+  /* 依欄數給表格分類，手機版面靠這個決定怎麼排（style.css 的「手機上的表格」）：
+     c2 兩欄、c3 三欄 → 縮到螢幕寬；wide 四欄以上 → 保留最小寬度、明確地橫向捲動。
+     字調到「特大」以上時，c2 改成上下排、c3 改回橫向捲動，免得一欄只剩三四個字。
+     t.fit：兩欄表在一般字級下第一欄不換行（短標籤用）。 */
+  function tableCls(n) { return n <= 2 ? "c2" : n === 3 ? "c3" : "wide"; }
   function tableHTML(t) {
-    return '<div class="tw' + (t.fit ? " fit" : "") + '"><table><thead><tr>' + t.head.map(function (h) { return "<th>" + h + "</th>"; }).join("") +
+    var n = Math.max(t.head.length, (t.rows[0] || []).length);
+    return '<div class="tw ' + tableCls(n) + (t.fit ? " fit" : "") + '"><table><thead><tr>' + t.head.map(function (h) { return "<th>" + h + "</th>"; }).join("") +
       "</tr></thead><tbody>" + t.rows.map(function (r) {
         return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>";
       }).join("") + "</tbody></table></div>";
@@ -586,6 +599,7 @@
     if (wk.table) thy += tableHTML(wk.table);
     if (wk.key) thy += '<div class="banner">' + wk.key + "</div>";
     if (wk.note) thy += '<div class="note">' + tierTags(wk.note.tier) + wk.note.t + "</div>";
+    if (wk.cross) thy += crossHTML(wk.cross);
     // 深入一點：收在概念區最後面的摺疊裡，不加長預設畫面（資料見 data-deep.js）。
     // 這個單元若沒有其他概念內容，就直接攤開，免得「點開概念區，裡面又只有一個要點開的東西」。
     var dp = deepFor(wk);
@@ -607,7 +621,7 @@
       h += wk.compare.picks.map(function (p) {
         return '<li class="v ' + p.qa + '"><div><div class="p">' + esc(p.label) + "</div>" +
           '<div class="sub"><span class="qbadge ' + p.qa + '">' + esc(CORE.quality[p.qa].label) + "</span></div>" +
-          '<details class="vmore"><summary>⋯ 搜尋字串</summary>' +
+          '<details class="vmore"><summary>搜尋字串</summary>' +
             '<div class="qline">🔍 <code>' + esc(p.q) + "</code></div>" +
             '<div class="rowbtns"><button class="copy" data-copy="' + esc(p.q) + '">複製搜尋字串</button></div>' +
           "</details></div>" +
@@ -706,7 +720,7 @@
     var h = '<div class="card" id="p-geo"><h2>' + esc(G.title) + "</h2>" +
       '<div class="enttl">地理軸 — 同一段音樂史的另一種切法</div>' +
       "<p>" + G.intro + "</p>";
-    h += '<div class="tw"><table><thead><tr><th>城市</th><th>時期</th><th>誰在這裡</th><th>發生了什麼</th><th>對應週次</th></tr></thead><tbody>';
+    h += '<div class="tw wide"><table><thead><tr><th>城市</th><th>時期</th><th>誰在這裡</th><th>發生了什麼</th><th>對應週次</th></tr></thead><tbody>';
     h += G.rows.map(function (r) {
       return "<tr><td><b>" + esc(r.city) + "</b></td><td>" + esc(r.period) + "</td><td>" + esc(r.who) + "</td><td>" + esc(r.what) + "</td><td>" +
         r.weeks.map(function (n) { return '<button class="wlink" data-go="week-' + n + '">W' + n + "</button>"; }).join(" ") + "</td></tr>";
@@ -740,7 +754,7 @@
   function periodHTML(p) {
     if (!p) return "";
     var h = "<h3>" + esc(p.title) + "</h3>";
-    h += '<div class="tw"><table><tbody>' + p.rows.map(function (r) {
+    h += '<div class="tw c2"><table><tbody>' + p.rows.map(function (r) {
       return "<tr><th>" + esc(r[0]) + "</th><td>" + tierTags(r[1]) + esc(r[2]) + "</td></tr>";
     }).join("") + "</tbody></table></div>";
     if (p.cue) h += '<div class="banner">' + tierTags(p.cue.tier) + esc(p.cue.text) + "</div>";
@@ -866,7 +880,7 @@
     var h = '<div class="card" id="p-hires"><h2>Hi-Res / Hi-Fi 版本怎麼挑</h2>' +
       '<div class="enttl">本站所有版本清單都預設把高解析排在最前面</div>' +
       "<ol>" + CORE.practice.hires.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ol>" +
-      "<h3>本站的音質標記代表什麼</h3><div class=\"tw\"><table><thead><tr><th>標記</th><th>意義</th></tr></thead><tbody>" +
+      "<h3>本站的音質標記代表什麼</h3><div class=\"tw c2\"><table><thead><tr><th>標記</th><th>意義</th></tr></thead><tbody>" +
       Object.keys(CORE.quality).map(function (k) {
         return '<tr><td><span class="qbadge ' + k + '">' + esc(CORE.quality[k].label) + "</span></td><td>" + esc(CORE.quality[k].desc) + "</td></tr>";
       }).join("") + "</tbody></table></div>" +
@@ -882,7 +896,7 @@
       "<ul><li>古典音樂的資訊密度高，<b>單次聆聽的注意力頻寬不足以同時處理旋律、和聲、織體、配器與曲式</b>。</li>" +
       "<li>音樂理解高度依賴<b>預期（expectation）</b>——你必須先熟悉一首曲子的走向，才可能察覺作曲家在哪裡偏離了你的預期。第一次聽時，你沒有預期可言。</li></ul>" +
       "<p>因此本課程的設計是：<b>每單元僅 1–3 首核心曲目，反覆聽 4–6 次，但每次的「注意力標的」不同。</b></p>" +
-      '<div class="note"><b>與臨床技能習得的類比</b>：這與影像判讀訓練同構。放射科住院醫師不是靠看過一萬張不同的片子而變強，而是靠對同一批片子在不同教學重點下反覆檢視——第一次看肺野、第二次看縱膈腔、第三次看骨骼。聆聽訓練的機制相同：deliberate practice with a single focused target per repetition。</div>' +
+      '<div class="note"><b>打個比方</b>：學讀詩的人，不是靠讀過一千首、每首讀一遍；而是同一首讀好幾遍，第一遍只看它說了什麼，第二遍只聽押韻，第三遍只看意象。聽音樂也一樣：<b>同一首聽好幾遍，每一遍只注意一件事</b>。</div>' +
       "<h3>專注聆聽 vs. 背景聆聽</h3>" +
       tableHTML({ head: ["類型", "定義", "功能", "本課程中的角色"], rows: [
         ["<b>專注聆聽</b><br>Focused listening", "不做其他事，戴耳機或面對喇叭，執行明確的聆聽任務", "<b>建立能力</b>", "每週「聆聽任務」必須以此方式進行，<b>最低 15 分鐘</b>"],
@@ -911,7 +925,7 @@
         "<p><b>本課程不需要 KKBOX 也能完整走完。</b>每個版本旁邊都有一個 <b>▶ 在 YouTube 開啟</b> 的連結，用同一組搜尋字串，不需要帳號、不需要訂閱。到 <b>⚙ 設定 → 播放平台</b> 把主要平台改成 YouTube，YouTube 的按鈕就會排到前面。</p>" +
         "<p>兩者的差別只有兩點：</p><ul>" +
         "<li><b>音質標記只對 KKBOX 有意義。</b>YouTube 不提供無損或高解析串流，本站的 Hi-Res／Hi-Fi 標示在那邊無法對應。</li>" +
-        "<li><b>曲庫互有長短。</b>KKBOX 的正式發行版本較齊全；但 KKBOX 沒有的歷史錄音（單聲道、早期立體聲）反而常常只有 YouTube 找得到——第 22、23 週的版本比較尤其明顯。</li>" +
+        "<li><b>曲庫互有長短。</b>KKBOX 的正式發行版本較齊全；但 KKBOX 沒有的歷史錄音（單聲道）與早期立體聲反而常常只有 YouTube 找得到——第 22、23 週的版本比較尤其明顯。</li>" +
         "</ul><p>其餘功能（進度、任務、★ 重聽區、複製搜尋字串）與平台無關，兩邊都能用。</p>") +
       foldHTML("f-page", "▸ <b>音質與設備</b><span class=\"hint\">動態範圍差 60 dB 的實務影響</span> " + tierTags("選"),
         "<p>古典音樂的動態範圍（dynamic range）遠大於流行音樂——最弱與最強的音量差距可達 60 dB 以上。實務影響：</p>" +
@@ -975,7 +989,7 @@
   function pTiersHTML() {
     var h = '<div class="card" id="p-tiers"><h2>內容性質分類宣告</h2>' +
       '<div class="enttl">Content-Nature Classification Declaration</div>' +
-      "<p>本課程屬<b>人文藝術教學設計</b>，不包含療效、診斷、預後或風險等可經 RCT 檢定之命題，故<b>不採用 GRADE / Oxford CEBM</b>——強行套用臨床分級系統將構成分級系統誤用。改採專為本領域定義之三層內容性質分類，判準為「陳述可否經由標準參考文獻查證」。</p>" +
+      "<p>站上的每一段說明都標了它是哪一種說法：<b>【史】</b>是查得到出處的事實（年代、人物、事件），<b>【析】</b>是學界常見的解讀、但不是唯一的答案，<b>【選】</b>是編者的選擇（例如推薦哪個版本），沒有對錯。分成三種，是為了讓你知道<b>哪些話可以拿去引用、哪些只是一種看法</b>。</p>" +
       tableHTML({ head: ["標記", "層級", "定義", "可查證性"], rows: Object.keys(CORE.tiers).map(function (k) {
         var t = CORE.tiers[k];
         return ['<span class="tier ' + k + '">' + k + "</span>", "<b>" + esc(t.name) + "</b><br>" + esc(t.en), esc(t.desc), esc(t.verify)];
@@ -1066,6 +1080,23 @@
     return h;
   }
 
+  /* 另外兩門課的同一件事。原本古典課 24 週沒有一處連到另外兩門課——對照只寫在台灣、爵士課那邊，
+     而且多半拿古典當尺。現在寫在古典課的概念區裡、可以直接點過去，說法和那兩門課的對照頁一致。 */
+  function crossHTML(list) {
+    return '<div class="cross"><h4>另外兩門課的同一件事</h4><ul>' + list.map(function (x) {
+      var c = COURSES[x.c];
+      if (!c) return "";
+      return '<li><a class="xlink" href="#' + x.c + "/" + x.v + '">' + esc(c.icon) + " " + esc(c.label) + "｜" + esc(x.to) + " →</a>" +
+        "<div>" + x.t + "</div></li>";
+    }).join("") + "</ul></div>";
+  }
+  /* 跨課程對照一律寫成「像在哪裡／不像在哪裡」，不寫「就是」。檢視時最常被指出的問題，
+     就是拿古典當尺、把別的傳統說成「同一個概念」，結果說錯（Pasibutbut、七字調、南管都是）。 */
+  function cmpHTML(c) {
+    return '<dl class="cmp"><div><dt>像在哪裡</dt><dd>' + c.same + "</dd></div>" +
+      "<div><dt>不像在哪裡</dt><dd>" + c.diff + "</dd></div></dl>";
+  }
+
   /* 資料驅動的參考頁渲染器。blocks 可巢狀，讓長篇說明能收進摺疊列。 */
   function blocksHTML(arr) {
     var h = "";
@@ -1077,6 +1108,7 @@
       if (b.ul) h += "<ul>" + b.ul.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>";
       if (b.ol) h += "<ol>" + b.ol.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ol>";
       if (b.table) h += tableHTML(b.table);
+      if (b.cmp) h += cmpHTML(b.cmp);
       if (b.instcards) h += instCardsHTML();
       if (b.instcompare) h += instCompareHTML();
       if (b.works) h += b.works.map(function (id) { return workHTML(id, null); }).join("");
@@ -1084,7 +1116,7 @@
         h += '<ul class="vlist">' + b.picks.map(function (k) {
           return '<li class="v ' + (k.qa || "hifi") + '"><div><div class="p">' + k.label + "</div>" +
             (k.sub ? '<div class="sub">' + k.sub + "</div>" : "") +
-            '<details class="vmore"><summary>⋯ 搜尋字串</summary>' +
+            '<details class="vmore"><summary>搜尋字串</summary>' +
             '<div class="qline">🔍 <code>' + esc(k.q) + "</code></div></details></div>" +
             '<div class="acts">' + playLinksHTML(k.q) + "</div></li>";
         }).join("") + "</ul>";
@@ -1231,7 +1263,7 @@
 
   function viewFromHash() {
     var pr = parseHash();
-    if (pr.course !== COURSE.id) useCourse(pr.course);
+    if (pr.course !== COURSE.id) { useCourse(pr.course); applyCourseDefaults(); setBrand(); }
     var h = pr.view, c = COURSE;
     if (!h) return "home";
     if (h === "all") return "all";
@@ -1539,6 +1571,7 @@
   }
 
   /* ---------------- 設定面板 ---------------- */
+  var advOpen = false;   // 「進階設定」開著的話，設定面板重繪（例如換字級）之後也保持開著
   function settingsHTML() {
     var opt = function (v, cur, txt) { return '<option value="' + v + '"' + (v === cur ? " selected" : "") + ">" + txt + "</option>"; };
     /* 字級放在設定面板最上面：需要放大字的人，多半也不方便在一長串設定裡找。
@@ -1570,7 +1603,24 @@
         "沒有 KKBOX 訂閱的話選 YouTube——不需要帳號就能聽，古典音樂的完整錄音覆蓋率相當高，" +
         "<b>KKBOX 沒有的歷史錄音反而常常只有 YouTube 有</b>。<br>" +
         "代價是 YouTube 沒有音質標記，本站的 Hi-Res／Hi-Fi 標示只對 KKBOX 有意義。</div></div>" +
-      "<h3>連結與顯示設定</h3>" +
+      "<h3>版本排序</h3>" +
+      '<div class="fld"><label><input type="checkbox" id="setHires"' + (S.hiresFirst ? " checked" : "") + '> 高解析優先排序（Hi-Res → Hi-Fi → 歷史錄音）</label>' +
+        '<div class="hint">關閉後改以編者推薦順序排列。</div></div>' +
+      '<div class="fld"><label><input type="checkbox" id="setHideH"' + (S.hideHistoric ? " checked" : "") + '> 隱藏歷史錄音（單聲道）</label>' +
+        '<div class="hint">歷史錄音的音質先天受限，但多為詮釋史上的關鍵版本。若你只在意音質，可以關掉它們。</div></div>' +
+      "<h3>外觀</h3>" +
+      '<div class="fld"><label>主題</label><select id="setTheme">' +
+        opt("auto", S.theme, "跟隨系統") + opt("light", S.theme, "淺色") + opt("dark", S.theme, "深色") + "</select></div>" +
+      "<h3>資料</h3>" +
+      '<div class="rowbtns"><button class="iconbtn" id="setExport">匯出進度</button>' +
+      '<button class="iconbtn" id="setImport">匯入進度</button></div>' +
+      '<div class="hint">進度、收藏與設定都存在這台裝置的瀏覽器裡，不會上傳。清除瀏覽器資料會遺失——' +
+        "換裝置前先用上面的<b>「搬到另一台裝置」</b>，或在這裡匯出一份備份。</div>" +
+      '<div class="rowbtns"><button class="iconbtn danger" id="setReset">清除全部進度</button></div>' +
+      /* 只有網站維護者才用得到的東西（KKBOX 地區與語言、釘選連結的匯出匯入）原本攤給所有人看，
+         說明裡還有 push、JSON、程式檔名。收進預設關著的「進階設定」，說法也改成一般人看得懂的。 */
+      foldHTML("f-page f-adv", "<b>進階設定</b><span class=\"hint\">一般不必動：KKBOX 地區與語言、App 連結</span>",
+      "<h3>KKBOX 地區與語言</h3>" +
       '<div class="fld"><label>KKBOX 地區</label><select id="setRegion">' +
         opt("tw", S.region, "台灣 tw") + opt("hk", S.region, "香港 hk") + opt("sg", S.region, "新加坡 sg") +
         opt("my", S.region, "馬來西亞 my") + opt("jp", S.region, "日本 jp") + "</select></div>" +
@@ -1579,37 +1629,23 @@
       '<div class="fld"><label>搜尋連結格式</label>' +
         '<div class="hint">已固定為 <code>www.kkbox.com/' + esc(S.region) + "/" + esc(S.lang) + '/search?q=…</code>（經實測確認可用）。<br>' +
         "若日後 KKBOX 改版導致連結失效，仍可用每個版本旁的「複製搜尋字串」，或用「🔗 貼上分享連結」把 App 的正式網址釘上去。</div></div>" +
-      "<h3>版本排序</h3>" +
-      '<div class="fld"><label><input type="checkbox" id="setHires"' + (S.hiresFirst ? " checked" : "") + '> 高解析優先排序（Hi-Res → Hi-Fi → 歷史錄音）</label>' +
-        '<div class="hint">關閉後改以編者推薦順序排列。</div></div>' +
-      '<div class="fld"><label><input type="checkbox" id="setHideH"' + (S.hideHistoric ? " checked" : "") + '> 隱藏歷史錄音（單聲道／早期立體聲）</label>' +
-        '<div class="hint">歷史錄音的音質先天受限，但多為詮釋史上的關鍵版本。若你只在意音質，可以關掉它們。</div></div>' +
-      "<h3>外觀</h3>" +
-      '<div class="fld"><label>主題</label><select id="setTheme">' +
-        opt("auto", S.theme, "跟隨系統") + opt("light", S.theme, "淺色") + opt("dark", S.theme, "深色") + "</select></div>" +
       "<h3>已釘選的 App 連結</h3>" +
-      '<div class="tw"><table><tbody>' +
+      '<div class="tw c2"><table><tbody>' +
         '<tr><th>🔗 本機</th><td><b>' + Object.keys(S.links).length + "</b> 個<br>" +
           '<span class="hint">存在<b>這台裝置的這個瀏覽器</b>裡。換手機、換瀏覽器、清除瀏覽資料都會不見，' +
           "而且<b>電腦上釘的手機看不到</b>。</span></td></tr>" +
         '<tr><th>🔗 內建</th><td><b>' + Object.keys(REPO).length + "</b> 個<br>" +
-          '<span class="hint">寫在網站原始碼的 <code>assets/data-links.js</code> 裡，隨網站一起部署，' +
-          "<b>所有裝置都有</b>。</span></td></tr>" +
+          '<span class="hint">內建在網站裡，<b>所有裝置都有</b>。</span></td></tr>' +
       "</tbody></table></div>" +
-      '<div class="hint">釘選過的版本在手機上點「開啟 App」會由 Universal Link 直接跳進 KKBOX App，不再經過搜尋。<br>' +
+      '<div class="hint">釘選過的版本在手機上點「開啟 App」會直接跳進 KKBOX App 播放，不再經過搜尋。<br>' +
         "做法：KKBOX App 找到專輯 → 分享 → 複製連結 → 回到這裡按該版本的「🔗 貼上分享連結」。</div>" +
-      '<div class="hint" style="margin-top:8px"><b>要讓所有裝置都吃到，用「複製全部（JSON）」</b>把內容交給我或自己貼進 ' +
-        "<code>assets/data-links.js</code> 後 push，下次部署起全部裝置生效。</div>" +
-      '<div class="rowbtns"><button class="iconbtn" id="linkCopy">複製全部（JSON）</button>' +
-      '<button class="iconbtn" id="linkExport">下載 .json</button>' +
+      '<div class="hint" style="margin-top:8px"><b>想讓每一台裝置都有這些連結</b>：按「複製全部」，把內容交給網站維護者加進網站裡。' +
+        "（只想搬到自己的另一台裝置，用上面的「搬到另一台裝置」就好。）</div>" +
+      '<div class="rowbtns"><button class="iconbtn" id="linkCopy">複製全部</button>' +
+      '<button class="iconbtn" id="linkExport">下載成檔案</button>' +
       '<button class="iconbtn" id="linkImport">貼上匯入</button>' +
-      (Object.keys(S.links).length ? '<button class="iconbtn" id="linkClear">清除本機釘選</button>' : "") + "</div>" +
-      "<h3>資料</h3>" +
-      '<div class="rowbtns"><button class="iconbtn" id="setExport">匯出進度</button>' +
-      '<button class="iconbtn" id="setImport">匯入進度</button>' +
-      '<button class="iconbtn" id="setReset">清除全部進度</button></div>' +
-      '<div class="hint">進度、收藏與設定都存在這台裝置的瀏覽器裡（localStorage），不會上傳。清除瀏覽器資料會遺失——' +
-        "換裝置前先用上面的<b>「搬到另一台裝置」</b>，或在這裡匯出一份備份。</div>";
+      (Object.keys(S.links).length ? '<button class="iconbtn danger" id="linkClear">清除本機釘選</button>' : "") + "</div>",
+      { open: advOpen });
   }
 
   /* ---------------- 主題 ---------------- */
@@ -1634,11 +1670,18 @@
   }
   function applyFs() {
     document.documentElement.style.setProperty("--fs", String(S.fs || 1));
+    // 「特大」以上：手機上的兩欄表改成上下排（見 style.css）
+    document.documentElement.classList.toggle("bigtext", (S.fs || 1) >= 1.3);
   }
   function setFs(v) {
-    S.fs = v; save(); applyFs();
+    S.fs = v; save(); applyFs(); markScrollables();
     var d = $("#drawer");
-    if (d && d.classList.contains("open")) openDrawer("settings");
+    if (d && d.classList.contains("open")) {
+      // 面板會重畫：用鍵盤換字級的人，焦點要留在剛按的那一顆上
+      var wasFs = document.activeElement && document.activeElement.classList.contains("fsbtn");
+      openDrawer("settings");
+      if (wasFs) { var b = $(".fsbtn.on"); if (b) b.focus({ preventScroll: true }); }
+    }
   }
 
   /* ---------------- 抽屜 ---------------- */
@@ -1654,10 +1697,23 @@
     var back = (which === "install" || which === "sync")
       ? '<button class="iconbtn" data-open="settings">← 回到設定</button>' : "";
     d.innerHTML = '<button class="iconbtn" id="drawerClose" style="float:right">✕ 關閉</button>' + back + body;
+    var wasOpen = d.classList.contains("open");
     d.classList.add("open"); $("#scrim").classList.add("on");
     d.setAttribute("data-which", which);
+    d.setAttribute("aria-hidden", "false");
+    // 鍵盤與讀螢幕軟體的使用者：焦點移進抽屜（原本開了抽屜，Tab 還在後面的頁面上跑）
+    if (!wasOpen) { drawerReturn = document.activeElement; }
+    var c = $("#drawerClose"); if (c && !wasOpen) c.focus({ preventScroll: true });
   }
-  function closeDrawer() { $("#drawer").classList.remove("open"); $("#scrim").classList.remove("on"); }
+  var drawerReturn = null;
+  function closeDrawer() {
+    var d = $("#drawer");
+    if (!d.classList.contains("open")) return;
+    d.classList.remove("open"); $("#scrim").classList.remove("on");
+    d.setAttribute("aria-hidden", "true");
+    if (drawerReturn && drawerReturn.focus && document.contains(drawerReturn)) drawerReturn.focus({ preventScroll: true });
+    drawerReturn = null;
+  }
 
   /* 手機選單：打開時蓋上半透明遮罩，點遮罩、按 Esc、按「✕ 關閉」都能收起來——
      原本只能點選單裡的某一項才離得開，年長者最怕「點開了回不去」。
@@ -1967,7 +2023,18 @@
     var ai = find("data-aicopy");
     if (ai) {
       var aq = aiByKey(ai.getAttribute("data-aicopy"));
-      if (aq) { copyText(aq.prompt); toast("已複製指令，到 KKBOX 的「AI 歌單」貼上"); }
+      if (aq) copyText(aq.prompt, null, function () {
+        var lb = ai.querySelector("b");
+        if (lb && !ai.classList.contains("ok")) {
+          var o = lb.textContent;
+          lb.textContent = "✓ 已複製指令";
+          ai.classList.add("ok");
+          setTimeout(function () { lb.textContent = o; ai.classList.remove("ok"); }, 2800);
+        }
+        var more = ai.parentNode && ai.parentNode.querySelector(".aimore");
+        if (more) more.open = true;
+        toast("已複製指令，到 KKBOX 的「AI 歌單」貼上");
+      });
       return;
     }
     var cp = find("data-copy");
@@ -2170,6 +2237,7 @@
     if (!d.tagName || d.tagName !== "DETAILS") return;
     // 摺疊區裡的表格在收起時量不到寬度，展開後才能判斷是否需要捲動提示
     if (d.open) markScrollables();
+    if (d.classList.contains("f-adv")) advOpen = d.open;
     if (!d.hasAttribute("data-theory")) return;
     var n = d.getAttribute("data-theory");
     if (d.open) delete S.theory[n]; else S.theory[n] = false;
