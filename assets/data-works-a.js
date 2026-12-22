@@ -40,8 +40,8 @@ window.WORKS = Object.assign(window.WORKS || {}, {
         "這也是第 3 週「曲式＝辨識主題的回歸」的第一次預習。"
     },
     versions: [
-      { p: "Simon Rattle / City of Birmingham SO", l: "EMI／Warner", y: 1990, qa: "hires", t: ["ref"], q: "Britten Young Person's Guide Rattle", w: "數位錄音、聲部分離清晰，最適合本週的「聽出樂器」任務。" },
-      { p: "Marin Alsop / Bournemouth SO", l: "Naxos", y: 2004, qa: "hires", t: ["entry"], q: "Britten Young Person's Guide Alsop", w: "近年錄音，動態自然，Naxos 曲庫在 KKBOX 上通常齊全。" },
+      { p: "Simon Rattle / City of Birmingham SO", l: "EMI／Warner", y: 1990, qa: "hifi", t: ["ref", "first"], q: "Britten Young Person's Guide Rattle", w: "數位錄音、沒有旁白、聲部分離清晰，最適合本週的「聽出樂器」任務。" },
+      { p: "Benjamin Britten / London SO（作曲家親自指揮）", l: "Decca", y: 1963, qa: "hifi", t: ["ref"], q: "Britten Young Person's Guide Britten London Symphony", w: "作曲家本人指揮，沒有旁白，速度與分句最貼近原意。" },
       { p: "Leonard Bernstein / New York Phil", l: "Sony", y: 1961, qa: "hifi", t: ["narrated"], q: "Britten Young Person's Guide Bernstein", w: "伯恩斯坦親自解說的旁白版，教學性最強。" },
       { p: "André Previn / London SO", l: "EMI", y: 1972, qa: "hifi", t: [], q: "Britten Young Person's Guide Previn", w: "類比時代名盤，音色溫暖。" }
     ]
@@ -70,7 +70,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
       note: "這七個對應是 Prokofiev 親自設定並寫在總譜上的，不是後人詮釋——所以它可以當標準答案用。"
     },
     versions: [
-      { p: "Claudio Abbado / Chamber Orch of Europe（旁白：Sting）", l: "DG", y: 1990, qa: "hires", t: ["ref", "narrated"], q: "Prokofiev Peter and the Wolf Abbado Sting", w: "DG 數位錄音 + Sting 旁白，錄音與演奏皆為現行首選。" },
+      { p: "Claudio Abbado / Chamber Orch of Europe（旁白：Sting）", l: "DG", y: 1990, qa: "hifi", t: ["ref", "narrated"], q: "Prokofiev Peter and the Wolf Abbado Sting", w: "DG 數位錄音 + Sting 旁白，錄音與演奏皆為現行首選。" },
       { p: "Eugene Ormandy / Philadelphia（旁白：David Bowie）", l: "RCA", y: 1978, qa: "hifi", t: ["narrated"], q: "Prokofiev Peter and the Wolf David Bowie", w: "最著名的旁白版之一，Bowie 的敘事節奏極佳。" },
       { p: "Leonard Bernstein / New York Phil", l: "Sony", y: 1960, qa: "hifi", t: ["narrated"], q: "Prokofiev Peter and the Wolf Bernstein", w: "伯恩斯坦旁白版，語速較慢，適合初次接觸。" }
     ]
@@ -108,7 +108,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     life: "其中的〈天鵝〉是芭蕾獨舞《垂死的天鵝》所用的音樂，也是大提琴最常被單獨演奏的小品之一。",
     versions: [
       { p: "Charles Dutoit / London Sinfonietta（Rogé & Ortiz 雙鋼琴）", l: "Decca", y: 1980, qa: "hifi", t: ["ref"], q: "Saint-Saens Carnival of the Animals Dutoit Roge", w: "Decca 錄音平衡，樂器線條乾淨。" },
-      { p: "André Previn / Vienna Phil", l: "Philips／Decca", y: 1987, qa: "hires", t: [], q: "Saint-Saens Carnival of the Animals Previn Vienna", w: "數位錄音，維也納愛樂音色厚實。" },
+      { p: "André Previn / Pittsburgh SO", l: "Philips", y: 1980, qa: "hifi", t: [], q: "Saint-Saens Carnival of the Animals Previn Pittsburgh", w: "Philips 最早一批數位錄音之一（與 Ravel《鵝媽媽》同片），樂器音色清楚。" },
       { p: "Leonard Bernstein / New York Phil", l: "Sony", y: 1962, qa: "hifi", t: ["narrated"], q: "Saint-Saens Carnival of the Animals Bernstein", w: "含解說版本，可與《彼得與狼》連聽。" }
     ]
   },
@@ -122,8 +122,8 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     bg: "中世紀教會禮儀所用的單旋律拉丁文聖歌，因傳說由教宗額我略一世（Gregory I）整理而得名——<b>此歸屬為後世傳說，非史實</b>。它同時是西方記譜法的起點：為了讓各地修道院唱得一致，九世紀起發展出符號記譜，最終演化成今天的五線譜。沒有伴奏、沒有小節線，節奏跟著拉丁文歌詞的重音走——這也是為什麼它聽起來「沒有拍子」。",
     versions: [
       { p: "Coro de Monjes del Monasterio de Silos", l: "EMI", y: 1973, qa: "hifi", t: ["ref"], q: "Gregorian Chant Monks of Santo Domingo de Silos", w: "1994 年再發行後成為全球最暢銷的聖歌錄音，也是最容易在串流上找到的版本。" },
-      { p: "Ensemble Organum / Marcel Pérès", l: "Harmonia Mundi", y: 1990, qa: "hires", t: [], q: "Ensemble Organum Chant Gregorien Peres", w: "學術性強、裝飾唱法還原度高；HM 曲庫多有高解析。" },
-      { p: "Choralschola der Wiener Hofburgkapelle", l: "DG Archiv", y: 1990, qa: "hifi", t: [], q: "Gregorian Chant Wiener Hofburgkapelle", w: "音色乾淨中性，適合單純辨識「只有一條線」的織體特徵。" }
+      { p: "Ensemble Organum / Marcel Pérès", l: "Harmonia Mundi", y: 1990, qa: "hifi", t: [], q: "Ensemble Organum Chant Gregorien Peres", w: "學術性強、裝飾唱法還原度高。" },
+      { p: "Choralschola der Wiener Hofburgkapelle", l: "DG／Decca", y: 1994, qa: "hifi", t: [], q: "Gregorian Chant Wiener Hofburgkapelle", w: "音色乾淨中性，適合單純辨識「只有一條線」的織體特徵。" }
     ]
   },
 
@@ -136,7 +136,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     bg: "蕭邦二十歲左右出版的第一組夜曲之一，也是他流傳最廣的作品。<b>夜曲（nocturne）並非蕭邦所創</b>，而是愛爾蘭作曲家 John Field 的發明；蕭邦承接後把它推到極致——左手的分解和弦鋪出寬廣音域，右手則像歌劇詠嘆調一樣自由裝飾。主題反覆出現三次，每次的裝飾音都更繁複，這是他向義大利美聲唱法借來的手法。",
     versions: [
       { p: "Arthur Rubinstein", l: "RCA", y: 1965, qa: "hifi", t: ["ref"], q: "Chopin Nocturnes Rubinstein", w: "夜曲全集的長年基準版，句法自然不誇飾。" },
-      { p: "Maria João Pires", l: "DG", y: 1996, qa: "hires", t: ["ref"], q: "Chopin Nocturnes Pires", w: "數位錄音時代的代表版，鋼琴音色捕捉極佳，高解析首選。" },
+      { p: "Maria João Pires", l: "DG", y: 1996, qa: "hifi", t: ["ref", "first"], q: "Chopin Nocturnes Pires", w: "數位錄音時代的代表版，鋼琴音色捕捉極佳。" },
       { p: "Jan Lisiecki", l: "DG", y: 2021, qa: "hires", t: [], q: "Chopin Nocturnes Lisiecki", w: "近年新錄音，24bit 高解析發行機率最高。" },
       { p: "Claudio Arrau", l: "Philips", y: 1978, qa: "hifi", t: [], q: "Chopin Nocturnes Arrau", w: "速度較慢、聲部層次分明，適合追蹤左右手關係。" }
     ]
@@ -151,7 +151,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     bg: "巴赫晚年的代表作：1740 年代初就開始寫作（現存最早的手稿約在 1742 年），晚年修訂準備出版時過世，最後一首賦格沒有完成。全曲只用<b>一個 d 小調主題</b>，以各種對位技法寫成 14 首賦格與 4 首卡農。最特別的是巴赫<b>沒有指定樂器</b>——樂譜寫成四行開放總譜，所以大鍵琴、鋼琴、管風琴、弦樂四重奏、管樂合奏的版本都成立。最後一首賦格在他寫入 B-A-C-H（德式音名：降B-A-C-B，以自己的名字構成的動機）之後戛然而止。",
     versions: [
       { p: "Pierre-Laurent Aimard（鋼琴）", l: "DG", y: 2008, qa: "hires", t: ["ref"], q: "Bach Art of Fugue Aimard", w: "鋼琴版，聲部以觸鍵分層，最容易追蹤個別旋律線。高解析首選。" },
-      { p: "Akademie für Alte Musik Berlin（合奏）", l: "Harmonia Mundi", y: 2019, qa: "hires", t: ["period"], q: "Bach Art of Fugue Akademie fur Alte Musik", w: "以不同樂器承擔各聲部，四條線分得最開，本週任務最好懂的版本。" },
+      { p: "Akademie für Alte Musik Berlin（合奏）", l: "Harmonia Mundi", y: 2011, qa: "hires", t: ["period"], q: "Bach Art of Fugue Akademie fur Alte Musik", w: "以不同樂器承擔各聲部，四條線分得最開，本週任務最好懂的版本。" },
       { p: "Angela Hewitt（鋼琴）", l: "Hyperion", y: 2014, qa: "hires", t: [], q: "Bach Art of Fugue Hewitt", w: "咬字清楚、速度中庸，教學上非常可靠。" },
       { p: "Glenn Gould", l: "Sony", y: 1962, qa: "hifi", t: [], q: "Bach Art of Fugue Gould", w: "管風琴／鋼琴片段錄音，詮釋極具個性，但非本週首選。" }
     ]
@@ -180,7 +180,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
         "能講出「改的是哪一個」，就達成本週的檢核標準了。"
     },
     versions: [
-      { p: "Marc Minkowski / Les Musiciens du Louvre", l: "Naïve", y: 2009, qa: "hires", t: ["period", "ref"], q: "Haydn London Symphonies Minkowski", w: "古樂器、對比銳利，那一記「驚愕」和弦效果最強。近年錄音，高解析機率高。" },
+      { p: "Marc Minkowski / Les Musiciens du Louvre", l: "Naïve", y: 2009, qa: "hires", t: ["period", "ref"], q: "Haydn London Symphonies Minkowski", w: "古樂器、對比銳利，那一記「驚愕」和弦效果最強。" },
       { p: "Colin Davis / Concertgebouw", l: "Philips", y: 1981, qa: "hifi", t: ["modern", "ref"], q: "Haydn Symphony 94 Colin Davis", w: "現代樂器的標準參照，句法端正。" },
       { p: "Herbert von Karajan / Berlin Phil", l: "DG", y: 1982, qa: "hifi", t: ["modern"], q: "Haydn Symphony 94 Karajan", w: "音色豐厚、規模較大，可作為與古樂器版的對照組。" },
       { p: "Bruno Weil / Tafelmusik", l: "Sony Vivarte", y: 1994, qa: "hifi", t: ["period"], q: "Haydn Symphony 94 Bruno Weil Tafelmusik", w: "古樂器版另一選擇，速度輕快。" }
@@ -195,7 +195,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     form: "第一樂章＝奏鳴曲式（第 8 週深入）",
     bg: "1787 年作於維也納，標題直譯就是「一首小夜曲」。莫札特在自己的作品目錄中記為<b>五個樂章</b>，但流傳至今只有四個——其中一個小步舞曲樂章失傳了。這是他最家喻戶曉的作品，但寫作目的與委託者至今不明。",
     versions: [
-      { p: "Orpheus Chamber Orchestra", l: "DG", y: 1988, qa: "hires", t: ["ref"], q: "Mozart Eine kleine Nachtmusik Orpheus Chamber Orchestra", w: "無指揮室內樂團，聲部平衡極佳，結構聽得最清楚。" },
+      { p: "Orpheus Chamber Orchestra", l: "DG", y: 1988, qa: "hifi", t: ["ref"], q: "Mozart Eine kleine Nachtmusik Orpheus Chamber Orchestra", w: "無指揮室內樂團，聲部平衡極佳，結構聽得最清楚。" },
       { p: "Neville Marriner / Academy of St Martin in the Fields", l: "Philips", y: 1985, qa: "hifi", t: ["entry"], q: "Mozart Eine kleine Nachtmusik Marriner", w: "最普及的版本，速度與句法都很標準。" },
       { p: "Herbert von Karajan / Berlin Phil", l: "DG", y: 1980, qa: "hifi", t: [], q: "Mozart Eine kleine Nachtmusik Karajan", w: "大編制、線條圓潤的讀法。" }
     ]
@@ -211,8 +211,8 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     life: "<b>台灣垃圾車的旋律之一</b>（另一首是巴達捷芙斯卡的《少女的祈禱》）。你大概已經聽過它幾千次了——這週請把它當一首曲子聽，而不是當作要倒垃圾的信號。",
     versions: [
       { p: "Wilhelm Kempff", l: "DG", y: 1965, qa: "hifi", t: ["ref"], q: "Beethoven Fur Elise Kempff", w: "句法質樸，主題每次回歸都很好辨認。" },
-      { p: "Alfred Brendel", l: "Philips", y: 1985, qa: "hifi", t: [], q: "Beethoven Bagatelles Brendel", w: "結構感清楚，收錄於小品集中。" },
-      { p: "András Schiff", l: "ECM", y: 2006, qa: "hires", t: [], q: "Beethoven Fur Elise Schiff", w: "ECM 錄音質感佳，高解析機率高。" }
+      { p: "Alfred Brendel", l: "Philips", y: 1984, qa: "hifi", t: [], q: "Beethoven Bagatelles Brendel", w: "結構感清楚，收錄於小品集中。" },
+      { p: "Lang Lang", l: "DG《Piano Book》", y: 2019, qa: "hires", t: [], q: "Beethoven Fur Elise Lang Lang Piano Book", w: "2019 年的《Piano Book》專輯收錄，近年錄音。" }
     ]
   },
 
@@ -245,8 +245,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     },
     versions: [
       { p: "Karl Böhm / Berlin Phil", l: "DG", y: 1962, qa: "hifi", t: ["ref", "modern"], q: "Mozart Symphony 40 Bohm", w: "課程指定版之一。速度穩、結構清楚，最適合第 8 週找再現部。" },
-      { p: "Nikolaus Harnoncourt / Concentus Musicus Wien", l: "Sony", y: 2014, qa: "hires", t: ["period", "ref"], q: "Mozart Symphony 40 Harnoncourt", w: "課程指定版之一。重音與articulation 極為刻意，主題輪廓最鮮明。近年錄音，高解析首選。" },
-      { p: "Teodor Currentzis / MusicAeterna", l: "Sony", y: 2016, qa: "hires", t: ["period"], q: "Mozart Symphony 40 Currentzis", w: "極端對比、速度激烈，是「小調緊張感」最戲劇化的示範。" },
+      { p: "Nikolaus Harnoncourt / Concentus Musicus Wien", l: "Sony", y: 2014, qa: "hires", t: ["period", "ref"], q: "Mozart Symphony 40 Harnoncourt", w: "課程指定版之一。重音與articulation 極為刻意，主題輪廓最鮮明。2014 年的錄音，高解析首選。" },
       { p: "Bruno Walter / Columbia SO", l: "Sony", y: 1959, qa: "hifi", t: [], q: "Mozart Symphony 40 Bruno Walter", w: "歌唱性的經典讀法，音質為早期立體聲。" }
     ]
   },
@@ -325,10 +324,10 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     },
     versions: [
       { p: "Rachel Podger / Brecon Baroque", l: "Channel Classics", y: 2018, qa: "hires", t: ["period", "ref"], q: "Vivaldi Four Seasons Rachel Podger", w: "Channel Classics 為 DSD／高解析錄音廠牌，古樂器版中錄音規格最高。" },
-      { p: "Il Giardino Armonico / Giuliano Carmignola", l: "Naïve", y: 2000, qa: "hires", t: ["period", "ref"], q: "Vivaldi Four Seasons Il Giardino Armonico", w: "課程指定版。速度與力度對比極端，〈夏〉的暴風雨最有衝擊力。" },
-      { p: "Fabio Biondi / Europa Galante", l: "Virgin／Erato", y: 1991, qa: "hifi", t: ["period"], q: "Vivaldi Four Seasons Biondi Europa Galante", w: "古樂器演奏的分水嶺錄音，第 23 週對比可用。" },
+      { p: "Il Giardino Armonico / Enrico Onofri", l: "Teldec", y: 1993, qa: "hifi", t: ["period", "ref"], q: "Vivaldi Four Seasons Il Giardino Armonico", w: "課程指定版。速度與力度對比極端，〈夏〉的暴風雨最有衝擊力。" },
+      { p: "Fabio Biondi / Europa Galante", l: "Opus 111（今 Naïve）", y: 1991, qa: "hifi", t: ["period"], q: "Vivaldi Four Seasons Biondi Europa Galante", w: "古樂器演奏的分水嶺錄音，第 23 週對比可用。" },
       { p: "I Musici / Felix Ayo", l: "Philips", y: 1959, qa: "hifi", t: ["modern"], q: "Vivaldi Four Seasons I Musici", w: "現代樂器的經典基準，句法圓潤。第 23 週的「現代樂器組」首選。" },
-      { p: "Anne-Sophie Mutter / Trondheim Soloists", l: "DG", y: 1999, qa: "hires", t: ["modern"], q: "Vivaldi Four Seasons Mutter", w: "浪漫化的現代樂器讀法，與古樂器版差異最大。" },
+      { p: "Anne-Sophie Mutter / Trondheim Soloists", l: "DG", y: 1999, qa: "hifi", t: ["modern"], q: "Vivaldi Four Seasons Mutter", w: "浪漫化的現代樂器讀法，與古樂器版差異最大。" },
       { p: "Nigel Kennedy / English Chamber Orchestra", l: "EMI", y: 1989, qa: "hifi", t: ["modern"], q: "Vivaldi Four Seasons Nigel Kennedy", w: "史上最暢銷古典錄音之一，個性強烈。" }
     ]
   },
@@ -341,7 +340,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     fact: "六首布蘭登堡協奏曲於 1721 年獻呈布蘭登堡侯爵。",
     versions: [
       { p: "Trevor Pinnock / The English Concert", l: "DG Archiv", y: 1982, qa: "hifi", t: ["period", "ref"], q: "Bach Brandenburg Concertos Pinnock", w: "課程指定版。古樂器演奏的長年基準。" },
-      { p: "Café Zimmermann", l: "Alpha", y: 2005, qa: "hires", t: ["period", "ref"], q: "Bach Brandenburg Concertos Cafe Zimmermann", w: "近年錄音，聲部透明度極高，高解析首選。" },
+      { p: "Café Zimmermann", l: "Alpha", y: 2005, qa: "hires", t: ["period", "ref"], q: "Bach Brandenburg Concertos Cafe Zimmermann", w: "聲部透明度極高，高解析首選。" },
       { p: "Freiburger Barockorchester", l: "Harmonia Mundi", y: 2013, qa: "hires", t: ["period"], q: "Bach Brandenburg Concertos Freiburger Barockorchester", w: "HM 高解析發行，活力充沛。" },
       { p: "Karl Richter / Munich Bach Orchestra", l: "DG Archiv", y: 1967, qa: "hifi", t: ["modern"], q: "Bach Brandenburg Concertos Karl Richter", w: "現代樂器的代表版，第 23 週對比用。" }
     ]
@@ -370,7 +369,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
       { p: "Trevor Pinnock / The English Concert", l: "DG Archiv", y: 1982, qa: "hifi", t: ["period", "ref"], q: "Bach Brandenburg Concertos Pinnock", w: "課程指定版；Pinnock 自己彈大鍵琴獨奏段。" },
       { p: "Café Zimmermann", l: "Alpha", y: 2005, qa: "hires", t: ["period", "ref"], q: "Bach Brandenburg Concertos Cafe Zimmermann", w: "大鍵琴獨奏段的細節捕捉最清楚，高解析首選。" },
       { p: "Il Giardino Armonico", l: "Teldec", y: 1996, qa: "hifi", t: ["period"], q: "Bach Brandenburg Concertos Il Giardino Armonico", w: "速度快、稜角分明。" },
-      { p: "Freiburger Barockorchester", l: "Harmonia Mundi", y: 2013, qa: "hires", t: ["period"], q: "Bach Brandenburg Concertos Freiburger Barockorchester", w: "近年高解析發行。" }
+      { p: "Freiburger Barockorchester", l: "Harmonia Mundi", y: 2013, qa: "hires", t: ["period"], q: "Bach Brandenburg Concertos Freiburger Barockorchester", w: "2013 年的高解析錄音。" }
     ]
   },
 
@@ -383,7 +382,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     bg: "1714 年於阿姆斯特丹出版（Corelli 逝世後一年），是<b>「大協奏曲 concerto grosso」這個曲類的奠基之作</b>——由一小組獨奏者（concertino）與全體合奏（ripieno）交替對答。第 8 首附有「為聖誕夜而作」的標註，其中的田園樂章長年是聖誕音樂的固定曲目。韓德爾與巴赫的協奏曲寫作都直接受其影響。",
     versions: [
       { p: "Trevor Pinnock / The English Concert", l: "DG Archiv", y: 1988, qa: "hifi", t: ["period", "ref"], q: "Corelli Concerti Grossi Op 6 Pinnock", w: "古樂器基準版。" },
-      { p: "Rinaldo Alessandrini / Concerto Italiano", l: "Naïve", y: 2015, qa: "hires", t: ["period"], q: "Corelli Concerti Grossi Concerto Italiano", w: "近年錄音，高解析機率高。" }
+      { p: "Pavlo Beznosiuk / The Avison Ensemble", l: "Linn", y: 2011, qa: "hires", t: ["period"], q: "Corelli Concerti Grossi Op 6 Avison Ensemble", w: "古樂器的 SACD 錄音，音色溫潤、不刻意求快。" }
     ]
   },
 
@@ -423,7 +422,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     fact: "第一軌詠嘆調（Aria）與最後一軌（Aria da capo）為同一段音樂，中間隔著 30 個變奏。",
     pick: "課程建議 Gould 1955 或 1981 錄音。兩者皆為單聲道／早期數位，若要兼顧音質請並聽下列高解析版本。",
     versions: [
-      { p: "Beatrice Rana", l: "Warner", y: 2016, qa: "hires", t: ["ref"], q: "Bach Goldberg Variations Beatrice Rana", w: "近年最受好評的新錄音之一，24bit 發行機率最高。" },
+      { p: "Beatrice Rana", l: "Warner", y: 2016, qa: "hires", t: ["ref"], q: "Bach Goldberg Variations Beatrice Rana", w: "發行時廣受好評的新錄音之一，24bit 發行機率最高。" },
       { p: "András Schiff", l: "ECM", y: 2001, qa: "hires", t: ["ref"], q: "Bach Goldberg Variations Schiff ECM", w: "現場錄音，音色與空間感俱佳。" },
       { p: "Murray Perahia", l: "Sony", y: 2000, qa: "hires", t: ["entry"], q: "Bach Goldberg Variations Perahia", w: "句法自然、不刻意，最適合第一次完整聽完。" },
       { p: "Trevor Pinnock（大鍵琴）", l: "DG Archiv", y: 1980, qa: "hifi", t: ["period"], q: "Bach Goldberg Variations Pinnock harpsichord", w: "原始樂器版，音響世界完全不同。" },
@@ -442,8 +441,8 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     life: "第 1 號的前奏曲是廣告、電影與典禮中最常出現的大提琴片段，辨識度僅次於《給愛麗絲》這一級的旋律。",
     versions: [
       { p: "Jean-Guihen Queyras", l: "Harmonia Mundi", y: 2007, qa: "hires", t: ["ref"], q: "Bach Cello Suites Queyras", w: "錄音極為自然，琴體共鳴與弓法細節都聽得到。高解析首選。" },
-      { p: "Yo-Yo Ma（Six Evolutions, 第三次錄音）", l: "Sony", y: 2018, qa: "hires", t: ["ref", "entry"], q: "Bach Cello Suites Yo-Yo Ma Six Evolutions", w: "最新錄音規格，句法成熟，入門最好上手。" },
-      { p: "Pieter Wispelwey", l: "Channel Classics", y: 2012, qa: "hires", t: ["period"], q: "Bach Cello Suites Wispelwey", w: "古樂器＋DSD 錄音，透明度極高。" },
+      { p: "Yo-Yo Ma（Six Evolutions, 第三次錄音）", l: "Sony", y: 2018, qa: "hires", t: ["ref", "entry"], q: "Bach Cello Suites Yo-Yo Ma Six Evolutions", w: "他的第三次全集錄音（2018），句法成熟，入門最好上手。" },
+      { p: "Pieter Wispelwey", l: "Evil Penguin", y: 2012, qa: "hires", t: ["period"], q: "Bach Cello Suites Wispelwey", w: "古樂器，他的第三次錄音，透明度極高。" },
       { p: "Anner Bylsma", l: "Sony Vivarte", y: 1992, qa: "hifi", t: ["period"], q: "Bach Cello Suites Bylsma", w: "古樂器演奏的重要參照。" },
       { p: "Mstislav Rostropovich", l: "EMI", y: 1991, qa: "hifi", t: [], q: "Bach Cello Suites Rostropovich", w: "規模宏大的浪漫化讀法。" },
       { p: "Pablo Casals", l: "EMI／Warner", y: 1938, qa: "historic", t: ["ref"], q: "Bach Cello Suites Casals", w: "使這套組曲重見天日的歷史錄音，單聲道且雜訊明顯。地位無可取代，但不建議作為第一次聆聽。" }
@@ -459,7 +458,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     pick: "任一完整版本，先聽〈Hallelujah〉與〈I know that my Redeemer liveth〉。",
     life: "〈Hallelujah〉是西方聖誕與復活節季節的固定曲目，也是百貨公司與購物中心每年 12 月的背景音樂。",
     versions: [
-      { p: "Harry Christophers / The Sixteen", l: "Coro", y: 2008, qa: "hires", t: ["period", "ref"], q: "Handel Messiah The Sixteen Christophers", w: "近年錄音規格最好的完整版之一，合唱咬字清楚。" },
+      { p: "Harry Christophers / The Sixteen", l: "Coro", y: 2008, qa: "hires", t: ["period", "ref"], q: "Handel Messiah The Sixteen Christophers", w: "錄音規格最好的完整版之一，合唱咬字清楚。" },
       { p: "John Eliot Gardiner / English Baroque Soloists", l: "Philips", y: 1982, qa: "hifi", t: ["period", "ref"], q: "Handel Messiah Gardiner", w: "古樂器演奏的長年基準，速度輕快。" },
       { p: "Trevor Pinnock / The English Concert", l: "DG Archiv", y: 1988, qa: "hifi", t: ["period"], q: "Handel Messiah Pinnock", w: "另一部古樂器代表版。" },
       { p: "Colin Davis / London SO", l: "Philips", y: 1966, qa: "hifi", t: ["modern"], q: "Handel Messiah Colin Davis", w: "現代樂器大編制版，宣敘調與詠嘆調的切換極為清楚。" },
@@ -476,7 +475,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     bg: "巴赫身為路德派教徒，卻寫下這部完整的<b>天主教拉丁彌撒</b>——這件事本身就是個謎。全曲並非一氣呵成，而是他在生命最後幾年，把橫跨數十年的舊作重新編修拼接而成；其中 Kyrie 與 Gloria 早在 1733 年就已完成並獻給薩克森選帝侯。<b>他生前從未聽過全曲演出。</b>",
     versions: [
       { p: "Masaaki Suzuki / Bach Collegium Japan", l: "BIS", y: 2007, qa: "hires", t: ["period", "ref"], q: "Bach Mass in B minor Suzuki", w: "BIS 為 SACD／高解析錄音代表廠牌，本版是「音質 + 詮釋」的最佳交集。" },
-      { p: "Philippe Herreweghe / Collegium Vocale Gent", l: "Harmonia Mundi", y: 2011, qa: "hires", t: ["period", "ref"], q: "Bach Mass in B minor Herreweghe", w: "合唱線條極為內斂，Kyrie 的懇求性格最鮮明。" },
+      { p: "Philippe Herreweghe / Collegium Vocale Gent", l: "PHI", y: 2011, qa: "hires", t: ["period", "ref"], q: "Bach Mass in B minor Herreweghe", w: "合唱線條極為內斂，Kyrie 的懇求性格最鮮明。" },
       { p: "John Eliot Gardiner / English Baroque Soloists", l: "DG Archiv", y: 1985, qa: "hifi", t: ["period", "ref"], q: "Bach Mass in B minor Gardiner", w: "戲劇性最強的古樂器版。" },
       { p: "Karl Richter / Munich Bach Choir", l: "DG Archiv", y: 1961, qa: "hifi", t: ["modern"], q: "Bach Mass in B minor Karl Richter", w: "現代樂器大編制的代表版，厚重莊嚴。" }
     ]
@@ -491,7 +490,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     bg: "1727 年（或 1729 年）於萊比錫聖多馬教堂首演，是西方音樂中規模最大的受難曲。編制包含<b>雙合唱團、雙管弦樂團</b>與獨立的兒童合唱，兩組人馬在空間上分開，形成問答與環繞的效果。巴赫死後此曲幾乎被遺忘，直到 1829 年<b>二十歲的孟德爾頌在柏林重新演出</b>，才引發十九世紀的巴赫復興運動。",
     versions: [
       { p: "Masaaki Suzuki / Bach Collegium Japan", l: "BIS", y: 2019, qa: "hires", t: ["period", "ref"], q: "Bach St Matthew Passion Suzuki", w: "近年錄音規格最高的完整版，雙合唱團的空間分離感清楚。" },
-      { p: "Philippe Herreweghe / Collegium Vocale Gent", l: "Harmonia Mundi", y: 1998, qa: "hires", t: ["period", "ref"], q: "Bach St Matthew Passion Herreweghe", w: "〈Erbarme dich〉由 Andreas Scholl 演唱，是最常被推薦的一版。" },
+      { p: "Philippe Herreweghe / Collegium Vocale Gent", l: "Harmonia Mundi", y: 1998, qa: "hifi", t: ["period", "ref"], q: "Bach St Matthew Passion Herreweghe", w: "〈Erbarme dich〉由 Andreas Scholl 演唱，是最常被推薦的一版。" },
       { p: "John Eliot Gardiner / English Baroque Soloists", l: "DG Archiv", y: 1988, qa: "hifi", t: ["period", "ref"], q: "Bach St Matthew Passion Gardiner", w: "戲劇推進最強。" },
       { p: "Otto Klemperer / Philharmonia", l: "EMI", y: 1961, qa: "hifi", t: ["modern"], q: "Bach St Matthew Passion Klemperer", w: "速度極慢、規模巨大的現代樂器讀法，與古樂器版差異極端。" },
       { p: "Karl Richter / Munich Bach Orchestra", l: "DG Archiv", y: 1958, qa: "hifi", t: ["ref"], q: "Bach St Matthew Passion Karl Richter", w: "二十世紀最具影響力的錄音之一，早期立體聲。" }
@@ -509,10 +508,10 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     life: "開頭的「三短一長」在摩斯電碼中是字母 V（Victory）。二戰期間 BBC 對歐洲廣播即以此節奏作為開場呼號。",
     versions: [
       { p: "Carlos Kleiber / Vienna Phil", l: "DG", y: 1974, qa: "hires", t: ["ref", "modern"], q: "Beethoven Symphony 5 Kleiber", w: "課程指定版，也是公認的第一參考。DG 已發行 24bit 重製，優先找標有 Hi-Res 的版本。" },
-      { p: "Riccardo Chailly / Gewandhausorchester", l: "Decca", y: 2011, qa: "hires", t: ["modern"], q: "Beethoven Symphony 5 Chailly", w: "近年數位錄音，速度依貝多芬節拍器指示偏快，動態極大。高解析首選。" },
+      { p: "Riccardo Chailly / Gewandhausorchester", l: "Decca", y: 2011, qa: "hires", t: ["modern"], q: "Beethoven Symphony 5 Chailly", w: "2011 年的數位錄音，速度依貝多芬節拍器指示偏快，動態極大。高解析首選。" },
       { p: "John Eliot Gardiner / Orchestre Révolutionnaire et Romantique", l: "DG Archiv", y: 1994, qa: "hifi", t: ["period"], q: "Beethoven Symphony 5 Gardiner", w: "第 22 週指定的「古樂器組」。銅管與定音鼓的原始音色差異極明顯。" },
       { p: "Herbert von Karajan / Berlin Phil（1963 全集）", l: "DG", y: 1963, qa: "hifi", t: ["ref", "modern"], q: "Beethoven Symphony 5 Karajan", w: "第 22 週指定的對照組。線條連綿、音色統一，與 Kleiber 的稜角形成強對比。" },
-      { p: "Teodor Currentzis / SWR Symphonieorchester", l: "Sony", y: 2021, qa: "hires", t: [], q: "Beethoven Symphony 5 Currentzis", w: "近年錄音，處理極端，適合第 22 週再加一個座標。" },
+      { p: "Teodor Currentzis / MusicAeterna", l: "Sony", y: 2020, qa: "hires", t: [], q: "Beethoven Symphony 5 Currentzis MusicAeterna", w: "近年錄音，處理極端，適合第 22 週再加一個座標。" },
       { p: "Wilhelm Furtwängler / Berlin Phil", l: "DG／EMI", y: 1943, qa: "historic", t: ["ref"], q: "Beethoven Symphony 5 Furtwangler", w: "戰時實況，單聲道且雜訊重。詮釋史地位極高，但不適合作為音質比較的樣本。" }
     ]
   },
@@ -525,7 +524,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     fact: "Haydn 一生創作逾百首交響曲，其對交響曲與弦樂四重奏形式的確立作用，使其常被稱為「交響曲之父」——此稱號屬傳統敘事之簡化。",
     versions: [
       { p: "Marc Minkowski / Les Musiciens du Louvre", l: "Naïve", y: 2009, qa: "hires", t: ["period", "ref"], q: "Haydn London Symphonies Minkowski", w: "與第 94 號同一套，四樂章性格對比最鮮明。" },
-      { p: "Colin Davis / Concertgebouw", l: "Philips", y: 1994, qa: "hifi", t: ["modern", "ref"], q: "Haydn Symphony 104 Colin Davis", w: "現代樂器基準版。" },
+      { p: "Colin Davis / Concertgebouw", l: "Philips", y: 1981, qa: "hifi", t: ["modern", "ref"], q: "Haydn Symphony 104 Colin Davis", w: "現代樂器基準版。" },
       { p: "Eugen Jochum / London Phil", l: "DG", y: 1973, qa: "hifi", t: ["modern"], q: "Haydn London Symphonies Jochum", w: "倫敦交響曲全集的經典錄音。" },
       { p: "Ádám Fischer / Austro-Hungarian Haydn Orchestra", l: "Nimbus", y: 1990, qa: "hifi", t: [], q: "Haydn Symphony 104 Adam Fischer", w: "海頓交響曲全集，曲目最齊全。" }
     ]
@@ -539,7 +538,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     pick: "d 小調，戲劇性強。本週任務是找出裝飾奏（cadenza）的位置。",
     bg: "1785 年首演，莫札特自己擔任獨奏。這是他<b>第一首小調鋼琴協奏曲</b>，戲劇性與不安感遠超當時協奏曲的慣例。貝多芬極為推崇此曲，並為它寫下裝飾奏——至今仍是最常被採用的版本。第一樂章開頭樂團的切分低音營造出一種不祥的脈動，與古典協奏曲慣有的明亮開場截然不同。",
     versions: [
-      { p: "Mitsuko Uchida / Cleveland Orchestra", l: "Decca", y: 2010, qa: "hires", t: ["ref"], q: "Mozart Piano Concerto 20 Uchida Cleveland", w: "近年錄音，鋼琴與樂團的層次極清楚，裝飾奏進出點一聽就知道。高解析首選。" },
+      { p: "Mitsuko Uchida / Cleveland Orchestra", l: "Decca", y: 2010, qa: "hires", t: ["ref"], q: "Mozart Piano Concerto 20 Uchida Cleveland", w: "2010 年的錄音，鋼琴與樂團的層次極清楚，裝飾奏進出點一聽就知道。高解析首選。" },
       { p: "Murray Perahia / English Chamber Orchestra", l: "Sony", y: 1980, qa: "hifi", t: ["ref"], q: "Mozart Piano Concerto 20 Perahia", w: "身兼指揮與獨奏，句法統一，全集長年被視為基準。" },
       { p: "Maria João Pires / Claudio Abbado", l: "DG", y: 1993, qa: "hifi", t: [], q: "Mozart Piano Concerto 20 Pires Abbado", w: "抒情性強，第二樂章極美。" },
       { p: "Clara Haskil / Igor Markevitch", l: "Philips", y: 1960, qa: "hifi", t: ["ref"], q: "Mozart Piano Concerto 20 Clara Haskil", w: "歷史名演，早期立體聲。" }
@@ -555,7 +554,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     pick: "第二樂章極為著名。",
     life: "第二樂章因 1967 年瑞典電影《Elvira Madigan》廣為流傳，這首協奏曲因此常被直接稱為「Elvira Madigan 協奏曲」。",
     versions: [
-      { p: "Mitsuko Uchida / Cleveland Orchestra", l: "Decca", y: 2010, qa: "hires", t: ["ref"], q: "Mozart Piano Concerto 21 Uchida Cleveland", w: "與 K. 466 同一套錄音，便於對比。高解析首選。" },
+      { p: "Mitsuko Uchida / Cleveland Orchestra", l: "Decca", y: 2012, qa: "hires", t: ["ref"], q: "Mozart Piano Concerto 21 Uchida Cleveland", w: "和 K. 466 同屬她在克里夫蘭的現場系列，便於對比。" },
       { p: "Murray Perahia / English Chamber Orchestra", l: "Sony", y: 1980, qa: "hifi", t: ["ref"], q: "Mozart Piano Concerto 21 Perahia", w: "第二樂章的句法極自然。" },
       { p: "Géza Anda / Camerata Academica Salzburg", l: "DG", y: 1961, qa: "hifi", t: [], q: "Mozart Piano Concerto 21 Geza Anda", w: "因電影《Elvira Madigan》而聞名的錄音。" }
     ]
@@ -570,7 +569,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     pick: "<b>先聽序曲</b>（約 4 分鐘）與〈Sull'aria〉二重唱即可；完整歌劇約 3 小時，入門階段不必全聽。",
     life: "電影《刺激 1995》(The Shawshank Redemption) 中安迪播放給全獄囚犯聽的，就是本劇的〈Sull'aria〉二重唱——那一幕常被列為電影史上最著名的古典音樂場景之一。",
     versions: [
-      { p: "Teodor Currentzis / MusicAeterna", l: "Sony", y: 2014, qa: "hires", t: ["period"], q: "Mozart Le nozze di Figaro Currentzis", w: "近年錄音規格最高的全曲版，宣敘調處理極為戲劇化。" },
+      { p: "Teodor Currentzis / MusicAeterna", l: "Sony", y: 2014, qa: "hires", t: ["period"], q: "Mozart Le nozze di Figaro Currentzis", w: "2014 年的全曲版，錄音規格高，宣敘調處理極為戲劇化。" },
       { p: "René Jacobs / Concerto Köln", l: "Harmonia Mundi", y: 2003, qa: "hires", t: ["period", "ref"], q: "Mozart Le nozze di Figaro Rene Jacobs", w: "古樂器版基準，錄音層次極佳。" },
       { p: "Erich Kleiber / Vienna Phil", l: "Decca", y: 1955, qa: "historic", t: ["ref"], q: "Mozart Le nozze di Figaro Erich Kleiber", w: "公認的歷史名演之一（Carlos Kleiber 之父），單聲道。" },
       { p: "Carlo Maria Giulini / Philharmonia", l: "EMI", y: 1959, qa: "hifi", t: ["ref"], q: "Mozart Le nozze di Figaro Giulini", w: "以 Schwarzkopf 領銜的黃金卡司。" },
@@ -586,7 +585,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     pick: "<b>先聽〈Der Hölle Rache〉（夜后詠嘆調）</b>，約 3 分鐘。此曲對音域的要求極端，不同女高音的差異非常明顯。",
     bg: "1791 年首演，莫札特去世前兩個月。與《費加洛》《唐喬望尼》不同，這是一部<b>德語的 Singspiel（歌唱劇）</b>——有口白、有喜劇也有莊嚴儀式，寫給維也納市郊的平民劇院而非宮廷。劇中有大量共濟會（Freemasonry）象徵，莫札特本人是會員。夜后的詠嘆調要求連續唱到高音 F，是花腔女高音的技術極限。",
     versions: [
-      { p: "René Jacobs / Akademie für Alte Musik Berlin", l: "Harmonia Mundi", y: 2010, qa: "hires", t: ["period", "ref"], q: "Mozart Die Zauberflote Rene Jacobs", w: "近年錄音規格最高，戲劇節奏鮮活。" },
+      { p: "René Jacobs / Akademie für Alte Musik Berlin", l: "Harmonia Mundi", y: 2010, qa: "hires", t: ["period", "ref"], q: "Mozart Die Zauberflote Rene Jacobs", w: "2010 年的錄音，規格高，戲劇節奏鮮活。" },
       { p: "Otto Klemperer / Philharmonia", l: "EMI", y: 1964, qa: "hifi", t: ["ref"], q: "Mozart Die Zauberflote Klemperer", w: "夜后由 Lucia Popp 演唱，是這首詠嘆調最著名的錄音之一。" },
       { p: "Georg Solti / Vienna Phil", l: "Decca", y: 1969, qa: "hifi", t: ["ref"], q: "Mozart Die Zauberflote Solti", w: "Decca 錄音工藝的代表作，音場極佳。" },
       { p: "Wolfgang Sawallisch / Bayerische Staatsoper", l: "EMI", y: 1973, qa: "hifi", t: [], q: "Mozart Die Zauberflote Sawallisch Edda Moser", w: "Edda Moser 的夜后被許多人視為技術標竿。" },
@@ -602,7 +601,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     bg: "1804 年完成。<b>Beethoven 原本以拿破崙為題</b>：維也納現存的一份抄本封面上，「Bonaparte」一字被用力刮除，<b>重到把紙刮破了一個洞</b>。據學生 Ries 的回憶，Beethoven 聽到拿破崙自立為皇帝後勃然大怒，撕掉了題獻頁。出版時改題為「為紀念一位偉人而作」。此曲長度約為當時交響曲慣例的兩倍，第二樂章是一首送葬進行曲——把「英雄之死」寫進交響曲，在 1804 年是前所未見的。",
     period: "中期",
     versions: [
-      { p: "Riccardo Chailly / Gewandhausorchester", l: "Decca", y: 2009, qa: "hires", t: ["modern", "ref"], q: "Beethoven Symphony 3 Eroica Chailly", w: "近年數位錄音，速度快、結構緊，高解析首選。" },
+      { p: "Riccardo Chailly / Gewandhausorchester", l: "Decca", y: 2009, qa: "hires", t: ["modern", "ref"], q: "Beethoven Symphony 3 Eroica Chailly", w: "速度快、結構緊，高解析首選。" },
       { p: "John Eliot Gardiner / ORR", l: "DG Archiv", y: 1993, qa: "hifi", t: ["period", "ref"], q: "Beethoven Symphony 3 Eroica Gardiner", w: "古樂器，銅管的粗糲感讓「英雄」的衝擊力更直接。" },
       { p: "Herbert von Karajan / Berlin Phil", l: "DG", y: 1963, qa: "hifi", t: ["modern", "ref"], q: "Beethoven Symphony 3 Eroica Karajan", w: "音色統一、線條連綿的經典讀法。" },
       { p: "Otto Klemperer / Philharmonia", l: "EMI", y: 1959, qa: "hifi", t: [], q: "Beethoven Symphony 3 Eroica Klemperer", w: "速度沉穩、結構感極強。" }
@@ -618,8 +617,8 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     period: "晚期",
     life: "第四樂章的〈快樂頌〉主題自 1972 年起被歐洲理事會採用、1985 年成為<b>歐盟盟歌</b>（僅用旋律，不含歌詞）。",
     versions: [
-      { p: "Riccardo Chailly / Gewandhausorchester", l: "Decca", y: 2011, qa: "hires", t: ["modern", "ref"], q: "Beethoven Symphony 9 Chailly", w: "近年錄音，合唱與樂團平衡極好，高解析首選。" },
-      { p: "Simon Rattle / Berlin Phil", l: "EMI／Warner", y: 2002, qa: "hires", t: ["modern"], q: "Beethoven Symphony 9 Rattle Berlin", w: "現場錄音，數位規格佳。" },
+      { p: "Riccardo Chailly / Gewandhausorchester", l: "Decca", y: 2011, qa: "hires", t: ["modern", "ref"], q: "Beethoven Symphony 9 Chailly", w: "2011 年的錄音，合唱與樂團平衡極好，高解析首選。" },
+      { p: "Simon Rattle / Vienna Phil", l: "EMI／Warner", y: 2002, qa: "hires", t: ["modern"], q: "Beethoven Symphony 9 Rattle Vienna", w: "2002 年維也納愛樂的全集現場錄音。" },
       { p: "John Eliot Gardiner / ORR", l: "DG Archiv", y: 1994, qa: "hifi", t: ["period"], q: "Beethoven Symphony 9 Gardiner", w: "古樂器版，速度接近作曲家標示。" },
       { p: "Herbert von Karajan / Berlin Phil", l: "DG", y: 1962, qa: "hifi", t: ["ref"], q: "Beethoven Symphony 9 Karajan 1962", w: "長年的標準參照。" },
       { p: "Wilhelm Furtwängler / Bayreuth", l: "EMI／Warner", y: 1951, qa: "historic", t: ["ref"], q: "Beethoven Symphony 9 Furtwangler Bayreuth", w: "音樂史上最著名的第九號錄音，單聲道實況。聽詮釋不聽音質。" }
@@ -650,7 +649,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     pick: "<b>先聽第一樂章</b>（賦格，約 7 分鐘）即可。全曲七樂章不間斷，約 40 分鐘。",
     bg: "作於 1826 年，貝多芬生命的最後一年。全曲<b>七個樂章不間斷連續演奏</b>，這在當時完全無先例。據說舒伯特在臨終前要求聽此曲；華格納曾為它寫下長篇分析。貝多芬被問到自己最滿意哪一首四重奏時，據稱指的就是這首。<b>此時他已完全失聰，這些作品他從未親耳聽過。</b>",
     versions: [
-      { p: "Belcea Quartet", l: "Alpha", y: 2012, qa: "hires", t: ["ref"], q: "Beethoven String Quartets Belcea Quartet", w: "近年全集，錄音規格最高，晚期四重奏的內聲部細節清楚。" },
+      { p: "Belcea Quartet", l: "Alpha", y: 2012, qa: "hires", t: ["ref"], q: "Beethoven String Quartets Belcea Quartet", w: "2012 年完成的全集，錄音規格高，晚期四重奏的內聲部細節清楚。" },
       { p: "Takács Quartet", l: "Decca", y: 2004, qa: "hires", t: ["ref"], q: "Beethoven Late String Quartets Takacs", w: "晚期四重奏的現行首選之一，獲獎無數。" },
       { p: "Alban Berg Quartett", l: "EMI", y: 1983, qa: "hifi", t: ["ref"], q: "Beethoven String Quartets Alban Berg Quartett", w: "音色統一、技術完美的代表版。" },
       { p: "Quartetto Italiano", l: "Philips", y: 1969, qa: "hifi", t: [], q: "Beethoven String Quartets Quartetto Italiano", w: "句法溫暖，全集長年受推崇。" },

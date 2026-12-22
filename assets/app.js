@@ -200,6 +200,11 @@
         return ar - br;
       });
     }
+    /* 編者首選（t 裡有 "first"）不論哪一種排序都固定排第一。1980–90 年代的數位錄音只有 16bit，
+       音質標記照實改成 Hi-Fi 之後，Kleiber 的布拉姆斯第四號這類公認首選不該因此被晚近的錄音擠下去。 */
+    var fi = -1;
+    arr.forEach(function (v, i) { if (fi < 0 && v.t && v.t.indexOf("first") > -1) fi = i; });
+    if (fi > 0) arr.unshift(arr.splice(fi, 1)[0]);
     if (S.hideHistoric) arr = arr.filter(function (v) { return v.qa !== "historic"; });
     return arr;
   }
@@ -237,7 +242,8 @@
 
   function versionHTML(v) {
     var q = CORE.quality[v.qa];
-    var tags = (v.t || []).map(function (t) { return '<span class="tag">' + esc(TAGNAME[t] || t) + "</span>"; }).join("");
+    var tags = (v.t || []).filter(function (t) { return t !== "first"; })
+      .map(function (t) { return '<span class="tag">' + esc(TAGNAME[t] || t) + "</span>"; }).join("");
     var pin = pinned(v.q);
     var pinLabel = pin === "local"
       ? '<span class="tag pinTag" title="本機釘選——只存在這台裝置的瀏覽器，其他裝置看不到">🔗 本機</span>'
@@ -1605,7 +1611,7 @@
         "代價是 YouTube 沒有音質標記，本站的 Hi-Res／Hi-Fi 標示只對 KKBOX 有意義。</div></div>" +
       "<h3>版本排序</h3>" +
       '<div class="fld"><label><input type="checkbox" id="setHires"' + (S.hiresFirst ? " checked" : "") + '> 高解析優先排序（Hi-Res → Hi-Fi → 歷史錄音）</label>' +
-        '<div class="hint">關閉後改以編者推薦順序排列。</div></div>' +
+        '<div class="hint">少數曲目的編者首選（例如 Kleiber 的布拉姆斯第四號）不論怎麼排都在第一個。關閉後，其餘版本照編者推薦的順序排列。</div></div>' +
       '<div class="fld"><label><input type="checkbox" id="setHideH"' + (S.hideHistoric ? " checked" : "") + '> 隱藏歷史錄音（單聲道）</label>' +
         '<div class="hint">歷史錄音的音質先天受限，但多為詮釋史上的關鍵版本。若你只在意音質，可以關掉它們。</div></div>' +
       "<h3>外觀</h3>" +

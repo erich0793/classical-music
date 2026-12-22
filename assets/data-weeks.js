@@ -497,7 +497,7 @@ window.WEEKS = [
   compare: {
     title: "本週指定比較：Vivaldi《四季》古樂器 vs. 現代樂器",
     picks: [
-      { q: "Vivaldi Four Seasons Il Giardino Armonico", label: "古樂器組：Il Giardino Armonico", qa: "hires" },
+      { q: "Vivaldi Four Seasons Il Giardino Armonico", label: "古樂器組：Il Giardino Armonico", qa: "hifi" },
       { q: "Vivaldi Four Seasons Rachel Podger", label: "古樂器組：Rachel Podger / Brecon Baroque", qa: "hires" },
       { q: "Vivaldi Four Seasons I Musici", label: "現代樂器組：I Musici", qa: "hifi" },
       { q: "Vivaldi Four Seasons Nigel Kennedy", label: "現代樂器組：Nigel Kennedy / ECO", qa: "hifi" }

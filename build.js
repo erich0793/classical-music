@@ -58,6 +58,15 @@ let html = read("index.html");
       problems.push(`${id} / ${v.p}：${v.y} 年的錄音標為歷史錄音，說明要寫明「單聲道」（立體聲應標 Hi-Fi）`);
     if (v.qa === "hifi" && /24 ?bit/i.test(t))
       problems.push(`${id} / ${v.p}：寫了有 24bit 發行卻標 Hi-Fi（應標 Hi-Res，或拿掉這句）`);
+    // 1980–90 年代的數位錄音是 16bit：2000 年以前的錄音要標 Hi-Res，說明必須寫明確認過的 24bit 發行
+    if (v.qa === "hires" && v.y && v.y < 2000 && !/24 ?bit/i.test(t))
+      problems.push(`${id} / ${v.p}：${v.y} 年的錄音標 Hi-Res，說明要寫明確認過的 24bit 發行（否則標 Hi-Fi）`);
+    if ((v.t || []).includes("first") && !(v.t || []).includes("ref"))
+      problems.push(`${id} / ${v.p}：固定排第一（first）的版本也要是公認代表版（ref）`);
+  }
+  for (const [id, w] of Object.entries(sandbox.window.WORKS)) {
+    const n = w.versions.filter((v) => (v.t || []).includes("first")).length;
+    if (n > 1) problems.push(`${id}：有 ${n} 個版本標了 first，只能有一個`);
   }
 
   // 台灣傳統音樂課程：多數曲目沒有個人作者，所以「搜尋字串含作曲家姓氏」的規則
@@ -75,7 +84,7 @@ let html = read("index.html");
     }
     const GENRE = ["南管", "北管", "陳達", "恆春", "歌仔戲", "客家", "布農", "阿美", "排灣", "泰雅", "卑南",
                    "口簧", "鼻笛", "月琴", "八音", "漢唐樂府", "王心心", "民族樂手", "黑澤隆朝", "郭英男",
-                   "Difang", "Pasibutbut", "陸森寶", "賴碧霞", "邱火榮", "楊麗花", "明華園", "唐美雲", "美濃", "陳家班"];
+                   "Difang", "Pasibutbut", "陸森寶", "賴碧霞", "邱火榮", "楊麗花", "明華園", "唐美雲", "美濃", "陳家班", "春城小唱", "Polyphonies"];
     for (const [id, w] of Object.entries(T.works)) {
       const seen = new Map();
       if (!w.versions || !w.versions.length) problems.push(`taiwan/${id}：沒有任何版本`);

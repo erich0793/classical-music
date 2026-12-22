@@ -1167,6 +1167,87 @@ group("第二批：跨課程比較、拍與小節、手機表格、摺疊、設�
   await dk.context().close();
 }
 
+/* ---------- 第三批：推薦錄音查核 ---------- */
+group("第三批：古典課推薦錄音查核、台灣課的權威錄音");
+{
+  const p = await page();
+  await go(p, "#week-15");
+  const d = await p.evaluate(() => {
+    const W = window.WORKS, T = window.COURSES.taiwan.works;
+    const ps = (id) => (W[id].versions || []).map((v) => v.p).join(" ; ");
+    const all = [];
+    for (const id in W) for (const v of W[id].versions || []) all.push(Object.assign({ id }, v));
+    // 查不到確實存在的 10 筆錄音
+    const gone = [["mozart-40", "Currentzis"], ["tchaikovsky-pc1", "Yuja Wang"], ["sibelius-finlandia", "Colin Davis"],
+      ["debussy-faune", "Abbado"], ["debussy-clairdelune", "Zimerman"], ["ravel-bolero", "Nézet-Séguin"],
+      ["stravinsky-petrushka", "Nézet-Séguin"], ["webern-op10", "Karajan"], ["part-spiegel", "Tasmin Little"],
+      ["part-fratres", "Kaljuste"]].filter(([id, s]) => ps(id).includes(s)).map((x) => x.join(":"));
+    const firsts = {};
+    all.forEach((v) => { if ((v.t || []).includes("first")) firsts[v.id] = (firsts[v.id] || 0) + 1; });
+    const karajan = window.ARTISTS.classical.groups.reduce((a, g) => a.concat(g.list), []).find((a) => a.id === "karajan");
+    const tv = (id) => T[id].versions;
+    return {
+      gone,
+      britten: all.some((v) => v.id === "britten-ypg" && /Benjamin Britten/.test(v.p) && v.y === 1963),
+      goerne: all.some((v) => v.id === "schumann-dichterliebe" && /Goerne \/ Daniil Trifonov/.test(v.p) && v.y === 2022),
+      webern: ps("webern-op10"),
+      badHires: all.filter((v) => v.qa === "hires" && v.y && v.y < 2000 && !/24\s?bit/i.test(v.w)).map((v) => v.id + ":" + v.p),
+      badFirst: all.filter((v) => (v.t || []).includes("first") && !(v.t || []).includes("ref")).map((v) => v.id),
+      multiFirst: Object.keys(firsts).filter((k) => firsts[k] > 1),
+      stale: all.filter((v) => v.y && v.y <= 2016 && /近年/.test(v.w)).map((v) => v.id + ":" + v.p),
+      karajan: karajan ? karajan.d : "",
+      tw: {
+        pasi: tv("ip-pasibutbut").map((v) => v.p + "｜" + v.q),
+        amis: tv("ip-amis-drinking").map((v) => v.q).join(" ; "),
+        kongkun: tv("nk-kongkun").map((v) => v.p).join(" ; "),
+        bayin: T["hb-pinganxi"].title + "｜" + tv("hb-pinganxi").map((v) => v.q).join(" ; "),
+        wukong: tv("hc-wukong").map((v) => v.q).join(" ; "),
+        khau: tv("ks-khaudiau")[0].p,
+        feng: tv("pk-fengrusong").map((v) => v.p).join(" ; ")
+      }
+    };
+  });
+  ok("查不到確實存在的 10 筆錄音已經拿掉", !d.gone.length, d.gone.join(" "));
+  ok("《青少年管弦樂入門》補上作曲家 Britten 親自指揮的 1963 年錄音", d.britten);
+  ok("《詩人之戀》改成確實存在的 Goerne／Trifonov（2022）", d.goerne);
+  ok("魏本 Op. 10 的 Boulez 版寫對樂團（Ensemble Intercontemporain），並補上 Doráti 1962", /Boulez \/ Ensemble Intercontemporain/.test(d.webern) && /Doráti/.test(d.webern) && !/Berlin/.test(d.webern), d.webern);
+  ok("2000 年以前的錄音，沒有確認過 24bit 發行就不標 Hi-Res", !d.badHires.length, d.badHires.join(" ; "));
+  ok("「編者首選」只給公認代表版，而且每首最多一個", !d.badFirst.length && !d.multiFirst.length, d.badFirst.concat(d.multiFirst).join(" "));
+  ok("十年以上的錄音不再寫「近年」", !d.stale.length, d.stale.join(" ; "));
+  ok("Karajan 的介紹不再說本站有他的 Webern（那筆錄音不存在）", d.karajan && !/Webern/.test(d.karajan), d.karajan);
+
+  // 編者首選固定排第一：Brahms 4 的 Kleiber（1981，16bit）不會被 Chailly（2013，Hi-Res）擠下去
+  const top = (id) => p.$eval(`.work[data-work="${id}"] .vlist.top`, (e) => e.textContent);
+  const b4 = await top("brahms-4");
+  ok("Brahms 第四號第一個仍是 Kleiber（編者首選），而且畫面上不會出現 first 字樣", /Carlos Kleiber/.test(b4) && !/first/.test(b4), b4.slice(0, 80));
+  await go(p, "#week-18");
+  ok("牧神午後：高解析優先時，編者首選 Boulez 排在 Roth（Hi-Res）前面", /Boulez/.test(await top("debussy-faune")));
+  await p.context().close();
+  const off = await page({ state: { hiresFirst: false, touched: { hiresFirst: true } } });
+  await go(off, "#week-18");
+  const offOrder = await off.$$eval('.work[data-work="debussy-faune"] .vlist li', (l) => l.map((e) => e.textContent.slice(0, 40)));
+  ok("關掉高解析優先：編者首選 Boulez 仍排第一，其餘照編者排的順序（Roth 接著）",
+    /Boulez/.test(offOrder[0]) && /Roth/.test(offOrder[1]), offOrder.join(" ; "));
+  await off.context().close();
+
+  // 台灣課
+  ok("Pasibutbut 第一個是吳榮順《布農族之歌》，拿掉了只會搜到觀光表演的「八部合音 錄音」",
+    /吳榮順/.test(d.tw.pasi[0]) && !d.tw.pasi.some((x) => /八部合音 錄音/.test(x)), d.tw.pasi.join(" ; "));
+  ok("〈老人飲酒歌〉列出 Enigma 取樣的那張 1988 年巴黎錄音專輯", /Polyphonies vocales/.test(d.tw.amis), d.tw.amis);
+  ok("南管散曲補上蔡小月（南聲社，Ocora）", /蔡小月/.test(d.tw.kongkun), d.tw.kongkun);
+  ok("客家八音改成祭典「三獻禮」的場合（平安戲是酬神演戲，不是儀式本身）", /三獻禮/.test(d.tw.bayin) && /收冬戲/.test(d.tw.bayin), d.tw.bayin);
+  ok("恆春〈五孔小調〉補上 2025 年保存者演唱的《春城小唱》", /春城小唱/.test(d.tw.wukong), d.tw.wukong);
+  ok("哭調第一個是「台灣第一苦旦」廖瓊枝", d.tw.khau === "廖瓊枝", d.tw.khau);
+  ok("北管〈風入松〉補上保存團體彰化梨春園", /梨春園/.test(d.tw.feng), d.tw.feng);
+  const t = await page();
+  await go(t, "#taiwan/unit-7");
+  ok("台灣課預設照編者順序：Pasibutbut 卡片上第一個就是吳榮順", /吳榮順/.test(await t.$eval('.work[data-work="ip-pasibutbut"] .vlist.top', (e) => e.textContent)));
+  await go(t, "#taiwan/unit-8");
+  ok("「沒有涵蓋的東西」補上車鼓與傀儡戲", await t.evaluate(() => /車鼓/.test(document.body.textContent) && /傀儡戲/.test(document.body.textContent)));
+  ok("第三批的頁面沒有程式錯誤", !t.errors.length, t.errors.slice(0, 2).join(" | "));
+  await t.context().close();
+}
+
 /* ---------- K. 單一檔案版 ---------- */
 group("單一檔案版（dist/）");
 {
