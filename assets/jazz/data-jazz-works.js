@@ -53,7 +53,7 @@
     form: "藍調（AAB 歌詞）",
     versions: [
       { p: "Bessie Smith（Louis Armstrong 短號）", l: "Columbia", y: 1925, qa: "historic", t: ["ref"], q: "Bessie Smith St Louis Blues Louis Armstrong 1925", w: "原始錄音。藍調人聲的源頭之一。" },
-      { p: "Louis Armstrong", l: "Columbia《Louis Armstrong Plays W.C. Handy》", y: 1954, qa: "hifi", t: [], q: "Louis Armstrong St Louis Blues Plays W.C. Handy", w: "29 年後，當年的伴奏者自己唱——同一首藍調，換成搖擺樂團的版本。" }
+      { p: "Louis Armstrong", l: "Columbia《Louis Armstrong Plays W.C. Handy》", y: 1954, qa: "hifi", t: [], q: "Louis Armstrong St Louis Blues Plays W.C. Handy", w: "29 年後，當年的伴奏者自己唱——同一首藍調，換成他的 All Stars 小樂團（六人編制、紐奧良傳統的風格）。" }
     ]
   },
 
@@ -223,7 +223,7 @@
   "ellington-atrain": {
     title: "〈Take the 'A' Train〉", en: "Victor · 1941", composer: "Duke Ellington Orchestra",
     q: "Duke Ellington Take the A Train",
-    bg: "Billy Strayhorn 作曲，1941 年 2 月由 Duke Ellington 樂團為 Victor 錄製，成為樂團的招牌曲。「A 線」是紐約的地鐵路線，通往哈林區。<b>Ellington 寫曲的方式與眾不同：他依照每一位團員獨特的音色來寫</b>——不是寫給「小號」，而是寫給「這一位小號手」。這可以和古典課第 18 週拉威爾〈波麗露〉的配器思維對照。",
+    bg: "Billy Strayhorn 作曲，1941 年 2 月由 Duke Ellington 樂團為 Victor 錄製，成為樂團的招牌曲。「A 線」是紐約的地鐵路線，通往哈林區。<b>Ellington 樂團寫曲的方式與眾不同：Ellington 和他的長期搭檔 Strayhorn 依照每一位團員獨特的音色來寫</b>——不是寫給「小號」，而是寫給「這一位小號手」。這可以和古典課第 18 週拉威爾〈波麗露〉的配器思維對照。",
     pick: "<b>這首聽的是聲部之間的對話</b>：薩克斯風一組、銅管一組，輪流說話。",
     form: "32 小節 AABA",
     versions: [
@@ -251,7 +251,7 @@
   "goodman-singsingsing": {
     title: "〈Sing, Sing, Sing〉", en: "Carnegie Hall · 1938", composer: "Benny Goodman Orchestra",
     q: "Benny Goodman Sing Sing Sing",
-    bg: "Louis Prima 作曲。1938 年 1 月 16 日，Benny Goodman 樂團在紐約卡內基音樂廳演出——<b>爵士第一次以完整音樂會的形式進入古典音樂的殿堂</b>。這首長達十多分鐘的版本以 Gene Krupa 的鼓為核心，是整場的高潮。Goodman 也是最早讓黑人與白人樂手公開同台的知名樂團領班之一（Teddy Wilson、Lionel Hampton）。",
+    bg: "Louis Prima 作曲。1938 年 1 月 16 日，Benny Goodman 樂團在紐約卡內基音樂廳演出——<b>第一次有搖擺樂團在這座古典音樂的殿堂舉行完整的音樂會</b>（更早在 1912 年，James Reese Europe 的樂團就已在這裡演出過）。這首長達十多分鐘的版本以 Gene Krupa 的鼓為核心，是整場的高潮。Goodman 也是最早讓黑人與白人樂手公開同台的知名樂團領班之一（Teddy Wilson、Lionel Hampton）。",
     life: "Gene Krupa 的鼓聲被大量電影、廣告與搖擺舞比賽使用。",
     versions: [
       { p: "Benny Goodman Orchestra（卡內基音樂廳現場）", l: "Columbia", y: 1938, qa: "historic", t: ["ref", "live"], q: "Benny Goodman Sing Sing Sing Carnegie Hall 1938", w: "最有名的版本，1950 年才首度發行。" },
@@ -325,7 +325,7 @@
     },
     versions: [
       { p: "Miles Davis", l: "Columbia《Kind of Blue》", y: 1959, qa: "hires", t: ["ref"], q: "Miles Davis Blue in Green Kind of Blue", w: "原始錄音，有高解析重製版。" },
-      { p: "Bill Evans Trio", l: "Riverside《Portrait in Jazz》", y: 1960, qa: "hifi", t: [], q: "Bill Evans Trio Blue in Green Portrait in Jazz", w: "Evans 自己的鋼琴三重奏版本——聽聽他心中的這首曲子。" }
+      { p: "Bill Evans Trio", l: "Riverside《Portrait in Jazz》", y: 1959, qa: "hifi", t: [], q: "Bill Evans Trio Blue in Green Portrait in Jazz", w: "Evans 自己的鋼琴三重奏版本——聽聽他心中的這首曲子。" }
     ]
   },
 
@@ -401,7 +401,7 @@
   "coltrane-giantsteps": {
     title: "〈Giant Steps〉", en: "Atlantic · 1959", composer: "John Coltrane",
     q: "John Coltrane Giant Steps",
-    bg: "1959 年 5 月錄製、1960 年由 Atlantic 發行。<b>和弦換得極快，而且每次都跳到很遠的調</b>（這套進行被稱為「Coltrane changes」），至今仍是爵士樂手練習即興的試金石。常被提起的一個細節：鋼琴手 Tommy Flanagan 錄音時是第一次面對這樣的和弦，他的獨奏聽起來明顯比 Coltrane 吃力。",
+    bg: "1959 年 5 月錄製、1960 年由 Atlantic 發行。<b>和弦換得極快，而且每次都跳到很遠的調</b>（這套進行被稱為「Coltrane changes」），至今仍是爵士樂手練習即興的試金石。常被提起的一個細節：鋼琴手 Tommy Flanagan 的獨奏聽起來明顯比 Coltrane 吃力——在這麼快的速度下應付這組和弦，連頂尖樂手也很難。",
     pick: "<b>不用分析和弦。</b>只要感受：這首的「地面」一直在快速移動。",
     versions: [
       { p: "John Coltrane", l: "Atlantic《Giant Steps》", y: 1959, qa: "hires", t: ["ref"], q: "John Coltrane Giant Steps Atlantic 1959", w: "原始錄音，有高解析重製版。" }
@@ -411,7 +411,7 @@
   "coltrane-lovesupreme": {
     title: "《A Love Supreme》〈Acknowledgement〉", en: "Impulse! · 1964", composer: "John Coltrane Quartet",
     q: "John Coltrane A Love Supreme Acknowledgement",
-    bg: "1964 年 12 月錄製（Impulse!）。全專輯分四段：〈Acknowledgement〉〈Resolution〉〈Pursuance〉〈Psalm〉，是 Coltrane 獻給神的一部靈性組曲。四重奏：McCoy Tyner（鋼琴）、Jimmy Garrison（低音提琴）、Elvin Jones（鼓）。<b>第一段的核心是一個四個音的低音型</b>，最後由樂手們用人聲唸出「a love supreme」。",
+    bg: "1964 年 12 月錄製（Impulse!）。全專輯分四段：〈Acknowledgement〉〈Resolution〉〈Pursuance〉〈Psalm〉，是 Coltrane 獻給神的一部靈性組曲。四重奏：McCoy Tyner（鋼琴）、Jimmy Garrison（低音提琴）、Elvin Jones（鼓）。<b>第一段的核心是一個四個音的低音型</b>，最後 Coltrane 用自己的聲音（疊錄了好幾層）唸出「a love supreme」。",
     answer: {
       label: "🔒 <b>聽點對照</b>",
       text: "<b>唸誦的四個音節「a-love-su-preme」，就是那個四音低音型的節奏</b>——同一個動機，先由樂器演奏，最後由人聲說出來。段落後半，Coltrane 把這個動機移到一個又一個不同的調上反覆。",

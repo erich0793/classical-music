@@ -179,7 +179,8 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 .workhd .ttl{flex:1;min-width:0;text-align:left;padding:0}
 .workhd .ttl b{font-size:calc(15px*var(--fs));font-weight:650;display:block}
 .workhd .ttl em{font-size:calc(12.5px*var(--fs));color:var(--mut);font-style:normal;display:block}
-.star{flex:none;font-size:calc(17px*var(--fs));line-height:1;padding:2px 4px;color:var(--line);transition:color .15s}
+/* 未收藏的 ☆ 原本用 --line 色，對比只有 1.24:1，幾乎看不見 */
+.star{flex:none;font-size:calc(17px*var(--fs));line-height:1;padding:2px 4px;color:var(--mut);transition:color .15s}
 .star:hover{transform:scale(1.15)}
 .star.on{color:var(--acc2)}
 .chev{flex:none;color:var(--mut);font-size:calc(12px*var(--fs));transition:transform .2s;padding-top:4px}
@@ -222,7 +223,7 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 .qline.muted{opacity:.6}
 .v .p{font-weight:600;font-size:calc(14px*var(--fs))}
 .v .sub{font-size:calc(12px*var(--fs));color:var(--mut);margin-top:1px}
-.v .why{font-size:calc(12.5px*var(--fs));color:var(--mut);margin-top:5px;line-height:1.6}
+.v .why{font-size:calc(13.5px*var(--fs));color:var(--mut);margin-top:5px;line-height:1.6}
 .v .acts{display:flex;flex-direction:column;gap:5px;align-items:stretch}
 .qbadge{display:inline-block;font-size:calc(10.5px*var(--fs));font-weight:700;padding:1px 7px;border-radius:5px;margin-right:6px;white-space:nowrap}
 .qbadge.hires{color:var(--hires);background:var(--hiresBg)}
@@ -308,7 +309,7 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 
 /* 版本列裡的「⋯ 搜尋字串與釘選」——進階功能，預設收起 */
 .vmore{margin-top:6px}
-.vmore>summary{cursor:pointer;font-size:calc(11.5px*var(--fs));color:var(--mut);list-style:none;
+.vmore>summary{cursor:pointer;font-size:calc(13px*var(--fs));color:var(--mut);list-style:none;
   display:inline-flex;align-items:center;min-height:28px}
 .vmore>summary::-webkit-details-marker{display:none}
 .vmore>summary:hover{color:var(--acc)}
@@ -428,6 +429,7 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 }
 .hint{font-size:calc(12px*var(--fs));color:var(--mut);margin-top:5px;line-height:1.6}
 .menubtn{display:none}
+.sideclose{display:none}
 
 /* ---------- 字級選擇 ----------
    每顆按鈕用它自己那一級的字級顯示，所見即所得；但 min-height 固定，
@@ -457,7 +459,8 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 @media(max-width:900px){
   .wrap{grid-template-columns:1fr}
   .side{position:fixed;left:0;top:0;width:265px;z-index:70;transform:translateX(-100%);transition:transform .25s}
-  .side.open{transform:none}
+  .side.open{transform:none;box-shadow:8px 0 40px -12px rgba(0,0,0,.35)}
+  .sideclose{display:inline-flex;align-items:center;min-height:44px;float:right;margin:-6px -4px 6px 8px}
   .main{padding:18px 16px 90px}
   .menubtn{display:inline-block}
   .card{padding:16px 15px}
@@ -535,6 +538,11 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
   .star{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0;margin:-6px 0 -6px -6px}
   .chk input{width:22px;height:22px;margin-top:3px}
   .chk li>label{padding:4px 0}
+  /* 觸控目標 ≥ 44px：版本旁的 👤／⋯、AI 指令的說明、演奏家連結、首頁卡片的播放鈕 */
+  .vmore>summary{min-height:44px}
+  .aimore>summary{padding:12px 0}
+  .alink{display:inline-flex;align-items:center;min-height:44px}
+  .tw-work .play{display:inline-flex;align-items:center;min-height:44px}
   .topbar .iconbtn{min-width:44px}
   .iconbtn{min-height:44px}
   /* topbar 原本會換行成兩列，永久佔掉約 50px 的 sticky 空間 */
@@ -707,6 +715,7 @@ if(f>0)document.documentElement.style.setProperty("--fs",String(f));}catch(e){}
 
 <div class="wrap">
   <aside class="side" id="side">
+    <button class="iconbtn sideclose" id="sideClose" aria-label="關閉選單">✕ 關閉</button>
     <div class="brand">古典音樂系統聆聽課程<small>24 週 · KKBOX 適配版</small></div>
     <div class="prog"><span id="progTxt">已完成 0 / 24 週</span><div class="bar"><i id="progBar" style="width:0"></i></div></div>
     <nav id="nav"></nav>
@@ -714,10 +723,10 @@ if(f>0)document.documentElement.style.setProperty("--fs",String(f));}catch(e){}
 
   <main class="main">
     <div class="topbar">
-      <button class="iconbtn menubtn" id="menuBtn">☰</button>
+      <button class="iconbtn menubtn" id="menuBtn" aria-label="開啟選單" aria-controls="side" aria-expanded="false">☰</button>
       <div class="search">
         <span aria-hidden="true">🔍</span>
-        <input id="q" type="text" placeholder="搜尋曲目、作曲家、演奏家…（Esc 清除）" autocomplete="off">
+        <input id="q" type="search" placeholder="搜尋曲目、作曲家、演奏家…（Esc 清除）" autocomplete="off">
       </div>
       <button class="iconbtn" id="favBtn" aria-label="重聽區">★<span class="lbl"> 重聽區</span> (0)</button>
       <button class="iconbtn" id="setBtn" aria-label="設定">⚙<span class="lbl"> 設定</span></button>
@@ -802,7 +811,7 @@ window.CORE = {
 
   practice: {
     search: [
-      "優先使用原文／英文搜尋，而非中文譯名。古典曲目的資料庫著錄多以原文或英文為主，中文譯名命中率顯著低於 <code>Vivaldi Four Seasons</code>。",
+      "優先使用原文／英文搜尋，而非中文譯名。古典曲目的資料庫多以原文或英文著錄，<b>用中文譯名搜尋，找到的機率遠低於原文</b>——例如搜 <code>Vivaldi Four Seasons</code>，不要搜「韋瓦第 四季」。",
       "採「作曲家 + 作品 + 演奏者」三段式。差：<code>第五號交響曲</code>；中：<code>Beethoven Symphony No. 5</code>；佳：<code>Beethoven Symphony 5 Kleiber</code>。",
       "搜尋「專輯」優於搜尋「單曲」。古典作品依樂章分軌，單曲搜尋會得到散落的個別樂章。請以專輯為單位加入收藏。",
       "善用作品編號。<code>BWV 1046</code>、<code>K. 550</code>、<code>Op. 67</code> 等編號是最精確的識別符。"
@@ -844,7 +853,7 @@ window.CORE = {
       { city: "萊比錫 Leipzig", period: "巴洛克", who: "J.S. Bach", what: "任 St. Thomas 教堂樂長 27 年，受難曲與大量教會音樂在此完成", weeks: [6, 7] },
       { city: "倫敦 London", period: "巴洛克→古典", who: "Handel、Haydn", what: "當時歐洲最大的音樂消費市場。Handel 定居於此；Haydn 晚年兩度受邀來訪，寫下 12 首「倫敦交響曲」", weeks: [7, 9] },
       { city: "維也納 Wien", period: "古典→浪漫→20 世紀", who: "Haydn、Mozart、Beethoven、Schubert、Brahms、第二維也納樂派", what: "本課程份量最重的一座城市。從奏鳴曲式的成熟到調性的解體，橫跨 150 年都發生在這裡", weeks: [8, 9, 10, 11, 13, 15, 20] },
-      { city: "巴黎 Paris", period: "浪漫→20 世紀", who: "Berlioz、Chopin、Debussy、Ravel、Stravinsky", what: "十九世紀的音樂首都。Chopin 後半生、標題音樂的誕生、印象派、《春之祭》首演騷動都在此", weeks: [12, 14, 18, 19] },
+      { city: "巴黎 Paris", period: "浪漫→20 世紀", who: "Berlioz、Chopin、Debussy、Ravel、Stravinsky", what: "十九世紀的音樂首都。Chopin 後半生、Berlioz 的標題交響曲、印象派、《春之祭》首演騷動都在此", weeks: [12, 14, 18, 19] },
       { city: "米蘭 Milano", period: "浪漫", who: "Verdi", what: "史卡拉歌劇院是義大利歌劇的中心舞台", weeks: [16] },
       { city: "拜魯特 Bayreuth", period: "浪漫", who: "Wagner", what: "Wagner 為自己的樂劇蓋了一座專屬劇院——作曲家反過來重新定義了建築與觀演方式", weeks: [16] },
       { city: "布拉格 Praha", period: "浪漫（國民樂派）", who: "Smetana、Dvořák", what: "民族認同透過音樂表述的代表案例，〈莫爾道河〉即為捷克的音樂地標", weeks: [17] },
@@ -858,11 +867,11 @@ window.CORE = {
      而許多「風格差異」其實是樂器差異造成的。此頁把這條線獨立拉出來。 */
   instruments: {
     title: "樂器的演變：為什麼同一件樂器在不同週聽起來不一樣",
-    intro: "課程橫跨約 300 年，這段期間<b>樂器本身一直在變</b>。很多被歸因於「時代風格」的聽感差異，其實是樂器構造改變的結果——大鍵琴做不出漸強，所以巴洛克音樂用「加減聲部」製造強弱；鑄鐵框架讓鋼琴能撐起整個音樂廳，蕭邦的織體才成為可能。<b>下面每一條都附一個可以立刻執行的對比聆聽</b>，全部使用課程既有曲目。",
+    intro: "課程橫跨約 300 年，這段期間<b>樂器本身一直在變</b>。很多被歸因於「時代風格」的聽感差異，其實是樂器構造改變的結果——大鍵琴做不出漸強，所以巴洛克音樂用「加減聲部」製造強弱；鋼琴在 19 世紀不斷改良（更堅固的框架、更長的延音），蕭邦那種靠踏板與延音交織的織體才成為可能。<b>下面每一條都附一個可以立刻執行的對比聆聽</b>，全部使用課程既有曲目。",
     rows: [
       {
         inst: "鍵盤樂器",
-        arc: "<b>大鍵琴</b>（撥弦，力度固定、無法漸強）→ <b>古鋼琴 fortepiano</b>（可控力度，但音量小、延音短）→ <b>現代鋼琴</b>（鑄鐵框架、交叉排弦，音量與延音大幅提升）",
+        arc: "<b>大鍵琴</b>（撥弦，力度固定、無法漸強）→ <b>早期鋼琴 fortepiano</b>（可控力度，但音量小、延音短）→ <b>現代鋼琴</b>（鑄鐵框架、交叉排弦，音量與延音大幅提升）",
         weeks: [5, 6, 10, 12],
         task: "聽 Pinnock 的<b>大鍵琴版</b>《郭德堡變奏曲》，再聽 Perahia 的<b>鋼琴版</b>（第 6 週兩者都有）。同一份樂譜、兩種樂器：大鍵琴按輕按重音量都一樣，所以強弱對比只能靠<b>增減聲部與換鍵盤</b>達成。聽出這件事之後，你對巴洛克鍵盤音樂的「為什麼這樣寫」會完全改觀。"
       },
@@ -914,7 +923,7 @@ window.CORE = {
     ["通奏低音", "Basso continuo", "巴洛克之持續低音伴奏"],
     ["彈性速度", "Rubato", "演奏中之速度伸縮"],
     ["藝術歌曲", "Lied", "人聲與鋼琴平等之德語歌曲"],
-    ["連篇歌曲集", "Song cycle", "具敘事關聯之成組歌曲"],
+    ["聯篇歌曲集", "Song cycle", "具敘事關聯之成組歌曲"],
     ["神劇", "Oratorio", "無舞台演出之大型聲樂作品"],
     ["宣敘調", "Recitative", "接近說話節奏、推進劇情的聲樂段落"],
     ["詠嘆調", "Aria", "旋律性強、抒發情感的聲樂段落"],
@@ -943,9 +952,33 @@ window.CORE = {
 
   local: {
     venues: "國家兩廳院（國家音樂廳、國家戲劇院，台北）、臺中國家歌劇院、衛武營國家藝術文化中心（高雄）",
-    orchestras: "國家交響樂團（NSO／臺灣愛樂）、臺北市立交響樂團（TSO）、長榮交響樂團",
+    orchestras: "國家交響樂團（NSO／臺灣愛樂）、臺北市立交響樂團（TSO）、國立臺灣交響樂團（NTSO，台中）、長榮交響樂團",
     tickets: "OPENTIX 兩廳院文化生活"
   }
+};
+
+/* 搜尋用的中文名對照（三門課共用）。資料裡作曲家、樂手多半只寫原文，
+   搜「巴哈」「柯川」時，app.js 會多試一個換成右邊原文的版本。兩岸常見譯名都收。
+   演奏家的中文名不必寫在這裡：〈認識演奏家〉（data-artists.js）裡的 zh 會自動加入。 */
+window.SEARCH_ALIASES = {
+  "巴哈": "bach", "巴赫": "bach", "韋瓦第": "vivaldi", "維瓦第": "vivaldi", "韓德爾": "handel", "亨德爾": "handel",
+  "柯瑞里": "corelli", "科雷利": "corelli", "海頓": "haydn", "莫札特": "mozart", "莫扎特": "mozart", "貝多芬": "beethoven",
+  "舒伯特": "schubert", "舒曼": "schumann", "蕭邦": "chopin", "肖邦": "chopin", "李斯特": "liszt",
+  "白遼士": "berlioz", "柏遼茲": "berlioz", "布拉姆斯": "brahms", "勃拉姆斯": "brahms",
+  "柴可夫斯基": "tchaikovsky", "柴科夫斯基": "tchaikovsky", "威爾第": "verdi", "浦契尼": "puccini", "普契尼": "puccini",
+  "華格納": "wagner", "瓦格納": "wagner", "史麥塔納": "smetana", "斯美塔那": "smetana",
+  "德弗札克": "dvořák", "德沃夏克": "dvořák", "西貝流士": "sibelius", "西貝柳斯": "sibelius",
+  "林姆斯基": "rimsky", "里姆斯基": "rimsky", "葛利格": "grieg", "格里格": "grieg", "穆索斯基": "mussorgsky", "穆索爾斯基": "mussorgsky",
+  "德布西": "debussy", "德彪西": "debussy", "拉威爾": "ravel",
+  "史特拉汶斯基": "stravinsky", "斯特拉文斯基": "stravinsky", "史特拉文斯基": "stravinsky", "巴爾托克": "bartók",
+  "荀白克": "schoenberg", "勛伯格": "schoenberg", "貝爾格": "alban berg", "魏本": "webern", "韋伯恩": "webern",
+  "蕭士塔高維契": "shostakovich", "蕭斯塔科維契": "shostakovich", "肖斯塔科維奇": "shostakovich",
+  "普羅高菲夫": "prokofiev", "普羅科菲夫": "prokofiev", "普羅科菲耶夫": "prokofiev", "聖桑": "saint-saëns",
+  "布瑞頓": "britten", "布列頓": "britten", "葛瑞茲基": "górecki", "古雷茨基": "górecki", "佩爾特": "pärt", "萊希": "reich", "賴希": "reich",
+  "阿姆斯壯": "armstrong", "艾靈頓": "ellington", "艾林頓": "ellington", "貝西": "basie", "帕克": "parker",
+  "葛拉斯彼": "gillespie", "邁爾士": "miles", "戴維斯": "davis", "柯川": "coltrane", "孟克": "monk", "哈樂黛": "holiday",
+  "費茲傑羅": "fitzgerald", "布魯貝克": "brubeck", "艾文斯": "evans", "漢考克": "hancock", "蓋茲": "getz",
+  "羅林斯": "rollins", "洛林斯": "rollins", "霍金斯": "hawkins", "布雷基": "blakey"
 };
 
 </script>
@@ -961,10 +994,10 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     composer: "Benjamin Britten",
     q: "Britten Young Person's Guide to the Orchestra",
     fact: "作於 1946 年，原為英國教育影片配樂，全曲以 Purcell 之主題為基礎，依序展示管弦樂團各樂器組，其設計目的即為樂器辨識教學。",
-    pick: "附旁白版（narrated）優先，若無則任何版本皆可。",
+    pick: "做任務一的盲聽時，請選<b>沒有旁白</b>的版本——旁白會直接說出樂器名稱，等於先給答案。對完答案、想複習時，再聽附旁白版（narrated）。",
     answer: {
-      intro: "全曲＝<b>主題（6 次）→ 變奏 A–M（13 段）→ 賦格</b>。判斷點共 <b>19 個</b>（6 + 13），" +
-        "答對數 ÷ 19 就是正確率。<b>各版本演奏時間不同，所以這裡列順序與聽覺線索，不列時間碼。</b>",
+      intro: "全曲＝<b>主題（6 次）→ 變奏 A–M（13 段）→ 賦格</b>。主題 1、6 是全體合奏、不算家族，所以<b>判斷點共 17 個</b>（主題 2–5 的 4 次＋變奏 A–M 的 13 段），" +
+        "答對數 ÷ 17 就是正確率。<b>各版本演奏時間不同，所以這裡列順序與聽覺線索，不列時間碼。</b>",
       head: ["段落", "樂器", "家族", "聽覺線索"],
       rows: [
         ["主題 1", "全體合奏", "—", "Purcell 的原主題，莊嚴、齊奏"],
@@ -1100,7 +1133,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     composer: "J.S. Bach",
     q: "Bach Art of Fugue Contrapunctus 1",
     texture: "複音織體 Polyphony",
-    bg: "巴赫最後的作品之一，1740 年代晚期著手，未完成即逝世。全曲只用<b>一個 d 小調主題</b>，以各種對位技法寫成 14 首賦格與 4 首卡農。最特別的是巴赫<b>沒有指定樂器</b>——樂譜寫成四行開放總譜，所以大鍵琴、鋼琴、管風琴、弦樂四重奏、管樂合奏的版本都成立。最後一首賦格在他寫入 B-A-C-H（德式音名：降B-A-C-B，以自己的名字構成的動機）之後戛然而止。",
+    bg: "巴赫晚年的代表作：1740 年代初就開始寫作（現存最早的手稿約在 1742 年），晚年修訂準備出版時過世，最後一首賦格沒有完成。全曲只用<b>一個 d 小調主題</b>，以各種對位技法寫成 14 首賦格與 4 首卡農。最特別的是巴赫<b>沒有指定樂器</b>——樂譜寫成四行開放總譜，所以大鍵琴、鋼琴、管風琴、弦樂四重奏、管樂合奏的版本都成立。最後一首賦格在他寫入 B-A-C-H（德式音名：降B-A-C-B，以自己的名字構成的動機）之後戛然而止。",
     versions: [
       { p: "Pierre-Laurent Aimard（鋼琴）", l: "DG", y: 2008, qa: "hires", t: ["ref"], q: "Bach Art of Fugue Aimard", w: "鋼琴版，聲部以觸鍵分層，最容易追蹤個別旋律線。高解析首選。" },
       { p: "Akademie für Alte Musik Berlin（合奏）", l: "Harmonia Mundi", y: 2019, qa: "hires", t: ["period"], q: "Bach Art of Fugue Akademie fur Alte Musik", w: "以不同樂器承擔各聲部，四條線分得最開，本週任務最好懂的版本。" },
@@ -1159,7 +1192,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     composer: "Ludwig van Beethoven",
     q: "Beethoven Fur Elise",
     bg: "1810 年寫成，但 <b>Beethoven 生前從未出版</b>。直到 1867 年——他過世 40 年後——才由學者 Ludwig Nohl 依一份手稿發表，而<b>那份手稿此後下落不明</b>，無人再見過。標題上的「Elise」是誰至今沒有定論：常見說法包括 Therese Malfatti（Nohl 可能誤讀了 Beethoven 潦草的字跡）、Elisabeth Röckel 等，皆屬推測。作品存在是【史】，題獻對象是【析】。",
-    form: "迴旋曲式 Rondo（主題回歸三次）",
+    form: "迴旋曲式 Rondo（ABACA：主題共出現三次、回來兩次）",
     life: "<b>台灣垃圾車的旋律之一</b>（另一首是巴達捷芙斯卡的《少女的祈禱》）。你大概已經聽過它幾千次了——這週請把它當一首曲子聽，而不是當作要倒垃圾的信號。",
     versions: [
       { p: "Wilhelm Kempff", l: "DG", y: 1965, qa: "hifi", t: ["ref"], q: "Beethoven Fur Elise Kempff", w: "句法質樸，主題每次回歸都很好辨認。" },
@@ -1174,7 +1207,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     composer: "W.A. Mozart",
     q: "Mozart Symphony No 40 K 550",
     key: "g 小調 — 小調的緊張感",
-    bg: "1788 年夏天，莫札特在約六到八週內連續完成第 39、40、41 三首交響曲——這是他最後三首，而且<b>沒有證據顯示曾在他生前演出</b>。第 40 號是他僅有的兩首小調交響曲之一（另一首是第 25 號，同為 g 小調）。全曲由一個簡單的下行二度動機貫穿；開頭幾乎沒有前奏就直接切入主題，在當時極不尋常。",
+    bg: "1788 年夏天，莫札特在約六到八週內連續完成第 39、40、41 三首交響曲——這是他最後三首。<b>它們是否在他生前演出，沒有直接的紀錄</b>；不過第 40 號有一個加入單簧管的修訂版，顯示他很可能為某次演出做過準備。第 40 號是他僅有的兩首小調交響曲之一（另一首是第 25 號，同為 g 小調）。全曲由一個簡單的下行二度動機貫穿；開頭幾乎沒有前奏就直接切入主題，在當時極不尋常。",
     answer: {
       label: "🔒 奏鳴曲式地圖（答案）",
       intro: "第一樂章共 299 小節。<b>各版本速度不同，所以列結構順序與聽覺線索、不列時間碼。</b>" +
@@ -1304,7 +1337,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     en: "Brandenburg Concerto No. 5",
     composer: "J.S. Bach",
     q: "Bach Brandenburg Concerto No 5 BWV 1050",
-    fact: "第一樂章中段有一段極長的大鍵琴獨奏，常被視為鍵盤協奏曲的濫觴。",
+    fact: "第一樂章接近尾聲時有一段極長的大鍵琴獨奏，常被視為鍵盤協奏曲的濫觴。",
     answer: {
       intro: "第一樂章的大鍵琴獨奏（cadenza）位置：<b>在樂章最後約四分之一處</b>，不是中段。",
       head: ["階段", "聽覺線索"],
@@ -1503,7 +1536,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     en: "Piano Concerto No. 21 in C major",
     composer: "W.A. Mozart",
     q: "Mozart Piano Concerto No 21 K 467",
-    bg: "1785 年作於 Mozart 在維也納自辦訂閱音樂會的高峰期，<b>與第 20 號 K. 466 只相隔約四週</b>——兩首性格幾乎相反（一暗一明），可直接對照聽。兩首性格幾乎相反（一暗一明），是觀察 Mozart 如何在同一段時間內走兩條路的最佳對照。",
+    bg: "1785 年作於 Mozart 在維也納自辦訂閱音樂會的高峰期，<b>與第 20 號 K. 466 只相隔約四週</b>——兩首性格幾乎相反（一暗一明），是觀察 Mozart 如何在同一段時間內走兩條路的最佳對照。",
     pick: "第二樂章極為著名。",
     life: "第二樂章因 1967 年瑞典電影《Elvira Madigan》廣為流傳，這首協奏曲因此常被直接稱為「Elvira Madigan 協奏曲」。",
     versions: [
@@ -1518,7 +1551,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     en: "Le nozze di Figaro",
     composer: "W.A. Mozart",
     q: "Mozart Le nozze di Figaro",
-    bg: "1786 年首演，改編自 Beaumarchais 的舞台劇——<b>該劇因描寫僕人智取貴族，當時在維也納是禁演的</b>。劇本作者 Da Ponte 說服約瑟夫二世刪去政治敏感段落後，歌劇版才獲准製作。維也納首演反應普通，但同年在布拉格造成轟動，Mozart 寫道「這裡的人談的全是費加洛」，並因此拿到《唐喬望尼》的委託。",
+    bg: "1786 年首演，改編自 Beaumarchais 的舞台劇——<b>該劇因描寫僕人智取貴族，當時在維也納是禁演的</b>。劇本作者 Da Ponte 說服約瑟夫二世刪去政治敏感段落後，歌劇版才獲准製作。在維也納演出的場次不多（雖然安可多到皇帝下令限制），同年年底在布拉格卻造成轟動，Mozart 寫道「這裡的人談的全是費加洛」，並因此拿到《唐喬望尼》的委託。",
     pick: "<b>先聽序曲</b>（約 4 分鐘）與〈Sull'aria〉二重唱即可；完整歌劇約 3 小時，入門階段不必全聽。",
     life: "電影《刺激 1995》(The Shawshank Redemption) 中安迪播放給全獄囚犯聽的，就是本劇的〈Sull'aria〉二重唱——那一幕常被列為電影史上最著名的古典音樂場景之一。",
     versions: [
@@ -1536,7 +1569,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     composer: "W.A. Mozart",
     q: "Mozart Die Zauberflote",
     pick: "<b>先聽〈Der Hölle Rache〉（夜后詠嘆調）</b>，約 3 分鐘。此曲對音域的要求極端，不同女高音的差異非常明顯。",
-    bg: "1791 年首演，莫札特去世前兩個月。與《費加洛》《唐喬凡尼》不同，這是一部<b>德語的 Singspiel（歌唱劇）</b>——有口白、有喜劇也有莊嚴儀式，寫給維也納市郊的平民劇院而非宮廷。劇中有大量共濟會（Freemasonry）象徵，莫札特本人是會員。夜后的詠嘆調要求連續唱到高音 F，是花腔女高音的技術極限。",
+    bg: "1791 年首演，莫札特去世前兩個月。與《費加洛》《唐喬望尼》不同，這是一部<b>德語的 Singspiel（歌唱劇）</b>——有口白、有喜劇也有莊嚴儀式，寫給維也納市郊的平民劇院而非宮廷。劇中有大量共濟會（Freemasonry）象徵，莫札特本人是會員。夜后的詠嘆調要求連續唱到高音 F，是花腔女高音的技術極限。",
     versions: [
       { p: "René Jacobs / Akademie für Alte Musik Berlin", l: "Harmonia Mundi", y: 2010, qa: "hires", t: ["period", "ref"], q: "Mozart Die Zauberflote Rene Jacobs", w: "近年錄音規格最高，戲劇節奏鮮活。" },
       { p: "Otto Klemperer / Philharmonia", l: "EMI", y: 1964, qa: "hifi", t: ["ref"], q: "Mozart Die Zauberflote Klemperer", w: "夜后由 Lucia Popp 演唱，是這首詠嘆調最著名的錄音之一。" },
@@ -1551,7 +1584,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     en: "Symphony No. 3 'Eroica'",
     composer: "Ludwig van Beethoven",
     q: "Beethoven Symphony No 3 Eroica",
-    bg: "1804 年完成。<b>Beethoven 原本把此曲題獻給拿破崙</b>，總譜封面寫著「Bonaparte」；聽聞拿破崙自立為皇帝後，他勃然大怒把封面上的名字劃掉——維也納現存的那份抄本上，<b>刮除的痕跡重到把紙刮破了一個洞</b>。出版時改題為「為紀念一位偉人而作」。此曲長度約為當時交響曲慣例的兩倍，第二樂章是一首送葬進行曲——把「英雄之死」寫進交響曲，在 1804 年是前所未見的。",
+    bg: "1804 年完成。<b>Beethoven 原本以拿破崙為題</b>：維也納現存的一份抄本封面上，「Bonaparte」一字被用力刮除，<b>重到把紙刮破了一個洞</b>。據學生 Ries 的回憶，Beethoven 聽到拿破崙自立為皇帝後勃然大怒，撕掉了題獻頁。出版時改題為「為紀念一位偉人而作」。此曲長度約為當時交響曲慣例的兩倍，第二樂章是一首送葬進行曲——把「英雄之死」寫進交響曲，在 1804 年是前所未見的。",
     period: "中期",
     versions: [
       { p: "Riccardo Chailly / Gewandhausorchester", l: "Decca", y: 2009, qa: "hires", t: ["modern", "ref"], q: "Beethoven Symphony 3 Eroica Chailly", w: "近年數位錄音，速度快、結構緊，高解析首選。" },
@@ -1566,9 +1599,9 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     en: "Symphony No. 9 in D minor",
     composer: "Ludwig van Beethoven",
     q: "Beethoven Symphony No 9",
-    bg: "1824 年首演時 <b>Beethoven 已幾乎全聾</b>：他站在指揮旁邊比劃速度，樂曲結束後仍背對觀眾，由女低音扶他轉身，他才看見全場起立鼓掌。末樂章引入獨唱與合唱（Schiller 的〈歡樂頌〉），是交響曲史上第一次——當時被視為破壞曲類界線的越界之舉。〈歡樂頌〉旋律於 1972 年被歐洲委員會採為〈歐洲之歌〉，後成為歐盟盟歌。",
+    bg: "1824 年首演時 <b>Beethoven 已幾乎全聾</b>：他站在指揮旁邊比劃速度，樂曲結束後仍背對觀眾，由女低音扶他轉身，他才看見全場起立鼓掌。末樂章引入獨唱與合唱（Schiller 的〈快樂頌〉），在當時的交響曲裡極為罕見——被視為破壞曲類界線的越界之舉。〈快樂頌〉旋律於 1972 年被歐洲理事會（Council of Europe）採為〈歐洲之歌〉，後來也成為歐盟盟歌。",
     period: "晚期",
-    life: "第四樂章的〈歡樂頌〉主題自 1972 年起被歐洲理事會採用、1985 年成為<b>歐盟盟歌</b>（僅用旋律，不含歌詞）。",
+    life: "第四樂章的〈快樂頌〉主題自 1972 年起被歐洲理事會採用、1985 年成為<b>歐盟盟歌</b>（僅用旋律，不含歌詞）。",
     versions: [
       { p: "Riccardo Chailly / Gewandhausorchester", l: "Decca", y: 2011, qa: "hires", t: ["modern", "ref"], q: "Beethoven Symphony 9 Chailly", w: "近年錄音，合唱與樂團平衡極好，高解析首選。" },
       { p: "Simon Rattle / Berlin Phil", l: "EMI／Warner", y: 2002, qa: "hires", t: ["modern"], q: "Beethoven Symphony 9 Rattle Berlin", w: "現場錄音，數位規格佳。" },
@@ -1600,7 +1633,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     q: "Beethoven String Quartet Op 131",
     period: "晚期",
     pick: "<b>先聽第一樂章</b>（賦格，約 7 分鐘）即可。全曲七樂章不間斷，約 40 分鐘。",
-    bg: "作於 1826 年，貝多芬生命的最後一年。全曲<b>七個樂章不間斷連續演奏</b>，這在當時完全無先例。舒伯特在臨終前要求聽此曲；華格納曾為它寫下長篇分析。貝多芬被問到自己最滿意哪一首四重奏時，據稱指的就是這首。<b>此時他已完全失聰，這些作品他從未親耳聽過。</b>",
+    bg: "作於 1826 年，貝多芬生命的最後一年。全曲<b>七個樂章不間斷連續演奏</b>，這在當時完全無先例。據說舒伯特在臨終前要求聽此曲；華格納曾為它寫下長篇分析。貝多芬被問到自己最滿意哪一首四重奏時，據稱指的就是這首。<b>此時他已完全失聰，這些作品他從未親耳聽過。</b>",
     versions: [
       { p: "Belcea Quartet", l: "Alpha", y: 2012, qa: "hires", t: ["ref"], q: "Beethoven String Quartets Belcea Quartet", w: "近年全集，錄音規格最高，晚期四重奏的內聲部細節清楚。" },
       { p: "Takács Quartet", l: "Decca", y: 2004, qa: "hires", t: ["ref"], q: "Beethoven Late String Quartets Takacs", w: "晚期四重奏的現行首選之一，獲獎無數。" },
@@ -1683,7 +1716,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     composer: "Franz Schubert",
     q: "Schubert Erlkonig D 328",
     pick: "課程指定 Dietrich Fischer-Dieskau / Gerald Moore。此曲有男聲與女聲版本，<b>先聽男中音版</b>——四個角色的音區差異最清楚。",
-    bg: "舒伯特 18 歲時所作，取材自歌德的同名敘事詩。鋼琴右手的<b>連續三連音從頭貫穿到尾</b>——技術上極為累人，模擬的是馬蹄，也是孩子的心跳。四個角色以音區區分：敘述者中音域、父親低音域、孩子高音域且一次比一次高、魔王則刻意甜美。最後一句「孩子已經死了」是幾乎無伴奏的宣敘——音樂在此突然停止假裝。",
+    bg: "舒伯特 18 歲時所作，取材自歌德的同名敘事詩。鋼琴右手的<b>連續三連音從頭貫穿到尾</b>——技術上極為累人，模擬的是奔馳的馬蹄，也常被聽成孩子急促的心跳。四個角色以音區區分：敘述者中音域、父親低音域、孩子高音域且一次比一次高、魔王則刻意甜美。最後一句「孩子已經死了」是幾乎無伴奏的宣敘——音樂在此突然停止假裝。",
     answer: {
       label: "📖 歌詞大意與角色對照",
       hint: "任務要求先讀歌詞，可以先打開",
@@ -1729,7 +1762,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     en: "Winterreise",
     composer: "Franz Schubert",
     q: "Schubert Winterreise",
-    fact: "Schubert（1797–1828）創作藝術歌曲逾 600 首。《冬之旅》為 24 首連篇歌曲集，詩作出自 Wilhelm Müller。",
+    fact: "Schubert（1797–1828）創作藝術歌曲逾 600 首。《冬之旅》為 24 首聯篇歌曲集，詩作出自 Wilhelm Müller。",
     pick: "全套 24 首約 70 分鐘。入門階段<b>只聽第一首與最後一首</b>即可，不必全聽。",
     versions: [
       { p: "Jonas Kaufmann / Helmut Deutsch", l: "Sony", y: 2014, qa: "hires", t: ["ref"], q: "Schubert Winterreise Jonas Kaufmann", w: "近年錄音規格最高，男高音音色使絕望感更外顯。" },
@@ -1772,10 +1805,10 @@ window.WORKS = Object.assign(window.WORKS || {}, {
         ["2〈舞會〉", "改成<b>三拍子圓舞曲</b>", "在圓舞曲中段由木管奏出——她出現在舞會人群裡"],
         ["3〈田野景色〉", "片段、被打斷", "牧笛對答的中段短暫閃現，隨即被打斷"],
         ["4〈斷頭台進行曲〉", "<b>只剩開頭幾個音</b>", "全樂章最後幾小節，<b>單簧管</b>才剛唱出主題頭，就被全體樂團一個強奏和弦切斷——<b>那是鍘刀落下</b>"],
-        ["5〈女巫安息日之夜〉", "<b>被扭曲成粗俗的舞曲</b>", "由<b>降 E 調小單簧管</b>以大量裝飾音與跳躍節奏奏出，尖銳而滑稽——摯愛變成了參加巫魔會的妖女"]
+        ["5〈女巫安息日之夢〉", "<b>被扭曲成粗俗的舞曲</b>", "由<b>降 E 調小單簧管</b>以大量裝飾音與跳躍節奏奏出，尖銳而滑稽——摯愛變成了參加巫魔會的妖女"]
       ],
-      note: "第五樂章接下來還有兩個東西：<b>《末日經 Dies irae》</b>（喪鐘 + 低音管與長號的古老聖歌旋律）" +
-        "與<b>女巫的輪旋曲</b>（賦格）。最後兩者疊在一起——把教會的死亡聖歌和巫魔會的舞曲同時演奏，" +
+      note: "第五樂章接下來還有兩個東西：<b>《末日經 Dies irae》</b>（喪鐘＋低音管與低音號奏出的古老聖歌旋律；原譜用的是已經淘汰的歐菲克萊德號 ophicleide）" +
+        "與<b>女巫的輪舞</b>（Ronde du sabbat，寫成賦格）。最後兩者疊在一起——把教會的死亡聖歌和巫魔會的舞曲同時演奏，" +
         "在 1830 年是極具冒犯性的手段。這也是「主導動機」技術在 Wagner 之前的完整示範。"
     },
     versions: [
@@ -1849,8 +1882,8 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     en: "Symphony No. 1 in C minor",
     composer: "Johannes Brahms",
     q: "Brahms Symphony No 1 Op 68",
-    pick: "特別注意末樂章主題，並與 Beethoven 第 9 號〈歡樂頌〉主題對比——兩者的相似性長期為評論者所注意。",
-    bg: "布拉姆斯從草稿到完成花了<b>約 21 年</b>。原因公認是貝多芬的陰影——他自己說過「你不知道背後老是聽見一個巨人的腳步聲是什麼感覺」。首演後有人指出末樂章主題像〈歡樂頌〉，他的回應是「<b>任何笨蛋都看得出來</b>」。此曲一度被稱為「貝多芬第十號」。",
+    pick: "特別注意末樂章主題，並與 Beethoven 第 9 號〈快樂頌〉主題對比——兩者的相似性長期為評論者所注意。",
+    bg: "布拉姆斯從草稿到完成花了<b>約 21 年</b>。原因公認是貝多芬的陰影——他自己說過「你不知道背後老是聽見一個巨人的腳步聲是什麼感覺」。首演後有人指出末樂章主題像〈快樂頌〉，他的回應是「<b>任何笨蛋都看得出來</b>」。此曲一度被稱為「貝多芬第十號」。",
     versions: [
       { p: "Riccardo Chailly / Gewandhausorchester", l: "Decca", y: 2013, qa: "hires", t: ["ref"], q: "Brahms Symphony 1 Chailly", w: "近年數位錄音，內聲部清楚，高解析首選。" },
       { p: "Andris Nelsons / Boston SO", l: "DG", y: 2016, qa: "hires", t: [], q: "Brahms Symphony 1 Nelsons Boston", w: "最新錄音之一，規格最穩。" },
@@ -1865,7 +1898,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     composer: "Johannes Brahms",
     q: "Brahms Symphony No 4 Op 98",
     pick: "<b>重點在末樂章</b>（第四樂章，約 10 分鐘），不必從頭聽完整首。",
-    bg: "布拉姆斯最後一首交響曲，1885 年首演。末樂章是<b>帕薩卡里亞（passacaglia）</b>：一段八小節的低音主題重複三十餘次，上面不斷更換織體——這個形式來自巴洛克，主題本身取自巴赫的一首清唱劇。在浪漫派晚期用這種古老形式寫終樂章是刻意的宣示。首演時連他的支持者都覺得過於嚴峻。",
+    bg: "布拉姆斯最後一首交響曲，1885 年首演。末樂章是<b>帕薩卡利亞（passacaglia）</b>：一段八小節的主題重複三十餘次（一開始由管樂在最高聲部奏出，之後在各聲部之間移動），上面不斷更換織體——這個形式來自巴洛克，主題本身取自巴赫的一首清唱劇。在浪漫派晚期用這種古老形式寫終樂章是刻意的宣示。首演時連他的支持者都覺得過於嚴峻。",
     versions: [
       { p: "Carlos Kleiber / Vienna Phil", l: "DG", y: 1981, qa: "hires", t: ["ref"], q: "Brahms Symphony 4 Kleiber", w: "公認的第一參考。DG 有 24bit 重製，優先找 Hi-Res 標記。" },
       { p: "Riccardo Chailly / Gewandhausorchester", l: "Decca", y: 2013, qa: "hires", t: [], q: "Brahms Symphony 4 Chailly", w: "近年錄音，末樂章的低音主題最好追蹤。" },
@@ -1886,7 +1919,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
       { p: "Valery Gergiev / Mariinsky Orchestra", l: "Mariinsky", y: 2010, qa: "hires", t: [], q: "Tchaikovsky Symphony 6 Gergiev Mariinsky", w: "Mariinsky 廠牌為 SACD／高解析發行。" },
       { p: "Evgeny Mravinsky / Leningrad Phil", l: "DG", y: 1960, qa: "hifi", t: ["ref"], q: "Tchaikovsky Symphony 6 Mravinsky", w: "公認的第一參考，紀律與張力無人能及。DG 有重製版。" },
       { p: "Herbert von Karajan / Berlin Phil", l: "DG", y: 1976, qa: "hifi", t: ["ref"], q: "Tchaikovsky Symphony 6 Karajan", w: "音色最華麗的讀法。" },
-      { p: "Leonard Bernstein / New York Phil", l: "Sony", y: 1986, qa: "hifi", t: [], q: "Tchaikovsky Symphony 6 Bernstein", w: "晚年 DG 版速度極慢，情緒外放到極致。" }
+      { p: "Leonard Bernstein / New York Phil", l: "DG", y: 1986, qa: "hifi", t: [], q: "Tchaikovsky Symphony 6 Bernstein", w: "晚年 DG 版速度極慢，情緒外放到極致。" }
     ]
   },
 
@@ -1896,7 +1929,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     composer: "Pyotr Ilyich Tchaikovsky",
     q: "Tchaikovsky Piano Concerto No 1",
     pick: "開頭極為著名。",
-    bg: "1875 年完成。柴可夫斯基原本要獻給鋼琴家 Nikolai Rubinstein，卻被當面斥為「不能演奏、庸俗、整個丟掉重寫」——他當場拒絕改一個音，改獻給 Hans von Bülow，由後者在<b>美國波士頓</b>首演，大獲成功。Rubinstein 後來公開道歉並成為此曲的演奏者。最著名的開頭那段宏偉和弦，<b>在全曲中只出現一次，之後再也沒有回來</b>。",
+    bg: "1875 年完成。柴可夫斯基原本要獻給鋼琴家 Nikolai Rubinstein，卻被當面斥為「不能演奏、庸俗、整個丟掉重寫」——他當場拒絕修改（不過他後來在 1879 與 1888 年自己兩度修訂，今天演奏的多半是修訂版），改獻給 Hans von Bülow，由後者在<b>美國波士頓</b>首演，大獲成功。Rubinstein 後來公開道歉並成為此曲的演奏者。最著名的開頭那段宏偉和弦，<b>在全曲中只出現一次，之後再也沒有回來</b>。",
     versions: [
       { p: "Daniil Trifonov / Valery Gergiev", l: "DG", y: 2016, qa: "hires", t: [], q: "Tchaikovsky Piano Concerto 1 Trifonov", w: "近年錄音，高解析規格最穩。" },
       { p: "Yuja Wang / Claudio Abbado", l: "DG", y: 2011, qa: "hires", t: [], q: "Tchaikovsky Piano Concerto 1 Yuja Wang", w: "數位錄音，鋼琴與樂團平衡佳。" },
@@ -1912,7 +1945,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     composer: "Giuseppe Verdi",
     q: "Verdi La traviata",
     pick: "先聽〈飲酒歌 Libiamo〉。",
-    bg: "1853 年首演，取材自小仲馬的《茶花女》，女主角以巴黎名妓為原型。<b>首演慘敗</b>——威爾第堅持用當代服裝演當代題材，觀眾與審查者都無法接受歌劇舞台上出現「當下的、道德有瑕疵的」女人。一年後改成十八世紀裝束重演才獲成功。今日的製作多半回到威爾第原本的設定。",
+    bg: "1853 年首演，取材自小仲馬的《茶花女》，女主角以巴黎名妓為原型。<b>首演失敗</b>，主因是選角：飾演因肺病垂死的女主角的女高音，被觀眾認為太過豐腴、不像病人。劇院當時還堅持把時代移到約 1700 年，不採用威爾第想要的當代設定。一年後換了演員、作曲家也做了修改，重演大獲成功。今日的製作多半回到威爾第原本的當代設定。",
     versions: [
       { p: "Carlos Kleiber / Bayerisches Staatsorchester", l: "DG", y: 1977, qa: "hires", t: ["ref"], q: "Verdi La traviata Kleiber", w: "公認的第一參考（Cotrubaș／Domingo）。DG 有 24bit 重製。" },
       { p: "Antonio Pappano / Covent Garden", l: "EMI／Warner", y: 2005, qa: "hires", t: [], q: "Verdi La traviata Pappano", w: "近年錄音，規格佳。" },
@@ -1941,8 +1974,8 @@ window.WORKS = Object.assign(window.WORKS || {}, {
           "〈穆賽塔的圓舞曲〉"],
         ["三", "二月清晨的城門關卡，下著雪。魯道夫向馬切洛坦承：他要離開咪咪不是因為嫉妒，而是<b>咪咪得了肺結核，而他窮得無法醫治她</b>。躲在一旁的咪咪全部聽見。兩人決定「等到春天再分手」。",
           "四重唱〈再見了，甜蜜的甦醒〉"],
-        ["四", "回到閣樓。穆賽塔帶著垂危的咪咪回來。眾人變賣外套與耳環去換藥。咪咪與魯道夫回憶初識那一夜，然後<b>在其他人都沒察覺的情況下死去</b>——馬切洛先發現，低聲告訴魯道夫，全劇在他的呼喊中結束。",
-          "〈你的小手好冰冷〉的旋律再現"]
+        ["四", "回到閣樓。穆賽塔帶著垂危的咪咪回來。眾人變賣外套與耳環去換藥。咪咪與魯道夫回憶初識那一夜，然後<b>在其他人都沒察覺的情況下死去</b>——蕭納（Schaunard）先發現，低聲告訴馬切洛；魯道夫最後一個知道，全劇在他的呼喊中結束。",
+          "〈冰涼的小手〉的旋律再現"]
         ],
       note: "第四幕的關鍵設計：<b>咪咪的死沒有任何音樂上的預告</b>。樂團仍在演奏第一幕相愛時的旋律，" +
         "台上的人還在忙——觀眾和魯道夫是<b>同時</b>發現的。這是 Puccini 最狠的一手，" +
@@ -1961,9 +1994,9 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     en: "Turandot",
     composer: "Giacomo Puccini",
     q: "Puccini Turandot",
-    bg: "Puccini 因喉癌病逝時<b>此劇尚未完成</b>，總譜停在柳兒之死。1926 年首演由 Toscanini 指揮，演到柳兒死後他放下指揮棒轉身對觀眾說「歌劇到此結束，因為大師在此擱筆」，全場在沉默中散場。現行常用的結尾由 Franco Alfano 依 Puccini 遺留的草稿續寫，另有 Luciano Berio 於 2001 年完成的版本——<b>沒有一個是 Puccini 自己的</b>。",
+    bg: "Puccini 因喉癌病逝時<b>此劇尚未完成</b>，總譜停在柳兒之死。1926 年首演由 Toscanini 指揮，演到柳兒死後他放下指揮棒，據說轉身對觀眾說「歌劇到此結束，因為大師在此擱筆」（各家記載的說法略有出入）。現行常用的結尾由 Franco Alfano 依 Puccini 遺留的草稿續寫，另有 Luciano Berio 於 2001 年完成的版本——<b>沒有一個是 Puccini 自己的</b>。",
     pick: "〈Nessun dorma〉。",
-    life: "〈Nessun dorma〉因帕華洛帝的演唱、以及 1990 年義大利世界盃採用為主題曲，成為當代最廣為人知的詠嘆調。",
+    life: "〈Nessun dorma〉因帕華洛帝的演唱、以及 1990 年義大利世界盃期間被英國 BBC 用作轉播主題曲，成為當代最廣為人知的詠嘆調。",
     versions: [
       { p: "Zubin Mehta / London Phil", l: "Decca", y: 1972, qa: "hires", t: ["ref"], q: "Puccini Turandot Mehta Pavarotti Sutherland", w: "Pavarotti 的〈Nessun dorma〉即出自此版，也是公認的錄音室首選。Decca 有 24bit 重製。" },
       { p: "Herbert von Karajan / Vienna Phil", l: "DG", y: 1981, qa: "hifi", t: [], q: "Puccini Turandot Karajan", w: "Ricciarelli／Domingo，音響最華麗。" },
@@ -2015,7 +2048,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
       intro: "Smetana 自己寫下了這首的解說，所以段落有標準答案。順序如下（約 12 分鐘）。",
       head: ["段落", "內容", "聽覺線索"],
       rows: [
-        ["1", "兩條源流", "<b>兩支長笛</b>（冷泉）先出現，<b>單簧管</b>（溫泉）加入，撥弦伴奏＝水滴"],
+        ["1", "兩條源流", "<b>兩支長笛</b>先出現，<b>單簧管</b>接著加入——一冷一暖兩條源流；撥弦伴奏＝水滴"],
         ["2", "<b>河流主題</b>", "小提琴唱出那條最有名的 <b>e 小調</b>旋律——全曲的主角，之後會再回來兩次"],
         ["3", "林中狩獵", "<b>法國號與小號</b>的號角聲，節奏變成馬蹄"],
         ["4", "鄉村婚禮", "<b>波卡舞曲</b>（polka），G 大調，樸素的鄉間舞蹈"],
@@ -2335,7 +2368,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     versions: [
       { p: "Andris Nelsons / Boston SO", l: "DG", y: 2015, qa: "hires", t: ["ref"], q: "Shostakovich Symphony 5 Nelsons Boston", w: "近年錄音規格最高，動態極大，獲葛萊美獎。" },
       { p: "Vasily Petrenko / Royal Liverpool Phil", l: "Naxos", y: 2008, qa: "hires", t: [], q: "Shostakovich Symphony 5 Petrenko", w: "近年全集，結構清楚。" },
-      { p: "Evgeny Mravinsky / Leningrad Phil", l: "Melodiya／Erato", y: 1973, qa: "hifi", t: ["ref"], q: "Shostakovich Symphony 5 Mravinsky", w: "首演指揮者，末樂章速度極快，反諷讀法的代表。" },
+      { p: "Evgeny Mravinsky / Leningrad Phil", l: "Melodiya／Erato", y: 1973, qa: "hifi", t: ["ref"], q: "Shostakovich Symphony 5 Mravinsky", w: "首演指揮者（1937）。樂團紀律嚴明；末樂章的速度比許多版本慢，尾聲還放寬，聽起來更沉重——和 Bernstein 1959 年那個極快的版本正好相反。" },
       { p: "Leonard Bernstein / New York Phil", l: "Sony", y: 1959, qa: "hifi", t: ["ref"], q: "Shostakovich Symphony 5 Bernstein", w: "末樂章外向輝煌，「勝利讀法」的代表。與 Mravinsky 併聽即為本週任務。" },
       { p: "Bernard Haitink / Concertgebouw", l: "Decca", y: 1981, qa: "hifi", t: [], q: "Shostakovich Symphony 5 Haitink", w: "中性、不預設立場的讀法。" }
     ]
@@ -2407,7 +2440,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     line: "過程性極簡主義 Process Minimalism",
     q: "Steve Reich Music for 18 Musicians",
     pick: "全曲約 60 分鐘，<b>先聽開頭 10 分鐘</b>即可。",
-    bg: "1974–76 年作，全長約一小時。全曲建立在<b>十一個和弦的循環</b>上，而每個和弦持續的長度<b>由演奏者的一次呼吸決定</b>——所以每一場演出的長度都不一樣。沒有指揮，樂手靠彼此的聽覺同步，段落轉換由鐵琴發出信號。首演於紐約市政廳，門票兩美元，觀眾約一百人。",
+    bg: "1974–76 年作，全長約一小時。全曲建立在<b>十一個和弦的循環</b>上，而每個和弦持續的長度<b>由演奏者的一次呼吸決定</b>——所以每一場演出的長度都不一樣。沒有指揮，樂手靠彼此的聽覺同步，段落轉換由顫音琴（vibraphone）發出信號。1976 年在紐約的 Town Hall 音樂廳首演。",
     versions: [
       { p: "Steve Reich and Musicians", l: "ECM New Series", y: 1978, qa: "hires", t: ["ref"], q: "Steve Reich Music for 18 Musicians ECM", w: "作曲家本人參與的首錄，公認的標準版本。ECM 錄音品質極高。" },
       { p: "Ensemble Modern", l: "RCA", y: 1998, qa: "hifi", t: [], q: "Steve Reich Music for 18 Musicians Ensemble Modern", w: "節奏精準度更高的版本。" },
@@ -2426,12 +2459,12 @@ window.WEEKS = [
   tw: [["britten-ypg"], ["prokofiev-peter"], []],
   yt: { q: "管弦樂團 樂器" },
   concept: [
-    { tier: "析", t: "管弦樂團依發聲原理分為四大家族：<b>弦樂（strings）、木管（woodwinds）、銅管（brass）、打擊（percussion）</b>。辨識樂器是所有後續聆聽的基礎——你無法描述你聽不出來的東西。" }
+    { tier: "析", t: "管弦樂團習慣把樂器分成四大家族：<b>弦樂（strings）、木管（woodwinds）、銅管（brass）、打擊（percussion）</b>。辨識樂器是所有後續聆聽的基礎——你無法描述你聽不出來的東西。" }
   ],
   banner: "<b>先開好〈樂器圖鑑〉再開始。</b>本週的自我檢核要求你能單獨辨識八件樂器，任務 3 更點名三組最容易混淆的組合——側邊欄的<b>「器 樂器圖鑑」</b>有 14 件樂器的線稿與那三組的並列對照，<b>建議開在旁邊邊聽邊對</b>。",
   works: ["britten-ypg", "prokofiev-peter", "saintsaens-carnival"],
   tasks: [
-    "聽 Britten Op. 34。<b>先不要打開下面的「🔒 對照表（答案）」</b>，準備紙筆，每一段開始時寫下你判斷的樂器家族（弦／木管／銅管／打擊）。全曲結束後展開對照表，答對數 ÷ 19 就是正確率。",
+    "聽 Britten Op. 34。<b>先不要打開下面的「🔒 對照表（答案）」</b>，準備紙筆，每一段開始時寫下你判斷的樂器家族（弦／木管／銅管／打擊）。全曲結束後展開對照表，答對數 ÷ 17（主題 1、6 是全體合奏，不算） 就是正確率。",
     "聽《彼得與狼》，記下每個角色對應的樂器，再展開下面的<b>「🔒 對照表（答案）」</b>核對。此曲刻意將「角色—樂器」一對一綁定，是最有效的記憶錨點；旁白版會直接報答案，練習時可先忽略旁白。",
     "挑出三種你<b>最容易混淆</b>的樂器（常見組合：雙簧管 oboe vs. 單簧管 clarinet；小號 trumpet vs. 法國號 horn；中提琴 viola vs. 大提琴 cello），單獨搜尋該樂器的獨奏曲各聽 2 分鐘。<b>側邊欄的〈樂器圖鑑〉把這三組並列畫出來了</b>，先看圖再聽。"
   ],
@@ -2474,7 +2507,7 @@ window.WEEKS = [
   works: ["haydn-94", "mozart-k525", "beethoven-elise"],
   tasks: [
     "聽 Haydn 第 94 號第二樂章。<b>數出主題共出現幾次</b>，並在每次出現時記下「這次變了什麼」（變快？變成小調？加了裝飾音？換了樂器？）。聽完展開該曲下方的<b>「🔒 對照表（答案）」</b>核對。",
-    "聽《給愛麗絲》，標記主題（那段最有名的旋律）每次回歸的時刻。你會發現它回來了三次。",
+    "聽《給愛麗絲》，標記主題（那段最有名的旋律）每次回歸的時刻。你會發現主題一共出現三次：開頭一次，之後回來兩次。",
     "在本週任一背景聆聽中，只做一件事：<b>察覺「這段我剛才聽過」的時刻</b>。這是曲式感知的起點。"
   ],
   checks: ["能辨識主題的回歸", "能描述變奏中「改變了哪一個參數」"]
@@ -2500,7 +2533,7 @@ window.WEEKS = [
   tw: [["vivaldi-seasons"], ["vivaldi-seasons"], ["bach-bwv1050"]],
   yt: { q: "韋瓦第 協奏曲 巴洛克" },
   concept: [
-    { tier: "析", t: "<b>協奏曲（concerto）</b>的核心是「獨奏 vs. 合奏」的對抗與對話。巴洛克協奏曲多採 <b>ritornello 形式</b>：合奏段（ritornello，「回歸段」）反覆回來，中間穿插獨奏段。<b>這是第 3 週迴旋曲式概念在巴洛克的具體實現。</b>" }
+    { tier: "析", t: "<b>協奏曲（concerto）</b>的核心是「獨奏 vs. 合奏」的對抗與對話。巴洛克協奏曲多採 <b>ritornello 形式</b>：合奏段（ritornello，「回歸段」）反覆回來，中間穿插獨奏段。<b>這和第 3 週的迴旋曲式很像</b>（同一段音樂一再回來），差別在於 ritornello 回來時常常換到別的調、只奏其中一段。" }
   ],
   works: ["vivaldi-seasons", "bach-bwv1048", "bach-bwv1050"],
   tasks: [
@@ -2672,7 +2705,7 @@ window.WEEKS = [
   works: ["schubert-erlkonig", "schubert-winterreise", "schumann-dichterliebe"],
   tasks: [
     "聽《魔王》（約 4 分鐘）。<b>歌詞大意就放在該曲下方的「📖 歌詞大意與角色對照」裡，請先讀再聽。</b>此曲中一名歌手需扮演四個角色（敘述者、父親、孩子、魔王），且<b>鋼琴的三連音持續模擬奔馳的馬蹄</b>。任務：辨識出四個角色的音區與語氣切換。",
-    "聽《冬之旅》第一首〈Gute Nacht〉與最後一首〈Der Leiermann〉。感受連篇歌曲集的起點與終點在情緒上的落差。",
+    "聽《冬之旅》第一首〈Gute Nacht〉與最後一首〈Der Leiermann〉。感受聯篇歌曲集的起點與終點在情緒上的落差。",
     "<b>本週特別建議</b>：藝術歌曲是<b>編制最小、最適合零碎時間與吵雜環境</b>的古典曲類（人聲 + 鋼琴，動態範圍較窄）。可作為通勤時段的主要曲目。"
   ],
   checks: [
@@ -2689,7 +2722,7 @@ window.WEEKS = [
   ],
   works: ["berlioz-fantastique", "liszt-preludes", "mussorgsky-pictures"],
   tasks: [
-    "聽《幻想交響曲》第一樂章，<b>記住 idée fixe 的旋律</b>（代表「摯愛」的主題）。然後跳到第五樂章〈女巫安息日之夜〉，<b>找出同一旋律被扭曲成怪誕版本的段落</b>，再展開該曲下方的<b>「🔒 對照表（答案）」</b>——它列出這個主題在<b>五個樂章</b>各變了什麼樣。這是主導動機技術最戲劇化的示範。",
+    "聽《幻想交響曲》第一樂章，<b>記住 idée fixe 的旋律</b>（代表「摯愛」的主題）。然後跳到第五樂章〈女巫安息日之夢〉，<b>找出同一旋律被扭曲成怪誕版本的段落</b>，再展開該曲下方的<b>「🔒 對照表（答案）」</b>——它列出這個主題在<b>五個樂章</b>各變了什麼樣。這是主導動機技術最戲劇化的示範。",
     "聽《展覽會之畫》。各曲之間穿插的〈漫步 Promenade〉代表參觀者在畫作之間行走——<b>這是曲式中的「迴旋」原則被賦予敘事意義</b>。<b>數出〈漫步〉出現幾次</b>，再展開該曲下方的<b>「🔒 對照表（答案）」</b>核對——注意<b>答案會因為你聽的是鋼琴版還是管弦樂版而不同</b>。",
     "<b>對比思考</b>：對照第 5 週的 Vivaldi《四季》。兩者皆為標題音樂，相隔約 100 年。差異在哪裡？"
   ],
@@ -2708,12 +2741,12 @@ window.WEEKS = [
   works: ["brahms-1", "brahms-4", "tchaikovsky-6", "tchaikovsky-pc1"],
   tasks: [
     "聽 Tchaikovsky 第 6 號<b>末樂章</b>。傳統交響曲末樂章多為快速、外向、收束於強奏；此曲末樂章為緩慢的哀歌，且<b>以極弱的消散作結</b>。這是形式慣例被情感敘事推翻的明確案例。",
-    "聽 Brahms 第 4 號末樂章。此樂章建立於一段反覆的低音主題之上（passacaglia），主題共出現 30 餘次——<b>這是巴洛克技術在十九世紀末的復歸</b>，可對照第 6 週的對位法內容。",
-    "對比 Brahms 第 1 號末樂章的主題與 Beethoven 第 9 號〈歡樂頌〉主題。兩者的相似性長期為評論者所注意，Brahms 本人對此有所回應。"
+    "聽 Brahms 第 4 號末樂章。此樂章建立於一段反覆出現的八小節主題之上（passacaglia；主題一開始在最高聲部，之後在各聲部之間移動），主題共出現 30 餘次——<b>這是巴洛克技術在十九世紀末的復歸</b>，可對照第 6 週的對位法內容。",
+    "對比 Brahms 第 1 號末樂章的主題與 Beethoven 第 9 號〈快樂頌〉主題。兩者的相似性長期為評論者所注意，Brahms 本人對此有所回應。"
   ],
   checks: [
     "能察覺末樂章違反「快速、外向、強奏收尾」慣例時所造成的效果",
-    "能辨識反覆出現的低音主題（passacaglia）"
+    "能在不同聲部裡認出反覆出現的主題（passacaglia）"
   ],
 },
 {
@@ -2744,7 +2777,7 @@ window.WEEKS = [
   ],
   works: ["smetana-vltava", "dvorak-9", "sibelius-finlandia", "rimsky-scheherazade", "grieg-peergynt"],
   tasks: [
-    "聽〈莫爾道河〉（約 12 分鐘）。此曲描繪一條河流從源頭到入海的全程。<b>閉眼聽，試著標記出：兩條溪流匯合、林中狩獵、鄉村婚禮、月光下的水仙女、急流、河流開闊入城</b>。聽完展開該曲下方的<b>「🔒 對照表（答案）」</b>核對——段落順序是 Smetana 自己寫下的，有標準答案。這是標題音樂最易懂的範例之一。",
+    "聽〈莫爾道河〉（約 12 分鐘）。此曲描繪一條河流從源頭一路流過布拉格、流向遠方的全程。<b>閉眼聽，試著標記出：兩條溪流匯合、林中狩獵、鄉村婚禮、月光下的水仙女、急流、河流開闊入城</b>。聽完展開該曲下方的<b>「🔒 對照表（答案）」</b>核對——段落順序是 Smetana 自己寫下的，有標準答案。這是標題音樂最易懂的範例之一。",
     "聽 Dvořák 第 9 號第二樂章（Largo）。其主要旋律極為著名。",
     "聽《天方夜譚》第一樂章。注意<b>小提琴獨奏代表說故事的 Scheherazade</b>，與代表蘇丹的低音銅管主題交替出現——這是主導動機技術的另一應用。"
   ],
@@ -2782,11 +2815,11 @@ window.WEEKS = [
   works: ["stravinsky-rite", "stravinsky-firebird", "stravinsky-petrushka", "bartok-msoc"],
   tasks: [
     "聽《火鳥》組曲<b>之前</b>，先聽《春之祭》開頭 5 分鐘。然後聽《火鳥》。此順序刻意設計：先承受衝擊，再獲得緩解，你會更清楚感受兩者的差距。",
-    "聽《春之祭》第一部分〈春之預兆〉。<b>試著跟著打拍子——你會失敗。</b> 這個失敗即為重點：此段使用不規則的重音配置，刻意破壞穩定的節拍預期。",
+    "聽《春之祭》第一部分〈春之預兆〉。<b>試著跟著打拍子，並在你覺得是重音的地方用力拍</b>——拍子本身其實很穩定，但重音會落在哪裡完全猜不到。這種「拍子穩、重音亂」的落空感就是重點。（拍號一直換、連拍子都很難跟的，是全曲最後的〈獻祭之舞〉。）",
     "聽 Bartók《為弦樂、打擊樂與鋼片琴而作的音樂》第一樂章。此樂章為賦格——可直接對照第 6 週的 Bach。<b>同一種形式，相隔 200 年，聲響完全不同。</b>"
   ],
   checks: [
-    "能察覺不規則重音如何破壞節拍預期（跟著打拍子會失敗）",
+    "能察覺不規則重音如何破壞節拍預期（拍子穩定，重音卻猜不到）",
     "能在二十世紀作品中辨識出仍然存在的古典形式"
   ],
 },
@@ -3215,7 +3248,7 @@ window.ASKS = {
     "1:1":  { match: "彼得與狼", ask: "每個角色是哪一件樂器？", eg: "例：角色 → 樂器（一行一個）" },
     "2:2":  { match: "30 秒內判定其織體類型", ask: "五次的判定", eg: "例：曲名 → 單音／主音／複音（一行一次）" },
     "3:0":  { match: "數出主題共出現幾次", ask: "主題出現幾次？每一次變了什麼？", eg: "例：第 2 次 → ＿＿（一行一次）" },
-    "3:1":  { match: "給愛麗絲", ask: "主題每次回來的時間點", eg: "例：＿:＿＿、＿:＿＿、＿:＿＿" },
+    "3:1":  { match: "給愛麗絲", ask: "主題每次回來的時間點", eg: "例：＿:＿＿、＿:＿＿" },
     "4:2":  { match: "判定大調或小調", ask: "十段的判定，最後算正確率", eg: "例：大、小……　正確率 ＿／10" },
     "5:0":  { match: "四季》之〈春〉第一樂章", ask: "合奏主題（ritornello）每次回來的時間點", eg: "例：＿:＿＿、＿:＿＿……" },
     "5:2":  { match: "大鍵琴獨奏開始的位置", ask: "大鍵琴獨奏從幾分幾秒開始？", eg: "例：＿:＿＿" },
@@ -3243,7 +3276,7 @@ window.ASKS = {
     "2:0": { match: "嗩吶、鑼、鼓、鈸", ask: "四種聲音各是什麼樣子？", eg: "例：嗩吶 → 聽起來像＿＿（一行一個）" },
     "2:1": { match: "你猜得到嗎", ask: "猜得到嗎？為什麼？" },
     "3:0": { match: "人聲與月琴如何輪流", ask: "人聲和月琴是怎麼輪流的？" },
-    "3:1": { match: "恆春調〉與〈五孔小調", ask: "兩首的差別" },
+    "3:1": { match: "思想起〉與〈五孔小調", ask: "兩首的差別" },
     "3:2": { match: "你覺得它「好聽」嗎", ask: "好聽嗎？如果不覺得，「不好聽」的是哪一項？" },
     "4:0": { match: "跟著數每句幾個字", ask: "每句幾個字？真的是七字四句嗎？" },
     "5:2": { match: "回頭聽〈平板〉", ask: "平板的樂句怎麼開始、怎麼結束？跟老山歌差在哪裡？" },
@@ -3335,7 +3368,7 @@ window.DEEP = {
       { h: "大協奏曲與獨奏協奏曲", tier: "史",
         t: "巴洛克有兩種協奏曲：<b>大協奏曲（concerto grosso）</b>是一小組獨奏者對上整個合奏，Corelli Op. 6 是典型；<b>獨奏協奏曲</b>是一位獨奏者對上合奏，Vivaldi 是最多產的代表。巴赫的六首《布蘭登堡協奏曲》每首用不同的獨奏組合，幾乎是一場配器的展覽。" },
       { h: "背景裡一直叮叮噹噹的是什麼", tier: "史",
-        t: "巴洛克合奏幾乎一定有<b>數字低音（basso continuo）</b>：一件低音旋律樂器（大提琴、低音管）加上一件彈和弦的樂器（大鍵琴、管風琴、魯特琴），從頭到尾鋪底。《布蘭登堡第 5 號》第一樂章裡，大鍵琴從鋪底的角色走到台前，獨自彈了一段很長的獨奏——在當時是相當新的做法。" }
+        t: "巴洛克合奏幾乎一定有<b>通奏低音（basso continuo，也稱數字低音）</b>：一件低音旋律樂器（大提琴、低音管）加上一件彈和弦的樂器（大鍵琴、管風琴、魯特琴），從頭到尾鋪底。《布蘭登堡第 5 號》第一樂章裡，大鍵琴從鋪底的角色走到台前，獨自彈了一段很長的獨奏——在當時是相當新的做法。" }
     ],
     6: [
       { h: "答題為什麼「一樣又不一樣」", tier: "析",
@@ -3397,7 +3430,7 @@ window.DEEP = {
       { h: "先讀詩，再聽歌", tier: "選",
         t: "藝術歌曲是詩與音樂的結合，作曲家為每一個字安排音樂。<b>聽之前花兩分鐘讀中譯歌詞</b>，效果比多聽三遍還好。〈魔王〉有四個角色——敘事者、父親、孩子、魔王——都由同一位歌手演唱；孩子每次呼救，音都比上一次更高、更驚恐。" },
       { h: "鋼琴在說什麼", tier: "析",
-        t: "〈魔王〉的鋼琴右手從頭到尾敲著急促的三連音八度——那是奔馳的馬蹄，也是父親的心跳。<b>最後馬蹄停下的那一刻，鋼琴也停了</b>，歌手幾乎是用說的唸出結局。這是「鋼琴不是伴奏」最清楚的一個例子。" },
+        t: "〈魔王〉的鋼琴右手從頭到尾敲著急促的三連音八度——那是奔馳的馬蹄，也常被聽成孩子急促的心跳。<b>最後馬蹄停下的那一刻，鋼琴也停了</b>，歌手幾乎是用說的唸出結局。這是「鋼琴不是伴奏」最清楚的一個例子。" },
       { h: "聯篇歌曲要從頭聽到尾", tier: "史選",
         t: "《冬之旅》與《詩人之戀》是聯篇歌曲（song cycle）：一組詩連成一個故事或一種心境。《冬之旅》作於 1827 年，24 首、全長七十多分鐘，一個失戀的旅人在冬天裡越走越遠。<b>建議至少完整、依序聽一次</b>，中間不要跳。" }
     ],
@@ -3558,7 +3591,7 @@ window.DEEP = {
     ],
     10: [
       { h: "〈Giant Steps〉為什麼難", tier: "史析",
-        t: "一般歌曲的和弦在相近的調之間移動；〈Giant Steps〉卻在三個相距大三度的調之間快速跳動，每一兩拍就換一個調，後來被稱為 Coltrane changes。錄音裡鋼琴手 Tommy Flanagan 的獨奏明顯吃力——<b>連頂尖樂手第一次碰到都很難</b>。" },
+        t: "一般歌曲的和弦在相近的調之間移動；〈Giant Steps〉卻在三個相距大三度的調之間快速跳動，每一兩拍就換一個調，後來被稱為 Coltrane changes。錄音裡鋼琴手 Tommy Flanagan 的獨奏明顯吃力——<b>在這個速度下，連頂尖樂手都很難應付</b>。" },
       { h: "《A Love Supreme》在「朗誦」", tier: "史",
         t: "第四部分〈Psalm〉裡，Coltrane 的薩克斯風是在演奏一首他寫在唱片內頁的禱詩：旋律一個音對一個音節，像不出聲地朗誦。<b>找到那首詩的文字，對照著聽</b>，會聽到他在「說話」。" },
       { h: "自由，不是沒有規則", tier: "析",
@@ -3593,7 +3626,7 @@ window.DEEP = {
     ],
     3: [
       { h: "陳達之後", tier: "史",
-        t: "陳達之後，朱丁順、張日貴等藝人接續傳唱，並獲政府認定為恆春民謠的重要保存者；恆春當地也有民謠協會與學校的傳承課程。<b>同一個曲調，不同歌者唱出來的詞與味道都不一樣</b>，正是「曲調填詞」的活例子。" },
+        t: "陳達之後，朱丁順、張日貴等藝人接續傳唱，並被登錄為重要傳統表演藝術「恆春民謠」的保存者；恆春當地也有民謠協會與學校的傳承課程。<b>同一個曲調，不同歌者唱出來的詞與味道都不一樣</b>，正是「曲調填詞」的活例子。" },
       { h: "聽歌詞在說什麼", tier: "選",
         t: "恆春民謠以台語演唱，即興的歌詞常是勸世、思鄉，或敘述自己的身世。聽陳達時，<b>找一份附歌詞的資料對照</b>——他唱的，常常就是他自己的人生。" }
     ],
@@ -3617,7 +3650,7 @@ window.DEEP = {
     ],
     7: [
       { h: "唱得越和諧，小米長得越好", tier: "史",
-        t: "Pasibutbut（祈禱小米豐收歌）在小米播種的時節演唱，族人相信歌聲越和諧，當年的小米就長得越好。所以它不是表演，而是祭儀——<b>和聲本身就是祈禱的內容</b>。" },
+        t: "Pasibutbut（祈禱小米豐收歌）在小米播種前演唱，族人相信歌聲越和諧，當年的小米就長得越好。所以它不是表演，而是祭儀——<b>和聲本身就是祈禱的內容</b>。" },
       { h: "郭英男事件的後續", tier: "史",
         t: "郭英男夫婦得知歌聲被取樣後提出訴訟，1999 年與唱片公司達成和解，此後的〈Return to Innocence〉都註明了他們的名字。這件事讓「傳統音樂的權利屬於誰」成為國際間討論的議題。" },
       { h: "排灣族的雙管鼻笛", tier: "史析",
@@ -3664,13 +3697,13 @@ window.AI = {
         match: "30 秒內判定其織體類型",
         label: "織體練習清單（15 首）",
         prompt: "幫我做一份 15 首的古典音樂歌單，用來練習分辨「織體」，順序完全隨機打亂、不要同一類排在一起，三種各 5 首：" +
-          "① 只有一條旋律、沒有伴奏的（例如葛利果聖歌、無伴奏長笛獨奏）；" +
+          "① 只有一條旋律、沒有伴奏的（例如葛利果聖歌、德布西〈緒任克斯〉這類無伴奏長笛獨奏，但不要巴赫的無伴奏作品）；" +
           "② 好幾條同樣重要的旋律同時交織的（例如巴赫的賦格、文藝復興時期的無伴奏合唱）；" +
           "③ 一條主旋律加伴奏的（例如蕭邦的夜曲、舒伯特的藝術歌曲）。" +
-          "曲名最好就看得出是哪一種（例如含有 Chant、Fugue、Nocturne、Lied），" +
+          "曲名最好就看得出是哪一種（例如含有 Gregorian chant、Fugue、Nocturne、Lied），" +
           "都要正式的古典錄音，不要改編或輕音樂版。",
         tip: "<b>建好歌單後先別細看 AI 的回覆</b>（它可能會說明每首屬於哪一類），<b>用隨機播放聽</b>。<br>" +
-          "<b>對答案</b>：曲名有 Chant（聖歌）的是單音；有 Fugue（賦格）、Canon（卡農）的是複音；" +
+          "<b>對答案</b>：曲名有 Gregorian chant（葛利果聖歌）的是單音（其他的 chant 不一定：英國國教的 Anglican chant 是四部和聲）；有 Fugue（賦格）、Canon（卡農）的是複音；" +
           "Nocturne（夜曲）、Lied（藝術歌曲）多半是主音。一首曲子裡織體也會變，以開頭 30 秒為準。" +
           "每次做 5 首，這份清單可以練三次。免費會員每首可試聽 30 秒，做這個練習剛好夠。"
       },
@@ -3688,11 +3721,11 @@ window.AI = {
         label: "大小調練習清單（20 首）",
         prompt: "幫我做一份 20 首的古典音樂歌單，用來練習分辨大調和小調：大調 10 首、小調 10 首，" +
           "順序完全隨機打亂，不要大調小調一首一首交替。每首的曲名都要標出調性（例如 in D minor、in G major），" +
-          "只選第一樂章或單一樂章的作品，時代從巴洛克到浪漫派，都要正式的古典錄音，不要改編版。" +
+          "只選第一樂章或單一樂章的作品，不要有慢板序奏、開頭一分鐘內調性就要很明確，時代從巴洛克到浪漫派，都要正式的古典錄音，不要改編版。" +
           "請避開莫札特第 40 號交響曲、《小夜曲》K. 525、海頓第 94 號交響曲和《給愛麗絲》，這幾首我已經聽過。",
         tip: "<b>建好歌單後，先別細看 AI 的回覆</b>：它會列出每首的調性（等於先給答案），有時還會大調小調一首一首交替排。<br>" +
           "<b>用隨機播放聽</b>：每首聽 20 秒、寫下大或小，聽完 10 首再看曲名對答案（major＝大調、minor＝小調）。這份清單可以練兩次。<br>" +
-          "曲名寫的是整部作品的調；如果混進第二樂章這類慢樂章，常會換到別的調，這種就跳過。" +
+          "曲名寫的是整部作品的調；如果混進第二樂章這類慢樂章，常會換到別的調，這種就跳過。很多交響曲以慢板序奏開場（例如 Haydn 第 104 號開頭是 d 小調），這類要聽到主要段落才準。" +
           "<b>小調明顯比較多的話，請 AI 重做一次</b>：全部猜同一個答案也能拿高分的清單，練不出東西。" +
           "免費會員每首可試聽 30 秒，做這個練習剛好夠。"
       }
@@ -3775,7 +3808,7 @@ window.LIVE = {
         { ul: [
           "<b>編號</b>：Op. 是作品編號。有些作曲家用專屬的目錄編號——Bach 是 BWV、Mozart 是 K.、Schubert 是 D.、Haydn 是 Hob.。",
           "<b>調性</b>：in C minor＝C 小調，in G major＝G 大調（古典課第 4 週）。",
-          "<b>樂章</b>：羅馬數字是樂章的順序，後面是速度術語。<b>先數有幾個樂章，就知道要等到第幾次停頓之後才拍手</b>。",
+          "<b>樂章</b>：羅馬數字是樂章的順序，後面是速度術語。<b>先數有幾個樂章，大致就知道要等幾次停頓</b>——但要小心：有些樂章之間不停頓，例如這首的第三樂章直接接進第四樂章，所以整首只有兩次停頓。不確定的話，等指揮把手放下。",
           "<b>常見的順序</b>：序曲或短曲 → 協奏曲（有獨奏家）→ 中場休息 → 交響曲。安可曲不在節目單上。",
           "<b>樂曲解說</b>：節目單裡的解說多半由音樂學者撰寫，開演前讀一次，回家再讀一次。"
         ] },
@@ -3797,7 +3830,7 @@ window.LIVE = {
       ] },
       { t: "去哪裡聽", blocks: [
         { ul: [
-          "<b>古典</b>：國家兩廳院（台北）、臺中國家歌劇院、衛武營國家藝術文化中心（高雄）；樂團如國家交響樂團（NSO）、臺北市立交響樂團、長榮交響樂團。",
+          "<b>古典</b>：國家兩廳院（台北）、臺中國家歌劇院、衛武營國家藝術文化中心（高雄）；樂團如國家交響樂團（NSO）、臺北市立交響樂團、國立臺灣交響樂團（台中）、長榮交響樂團。",
           "<b>爵士</b>：各大城市都有固定安排爵士現場的酒吧與餐廳；每年十月的臺中爵士音樂節在戶外免費演出。",
           "<b>台灣傳統</b>：臺灣戲曲中心（台北士林）、國立傳統藝術中心宜蘭傳藝園區；各地的廟會、遶境與節慶，以及客家庄的節慶活動。"
         ] },
@@ -3945,7 +3978,7 @@ window.ARTISTS = {
           d: "以 Mozart 與 Chopin 聞名，聲音<b>細膩、內斂</b>。她 1996 年錄的 Chopin 夜曲全集，是第 12 週夜曲的推薦版本之一。" },
         { id: "arrau", n: "Claudio Arrau", zh: "阿勞", y: "1903–1991", from: "智利", m: ["Arrau"],
           d: "聲音<b>深沉、厚實</b>，速度偏慢而莊重；Beethoven 與 Chopin 是他的核心曲目（第 11、12 週）。" },
-        { id: "brendel", n: "Alfred Brendel", zh: "布倫德爾", y: "1931 年生", from: "奧地利", m: ["Brendel"],
+        { id: "brendel", n: "Alfred Brendel", zh: "布倫德爾", y: "1931–2025", from: "奧地利", m: ["Brendel"],
           d: "以 Beethoven 與 Schubert 聞名，是第一位錄下 Beethoven 全部鋼琴獨奏作品的鋼琴家。第 13 週的《冬之旅》裡，他是與 Fischer-Dieskau 合作的鋼琴家。" },
         { id: "uchida", n: "Mitsuko Uchida", zh: "內田光子", y: "1948 年生", from: "日本出生的英國鋼琴家", m: ["Uchida"],
           d: "Mozart 與 Schubert 的權威詮釋者。第 10 週推薦的 Mozart 鋼琴協奏曲，是她一邊彈一邊指揮克里夫蘭管弦樂團的錄音。" },
@@ -4063,13 +4096,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   T.home = {
     intro: "8 個單元，從南管到原住民族歌謠。<b>沒有固定進度</b>——一個單元想聽多久都可以。每首曲目附版本建議與備用搜尋字串，" +
       "預設連往 <b>YouTube</b>（台灣傳統音樂在商業串流平台上收錄極不完整，YouTube 才是真正找得到東西的地方）。",
-    stats: [["8", "單元"], ["7", "個樂種"], ["$works", "首曲目"], ["$versions", "個版本建議"]],
+    stats: [["6", "個漢人傳統樂種"], ["5", "族原住民族歌謠"], ["$works", "首曲目"], ["$versions", "個版本建議"]],
     guide: "<b>不知道從哪開始？</b>直接看<b>〈先聽這 10 首〉</b>。十首依衝擊力排序，約 90 分鐘，聽完主要地貌就大致完整了。",
     buttons: [["p-start", "十　先聽這 10 首", true], ["p-cross", "橋　與古典音樂課的對照"], ["all", "顯示全部（一頁瀏覽／列印）"]],
     note: "<b>先說清楚一件事：找不到指定版本是常態，不是你的問題。</b>" +
       "傳統音樂多為口傳，同一曲調在不同館閣、劇團、部落之間本就不同，商業平台的收錄也極不完整。" +
       "每首曲目下方都準備了多個備用搜尋字串，找到哪個聽哪個。",
-    pitch: "8 個單元，從南管到原住民族歌謠。<b>布農族 Pasibutbut 是複音最極端的例子，歌仔戲七字調就是主題與變奏。</b>",
+    pitch: "8 個單元，從南管到原住民族歌謠。<b>布農族 Pasibutbut 的多聲部合唱、歌仔戲「同一個曲調填新詞」</b>——古典課學到的織體與變奏，在這裡會遇到完全不同的做法。",
     done: "接下來是第 8 單元規劃的事：檢視 ★ 重聽區，看看你偏向器樂還是歌樂、漢人樂種還是原住民族——" +
       "<b>那就是你的起點</b>。然後挑一個樂種深入，或去現場聽一次。"
   };
@@ -4109,7 +4142,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     },
 
     modules: [
-      { id: "t1", label: "模組一", title: "漢人器樂：兩個極端", weeks: [1, 2],
+      { id: "t1", label: "模組一", title: "南管與北管：兩個極端", weeks: [1, 2],
         goal: "先用最極端的一組對比（南管 vs. 北管）把耳朵校準。這兩者的差距大到不需要任何訓練就聽得出來，是最好的入口。" },
       { id: "t2", label: "模組二", title: "福佬歌樂與戲曲", weeks: [3, 4],
         goal: "從器樂轉到人聲。這個模組的核心概念是「曲調填詞」——固定的曲調配上新的詞，一個曲調可以唱一輩子。" },
@@ -4131,11 +4164,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       { t: "牌子", d: "北管的嗩吶曲牌，如〈風入松〉〈一江風〉。名稱來自曲牌體制，不是曲名。" },
       { t: "譜", d: "南管的純器樂曲（無詞），〈梅花操〉〈百鳥歸巢〉皆屬之。與「指」（有詞但多作器樂演奏）、「曲」（散曲，演唱）並列為南管三大類。" },
       { t: "洞簫", d: "南管的核心旋律樂器，直吹的竹管樂器。南管洞簫規制特殊（十目九節、一尺八寸），與一般洞簫不同。" },
-      { t: "南琶", d: "南管琵琶。<b>橫抱</b>演奏，形制與演奏姿勢保留了唐代壁畫中的樣貌，與現代豎抱的琵琶明顯不同。" },
+      { t: "南琶", d: "南管琵琶。<b>橫抱</b>演奏，形制（曲項、四相九品、絲弦）保留了較古的樣貌，與現代豎抱的琵琶明顯不同。" },
       { t: "月琴", d: "圓形音箱的彈撥樂器。台灣民間的月琴多為兩弦，是恆春民謠與唸歌的標誌性樂器。" },
       { t: "嗩吶", d: "雙簧管樂器，音量極大、穿透力強。台語稱「鼓吹」，客語稱「噠仔」。北管與客家八音的主奏。" },
-      { t: "複音（polyphony）", d: "多條地位平等的旋律線同時進行。布農族 Pasibutbut 是最有名的例子——<b>與古典課第 2 週的概念完全相同</b>。" },
-      { t: "人間國寶", d: "文化部依《文化資產保存法》認定的「重要傳統藝術保存者」之俗稱。南管、北管、歌仔戲、客家八音、排灣族鼻笛等皆有獲認定者。" }
+      { t: "複音與多聲部", d: "古典課第 2 週的<b>複音</b>（polyphony），指多條地位平等的旋律線同時進行。布農族 Pasibutbut 也是多聲部，但做法不同：聲部分層進入、疊成和弦一起慢慢往上推，比較接近<b>和音式的多聲部</b>，而不是巴赫那種各自獨立的旋律。" },
+      { t: "人間國寶", d: "文化部依《文化資產保存法》登錄的「重要傳統表演藝術」保存者之俗稱。南管、北管、歌仔戲、客家八音、排灣族鼻笛等皆有獲認定者。" }
     ],
 
     local: {
@@ -4144,7 +4177,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         { n: "文化部 國家文化記憶庫", d: "跨機構的數位典藏平台，收錄大量傳統音樂影音", q: "國家文化記憶庫 傳統音樂" },
         { n: "原住民族委員會 原住民族文化發展中心", d: "原住民族音樂與樂舞的官方資源", q: "原住民族文化發展中心" },
         { n: "國立傳統藝術中心（宜蘭園區）", d: "常態性的傳統戲曲與音樂演出", q: "國立傳統藝術中心 宜蘭 演出" },
-        { n: "各縣市文化局 傳統藝術保存者", d: "查詢在地的人間國寶與保存團體，多有公開演出", q: "重要傳統藝術保存者 名單" }
+        { n: "各縣市文化局 傳統表演藝術保存者", d: "查詢在地的人間國寶與保存團體，多有公開演出", q: "重要傳統表演藝術 保存者 名單" }
       ],
       live: "傳統音樂與古典音樂有一點決定性的不同：<b>它們原本大多不是為音樂廳寫的</b>。北管是給神明出巡聽的，客家八音是給婚喪典禮聽的，南管是館閣裡幾個人喝茶自娛的，Pasibutbut 是播種前的祭儀。錄音只能保存聲音，保存不了場合。<b>只要有機會，去廟會、去祭典、去館閣現場聽一次。</b>"
     },
@@ -4177,8 +4210,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   };
 
   /* 琵琶的畫法只寫一次，南琶＝同一張圖旋轉 90 度。
-     這不是偷懶——它們本來就是同一件樂器，差別就在抱法，
-     用同一個形狀旋轉反而把「差別只有姿勢」這件事畫了出來。 */
+     線稿只畫得出大致輪廓，用同一個形狀旋轉，把最好認的差別——橫抱還是豎抱——畫出來；
+     細部形制的不同（相、品、弦）寫在說明文字裡。 */
   var PIPA =
     '<path d="M44 30 V14 H56 V30"/>' +
     '<path d="M44 14 L33 5 L47 1 L56 8 V14 Z"/>' +
@@ -4277,7 +4310,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       where: "南管（單元 1）" },
 
     { id: "nanpa", svg: SVG.nanpa, name: "南琶", alias: "南管琵琶",
-      look: "<b>橫抱</b>——這是視覺上最好認的特徵，姿勢與唐代壁畫相同。琴身形制與現代琵琶相同，<b>差別只在抱法</b>",
+      look: "<b>橫抱</b>——這是視覺上最好認的特徵（常有人說和唐代壁畫裡的姿勢相似）。形制也保留較古的樣子：<b>曲項、四相九品、用絲弦</b>；現代琵琶則是六相二十四品以上、用鋼絲弦，豎抱演奏",
       sound: "點狀、乾淨，與洞簫的長音互補：<b>簫走線，琶打點</b>",
       where: "南管（單元 1）" },
 
@@ -4328,7 +4361,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /* ---------- 單元 1：南管 ---------- */
   "nk-meihua": {
-    title: "〈梅花操〉", en: "Muî-hue-tshò", composer: "南管・譜（純器樂）",
+    title: "〈梅花操〉", en: "Muî-hue-tshau", composer: "南管・譜（純器樂）",
     q: "南管 梅花操",
     bg: "南管四大名譜之一。<b>全曲分五個樂段，各有標題</b>，依序描寫梅花從落雪到盛開：釀雪爭春、臨風妍笑、點水流香、聯珠破萼、萬花競放。南管音樂源自泉州，隨移民傳入台灣，鹿港、台南、艋舺一帶館閣林立。<b>南管的樂器編制與演奏姿勢保留了相當早期的樣貌</b>——南琶橫抱、洞簫規制特殊——因此常被稱為「中國音樂的活化石」，不過這個說法屬【析】層的比喻，並非嚴格的斷代結論。",
     life: "台南南聲社、鹿港聚英社等館閣至今仍在活動；廟會、館閣交流與「郎君祭」場合都可能遇到。",
@@ -4370,7 +4403,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   "nk-kongkun": {
     title: "〈共君斷約〉", en: "Kāng-kun Tuàn-iok", composer: "南管・散曲（演唱）",
     q: "南管 共君斷約",
-    bg: "南管「曲」（散曲）的代表作之一，唱的是女子與情人相約的心事。<b>南管演唱有一個很特別的規矩：主唱者手執拍板，自己控制全曲的節拍</b>——不是由樂師帶她，是她帶樂師。唱詞使用泉州腔的閩南語，與今日台灣通行的台語發音有明顯差距，聽不懂是正常的。",
+    bg: "南管「曲」（散曲）的代表作之一，唱的是女子與情人相約的心事。<b>南管演唱有一個很特別的規矩：主唱者手執拍板，在固定的位置擊拍，標示全曲的節拍</b>（樂器之間則以琵琶為首）。唱詞使用泉州腔的閩南語，與今日台灣通行的台語發音有明顯差距，聽不懂是正常的。",
     pick: "<b>這首要聽的是「唱腔」不是「歌詞」。</b>先不要找字幕，直接聽人聲與洞簫如何互相纏繞。",
     texture: "人聲＋上四管",
     versions: [
@@ -4411,7 +4444,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     title: "〈將軍令〉", en: "Tsiòng-kun-līng", composer: "北管・牌子",
     q: "北管 將軍令",
     bg: "流傳極廣的曲牌，北管、南管、江南絲竹、廣東音樂、琵琶獨奏都有同名曲目，<b>但彼此的音樂內容不完全相同</b>——「將軍令」是曲牌名，不是單一首曲子。北管版本用於武戲與陣頭，氣勢最強。",
-    fact: "此曲牌經改編後亦見於流行文化（如武俠片配樂），是一般人最可能已經聽過的北管旋律。",
+    fact: "「將軍令」這個名字你可能聽過——但武俠片裡常聽到的〈將軍令〉是廣東音樂的版本，和這首北管牌子不同（見〈怎麼找到這些音樂〉）。",
     pick: "搜尋時<b>務必加上「北管」</b>，否則會搜到琵琶獨奏或廣東音樂的同名曲。",
     texture: "鼓吹樂",
     versions: [
@@ -4441,9 +4474,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       note: "這裡值得停一下：<b>你判斷「好聽」的標準是從哪裡來的？</b>那多半是二十世紀錄音工業訓練出來的耳朵。這門課從頭到尾都會碰到這個問題——南管的慢、北管的吵、老山歌的拖腔，都不符合那套標準。"
     },
     versions: [
-      { p: "陳達（1971 年錄音）", l: "洪建全教育文化基金會", y: 1971, qa: "historic", t: ["ref"], q: "陳達 思想起 1971", w: "民歌採集運動後出版的原始錄音，本單元的核心。" },
+      { p: "陳達（1971 年錄音）", l: "1971 年專輯（洪建全教育文化基金會再版）", y: 1971, qa: "historic", t: ["ref"], q: "陳達 思想起 1971", w: "民歌採集運動後出版的原始錄音（專輯《民族樂手陳達和他的歌》），本單元的核心。" },
       { p: "陳達（各家田野錄音）", l: "田野採集", y: 0, qa: "historic", t: [], q: "陳達 思想起 月琴 恆春", w: "其他採集錄音，唱詞不同。" },
-      { p: "陳達《民族樂手陳達和他的歌》", l: "專輯", y: 1971, qa: "historic", t: ["entry"], q: "民族樂手陳達和他的歌", w: "整張專輯，可一次聽到多首恆春調。" }
+      { p: "陳達《民族樂手陳達和他的歌》", l: "專輯", y: 1971, qa: "historic", t: ["entry"], q: "民族樂手陳達和他的歌", w: "和上一筆是同一張專輯——改用專輯名搜尋，可一次聽到多首恆春民謠。" }
     ]
   },
 
@@ -4554,7 +4587,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ["<b>山歌仔</b>", "開始有拍子，但仍寬鬆", "由老山歌發展而來，裝飾較多", "介於抒情與敘事之間"],
         ["<b>平板</b>（改良調）", "<b>規整的節奏</b>", "旋律最完整、樂句清楚", "<b>敘事</b>——講故事用"]
       ],
-      note: "<b>愈規整＝愈能講故事，愈自由＝愈能抒情。</b>這個交換關係不是客家音樂特有的：古典課第 7 週的「宣敘調 vs. 詠嘆調」是同一件事——推進劇情的段落節奏規整，抒發情感的段落時間就停下來。"
+      note: "<b>愈規整＝愈能講故事，愈自由＝愈能抒情。</b>這個交換關係不是客家音樂特有的：古典課第 7 週的「宣敘調 vs. 詠嘆調」也在處理同一件事，只是方向剛好相反：歌劇裡推進劇情的宣敘調最自由、像在說話，抒發情感的詠嘆調才有規整的旋律。"
     },
     versions: [
       { p: "傳統藝師演唱", l: "田野／教學錄音", y: 0, qa: "historic", t: ["ref"], q: "客家 老山歌 傳統 演唱", w: "最接近原本山野對唱的樣貌。" },
@@ -4602,7 +4635,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       intro: "兩者<b>乍聽非常像</b>——都是嗩吶加鑼鼓的戶外儀式音樂。這張表是本單元最重要的內容。",
       head: ["", "北管", "客家八音"],
       rows: [
-        ["族群脈絡", "福佬（閩南）", "客家"],
+        ["族群脈絡", "福佬與客家庄都有（客家庄的北管也很普遍）", "客家"],
         ["主要場合", "<b>廟會陣頭、神明繞境</b>、亂彈戲", "<b>婚喪喜慶、家族典禮</b>、迎神"],
         ["組織", "子弟團（軒、社），業餘社團性質", "八音團，多為<b>職業或半職業</b>接案"],
         ["編制重心", "鑼鼓份量重，打擊聲勢大", "<b>絲弦份量較重</b>，嗩吶與弦樂纏繞得多"],
@@ -4619,7 +4652,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   },
 
   "hb-pinganxi": {
-    title: "客家八音〈平安戲〉", en: "Hakka Bayin", composer: "客家八音・祭儀用",
+    title: "客家八音（平安戲場合）", en: "Hakka Bayin", composer: "客家八音・祭儀用",
     q: "客家八音 平安戲",
     bg: "「平安戲」是客家庄年度的酬神儀式，<b>八音在其中是儀式的執行環節之一</b>，不是餘興節目。這一點決定了它的音樂性質：曲目與流程對應儀式段落，不是為了好聽而排的。",
     pick: "<b>找有拍到現場環境的影片</b>——把場合看進去，比只聽聲音理解得多。",
@@ -4646,7 +4679,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   "ip-pasibutbut": {
     title: "布農族〈Pasibutbut〉祈禱小米豐收歌", en: "Pasibutbut", composer: "布農族・祭儀歌謠",
     q: "布農族 Pasibutbut 祈禱小米豐收歌",
-    bg: "布農族在<b>小米播種前</b>舉行的祭儀歌謠，由男子圍成圓圈，以極慢的速度由低音向上滑行，聲部之間不斷交錯疊置，產生綿密的和聲。<b>1943 年日本音樂學者黑澤隆朝在台灣採錄此曲</b>，其後將錄音送往國際音樂學界，引起相當大的注意——因為當時主流的音樂進化論認為和聲是晚近才發展出來的，而這個「沒有文字的部落」卻在唱複音。<b>俗稱的「八部合音」是流傳的說法，並非實際的聲部數</b>。",
+    bg: "布農族在<b>小米播種前</b>舉行的祭儀歌謠，由男子圍成圓圈，以極慢的速度由低音向上滑行，聲部之間不斷交錯疊置，產生綿密的和聲。<b>1943 年日本音樂學者黑澤隆朝在台灣採錄此曲</b>，其後將錄音送往國際音樂學界，引起相當大的注意——因為當時主流的音樂進化論認為和聲是晚近才發展出來的，而這個「沒有文字的部落」卻在唱多聲部的和音。<b>俗稱的「八部合音」是流傳的說法，並非實際的聲部數</b>。",
     life: "台灣最常被國際引用的原住民族音樂之一；南投信義鄉的部落至今仍在傳承。",
     pick: "<b>用耳機、把音量調小、聽完整一次不要跳。</b>它的效果完全建立在「逐漸堆疊」上，聽 30 秒等於沒聽。",
     texture: "男聲多聲部複音（polyphony）",
@@ -4657,7 +4690,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       rows: [
         ["<b>沒有旋律</b>", "從頭到尾沒有一條你能哼出來的旋律線。<b>如果你在找旋律，你會覺得什麼都沒發生</b>"],
         ["<b>持續上行</b>", "全曲的方向只有一個：慢慢往上。音高的移動細到不容易察覺"],
-        ["<b>聲部交錯</b>", "各聲部不是齊唱，是彼此錯開、互相填補。這就是複音——多條地位平等的線同時進行"],
+        ["<b>聲部交錯</b>", "各聲部不是齊唱，而是分層進入、彼此疊合成和弦——這是多聲部，但和巴赫那種各自獨立的旋律線不同"],
         ["<b>泛音</b>", "聲部密集重疊時會浮出額外的高頻音色，那不是有人在唱，是<b>泛音現象</b>"],
         ["<b>它是儀式</b>", "傳統上由特定成員在特定時節演唱，唱得好壞被認為關係到收成。<b>它不是為聽眾唱的</b>"]
       ],
@@ -4796,8 +4829,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   {
     n: 3, m: "t2", title: "恆春民謠與月琴", en: "Hengchun Folk Songs & the Moon Lute",
-    tw: [["hc-sisiangki"], ["hc-hengchuntiau", "hc-wukong"], ["hc-sisiangki"]],
-    flag: "整門課最建議從這裡開始",
+    tw: [["hc-sisiangki"], ["hc-sisiangki", "hc-wukong"], ["hc-sisiangki"]],
+    flag: "好入門：一個人、一把琴",
     banner: "如果你只聽這門課的一首，聽<b>陳達〈思想起〉</b>。它不是最古老的、也不是編制最複雜的，但它是最直接的——一個人、一把月琴、一個沙啞的嗓子。",
     concept: [
       { tier: "史", t: "<b>陳達（1906–1981）</b>是恆春的走唱藝人，一生貧困、識字不多。1967 年，音樂學者<b>史惟亮與許常惠</b>在「民歌採集運動」中於恆春發現他，其後陸續發表錄音，1971 年出版《民族樂手陳達和他的歌》。1978 年林懷民的雲門舞集《薪傳》採用他的演唱。他於 1981 年在恆春因車禍去世。" },
@@ -4809,7 +4842,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     yt: { q: "陳達 思想起 月琴 恆春民謠" },
     tasks: [
       "聽陳達〈思想起〉（1971 年錄音）。<b>先不要看歌詞</b>，只注意人聲與月琴如何輪流。聽完展開該曲下方的<b>「🔒 聽點對照」</b>——那裡有三件事要確認。",
-      "連著聽〈恆春調〉與〈五孔小調〉。<b>同一個人、同一把琴、不同曲調</b>，聽他在不同旋律骨架上做的事有什麼不同。",
+      "連著聽〈思想起〉與〈五孔小調〉。<b>同一個人、同一把琴、不同曲調</b>，聽他在不同旋律骨架上做的事有什麼不同。",
       "再聽一次〈思想起〉，這次問自己一個具體的問題：<b>你覺得它「好聽」嗎？如果不覺得，那個「不好聽」是哪一個項目？</b>音準？音色？修飾？把答案寫下來——你寫下的其實是你自己的聽覺標準是從哪裡養成的。"
     ],
     checks: [
@@ -4821,7 +4854,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   {
     n: 4, m: "t2", title: "歌仔戲", en: "Kua-á-hì · Taiwanese Opera",
     tw: [["ks-chitji"], ["ks-touma"], ["ks-khaudiau", "ks-liusan"]],
-    banner: "<b>歌仔戲是唯一在台灣本地發展成形的大型戲曲劇種。</b>南管來自泉州、北管來自北方、客家音樂隨移民而來——只有歌仔戲，是在宜蘭長出來的。",
+    banner: "<b>歌仔戲是在台灣本地發展成形、最具代表性的大型戲曲劇種。</b>南管來自泉州；北管隨閩粵移民傳入（「北」指的是官話系統的聲腔，不是地理上的北方）；客家音樂也隨移民而來——歌仔戲則是在宜蘭長出來的。",
     concept: [
       { tier: "史", t: "歌仔戲約於二十世紀初形成於<b>宜蘭</b>，由「本地歌仔」的落地掃演出，逐步發展為野台戲、內台戲、廣播歌仔戲、電視歌仔戲，再到當代的劇場製作。<b>它在一百年內走完了從街頭到國家劇院的全程</b>，這在世界戲曲史上都不常見。" },
       { tier: "析", t: "認識歌仔戲的關鍵<b>不是記劇目，是認曲調</b>。演員不是在唱一首首的歌，而是<b>依固定曲調填新詞演唱</b>——與單元 3 的恆春民謠是同一個原理，只是這裡由編劇事先寫好而非現場即興。" },
@@ -4849,9 +4882,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     concept: [
       { tier: "析", t: "<b>老山歌</b>（又稱大山歌）是三者中最古老、最自由的：<b>散板</b>（沒有固定拍子），旋律骨幹只用三個音，但每個字都能拉出極長的<b>拖腔</b>。這些特徵全部來自它的功能——<b>在山林間隔著距離對唱</b>，所以要高、要長、要傳得遠。" },
       { tier: "析", t: "<b>山歌仔</b>由老山歌發展而來，開始有較明確的節奏。<b>平板</b>（又稱改良調）最規整、最晚形成，樂句完整，因此最適合<b>敘事</b>，也最常用於客家戲曲與現代編曲。" },
-      { tier: "析", t: "客家音樂常以「<b>九腔十八調</b>」統稱其曲調之多。此為概括性的說法，不是精確的計數——不同來源對「哪九腔、哪十八調」的列舉並不一致。" }
+      { tier: "析", t: "客家音樂常以「<b>九腔十八調</b>」統稱其曲調之多——這個說法原本多指採茶戲的唱腔，後來才被泛用。它是概括性的說法，不是精確的計數——不同來源對「哪九腔、哪十八調」的列舉並不一致。" }
     ],
-    key: "<b>愈規整＝愈能講故事，愈自由＝愈能抒情。</b>這個交換關係與古典課第 7 週的「宣敘調 vs. 詠嘆調」完全相同。",
+    key: "<b>愈規整＝愈能講故事，愈自由＝愈能抒情。</b>有趣的是，古典課第 7 週剛好相反：歌劇裡推進劇情的宣敘調最自由、像在說話，抒發情感的詠嘆調才有規整的旋律。同樣是「講故事」和「抒情」的分工，兩個傳統用了相反的辦法。",
     works: ["hk-laosange", "hk-sangoa", "hk-pingban"],
     yt: { q: "客家山歌 三大調 老山歌 平板" },
     tasks: [
@@ -4879,7 +4912,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     yt: { q: "客家八音 嗩吶 美濃 介紹" },
     tasks: [
       "聽〈大團圓〉，然後<b>立刻回頭聽單元 2 的〈風入松〉</b>。任務：寫下三個你聽到的差異，任何層面都可以。聽完展開〈大團圓〉下方的<b>「🔒 北管 vs. 客家八音 對照」</b>核對。",
-      "聽〈平安戲〉，<b>找有拍到現場環境的影片</b>。把場合看進去——你會發現音樂的段落是跟著儀式流程走的。",
+      "聽<b>平安戲</b>（秋收後酬神演戲）場合的客家八音，<b>找有拍到現場環境的影片</b>。把場合看進去——你會發現音樂的段落是跟著儀式流程走的。",
       "如果前兩首都找不到好版本，直接用〈客家八音・傳統曲目〉的泛用搜尋字串。<b>找不到指定曲目在這門課是常態</b>，不是你的問題。"
     ],
     checks: [
@@ -4895,11 +4928,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     flag: "與前六個單元完全不同源",
     banner: "前六個單元都是<b>漢人移民帶來、在台灣落地變形</b>的音樂。這個單元不是。原住民族音樂有自己的系統、自己的邏輯、自己的社會功能——<b>一個單元只能是一扇門</b>。",
     concept: [
-      { tier: "史", t: "台灣官方認定的原住民族有 16 族，<b>各族的音樂差異極大</b>，不能以「原住民音樂」一詞概括。本單元選四個入口：布農族的複音祭歌、阿美族的領唱應和、排灣族的鼻笛、泰雅族的口簧琴。" },
+      { tier: "史", t: "台灣官方認定的原住民族目前有 17 族（2026 年 7 月，西拉雅族成為第 17 族；其他平埔族群的申請還在審議中），<b>各族的音樂差異極大</b>，不能以「原住民音樂」一詞概括。本單元選五個入口：布農族的多聲部祭歌、阿美族的領唱應和、排灣族的鼻笛、泰雅族的口簧琴，以及卑南族的歌謠。" },
       { tier: "析", t: "<b>布農族 Pasibutbut</b> 是最重要的一個。男子圍圈以極慢的速度由低音向上滑行，聲部交錯疊置產生綿密和聲。<b>1943 年日本學者黑澤隆朝採錄此曲</b>並送往國際音樂學界，引起相當注意——因為當時的音樂進化論認為和聲是晚近才發展的。俗稱的「<b>八部合音</b>」是流傳的說法，並非實際聲部數。" },
-      { tier: "史", t: "<b>阿美族〈老人飲酒歌〉</b>由郭英男（Difang Duana）演唱的版本，1994 年被 Enigma 取樣於〈Return to Innocence〉，該曲又用於 1996 年亞特蘭大奧運宣傳，<b>而郭英男本人一開始並不知情</b>。其後提起的訴訟於 1999 年和解——這是台灣原住民族音樂在國際著作權議題上最重要的案例。" }
+      { tier: "史", t: "<b>阿美族〈老人飲酒歌〉</b>由郭英男（Difang Duana）演唱的版本，1993 年底被 Enigma 取樣，收進〈Return to Innocence〉（1994 年發行單曲），該曲又用於 1996 年亞特蘭大奧運宣傳，<b>而郭英男本人一開始並不知情</b>。其後提起的訴訟於 1999 年和解——這是台灣原住民族音樂在國際著作權議題上最重要的案例。" }
     ],
-    key: "<b>Pasibutbut 就是古典課第 2 週的「複音織體」</b>，而且比巴赫更極端：巴赫的每條線都是完整旋律，Pasibutbut <b>連旋律都沒有，只有聲部關係本身</b>。",
+    key: "<b>Pasibutbut 和古典課第 2 週的複音都是「多聲部」，但做法不同</b>：巴赫的每條線都是完整、獨立的旋律；Pasibutbut 的聲部分層進入、彼此疊成和弦，一起慢慢往上推——<b>重點不是各自的旋律，而是聲部合在一起的和諧</b>。",
     works: ["ip-pasibutbut", "ip-amis-drinking", "ip-paiwan-nose", "ip-atayal-lubuw", "ip-puyuma"],
     yt: { q: "布農族 八部合音 介紹" },
     tasks: [
@@ -4919,8 +4952,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     tw: [[], [], [], []],
     banner: "最後一個單元不聽新樂種，做三件事：<b>把八個單元串起來、與古典音樂課接起來、決定接下來往哪裡走。</b>",
     concept: [
-      { tier: "析", t: "回頭看，這七個樂種其實只有兩種底層邏輯。<b>器樂類</b>（南管、北管、客家八音）的差異來自<b>場合</b>——室內或戶外、自娛或儀式，場合決定了音量、速度與編制。<b>歌樂類</b>（恆春民謠、歌仔戲、客家山歌）的差異來自<b>曲調與詞的關係</b>——但它們共用同一個原理：曲調是公共財，詞是當下的創作。" },
-      { tier: "析", t: "原住民族音樂不屬於上面任何一類，<b>因為它不是從漢人移民的脈絡長出來的</b>。把它放在最後不是因為次要，而是因為需要前面七個單元先把「聽不習慣」這件事練起來。" }
+      { tier: "析", t: "回頭看，前六個單元的樂種大致有兩種底層邏輯（這只是方便的分法：南管的主體其實是上千首唱曲，北管也有完整的戲曲）。<b>南管、北管、客家八音</b>的差異主要來自<b>場合</b>——室內或戶外、自娛或儀式，場合決定了音量、速度與編制。<b>恆春民謠、歌仔戲、客家山歌</b>的差異來自<b>曲調與詞的關係</b>——但它們共用同一個原理：曲調是公共財，詞是當下的創作。" },
+      { tier: "析", t: "原住民族音樂不屬於上面任何一類：<b>它有自己的脈絡，不是從漢人移民的傳統長出來的</b>，而且各族之間差異極大。放在最後，是因為它的多聲部唱法和前面的樂種差別最大，適合在你聽過其他樂種之後再來比較——<b>排序不代表高低</b>。" }
     ],
     table: {
       head: ["樂種", "場合", "編制核心", "一句話"],
@@ -4966,7 +4999,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         "<b>道教與佛教的儀式音樂</b>：法事、梵唄、誦經。這是台灣日常裡音量最大、頻率最高的傳統音樂之一，本課完全沒碰",
         "<b>布袋戲後場</b>：與北管關係極深，但有自己的一套鑼鼓與曲牌",
         "<b>戲曲本身</b>：本課只碰了北管的器樂面。<b>亂彈戲、梨園戲、高甲戲、客家三腳採茶戲</b>都各自是一整個系統",
-        "<b>其他 11 族原住民族</b>：本課只開了布農、阿美、排灣、泰雅、卑南五族的門。<b>16 族各有系統，不能互相代表</b>",
+        "<b>其他 12 族原住民族</b>：本課只開了布農、阿美、排灣、泰雅、卑南五族的門。<b>17 族（以及仍在申請認定的平埔族群）各有系統，不能互相代表</b>",
         "<b>平埔族群音樂</b>：西拉雅等族群的歌謠與復振運動",
         "<b>樂舞不可分</b>：原住民族的歌多半與舞、與祭儀動作綁在一起。本課只處理聲音，這是一個真實的削減",
         "<b>當代創作與跨界</b>：從林生祥到桑布伊，傳統素材的當代轉化是另一條完全不同的線"
@@ -5000,10 +5033,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       { folds: [
         { t: "第二輪：把地圖補起來", sub: "第 4–7 首 · 聽完第一輪再點開", blocks: [
           { picks: [
-            { label: "4　歌仔戲〈七字調〉", sub: "唯一在台灣本地長出來的大型戲曲。<b>先找教學示範，不要看整齣戲</b>", q: "歌仔戲 七字調", qa: "hifi" },
+            { label: "4　歌仔戲〈七字調〉", sub: "在台灣本地長出來、最具代表性的大型戲曲。<b>先找教學示範，不要看整齣戲</b>", q: "歌仔戲 七字調", qa: "hifi" },
             { label: "5　客家〈老山歌〉", sub: "散板、拖腔極長。試著跟著打拍子——你會失敗", q: "客家 老山歌", qa: "hifi" },
             { label: "6　北管〈風入松〉", sub: "<b>音量請先調小。</b>接在〈梅花操〉之後聽，落差最大", q: "北管 風入松", qa: "hifi" },
-            { label: "7　陳達〈恆春調〉", sub: "同一個人、同一把琴、不同曲調", q: "陳達 恆春調", qa: "historic" }
+            { label: "7　陳達〈五孔小調〉", sub: "和第 1 首〈思想起〉對照：同一個人、同一把琴、不同曲調", q: "陳達 五孔小調", qa: "historic" }
           ] }
         ] },
         { t: "第三輪：延伸", sub: "第 8–10 首", blocks: [
@@ -5058,7 +5091,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         { t: "四、換英文關鍵字", sub: "學術與國際發行多用英文標記", blocks: [
           { p: "<code>Nanguan</code>／<code>Nanyin</code>、<code>Beiguan</code>、<code>Hakka bayin</code>、<code>Taiwanese opera</code>、<code>Pasibutbut</code>、<code>Bunun</code>、<code>Paiwan nose flute</code>、<code>Atayal jew\'s harp</code>。" } ] },
         { t: "五、加「紀錄片／人間國寶」找高品質的", blocks: [
-          { p: "文化部與各縣市文化局拍過大量傳承者紀錄片，<b>畫質、收音與解說都遠勝一般上傳</b>。<br>關鍵字：<code>重要傳統藝術保存者</code>、<code>人間國寶</code>、<code>傳統藝術 紀錄片</code>、<code>藝生 傳習</code>。" } ] },
+          { p: "文化部與各縣市文化局拍過大量傳承者紀錄片，<b>畫質、收音與解說都遠勝一般上傳</b>。<br>關鍵字：<code>重要傳統表演藝術 保存者</code>、<code>人間國寶</code>、<code>傳統藝術 紀錄片</code>、<code>藝生 傳習</code>。" } ] },
         { t: "六、找現場錄影，不要只找錄音", blocks: [
           { p: "這門課反覆強調「場合決定了音樂為什麼長這樣」。<b>現場錄影會把場合一起給你</b>——你會看到北管是走著演奏的、八音是坐在誰旁邊吹的。<br>關鍵字：<code>現場</code>、<code>遶境</code>、<code>祭典</code>、<code>實錄</code>。" } ] },
         { t: "七、原住民族用部落名比族名準", blocks: [
@@ -5090,7 +5123,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ]
       } },
       { h3: "一個值得注意的巧合", tier: "析" },
-      { p: "<b>宜蘭同時是北管械鬥的舞台，也是歌仔戲的誕生地。</b>一個地方在同一段時間裡，既有為神明演奏的職業性競爭，又有從田間落地掃長出來的新劇種——這兩件事恐怕不是無關的。地方社會的音樂能量夠強，才會同時容納衝突與創新。" },
+      { p: "<b>宜蘭同時是北管械鬥的舞台，也是歌仔戲的誕生地。</b>一個地方在同一段時間裡，既有子弟團之間為神明出巡而起的激烈競爭，又有從田間落地掃長出來的新劇種——這兩件事恐怕不是無關的。地方社會的音樂能量夠強，才會同時容納衝突與創新。" },
       { note: "與古典音樂課的〈音樂地圖〉可以對照著看：那邊是維也納、巴黎、萊比錫，這邊是鹿港、宜蘭、恆春。<b>同樣的道理——音樂長在具體的地方，不是長在空中。</b>" }
     ]
   },
@@ -5111,7 +5144,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             { label: "Haydn 第 94 號《驚愕》第二樂章", sub: "古典課第 3 週", q: "Haydn Symphony 94 Surprise Kleiber", qa: "hifi" },
             { label: "歌仔戲〈七字調〉", sub: "本課單元 4", q: "歌仔戲 七字調", qa: "hifi" } ] } ] },
         { t: "3　宣敘 vs. 詠嘆：Handel vs. 客家三大調", blocks: [
-          { p: "古典課<b>第 7 週</b>：宣敘調推進劇情、詠嘆調抒發情感。<b>客家三大調是同一條軸線</b>：老山歌散板最能抒情，平板規整最能敘事。<b>愈規整愈能講故事，這個交換關係在兩種音樂裡完全一致。</b>" },
+          { p: "古典課<b>第 7 週</b>：宣敘調推進劇情、詠嘆調抒發情感。<b>客家三大調也有「講故事」和「抒情」的分工</b>：老山歌散板最能抒情，平板規整最能敘事。<b>但方向剛好相反</b>——歌劇裡敘事的宣敘調最自由、像說話，客家音樂裡敘事的平板反而最規整。" },
           { picks: [
             { label: "Handel《彌賽亞》開頭三軌", sub: "古典課第 7 週", q: "Handel Messiah Gardiner", qa: "hifi" },
             { label: "客家〈老山歌〉→〈平板〉", sub: "本課單元 5", q: "客家 老山歌 平板 三大調", qa: "hifi" } ] } ] },
@@ -5142,7 +5175,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       { p: "不是法律聲明，是<b>幾件實際上會影響你怎麼聽的事</b>。" },
       { folds: [
         { t: "1　這些音樂原本不是為聽眾寫的", tier: "析", blocks: [
-          { p: "北管給神明出巡聽、客家八音是典禮的執行環節、南管是館閣裡幾個人自娛、Pasibutbut 是播種前的祭儀。<b>它們幾乎都不是「表演」。</b><br>這解釋了很多聽感上的困惑——為什麼南管那麼慢（沒有人趕時間）、北管那麼吵（要壓過整條街）、Pasibutbut 沒有旋律（目的不是好聽）。" } ] },
+          { p: "北管給神明出巡聽、客家八音是典禮的執行環節、南管是館閣裡幾個人自娛、Pasibutbut 是播種前的祭儀。<b>它們幾乎都不是「表演」。</b><br>這解釋了很多聽感上的困惑——為什麼南管那麼慢（沒有人趕時間）、北管那麼吵（要壓過整條街）、Pasibutbut 聽不出明顯的旋律（重點是聲部合在一起的和諧——那是祈禱，不是表演）。" } ] },
         { t: "2　原住民族音樂的限制性", sub: "最重要的一條", blocks: [
           { p: "部分歌謠具有<b>儀式性與限制性</b>——有特定的演唱者、時間與場合，並不是任何人在任何時候都可以演唱或播放。<b>以聆聽與理解為目的沒有問題</b>；但請避免把它們當成「表演曲目」，或拿來當背景音樂、短影音配樂。" },
           { p: "郭英男〈老人飲酒歌〉被 Enigma 取樣的案例不只是有趣的故事——<b>它是一個真實的傷害</b>：歌聲傳遍全世界，而演唱者一開始完全不知情。這件事之後才有了比較認真的討論：傳統歌謠的權利應該屬於誰？" } ] },
@@ -5184,7 +5217,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       { p: "這門課只有 8 個單元，刻意做得淺而寬。真的想深入的話，四條路各自都夠走很久：" },
       { ol: [
         "<b>單一樂種深入</b>：挑一個你收藏最多的樂種，找該樂種的完整曲目與保存者錄音",
-        "<b>原住民族音樂</b>：16 族各有系統，本課只開了一扇門。這條路最深也最需要謹慎",
+        "<b>原住民族音樂</b>：17 族（以及仍在申請認定的平埔族群）各有系統，本課只開了一扇門。這條路最深也最需要謹慎",
         "<b>戲曲</b>：歌仔戲、亂彈戲、客家三腳採茶戲——從曲調進到完整劇目",
         "<b>學一件樂器</b>：月琴與口簧琴是入門門檻最低的兩件。<b>會彈一點之後再回來聽，會是完全不同的體驗</b>"
       ] }
@@ -5254,7 +5287,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       { id: "j3", label: "模組三", title: "現代爵士", weeks: [7, 8, 9],
         goal: "1940–60 年代。爵士從跳舞的音樂變成聽的音樂：比波普把速度與和聲推到極限，酷派與調式往反方向做減法，硬式比波普再把藍調與教會音樂找回來。" },
       { id: "j4", label: "模組四", title: "打破邊界", weeks: [10, 11, 12],
-        goal: "1959 年之後，爵士同時往三個方向擴張：往內（柯川的和聲與靈性）、往外（自由爵士拿掉和弦）、往旁邊（拉丁、巴西、搖滾與電子）。" }
+        goal: "1959 年前後，爵士同時往三個方向擴張：往內（柯川的和聲與靈性）、往外（自由爵士拿掉和弦）、往旁邊（拉丁、巴西、搖滾與電子——拉丁節奏其實早在 1940 年代就已進入爵士）。" }
     ],
 
     // 首頁上這門課自己的介紹，以及在另外兩門課首頁上的一句話
@@ -5442,7 +5475,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       where: "單元 1，以及每一個單元的最底下" },
     { group: "節奏組", id: "drums", svg: SVG.drums, name: "爵士鼓", alias: "drum kit",
       look: "一個人同時操作好幾件：大鼓、小鼓、hi-hat、<b>ride 鈸</b>",
-      sound: "<b>ride 鈸的「叮、叮ㄉ叮」是搖擺的骨架</b>；hi-hat 踩在第 2、4 拍",
+      sound: "<b>鈸的「叮、叮ㄉ叮」是搖擺的骨架</b>：搖擺年代多用 hi-hat，比波普以後改用 ride 鈸；hi-hat 也踩在第 2、4 拍",
       where: "單元 1、單元 7（Max Roach）、單元 9（Art Blakey）" },
     { group: "節奏組", id: "guitar", svg: SVG.guitar, name: "吉他", alias: "archtop guitar",
       look: "爵士常用<b>空心、有 f 孔</b>的 archtop 吉他",
@@ -5525,7 +5558,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     form: "藍調（AAB 歌詞）",
     versions: [
       { p: "Bessie Smith（Louis Armstrong 短號）", l: "Columbia", y: 1925, qa: "historic", t: ["ref"], q: "Bessie Smith St Louis Blues Louis Armstrong 1925", w: "原始錄音。藍調人聲的源頭之一。" },
-      { p: "Louis Armstrong", l: "Columbia《Louis Armstrong Plays W.C. Handy》", y: 1954, qa: "hifi", t: [], q: "Louis Armstrong St Louis Blues Plays W.C. Handy", w: "29 年後，當年的伴奏者自己唱——同一首藍調，換成搖擺樂團的版本。" }
+      { p: "Louis Armstrong", l: "Columbia《Louis Armstrong Plays W.C. Handy》", y: 1954, qa: "hifi", t: [], q: "Louis Armstrong St Louis Blues Plays W.C. Handy", w: "29 年後，當年的伴奏者自己唱——同一首藍調，換成他的 All Stars 小樂團（六人編制、紐奧良傳統的風格）。" }
     ]
   },
 
@@ -5695,7 +5728,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   "ellington-atrain": {
     title: "〈Take the 'A' Train〉", en: "Victor · 1941", composer: "Duke Ellington Orchestra",
     q: "Duke Ellington Take the A Train",
-    bg: "Billy Strayhorn 作曲，1941 年 2 月由 Duke Ellington 樂團為 Victor 錄製，成為樂團的招牌曲。「A 線」是紐約的地鐵路線，通往哈林區。<b>Ellington 寫曲的方式與眾不同：他依照每一位團員獨特的音色來寫</b>——不是寫給「小號」，而是寫給「這一位小號手」。這可以和古典課第 18 週拉威爾〈波麗露〉的配器思維對照。",
+    bg: "Billy Strayhorn 作曲，1941 年 2 月由 Duke Ellington 樂團為 Victor 錄製，成為樂團的招牌曲。「A 線」是紐約的地鐵路線，通往哈林區。<b>Ellington 樂團寫曲的方式與眾不同：Ellington 和他的長期搭檔 Strayhorn 依照每一位團員獨特的音色來寫</b>——不是寫給「小號」，而是寫給「這一位小號手」。這可以和古典課第 18 週拉威爾〈波麗露〉的配器思維對照。",
     pick: "<b>這首聽的是聲部之間的對話</b>：薩克斯風一組、銅管一組，輪流說話。",
     form: "32 小節 AABA",
     versions: [
@@ -5723,7 +5756,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   "goodman-singsingsing": {
     title: "〈Sing, Sing, Sing〉", en: "Carnegie Hall · 1938", composer: "Benny Goodman Orchestra",
     q: "Benny Goodman Sing Sing Sing",
-    bg: "Louis Prima 作曲。1938 年 1 月 16 日，Benny Goodman 樂團在紐約卡內基音樂廳演出——<b>爵士第一次以完整音樂會的形式進入古典音樂的殿堂</b>。這首長達十多分鐘的版本以 Gene Krupa 的鼓為核心，是整場的高潮。Goodman 也是最早讓黑人與白人樂手公開同台的知名樂團領班之一（Teddy Wilson、Lionel Hampton）。",
+    bg: "Louis Prima 作曲。1938 年 1 月 16 日，Benny Goodman 樂團在紐約卡內基音樂廳演出——<b>第一次有搖擺樂團在這座古典音樂的殿堂舉行完整的音樂會</b>（更早在 1912 年，James Reese Europe 的樂團就已在這裡演出過）。這首長達十多分鐘的版本以 Gene Krupa 的鼓為核心，是整場的高潮。Goodman 也是最早讓黑人與白人樂手公開同台的知名樂團領班之一（Teddy Wilson、Lionel Hampton）。",
     life: "Gene Krupa 的鼓聲被大量電影、廣告與搖擺舞比賽使用。",
     versions: [
       { p: "Benny Goodman Orchestra（卡內基音樂廳現場）", l: "Columbia", y: 1938, qa: "historic", t: ["ref", "live"], q: "Benny Goodman Sing Sing Sing Carnegie Hall 1938", w: "最有名的版本，1950 年才首度發行。" },
@@ -5797,7 +5830,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     },
     versions: [
       { p: "Miles Davis", l: "Columbia《Kind of Blue》", y: 1959, qa: "hires", t: ["ref"], q: "Miles Davis Blue in Green Kind of Blue", w: "原始錄音，有高解析重製版。" },
-      { p: "Bill Evans Trio", l: "Riverside《Portrait in Jazz》", y: 1960, qa: "hifi", t: [], q: "Bill Evans Trio Blue in Green Portrait in Jazz", w: "Evans 自己的鋼琴三重奏版本——聽聽他心中的這首曲子。" }
+      { p: "Bill Evans Trio", l: "Riverside《Portrait in Jazz》", y: 1959, qa: "hifi", t: [], q: "Bill Evans Trio Blue in Green Portrait in Jazz", w: "Evans 自己的鋼琴三重奏版本——聽聽他心中的這首曲子。" }
     ]
   },
 
@@ -5873,7 +5906,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   "coltrane-giantsteps": {
     title: "〈Giant Steps〉", en: "Atlantic · 1959", composer: "John Coltrane",
     q: "John Coltrane Giant Steps",
-    bg: "1959 年 5 月錄製、1960 年由 Atlantic 發行。<b>和弦換得極快，而且每次都跳到很遠的調</b>（這套進行被稱為「Coltrane changes」），至今仍是爵士樂手練習即興的試金石。常被提起的一個細節：鋼琴手 Tommy Flanagan 錄音時是第一次面對這樣的和弦，他的獨奏聽起來明顯比 Coltrane 吃力。",
+    bg: "1959 年 5 月錄製、1960 年由 Atlantic 發行。<b>和弦換得極快，而且每次都跳到很遠的調</b>（這套進行被稱為「Coltrane changes」），至今仍是爵士樂手練習即興的試金石。常被提起的一個細節：鋼琴手 Tommy Flanagan 的獨奏聽起來明顯比 Coltrane 吃力——在這麼快的速度下應付這組和弦，連頂尖樂手也很難。",
     pick: "<b>不用分析和弦。</b>只要感受：這首的「地面」一直在快速移動。",
     versions: [
       { p: "John Coltrane", l: "Atlantic《Giant Steps》", y: 1959, qa: "hires", t: ["ref"], q: "John Coltrane Giant Steps Atlantic 1959", w: "原始錄音，有高解析重製版。" }
@@ -5883,7 +5916,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   "coltrane-lovesupreme": {
     title: "《A Love Supreme》〈Acknowledgement〉", en: "Impulse! · 1964", composer: "John Coltrane Quartet",
     q: "John Coltrane A Love Supreme Acknowledgement",
-    bg: "1964 年 12 月錄製（Impulse!）。全專輯分四段：〈Acknowledgement〉〈Resolution〉〈Pursuance〉〈Psalm〉，是 Coltrane 獻給神的一部靈性組曲。四重奏：McCoy Tyner（鋼琴）、Jimmy Garrison（低音提琴）、Elvin Jones（鼓）。<b>第一段的核心是一個四個音的低音型</b>，最後由樂手們用人聲唸出「a love supreme」。",
+    bg: "1964 年 12 月錄製（Impulse!）。全專輯分四段：〈Acknowledgement〉〈Resolution〉〈Pursuance〉〈Psalm〉，是 Coltrane 獻給神的一部靈性組曲。四重奏：McCoy Tyner（鋼琴）、Jimmy Garrison（低音提琴）、Elvin Jones（鼓）。<b>第一段的核心是一個四個音的低音型</b>，最後 Coltrane 用自己的聲音（疊錄了好幾層）唸出「a love supreme」。",
     answer: {
       label: "🔒 <b>聽點對照</b>",
       text: "<b>唸誦的四個音節「a-love-su-preme」，就是那個四音低音型的節奏</b>——同一個動機，先由樂器演奏，最後由人聲說出來。段落後半，Coltrane 把這個動機移到一個又一個不同的調上反覆。",
@@ -5977,14 +6010,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     banner: "爵士入門最常卡住的地方，是<b>不知道要聽什麼</b>。這一單元只聽一件事：獨奏者背後的<b>節奏組</b>——鋼琴、吉他、低音提琴、鼓——它們在做什麼。",
     concept: [
       { tier: "析", t: "「搖擺」（swing）最直觀的說法：把兩個等長的音彈成<b>「長—短」</b>，像說「噹——ㄉㄚ」而不是「噹ㄉㄚ」。但真正讓音樂搖擺起來的，是<b>重拍放在第 2、4 拍</b>——古典音樂與進行曲多半強調第 1、3 拍。" },
-      { tier: "史", t: "節奏組的分工：<b>低音提琴走 walking bass</b>（每拍一個音，像在走路）；<b>鼓手右手打 ride 鈸</b>（叮、叮ㄉ叮）；<b>左腳踩 hi-hat，落在第 2、4 拍</b>；<b>鋼琴或吉他負責 comping</b>（伴奏）——不規則地丟和弦給獨奏者。" },
+      { tier: "史", t: "節奏組的分工：<b>低音提琴走 walking bass</b>（每拍一個音，像在走路）；<b>鼓手用鈸打出「叮、叮ㄉ叮」</b>（1930 年代的 Jo Jones 多半用 hi-hat，1940 年代以後普遍改用右手的 ride 鈸）；<b>hi-hat 也踩在第 2、4 拍</b>；<b>鋼琴或吉他負責 comping</b>（伴奏）——不規則地丟和弦給獨奏者。" },
       { tier: "史", t: "Count Basie 樂團的節奏組——Basie（鋼琴）、Freddie Green（吉他）、Walter Page（低音提琴）、Jo Jones（鼓）——在 1930 年代被稱為 <b>All-American Rhythm Section</b>，是搖擺節奏組的範本。Basie 自己的鋼琴彈得極少：<b>留白本身就是他的風格</b>。" }
     ],
     table: {
       head: ["樂器", "在做什麼", "怎麼聽出來"],
       rows: [
         ["低音提琴", "走路：每拍一個音", "最低、最穩的「咚、咚、咚、咚」"],
-        ["鼓：ride 鈸", "時間的骨架", "一直在響的金屬聲「叮、叮ㄉ叮」"],
+        ["鼓：鈸（hi-hat 或 ride）", "時間的骨架", "一直在響的金屬聲「叮、叮ㄉ叮」——1937 年的錄音裡是 hi-hat，1950 年代以後多半是 ride 鈸"],
         ["鼓：hi-hat", "標出第 2、4 拍", "兩片鈸合起來的短促「嚓」"],
         ["鋼琴／吉他", "伴奏（comping）", "不規則、短促的和弦"]
       ]
@@ -6080,7 +6113,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     banner: "<b>本模組的錄音都很舊。</b>1920 年代的唱片雜訊多、低音少、鼓幾乎錄不到——請先接受這件事，專心聽前排的樂器。這是爵士誕生的現場，沒有替代品。",
     concept: [
       { tier: "析", t: "爵士在 20 世紀初誕生於<b>紐奧良</b>：非裔美國人的藍調與靈歌、街頭與葬禮遊行的銅管樂隊、拉格泰姆鋼琴（ragtime）、加勒比海與歐洲的音樂，在這座港口城市混在一起。<b>它不是一個人的發明。</b>" },
-      { tier: "析", t: "紐奧良爵士的核心是<b>集體即興</b>：小號（或短號）吹主旋律，單簧管在上面繞著飛，長號在底下滑——<b>三條線同時即興、互不相讓</b>。這是<b>複音</b>，與古典課第 2 週的巴赫、台灣課單元 7 的布農族 Pasibutbut 是同一個概念。" },
+      { tier: "析", t: "紐奧良爵士的核心是<b>集體即興</b>：小號（或短號）吹主旋律，單簧管在上面繞著飛，長號在底下滑——<b>三條線同時即興、互不相讓</b>。這是<b>複音</b>，與古典課第 2 週的巴赫是同一個概念。（台灣課單元 7 的布農族 Pasibutbut 也是多聲部，但做法不同：聲部疊成和弦一起往上推，不是各自獨立的旋律。）" },
       { tier: "史", t: "1917 年第一張被稱為爵士的唱片，由白人樂團 Original Dixieland Jass Band 錄製。King Oliver 的 Creole Jazz Band 在 1923 年的錄音，則是最早完整保存黑人紐奧良樂團聲音的錄音之一。" }
     ],
     table: {
@@ -6136,7 +6169,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     banner: "1930 年代中到 1940 年代中，<b>爵士是全美國的流行音樂</b>。這個單元聽兩件事：十幾個人的大樂團怎麼「寫」，以及爵士歌手怎麼「說」。",
     concept: [
       { tier: "史", t: "這段時期稱為<b>搖擺年代</b>（Swing Era）。大樂團通常 12–17 人：<b>小號、長號、薩克斯風三個聲部</b>，加上節奏組。舞廳是它的主場，跳舞是它的目的。" },
-      { tier: "析", t: "大樂團的關鍵在<b>編曲</b>：聲部之間的<b>呼叫與回應</b>——薩克斯風奏一句，銅管回一句。<b>Duke Ellington 是把整個樂團當成一件樂器來寫的人</b>：他依照每一位團員獨特的音色寫譜。對照古典課第 18 週拉威爾的配器法。" },
+      { tier: "析", t: "大樂團的關鍵在<b>編曲</b>：聲部之間的<b>呼叫與回應</b>——薩克斯風奏一句，銅管回一句。<b>Duke Ellington 是把整個樂團當成一件樂器來寫的人</b>：他（和長期搭檔 Billy Strayhorn）依照每一位團員獨特的音色寫譜。對照古典課第 18 週拉威爾的配器法。" },
       { tier: "析", t: "爵士歌手的關鍵不是音量或高音，而是<b>咬字與時間感</b>。Billie Holiday 常把字唱得比拍子晚一點點（behind the beat），讓同一句歌詞聽起來像在說話；Ella Fitzgerald 則把人聲當成樂器，用 scat 即興。" }
     ],
     key: "<b>聽大樂團時，把它想成三組人在對話：</b>薩克斯風、小號、長號。現在是誰在說話？誰在回應？",
@@ -6195,7 +6228,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     banner: "上一單元把爵士推到最快、最滿。這一單元往反方向走：<b>更慢、更輕、更多空間</b>。",
     concept: [
       { tier: "史", t: "1949–50 年，Miles Davis 九重奏的錄音（後來集結為《Birth of the Cool》）用了<b>法國號與低音號</b>——兩件古典樂團的樂器——讓爵士的聲音變得柔和、圓潤。這個方向被稱為<b>酷派爵士</b>（cool jazz）。" },
-      { tier: "析", t: "1959 年的《Kind of Blue》是<b>調式爵士</b>（modal jazz）的里程碑：不再每一兩拍就換一個和弦，而是<b>在一個音階上停留很久</b>——〈So What〉的 A 段 16 小節只有一個調式。樂手從「追著和弦跑」變成「在一片顏色裡慢慢走」。" },
+      { tier: "析", t: "1959 年的《Kind of Blue》是<b>調式爵士</b>（modal jazz）的里程碑：不再每一兩拍就換一個和弦，而是<b>在一個音階上停留很久</b>——〈So What〉前兩個 A 段一共 16 小節，都停在同一個調式上。樂手從「追著和弦跑」變成「在一片顏色裡慢慢走」。" },
       { tier: "析", t: "同一年，Dave Brubeck 四重奏的《Time Out》實驗不尋常的拍子：〈Take Five〉是 <b>5/4 拍</b>。爵士在 1959 年同時往好幾個方向打開——調式、奇數拍，以及下一個模組的自由爵士。" }
     ],
     key: "<b>連著聽單元 7 的〈Ko-Ko〉和單元 3 的〈So What〉：</b>前者每幾拍就換一個和弦，後者 16 小節停在同一個顏色上。同樣是小編制爵士，相隔不到 15 年。",
@@ -6253,8 +6286,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     extraWorks: ["coltrane-favoritethings"],
     yt: { q: "John Coltrane A Love Supreme Giant Steps 介紹" },
     tasks: [
-      "聽〈Giant Steps〉。<b>不用分析和弦</b>，只比較一件事：鋼琴手 Tommy Flanagan 的獨奏，聽起來是不是比 Coltrane「卡」？當年錄音時，他也是第一次面對這樣的和弦進行。",
-      "聽《A Love Supreme》第一段〈Acknowledgement〉。注意那個<b>四個音的低音型</b>，以及最後樂手們<b>用人聲唸出「a love supreme」</b>——唸誦和那個低音型是什麼關係？聽完展開該曲下方的<b>「🔒 聽點對照」</b>。",
+      "聽〈Giant Steps〉。<b>不用分析和弦</b>，只比較一件事：鋼琴手 Tommy Flanagan 的獨奏，聽起來是不是比 Coltrane「卡」？當年錄音時，這組和弦在這麼快的速度下，連他也明顯吃力。",
+      "聽《A Love Supreme》第一段〈Acknowledgement〉。注意那個<b>四個音的低音型</b>，以及最後 Coltrane <b>用自己的聲音（疊錄了好幾層）唸出「a love supreme」</b>——唸誦和那個低音型是什麼關係？聽完展開該曲下方的<b>「🔒 聽點對照」</b>。",
       "聽 Ornette Coleman〈Lonely Woman〉。這首<b>沒有鋼琴</b>：鼓打得很快、低音提琴走得很慢、兩把管樂吹一段哀傷的旋律。<b>你覺得它是快還是慢？</b>",
       "延伸：聽〈My Favorite Things〉。先聽該曲下方《真善美》的原曲，再聽 Coltrane 怎麼把一首兩分多鐘的歌，變成十幾分鐘的即興。"
     ],
@@ -6269,7 +6302,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     tw: [["gillespie-manteca"], ["gillespie-manteca", "getz-ipanema"], ["getz-ipanema"]],
     banner: "爵士往旁邊打開的一扇門：<b>換一種節奏的骨架</b>。搖擺是「長—短」的流動，拉丁是幾個節奏型的咬合。",
     concept: [
-      { tier: "史", t: "1947 年，Dizzy Gillespie 邀請古巴康加鼓手 <b>Chano Pozo</b> 加入大樂團，合寫〈Manteca〉——<b>非洲—古巴節奏</b>正式進入爵士，稱為 Afro-Cuban jazz。" },
+      { tier: "史", t: "1940 年代，<b>非洲—古巴節奏</b>進入爵士，稱為 Afro-Cuban jazz：1943 年 Machito 樂團的〈Tanga〉常被視為第一首；1947 年 Dizzy Gillespie 邀請古巴康加鼓手 <b>Chano Pozo</b> 加入大樂團、合寫〈Manteca〉，把它帶進比波普的主流。" },
       { tier: "析", t: "拉丁音樂的節奏骨架叫 <b>clave</b>：一個 3＋2（或 2＋3）的不對稱節奏型，所有樂器都圍繞它排列。<b>搖擺是流動的，clave 是咬合的</b>——兩種完全不同的「律動」。" },
       { tier: "史", t: "1950 年代末的巴西，João Gilberto 與 Antônio Carlos Jobim 發展出 <b>bossa nova</b>（葡萄牙文「新潮流」）：森巴的節奏放輕、放慢，配上低聲細語的唱法。1964 年的《Getz/Gilberto》讓它席捲全球。" }
     ],
@@ -6353,7 +6386,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     id: "p-start", icon: "十", title: "先聽這 10 首", en: "Start Here · The First Ten",
     blocks: [
       { p: "整門課有 12 個單元、30 多首曲目。<b>但你不需要按順序來。</b>下面這十首依「好入口」而非「歷史順序」排列——前三首幾乎人人都聽得進去，最後三首是這門課最難的地方。聽完這十首，爵士的主要地貌就大致完整了。" },
-      { banner: "<b>預估時間：約 70 分鐘。</b>一次聽完會累，建議分三次。每一首<b>至少聽兩遍</b>：第一遍只聽，第二遍照旁邊的提示只注意一件事。" },
+      { banner: "<b>預估時間：聽一遍約 55 分鐘。</b>一次聽完會累，建議分三次。每一首<b>至少聽兩遍</b>（全部聽兩遍將近兩小時）：第一遍只聽，第二遍照旁邊的提示只注意一件事。" },
       { h3: "第一輪：三個最好的入口", tier: "選" },
       { picks: [
         { label: "1　Dave Brubeck〈Take Five〉", sub: "1959 · 5/4 拍。<b>旋律多數人一聽就認得</b>，先從這裡開始", q: "Dave Brubeck Quartet Take Five Time Out 1959", qa: "hires" },
@@ -6447,7 +6480,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             { label: "歌仔戲〈七字調〉", sub: "台灣課單元 4", q: "歌仔戲 七字調", qa: "hifi" },
             { label: "Charlie Barnet〈Cherokee〉→ Charlie Parker〈Ko-Ko〉", sub: "本課單元 7（先聽原曲）", q: "Charlie Parker Ko-Ko 1945 Savoy", qa: "historic" } ] } ] },
         { t: "4　配器：〈波麗露〉vs. Ellington", blocks: [
-          { p: "拉威爾〈波麗露〉（古典課<b>第 18 週</b>）旋律不變，靠換樂器推進整首曲子。<b>Duke Ellington 的寫法更進一步：他不是寫給「一把小號」，而是寫給「這一位小號手」</b>，每個團員的個人音色本身就是配器的材料。" },
+          { p: "拉威爾〈波麗露〉（古典課<b>第 18 週</b>）旋律不變，靠換樂器推進整首曲子。<b>Duke Ellington（和他的搭檔 Billy Strayhorn）的寫法更進一步：他們不是寫給「一把小號」，而是寫給「這一位小號手」</b>，每個團員的個人音色本身就是配器的材料。" },
           { picks: [
             { label: "Ravel《波麗露》", sub: "古典課第 18 週", q: "Ravel Bolero", qa: "hires" },
             { label: "Duke Ellington〈Take the 'A' Train〉", sub: "本課單元 6", q: "Duke Ellington Take the A Train 1941", qa: "historic" } ] } ] },
@@ -7136,7 +7169,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       h += "<h3>自我檢核</h3><ul class=\"chk\">";
       h += wk.checks.map(function (t, i) {
         var k = ck(wk.n) + ":" + i, on = !!S.checks[k];
-        return '<li class="' + (on ? "dn" : "") + '"><input type="checkbox" data-check="' + k + '"' + (on ? " checked" : "") + "><span>" + t + "</span></li>";
+        return '<li class="' + (on ? "dn" : "") + '"><label><input type="checkbox" data-check="' + k + '"' + (on ? " checked" : "") + "><span>" + t + "</span></label></li>";
       }).join("") + "</ul>";
     }
     // 「沒有涵蓋的東西」講的是課程之外的延伸，不是本單元要做的事——收起來
@@ -7517,15 +7550,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return (COURSE.pages || []).filter(function (pg) { return !!pg.appendix === ap; })
         .map(function (pg) { return [pg.id, pg.icon, pg.title]; });
     };
-    (COURSE.id === "classical"
+    var navItem = function (r) {
+      h += '<button class="navitem" data-go="' + r[0] + '"><span class="wn"><span>' + esc(r[1]) +
+        "</span></span><span class=\"tx\">" + esc(r[2]) + "</span></button>";
+    };
+    /* 週次（單元）排在參考頁前面：手機上打開選單，第一眼就要看到第 1 週，
+       而不是先滑過七個參考頁。「先聽這 10 首」本身就是起點，留在最上面。 */
+    var refs = COURSE.id === "classical"
       ? [["p-orch", "器", "樂器圖鑑"], ["p-artists", "人", "認識演奏家"], ["p-hires", "HR", "Hi-Res 挑選指南"],
          ["p-method", "法", "課程設計原則"], ["p-kkbox", "K", "KKBOX 操作實務"],
          ["p-geo", "圖", "音樂地圖（地理軸）"], ["p-inst", "演", "樂器的演變（樂器軸）"]]
-      : dataPages(false)
-    ).forEach(function (r) {
-      h += '<button class="navitem" data-go="' + r[0] + '"><span class="wn"><span>' + esc(r[1]) +
-        "</span></span><span class=\"tx\">" + esc(r[2]) + "</span></button>";
-    });
+      : dataPages(false);
+    refs.filter(function (r) { return r[0] === "p-start"; }).forEach(navItem);
 
     CORE.modules.forEach(function (m) {
       h += '<div class="navmod"><span>' + esc(m.label) + "</span> " + esc(m.title) + "</div>";
@@ -7537,6 +7573,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           '<span class="tx">' + esc(wk.title) + "</span></button>";
       });
     });
+
+    var more = refs.filter(function (r) { return r[0] !== "p-start"; });
+    if (more.length) { h += '<div class="navmod">參考</div>'; more.forEach(navItem); }
 
     h += '<div class="navmod">附錄</div>';
     (COURSE.id === "classical"
@@ -7752,7 +7791,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     render();
     if (!opts.keepScroll) window.scrollTo(0, 0);
-    $("#side").classList.remove("open");
+    closeMenu();
   }
 
   // 切換課程：跳到該課程首頁，並套用該課程的預設（例如台灣課預設 YouTube 優先）
@@ -7766,7 +7805,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       history.replaceState(null, "", location.pathname + location.search);
     }
     view = "home"; render(); window.scrollTo(0, 0);
-    $("#side").classList.remove("open");
+    closeMenu();
     setBrand();
   }
 
@@ -7832,6 +7871,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       el.classList.toggle("active", el.getAttribute("data-go") === view);
     });
     markScrollables();
+    setTitle();
+  }
+
+  /* 分頁標題跟著頁面變：書籤、瀏覽紀錄、分頁列上才分得出是哪一週、哪一門課 */
+  function setTitle() {
+    var t = "", n = unitNum(view);
+    if (view === "search") t = "搜尋";
+    else if (view === "all") t = "顯示全部";
+    else if (n !== null) {
+      var wk = WEEKS.filter(function (w) { return w.n === n; })[0];
+      if (wk) t = "第 " + n + " " + COURSE.unitWord + "｜" + wk.title;
+    } else if (view !== "home") {
+      var it = document.querySelector('#nav .navitem[data-go="' + view + '"] .tx');
+      if (it) t = it.textContent;
+    }
+    document.title = (t ? t + "｜" : "") + (COURSE.tab || COURSE.label) + "｜聆聽課程";
   }
 
   /* ---------------- 搜尋 ----------------
@@ -7864,17 +7919,42 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       .filter(Boolean).join(" ").toLowerCase();
   }
 
+  /* 中文名也搜得到：資料裡作曲家與演奏家多半只寫原文，原本搜「巴哈」「卡拉揚」是 0 筆。
+     查詢裡出現已知的中文名，就多試一個換成原文的版本（data-core.js 的 SEARCH_ALIASES，
+     加上〈認識演奏家〉裡每一位的中文名）。 */
+  function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  // 換成原文的那一段要從一個字的開頭比起：搜「巴哈」不該找到 Offen「bach」（聖桑那首引用了他）
+  function aliasRe(q, zh, en) {
+    var src = "";
+    q.split(zh).forEach(function (p, i) {
+      if (i > 0) src += (src === "" ? "(?:^|[^a-z])" : "") + reEsc(en);
+      src += reEsc(p);
+    });
+    return new RegExp(src);
+  }
+  function searchVariants(q) {
+    var out = [q], A = window.SEARCH_ALIASES || {};
+    Object.keys(A).forEach(function (zh) { if (q.indexOf(zh) > -1) out.push(aliasRe(q, zh, A[zh])); });
+    artistList().forEach(function (a) {
+      if (a.zh && q.indexOf(a.zh) > -1) out.push(aliasRe(q, a.zh, a.m[0].toLowerCase()));
+    });
+    return out;
+  }
+  function searchHit(qs, t) {
+    return qs.some(function (v) { return typeof v === "string" ? t.indexOf(v) > -1 : v.test(t); });
+  }
   function runSearch(q) {
     q = q.trim().toLowerCase();
+    var qs = searchVariants(q);
     var works = Object.keys(WORKS)
-      .filter(function (id) { return searchIndex(id).indexOf(q) > -1; })
+      .filter(function (id) { return searchHit(qs, searchIndex(id)); })
       .sort(function (a, b) { return (WORK_WEEKS[a] || [99])[0] - (WORK_WEEKS[b] || [99])[0]; });
     var weeks = WEEKS.filter(function (w) {
       // 「深入一點」也搜得到：搜 rubato、卡農這類詞，應該找到講它的那一週
       var t = (w.title + " " + (w.en || "") + " " +
         (w.concept || []).map(function (c) { return c.t; }).join(" ") + " " +
         deepItems(w).map(function (d) { return d.h + " " + d.t; }).join(" ")).toLowerCase();
-      return t.indexOf(q) > -1;
+      return searchHit(qs, t);
     });
     return { works: works, weeks: weeks };
   }
@@ -7884,13 +7964,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var res = [];
     courseList().forEach(function (cid) {
       if (cid === COURSE.id) return;
-      var c = COURSES[cid], lq = q.trim().toLowerCase(), n = 0;
+      var c = COURSES[cid], lq = q.trim().toLowerCase(), n = 0, qs = searchVariants(lq);
       Object.keys(c.works).forEach(function (id) {
         var w = c.works[id];
         var t = [w.title, w.en, w.composer, w.q, w.bg, w.fact, w.life, w.pick,
                  (w.versions || []).map(function (v) { return v.p + " " + v.l + " " + v.q; }).join(" ")]
           .filter(Boolean).join(" ").toLowerCase();
-        if (t.indexOf(lq) > -1) n++;
+        if (searchHit(qs, t)) n++;
       });
       if (n) res.push({ course: c, n: n });
     });
@@ -7901,7 +7981,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var q = ($("#q").value || "").trim();
     var r = runSearch(q), u = COURSE.unitWord;
     var h = '<div class="card"><h2>在「' + esc(COURSE.label) + "」中搜尋「" + esc(q) + "」</h2>" +
-      '<div class="enttl">曲目 ' + r.works.length + " 首　·　" + u + "次 " + r.weeks.length + " 個</div>";
+      '<div class="enttl">曲目 ' + r.works.length + " 首　·　" + u + "次 " + r.weeks.length + " 個</div>" +
+      '<div class="rowbtns"><button class="iconbtn" id="searchClear">✕ 清除搜尋，回到原本的頁面</button></div>';
     var other = otherHits(q);
     if (!r.works.length && !r.weeks.length) {
       h += '<p class="hint">這門課裡沒有符合的結果。試試作曲家或演奏者姓名、樂種名稱（南管、歌仔戲）、' +
@@ -8090,7 +8171,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function openDrawer(which) {
     var d = $("#drawer");
     var body = which === "fav"
-      ? '<h3>★ 重聽區</h3><p class="hint">對應課程 §2.2 建議建立的 <code>古典課程｜重聽區</code> 播放清單。</p>' + favHTML()
+      ? '<h3>★ 重聽區</h3><p class="hint">聽了有感覺的曲目都收在這裡。可以一鍵複製全部搜尋字串，到 KKBOX 建一份自己的「重聽區」播放清單。</p>' + favHTML()
       : which === "install" ? installHTML()
       : which === "sync" ? syncOutHTML()
       : which === "syncin" ? syncInHTML()
@@ -8103,6 +8184,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     d.setAttribute("data-which", which);
   }
   function closeDrawer() { $("#drawer").classList.remove("open"); $("#scrim").classList.remove("on"); }
+
+  /* 手機選單：打開時蓋上半透明遮罩，點遮罩、按 Esc、按「✕ 關閉」都能收起來——
+     原本只能點選單裡的某一項才離得開，年長者最怕「點開了回不去」。
+     打開時把目前所在的那一週捲到選單中間，不必從頭往下找。 */
+  function openMenu() {
+    var side = $("#side");
+    side.classList.add("open"); $("#scrim").classList.add("on");
+    $("#menuBtn").setAttribute("aria-expanded", "true");
+    var act = $("#nav .navitem.active");
+    if (act) side.scrollTop = Math.max(0, act.offsetTop - side.clientHeight / 2);
+  }
+  function closeMenu() {
+    if (!$("#side").classList.contains("open")) return;
+    $("#side").classList.remove("open");
+    $("#menuBtn").setAttribute("aria-expanded", "false");
+    if (!$("#drawer").classList.contains("open")) $("#scrim").classList.remove("on");
+  }
 
   /* ---------------- 在手機上使用：加到主畫面、搬到另一台裝置 ---------------- */
   // 網站的正式網址。從單一檔案版（dist/）或本機檔案開啟時，搬家連結與 QR code
@@ -8382,7 +8480,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (view === "all") {
         // 顯示全部模式下沿用捲動定位，不切換檢視
         var el = id === "home" ? $("#content").firstElementChild : document.getElementById(id);
-        if (el) { el.scrollIntoView({ block: "start" }); $("#side").classList.remove("open"); return; }
+        if (el) { el.scrollIntoView({ block: "start" }); closeMenu(); return; }
       }
       if ($("#q").value) $("#q").value = "";
       setView(id);
@@ -8497,8 +8595,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
       return;
     }
-    if (t.id === "scrim" || t.id === "drawerClose") { closeDrawer(); return; }
-    if (t.id === "menuBtn") { $("#side").classList.toggle("open"); return; }
+    if (t.id === "scrim" || t.id === "drawerClose") { closeDrawer(); closeMenu(); return; }
+    if (t.id === "menuBtn") { if ($("#side").classList.contains("open")) closeMenu(); else openMenu(); return; }
+    if (t.id === "sideClose") { closeMenu(); return; }
+    if (t.id === "searchClear") { $("#q").value = ""; onSearchInput(); return; }
     if (t.id === "favCopy") { var txt = favText(); if (txt) { copyText(txt); toast("已複製，可貼進 KKBOX 或 YouTube 逐首搜尋"); } return; }
     if (t.id === "favClear") { if (confirm("清空重聽區？")) { S.fav = {}; save(); render(); openDrawer("fav");
       setFavCount(); } return; }
@@ -8640,7 +8740,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
 
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && $("#drawer").classList.contains("open")) closeDrawer();
+    if (e.key !== "Escape") return;
+    if ($("#drawer").classList.contains("open")) closeDrawer(); else closeMenu();
   });
   /* 手機上完整的提示文字塞不下，會被 ★ 按鈕蓋住一半，看起來像壞掉。
      Esc 清除本來就只有實體鍵盤用得到，窄螢幕直接拿掉那段。 */

@@ -48,6 +48,7 @@ if(f>0)document.documentElement.style.setProperty("--fs",String(f));}catch(e){}
 
 <div class="wrap">
   <aside class="side" id="side">
+    <button class="iconbtn sideclose" id="sideClose" aria-label="關閉選單">✕ 關閉</button>
     <div class="brand">古典音樂系統聆聽課程<small>24 週 · KKBOX 適配版</small></div>
     <div class="prog"><span id="progTxt">已完成 0 / 24 週</span><div class="bar"><i id="progBar" style="width:0"></i></div></div>
     <nav id="nav"></nav>
@@ -55,10 +56,10 @@ if(f>0)document.documentElement.style.setProperty("--fs",String(f));}catch(e){}
 
   <main class="main">
     <div class="topbar">
-      <button class="iconbtn menubtn" id="menuBtn">☰</button>
+      <button class="iconbtn menubtn" id="menuBtn" aria-label="開啟選單" aria-controls="side" aria-expanded="false">☰</button>
       <div class="search">
         <span aria-hidden="true">🔍</span>
-        <input id="q" type="text" placeholder="搜尋曲目、作曲家、演奏家…（Esc 清除）" autocomplete="off">
+        <input id="q" type="search" placeholder="搜尋曲目、作曲家、演奏家…（Esc 清除）" autocomplete="off">
       </div>
       <button class="iconbtn" id="favBtn" aria-label="重聽區">★<span class="lbl"> 重聽區</span> (0)</button>
       <button class="iconbtn" id="setBtn" aria-label="設定">⚙<span class="lbl"> 設定</span></button>

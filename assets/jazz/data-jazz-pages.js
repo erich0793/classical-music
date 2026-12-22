@@ -9,7 +9,7 @@
     id: "p-start", icon: "十", title: "先聽這 10 首", en: "Start Here · The First Ten",
     blocks: [
       { p: "整門課有 12 個單元、30 多首曲目。<b>但你不需要按順序來。</b>下面這十首依「好入口」而非「歷史順序」排列——前三首幾乎人人都聽得進去，最後三首是這門課最難的地方。聽完這十首，爵士的主要地貌就大致完整了。" },
-      { banner: "<b>預估時間：約 70 分鐘。</b>一次聽完會累，建議分三次。每一首<b>至少聽兩遍</b>：第一遍只聽，第二遍照旁邊的提示只注意一件事。" },
+      { banner: "<b>預估時間：聽一遍約 55 分鐘。</b>一次聽完會累，建議分三次。每一首<b>至少聽兩遍</b>（全部聽兩遍將近兩小時）：第一遍只聽，第二遍照旁邊的提示只注意一件事。" },
       { h3: "第一輪：三個最好的入口", tier: "選" },
       { picks: [
         { label: "1　Dave Brubeck〈Take Five〉", sub: "1959 · 5/4 拍。<b>旋律多數人一聽就認得</b>，先從這裡開始", q: "Dave Brubeck Quartet Take Five Time Out 1959", qa: "hires" },
@@ -103,7 +103,7 @@
             { label: "歌仔戲〈七字調〉", sub: "台灣課單元 4", q: "歌仔戲 七字調", qa: "hifi" },
             { label: "Charlie Barnet〈Cherokee〉→ Charlie Parker〈Ko-Ko〉", sub: "本課單元 7（先聽原曲）", q: "Charlie Parker Ko-Ko 1945 Savoy", qa: "historic" } ] } ] },
         { t: "4　配器：〈波麗露〉vs. Ellington", blocks: [
-          { p: "拉威爾〈波麗露〉（古典課<b>第 18 週</b>）旋律不變，靠換樂器推進整首曲子。<b>Duke Ellington 的寫法更進一步：他不是寫給「一把小號」，而是寫給「這一位小號手」</b>，每個團員的個人音色本身就是配器的材料。" },
+          { p: "拉威爾〈波麗露〉（古典課<b>第 18 週</b>）旋律不變，靠換樂器推進整首曲子。<b>Duke Ellington（和他的搭檔 Billy Strayhorn）的寫法更進一步：他們不是寫給「一把小號」，而是寫給「這一位小號手」</b>，每個團員的個人音色本身就是配器的材料。" },
           { picks: [
             { label: "Ravel《波麗露》", sub: "古典課第 18 週", q: "Ravel Bolero", qa: "hires" },
             { label: "Duke Ellington〈Take the 'A' Train〉", sub: "本課單元 6", q: "Duke Ellington Take the A Train 1941", qa: "historic" } ] } ] },

@@ -146,7 +146,8 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 .workhd .ttl{flex:1;min-width:0;text-align:left;padding:0}
 .workhd .ttl b{font-size:calc(15px*var(--fs));font-weight:650;display:block}
 .workhd .ttl em{font-size:calc(12.5px*var(--fs));color:var(--mut);font-style:normal;display:block}
-.star{flex:none;font-size:calc(17px*var(--fs));line-height:1;padding:2px 4px;color:var(--line);transition:color .15s}
+/* 未收藏的 ☆ 原本用 --line 色，對比只有 1.24:1，幾乎看不見 */
+.star{flex:none;font-size:calc(17px*var(--fs));line-height:1;padding:2px 4px;color:var(--mut);transition:color .15s}
 .star:hover{transform:scale(1.15)}
 .star.on{color:var(--acc2)}
 .chev{flex:none;color:var(--mut);font-size:calc(12px*var(--fs));transition:transform .2s;padding-top:4px}
@@ -189,7 +190,7 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 .qline.muted{opacity:.6}
 .v .p{font-weight:600;font-size:calc(14px*var(--fs))}
 .v .sub{font-size:calc(12px*var(--fs));color:var(--mut);margin-top:1px}
-.v .why{font-size:calc(12.5px*var(--fs));color:var(--mut);margin-top:5px;line-height:1.6}
+.v .why{font-size:calc(13.5px*var(--fs));color:var(--mut);margin-top:5px;line-height:1.6}
 .v .acts{display:flex;flex-direction:column;gap:5px;align-items:stretch}
 .qbadge{display:inline-block;font-size:calc(10.5px*var(--fs));font-weight:700;padding:1px 7px;border-radius:5px;margin-right:6px;white-space:nowrap}
 .qbadge.hires{color:var(--hires);background:var(--hiresBg)}
@@ -275,7 +276,7 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 
 /* 版本列裡的「⋯ 搜尋字串與釘選」——進階功能，預設收起 */
 .vmore{margin-top:6px}
-.vmore>summary{cursor:pointer;font-size:calc(11.5px*var(--fs));color:var(--mut);list-style:none;
+.vmore>summary{cursor:pointer;font-size:calc(13px*var(--fs));color:var(--mut);list-style:none;
   display:inline-flex;align-items:center;min-height:28px}
 .vmore>summary::-webkit-details-marker{display:none}
 .vmore>summary:hover{color:var(--acc)}
@@ -395,6 +396,7 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 }
 .hint{font-size:calc(12px*var(--fs));color:var(--mut);margin-top:5px;line-height:1.6}
 .menubtn{display:none}
+.sideclose{display:none}
 
 /* ---------- 字級選擇 ----------
    每顆按鈕用它自己那一級的字級顯示，所見即所得；但 min-height 固定，
@@ -424,7 +426,8 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 @media(max-width:900px){
   .wrap{grid-template-columns:1fr}
   .side{position:fixed;left:0;top:0;width:265px;z-index:70;transform:translateX(-100%);transition:transform .25s}
-  .side.open{transform:none}
+  .side.open{transform:none;box-shadow:8px 0 40px -12px rgba(0,0,0,.35)}
+  .sideclose{display:inline-flex;align-items:center;min-height:44px;float:right;margin:-6px -4px 6px 8px}
   .main{padding:18px 16px 90px}
   .menubtn{display:inline-block}
   .card{padding:16px 15px}
@@ -502,6 +505,11 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
   .star{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0;margin:-6px 0 -6px -6px}
   .chk input{width:22px;height:22px;margin-top:3px}
   .chk li>label{padding:4px 0}
+  /* 觸控目標 ≥ 44px：版本旁的 👤／⋯、AI 指令的說明、演奏家連結、首頁卡片的播放鈕 */
+  .vmore>summary{min-height:44px}
+  .aimore>summary{padding:12px 0}
+  .alink{display:inline-flex;align-items:center;min-height:44px}
+  .tw-work .play{display:inline-flex;align-items:center;min-height:44px}
   .topbar .iconbtn{min-width:44px}
   .iconbtn{min-height:44px}
   /* topbar 原本會換行成兩列，永久佔掉約 50px 的 sticky 空間 */

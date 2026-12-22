@@ -69,7 +69,7 @@ window.CORE = {
 
   practice: {
     search: [
-      "優先使用原文／英文搜尋，而非中文譯名。古典曲目的資料庫著錄多以原文或英文為主，中文譯名命中率顯著低於 <code>Vivaldi Four Seasons</code>。",
+      "優先使用原文／英文搜尋，而非中文譯名。古典曲目的資料庫多以原文或英文著錄，<b>用中文譯名搜尋，找到的機率遠低於原文</b>——例如搜 <code>Vivaldi Four Seasons</code>，不要搜「韋瓦第 四季」。",
       "採「作曲家 + 作品 + 演奏者」三段式。差：<code>第五號交響曲</code>；中：<code>Beethoven Symphony No. 5</code>；佳：<code>Beethoven Symphony 5 Kleiber</code>。",
       "搜尋「專輯」優於搜尋「單曲」。古典作品依樂章分軌，單曲搜尋會得到散落的個別樂章。請以專輯為單位加入收藏。",
       "善用作品編號。<code>BWV 1046</code>、<code>K. 550</code>、<code>Op. 67</code> 等編號是最精確的識別符。"
@@ -111,7 +111,7 @@ window.CORE = {
       { city: "萊比錫 Leipzig", period: "巴洛克", who: "J.S. Bach", what: "任 St. Thomas 教堂樂長 27 年，受難曲與大量教會音樂在此完成", weeks: [6, 7] },
       { city: "倫敦 London", period: "巴洛克→古典", who: "Handel、Haydn", what: "當時歐洲最大的音樂消費市場。Handel 定居於此；Haydn 晚年兩度受邀來訪，寫下 12 首「倫敦交響曲」", weeks: [7, 9] },
       { city: "維也納 Wien", period: "古典→浪漫→20 世紀", who: "Haydn、Mozart、Beethoven、Schubert、Brahms、第二維也納樂派", what: "本課程份量最重的一座城市。從奏鳴曲式的成熟到調性的解體，橫跨 150 年都發生在這裡", weeks: [8, 9, 10, 11, 13, 15, 20] },
-      { city: "巴黎 Paris", period: "浪漫→20 世紀", who: "Berlioz、Chopin、Debussy、Ravel、Stravinsky", what: "十九世紀的音樂首都。Chopin 後半生、標題音樂的誕生、印象派、《春之祭》首演騷動都在此", weeks: [12, 14, 18, 19] },
+      { city: "巴黎 Paris", period: "浪漫→20 世紀", who: "Berlioz、Chopin、Debussy、Ravel、Stravinsky", what: "十九世紀的音樂首都。Chopin 後半生、Berlioz 的標題交響曲、印象派、《春之祭》首演騷動都在此", weeks: [12, 14, 18, 19] },
       { city: "米蘭 Milano", period: "浪漫", who: "Verdi", what: "史卡拉歌劇院是義大利歌劇的中心舞台", weeks: [16] },
       { city: "拜魯特 Bayreuth", period: "浪漫", who: "Wagner", what: "Wagner 為自己的樂劇蓋了一座專屬劇院——作曲家反過來重新定義了建築與觀演方式", weeks: [16] },
       { city: "布拉格 Praha", period: "浪漫（國民樂派）", who: "Smetana、Dvořák", what: "民族認同透過音樂表述的代表案例，〈莫爾道河〉即為捷克的音樂地標", weeks: [17] },
@@ -125,11 +125,11 @@ window.CORE = {
      而許多「風格差異」其實是樂器差異造成的。此頁把這條線獨立拉出來。 */
   instruments: {
     title: "樂器的演變：為什麼同一件樂器在不同週聽起來不一樣",
-    intro: "課程橫跨約 300 年，這段期間<b>樂器本身一直在變</b>。很多被歸因於「時代風格」的聽感差異，其實是樂器構造改變的結果——大鍵琴做不出漸強，所以巴洛克音樂用「加減聲部」製造強弱；鑄鐵框架讓鋼琴能撐起整個音樂廳，蕭邦的織體才成為可能。<b>下面每一條都附一個可以立刻執行的對比聆聽</b>，全部使用課程既有曲目。",
+    intro: "課程橫跨約 300 年，這段期間<b>樂器本身一直在變</b>。很多被歸因於「時代風格」的聽感差異，其實是樂器構造改變的結果——大鍵琴做不出漸強，所以巴洛克音樂用「加減聲部」製造強弱；鋼琴在 19 世紀不斷改良（更堅固的框架、更長的延音），蕭邦那種靠踏板與延音交織的織體才成為可能。<b>下面每一條都附一個可以立刻執行的對比聆聽</b>，全部使用課程既有曲目。",
     rows: [
       {
         inst: "鍵盤樂器",
-        arc: "<b>大鍵琴</b>（撥弦，力度固定、無法漸強）→ <b>古鋼琴 fortepiano</b>（可控力度，但音量小、延音短）→ <b>現代鋼琴</b>（鑄鐵框架、交叉排弦，音量與延音大幅提升）",
+        arc: "<b>大鍵琴</b>（撥弦，力度固定、無法漸強）→ <b>早期鋼琴 fortepiano</b>（可控力度，但音量小、延音短）→ <b>現代鋼琴</b>（鑄鐵框架、交叉排弦，音量與延音大幅提升）",
         weeks: [5, 6, 10, 12],
         task: "聽 Pinnock 的<b>大鍵琴版</b>《郭德堡變奏曲》，再聽 Perahia 的<b>鋼琴版</b>（第 6 週兩者都有）。同一份樂譜、兩種樂器：大鍵琴按輕按重音量都一樣，所以強弱對比只能靠<b>增減聲部與換鍵盤</b>達成。聽出這件事之後，你對巴洛克鍵盤音樂的「為什麼這樣寫」會完全改觀。"
       },
@@ -181,7 +181,7 @@ window.CORE = {
     ["通奏低音", "Basso continuo", "巴洛克之持續低音伴奏"],
     ["彈性速度", "Rubato", "演奏中之速度伸縮"],
     ["藝術歌曲", "Lied", "人聲與鋼琴平等之德語歌曲"],
-    ["連篇歌曲集", "Song cycle", "具敘事關聯之成組歌曲"],
+    ["聯篇歌曲集", "Song cycle", "具敘事關聯之成組歌曲"],
     ["神劇", "Oratorio", "無舞台演出之大型聲樂作品"],
     ["宣敘調", "Recitative", "接近說話節奏、推進劇情的聲樂段落"],
     ["詠嘆調", "Aria", "旋律性強、抒發情感的聲樂段落"],
@@ -210,7 +210,31 @@ window.CORE = {
 
   local: {
     venues: "國家兩廳院（國家音樂廳、國家戲劇院，台北）、臺中國家歌劇院、衛武營國家藝術文化中心（高雄）",
-    orchestras: "國家交響樂團（NSO／臺灣愛樂）、臺北市立交響樂團（TSO）、長榮交響樂團",
+    orchestras: "國家交響樂團（NSO／臺灣愛樂）、臺北市立交響樂團（TSO）、國立臺灣交響樂團（NTSO，台中）、長榮交響樂團",
     tickets: "OPENTIX 兩廳院文化生活"
   }
+};
+
+/* 搜尋用的中文名對照（三門課共用）。資料裡作曲家、樂手多半只寫原文，
+   搜「巴哈」「柯川」時，app.js 會多試一個換成右邊原文的版本。兩岸常見譯名都收。
+   演奏家的中文名不必寫在這裡：〈認識演奏家〉（data-artists.js）裡的 zh 會自動加入。 */
+window.SEARCH_ALIASES = {
+  "巴哈": "bach", "巴赫": "bach", "韋瓦第": "vivaldi", "維瓦第": "vivaldi", "韓德爾": "handel", "亨德爾": "handel",
+  "柯瑞里": "corelli", "科雷利": "corelli", "海頓": "haydn", "莫札特": "mozart", "莫扎特": "mozart", "貝多芬": "beethoven",
+  "舒伯特": "schubert", "舒曼": "schumann", "蕭邦": "chopin", "肖邦": "chopin", "李斯特": "liszt",
+  "白遼士": "berlioz", "柏遼茲": "berlioz", "布拉姆斯": "brahms", "勃拉姆斯": "brahms",
+  "柴可夫斯基": "tchaikovsky", "柴科夫斯基": "tchaikovsky", "威爾第": "verdi", "浦契尼": "puccini", "普契尼": "puccini",
+  "華格納": "wagner", "瓦格納": "wagner", "史麥塔納": "smetana", "斯美塔那": "smetana",
+  "德弗札克": "dvořák", "德沃夏克": "dvořák", "西貝流士": "sibelius", "西貝柳斯": "sibelius",
+  "林姆斯基": "rimsky", "里姆斯基": "rimsky", "葛利格": "grieg", "格里格": "grieg", "穆索斯基": "mussorgsky", "穆索爾斯基": "mussorgsky",
+  "德布西": "debussy", "德彪西": "debussy", "拉威爾": "ravel",
+  "史特拉汶斯基": "stravinsky", "斯特拉文斯基": "stravinsky", "史特拉文斯基": "stravinsky", "巴爾托克": "bartók",
+  "荀白克": "schoenberg", "勛伯格": "schoenberg", "貝爾格": "alban berg", "魏本": "webern", "韋伯恩": "webern",
+  "蕭士塔高維契": "shostakovich", "蕭斯塔科維契": "shostakovich", "肖斯塔科維奇": "shostakovich",
+  "普羅高菲夫": "prokofiev", "普羅科菲夫": "prokofiev", "普羅科菲耶夫": "prokofiev", "聖桑": "saint-saëns",
+  "布瑞頓": "britten", "布列頓": "britten", "葛瑞茲基": "górecki", "古雷茨基": "górecki", "佩爾特": "pärt", "萊希": "reich", "賴希": "reich",
+  "阿姆斯壯": "armstrong", "艾靈頓": "ellington", "艾林頓": "ellington", "貝西": "basie", "帕克": "parker",
+  "葛拉斯彼": "gillespie", "邁爾士": "miles", "戴維斯": "davis", "柯川": "coltrane", "孟克": "monk", "哈樂黛": "holiday",
+  "費茲傑羅": "fitzgerald", "布魯貝克": "brubeck", "艾文斯": "evans", "漢考克": "hancock", "蓋茲": "getz",
+  "羅林斯": "rollins", "洛林斯": "rollins", "霍金斯": "hawkins", "布雷基": "blakey"
 };

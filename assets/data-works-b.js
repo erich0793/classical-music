@@ -67,7 +67,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     composer: "Franz Schubert",
     q: "Schubert Erlkonig D 328",
     pick: "課程指定 Dietrich Fischer-Dieskau / Gerald Moore。此曲有男聲與女聲版本，<b>先聽男中音版</b>——四個角色的音區差異最清楚。",
-    bg: "舒伯特 18 歲時所作，取材自歌德的同名敘事詩。鋼琴右手的<b>連續三連音從頭貫穿到尾</b>——技術上極為累人，模擬的是馬蹄，也是孩子的心跳。四個角色以音區區分：敘述者中音域、父親低音域、孩子高音域且一次比一次高、魔王則刻意甜美。最後一句「孩子已經死了」是幾乎無伴奏的宣敘——音樂在此突然停止假裝。",
+    bg: "舒伯特 18 歲時所作，取材自歌德的同名敘事詩。鋼琴右手的<b>連續三連音從頭貫穿到尾</b>——技術上極為累人，模擬的是奔馳的馬蹄，也常被聽成孩子急促的心跳。四個角色以音區區分：敘述者中音域、父親低音域、孩子高音域且一次比一次高、魔王則刻意甜美。最後一句「孩子已經死了」是幾乎無伴奏的宣敘——音樂在此突然停止假裝。",
     answer: {
       label: "📖 歌詞大意與角色對照",
       hint: "任務要求先讀歌詞，可以先打開",
@@ -113,7 +113,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     en: "Winterreise",
     composer: "Franz Schubert",
     q: "Schubert Winterreise",
-    fact: "Schubert（1797–1828）創作藝術歌曲逾 600 首。《冬之旅》為 24 首連篇歌曲集，詩作出自 Wilhelm Müller。",
+    fact: "Schubert（1797–1828）創作藝術歌曲逾 600 首。《冬之旅》為 24 首聯篇歌曲集，詩作出自 Wilhelm Müller。",
     pick: "全套 24 首約 70 分鐘。入門階段<b>只聽第一首與最後一首</b>即可，不必全聽。",
     versions: [
       { p: "Jonas Kaufmann / Helmut Deutsch", l: "Sony", y: 2014, qa: "hires", t: ["ref"], q: "Schubert Winterreise Jonas Kaufmann", w: "近年錄音規格最高，男高音音色使絕望感更外顯。" },
@@ -156,10 +156,10 @@ window.WORKS = Object.assign(window.WORKS || {}, {
         ["2〈舞會〉", "改成<b>三拍子圓舞曲</b>", "在圓舞曲中段由木管奏出——她出現在舞會人群裡"],
         ["3〈田野景色〉", "片段、被打斷", "牧笛對答的中段短暫閃現，隨即被打斷"],
         ["4〈斷頭台進行曲〉", "<b>只剩開頭幾個音</b>", "全樂章最後幾小節，<b>單簧管</b>才剛唱出主題頭，就被全體樂團一個強奏和弦切斷——<b>那是鍘刀落下</b>"],
-        ["5〈女巫安息日之夜〉", "<b>被扭曲成粗俗的舞曲</b>", "由<b>降 E 調小單簧管</b>以大量裝飾音與跳躍節奏奏出，尖銳而滑稽——摯愛變成了參加巫魔會的妖女"]
+        ["5〈女巫安息日之夢〉", "<b>被扭曲成粗俗的舞曲</b>", "由<b>降 E 調小單簧管</b>以大量裝飾音與跳躍節奏奏出，尖銳而滑稽——摯愛變成了參加巫魔會的妖女"]
       ],
-      note: "第五樂章接下來還有兩個東西：<b>《末日經 Dies irae》</b>（喪鐘 + 低音管與長號的古老聖歌旋律）" +
-        "與<b>女巫的輪旋曲</b>（賦格）。最後兩者疊在一起——把教會的死亡聖歌和巫魔會的舞曲同時演奏，" +
+      note: "第五樂章接下來還有兩個東西：<b>《末日經 Dies irae》</b>（喪鐘＋低音管與低音號奏出的古老聖歌旋律；原譜用的是已經淘汰的歐菲克萊德號 ophicleide）" +
+        "與<b>女巫的輪舞</b>（Ronde du sabbat，寫成賦格）。最後兩者疊在一起——把教會的死亡聖歌和巫魔會的舞曲同時演奏，" +
         "在 1830 年是極具冒犯性的手段。這也是「主導動機」技術在 Wagner 之前的完整示範。"
     },
     versions: [
@@ -233,8 +233,8 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     en: "Symphony No. 1 in C minor",
     composer: "Johannes Brahms",
     q: "Brahms Symphony No 1 Op 68",
-    pick: "特別注意末樂章主題，並與 Beethoven 第 9 號〈歡樂頌〉主題對比——兩者的相似性長期為評論者所注意。",
-    bg: "布拉姆斯從草稿到完成花了<b>約 21 年</b>。原因公認是貝多芬的陰影——他自己說過「你不知道背後老是聽見一個巨人的腳步聲是什麼感覺」。首演後有人指出末樂章主題像〈歡樂頌〉，他的回應是「<b>任何笨蛋都看得出來</b>」。此曲一度被稱為「貝多芬第十號」。",
+    pick: "特別注意末樂章主題，並與 Beethoven 第 9 號〈快樂頌〉主題對比——兩者的相似性長期為評論者所注意。",
+    bg: "布拉姆斯從草稿到完成花了<b>約 21 年</b>。原因公認是貝多芬的陰影——他自己說過「你不知道背後老是聽見一個巨人的腳步聲是什麼感覺」。首演後有人指出末樂章主題像〈快樂頌〉，他的回應是「<b>任何笨蛋都看得出來</b>」。此曲一度被稱為「貝多芬第十號」。",
     versions: [
       { p: "Riccardo Chailly / Gewandhausorchester", l: "Decca", y: 2013, qa: "hires", t: ["ref"], q: "Brahms Symphony 1 Chailly", w: "近年數位錄音，內聲部清楚，高解析首選。" },
       { p: "Andris Nelsons / Boston SO", l: "DG", y: 2016, qa: "hires", t: [], q: "Brahms Symphony 1 Nelsons Boston", w: "最新錄音之一，規格最穩。" },
@@ -249,7 +249,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     composer: "Johannes Brahms",
     q: "Brahms Symphony No 4 Op 98",
     pick: "<b>重點在末樂章</b>（第四樂章，約 10 分鐘），不必從頭聽完整首。",
-    bg: "布拉姆斯最後一首交響曲，1885 年首演。末樂章是<b>帕薩卡里亞（passacaglia）</b>：一段八小節的低音主題重複三十餘次，上面不斷更換織體——這個形式來自巴洛克，主題本身取自巴赫的一首清唱劇。在浪漫派晚期用這種古老形式寫終樂章是刻意的宣示。首演時連他的支持者都覺得過於嚴峻。",
+    bg: "布拉姆斯最後一首交響曲，1885 年首演。末樂章是<b>帕薩卡利亞（passacaglia）</b>：一段八小節的主題重複三十餘次（一開始由管樂在最高聲部奏出，之後在各聲部之間移動），上面不斷更換織體——這個形式來自巴洛克，主題本身取自巴赫的一首清唱劇。在浪漫派晚期用這種古老形式寫終樂章是刻意的宣示。首演時連他的支持者都覺得過於嚴峻。",
     versions: [
       { p: "Carlos Kleiber / Vienna Phil", l: "DG", y: 1981, qa: "hires", t: ["ref"], q: "Brahms Symphony 4 Kleiber", w: "公認的第一參考。DG 有 24bit 重製，優先找 Hi-Res 標記。" },
       { p: "Riccardo Chailly / Gewandhausorchester", l: "Decca", y: 2013, qa: "hires", t: [], q: "Brahms Symphony 4 Chailly", w: "近年錄音，末樂章的低音主題最好追蹤。" },
@@ -270,7 +270,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
       { p: "Valery Gergiev / Mariinsky Orchestra", l: "Mariinsky", y: 2010, qa: "hires", t: [], q: "Tchaikovsky Symphony 6 Gergiev Mariinsky", w: "Mariinsky 廠牌為 SACD／高解析發行。" },
       { p: "Evgeny Mravinsky / Leningrad Phil", l: "DG", y: 1960, qa: "hifi", t: ["ref"], q: "Tchaikovsky Symphony 6 Mravinsky", w: "公認的第一參考，紀律與張力無人能及。DG 有重製版。" },
       { p: "Herbert von Karajan / Berlin Phil", l: "DG", y: 1976, qa: "hifi", t: ["ref"], q: "Tchaikovsky Symphony 6 Karajan", w: "音色最華麗的讀法。" },
-      { p: "Leonard Bernstein / New York Phil", l: "Sony", y: 1986, qa: "hifi", t: [], q: "Tchaikovsky Symphony 6 Bernstein", w: "晚年 DG 版速度極慢，情緒外放到極致。" }
+      { p: "Leonard Bernstein / New York Phil", l: "DG", y: 1986, qa: "hifi", t: [], q: "Tchaikovsky Symphony 6 Bernstein", w: "晚年 DG 版速度極慢，情緒外放到極致。" }
     ]
   },
 
@@ -280,7 +280,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     composer: "Pyotr Ilyich Tchaikovsky",
     q: "Tchaikovsky Piano Concerto No 1",
     pick: "開頭極為著名。",
-    bg: "1875 年完成。柴可夫斯基原本要獻給鋼琴家 Nikolai Rubinstein，卻被當面斥為「不能演奏、庸俗、整個丟掉重寫」——他當場拒絕改一個音，改獻給 Hans von Bülow，由後者在<b>美國波士頓</b>首演，大獲成功。Rubinstein 後來公開道歉並成為此曲的演奏者。最著名的開頭那段宏偉和弦，<b>在全曲中只出現一次，之後再也沒有回來</b>。",
+    bg: "1875 年完成。柴可夫斯基原本要獻給鋼琴家 Nikolai Rubinstein，卻被當面斥為「不能演奏、庸俗、整個丟掉重寫」——他當場拒絕修改（不過他後來在 1879 與 1888 年自己兩度修訂，今天演奏的多半是修訂版），改獻給 Hans von Bülow，由後者在<b>美國波士頓</b>首演，大獲成功。Rubinstein 後來公開道歉並成為此曲的演奏者。最著名的開頭那段宏偉和弦，<b>在全曲中只出現一次，之後再也沒有回來</b>。",
     versions: [
       { p: "Daniil Trifonov / Valery Gergiev", l: "DG", y: 2016, qa: "hires", t: [], q: "Tchaikovsky Piano Concerto 1 Trifonov", w: "近年錄音，高解析規格最穩。" },
       { p: "Yuja Wang / Claudio Abbado", l: "DG", y: 2011, qa: "hires", t: [], q: "Tchaikovsky Piano Concerto 1 Yuja Wang", w: "數位錄音，鋼琴與樂團平衡佳。" },
@@ -296,7 +296,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     composer: "Giuseppe Verdi",
     q: "Verdi La traviata",
     pick: "先聽〈飲酒歌 Libiamo〉。",
-    bg: "1853 年首演，取材自小仲馬的《茶花女》，女主角以巴黎名妓為原型。<b>首演慘敗</b>——威爾第堅持用當代服裝演當代題材，觀眾與審查者都無法接受歌劇舞台上出現「當下的、道德有瑕疵的」女人。一年後改成十八世紀裝束重演才獲成功。今日的製作多半回到威爾第原本的設定。",
+    bg: "1853 年首演，取材自小仲馬的《茶花女》，女主角以巴黎名妓為原型。<b>首演失敗</b>，主因是選角：飾演因肺病垂死的女主角的女高音，被觀眾認為太過豐腴、不像病人。劇院當時還堅持把時代移到約 1700 年，不採用威爾第想要的當代設定。一年後換了演員、作曲家也做了修改，重演大獲成功。今日的製作多半回到威爾第原本的當代設定。",
     versions: [
       { p: "Carlos Kleiber / Bayerisches Staatsorchester", l: "DG", y: 1977, qa: "hires", t: ["ref"], q: "Verdi La traviata Kleiber", w: "公認的第一參考（Cotrubaș／Domingo）。DG 有 24bit 重製。" },
       { p: "Antonio Pappano / Covent Garden", l: "EMI／Warner", y: 2005, qa: "hires", t: [], q: "Verdi La traviata Pappano", w: "近年錄音，規格佳。" },
@@ -325,8 +325,8 @@ window.WORKS = Object.assign(window.WORKS || {}, {
           "〈穆賽塔的圓舞曲〉"],
         ["三", "二月清晨的城門關卡，下著雪。魯道夫向馬切洛坦承：他要離開咪咪不是因為嫉妒，而是<b>咪咪得了肺結核，而他窮得無法醫治她</b>。躲在一旁的咪咪全部聽見。兩人決定「等到春天再分手」。",
           "四重唱〈再見了，甜蜜的甦醒〉"],
-        ["四", "回到閣樓。穆賽塔帶著垂危的咪咪回來。眾人變賣外套與耳環去換藥。咪咪與魯道夫回憶初識那一夜，然後<b>在其他人都沒察覺的情況下死去</b>——馬切洛先發現，低聲告訴魯道夫，全劇在他的呼喊中結束。",
-          "〈你的小手好冰冷〉的旋律再現"]
+        ["四", "回到閣樓。穆賽塔帶著垂危的咪咪回來。眾人變賣外套與耳環去換藥。咪咪與魯道夫回憶初識那一夜，然後<b>在其他人都沒察覺的情況下死去</b>——蕭納（Schaunard）先發現，低聲告訴馬切洛；魯道夫最後一個知道，全劇在他的呼喊中結束。",
+          "〈冰涼的小手〉的旋律再現"]
         ],
       note: "第四幕的關鍵設計：<b>咪咪的死沒有任何音樂上的預告</b>。樂團仍在演奏第一幕相愛時的旋律，" +
         "台上的人還在忙——觀眾和魯道夫是<b>同時</b>發現的。這是 Puccini 最狠的一手，" +
@@ -345,9 +345,9 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     en: "Turandot",
     composer: "Giacomo Puccini",
     q: "Puccini Turandot",
-    bg: "Puccini 因喉癌病逝時<b>此劇尚未完成</b>，總譜停在柳兒之死。1926 年首演由 Toscanini 指揮，演到柳兒死後他放下指揮棒轉身對觀眾說「歌劇到此結束，因為大師在此擱筆」，全場在沉默中散場。現行常用的結尾由 Franco Alfano 依 Puccini 遺留的草稿續寫，另有 Luciano Berio 於 2001 年完成的版本——<b>沒有一個是 Puccini 自己的</b>。",
+    bg: "Puccini 因喉癌病逝時<b>此劇尚未完成</b>，總譜停在柳兒之死。1926 年首演由 Toscanini 指揮，演到柳兒死後他放下指揮棒，據說轉身對觀眾說「歌劇到此結束，因為大師在此擱筆」（各家記載的說法略有出入）。現行常用的結尾由 Franco Alfano 依 Puccini 遺留的草稿續寫，另有 Luciano Berio 於 2001 年完成的版本——<b>沒有一個是 Puccini 自己的</b>。",
     pick: "〈Nessun dorma〉。",
-    life: "〈Nessun dorma〉因帕華洛帝的演唱、以及 1990 年義大利世界盃採用為主題曲，成為當代最廣為人知的詠嘆調。",
+    life: "〈Nessun dorma〉因帕華洛帝的演唱、以及 1990 年義大利世界盃期間被英國 BBC 用作轉播主題曲，成為當代最廣為人知的詠嘆調。",
     versions: [
       { p: "Zubin Mehta / London Phil", l: "Decca", y: 1972, qa: "hires", t: ["ref"], q: "Puccini Turandot Mehta Pavarotti Sutherland", w: "Pavarotti 的〈Nessun dorma〉即出自此版，也是公認的錄音室首選。Decca 有 24bit 重製。" },
       { p: "Herbert von Karajan / Vienna Phil", l: "DG", y: 1981, qa: "hifi", t: [], q: "Puccini Turandot Karajan", w: "Ricciarelli／Domingo，音響最華麗。" },
@@ -399,7 +399,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
       intro: "Smetana 自己寫下了這首的解說，所以段落有標準答案。順序如下（約 12 分鐘）。",
       head: ["段落", "內容", "聽覺線索"],
       rows: [
-        ["1", "兩條源流", "<b>兩支長笛</b>（冷泉）先出現，<b>單簧管</b>（溫泉）加入，撥弦伴奏＝水滴"],
+        ["1", "兩條源流", "<b>兩支長笛</b>先出現，<b>單簧管</b>接著加入——一冷一暖兩條源流；撥弦伴奏＝水滴"],
         ["2", "<b>河流主題</b>", "小提琴唱出那條最有名的 <b>e 小調</b>旋律——全曲的主角，之後會再回來兩次"],
         ["3", "林中狩獵", "<b>法國號與小號</b>的號角聲，節奏變成馬蹄"],
         ["4", "鄉村婚禮", "<b>波卡舞曲</b>（polka），G 大調，樸素的鄉間舞蹈"],
@@ -719,7 +719,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     versions: [
       { p: "Andris Nelsons / Boston SO", l: "DG", y: 2015, qa: "hires", t: ["ref"], q: "Shostakovich Symphony 5 Nelsons Boston", w: "近年錄音規格最高，動態極大，獲葛萊美獎。" },
       { p: "Vasily Petrenko / Royal Liverpool Phil", l: "Naxos", y: 2008, qa: "hires", t: [], q: "Shostakovich Symphony 5 Petrenko", w: "近年全集，結構清楚。" },
-      { p: "Evgeny Mravinsky / Leningrad Phil", l: "Melodiya／Erato", y: 1973, qa: "hifi", t: ["ref"], q: "Shostakovich Symphony 5 Mravinsky", w: "首演指揮者，末樂章速度極快，反諷讀法的代表。" },
+      { p: "Evgeny Mravinsky / Leningrad Phil", l: "Melodiya／Erato", y: 1973, qa: "hifi", t: ["ref"], q: "Shostakovich Symphony 5 Mravinsky", w: "首演指揮者（1937）。樂團紀律嚴明；末樂章的速度比許多版本慢，尾聲還放寬，聽起來更沉重——和 Bernstein 1959 年那個極快的版本正好相反。" },
       { p: "Leonard Bernstein / New York Phil", l: "Sony", y: 1959, qa: "hifi", t: ["ref"], q: "Shostakovich Symphony 5 Bernstein", w: "末樂章外向輝煌，「勝利讀法」的代表。與 Mravinsky 併聽即為本週任務。" },
       { p: "Bernard Haitink / Concertgebouw", l: "Decca", y: 1981, qa: "hifi", t: [], q: "Shostakovich Symphony 5 Haitink", w: "中性、不預設立場的讀法。" }
     ]
@@ -791,7 +791,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     line: "過程性極簡主義 Process Minimalism",
     q: "Steve Reich Music for 18 Musicians",
     pick: "全曲約 60 分鐘，<b>先聽開頭 10 分鐘</b>即可。",
-    bg: "1974–76 年作，全長約一小時。全曲建立在<b>十一個和弦的循環</b>上，而每個和弦持續的長度<b>由演奏者的一次呼吸決定</b>——所以每一場演出的長度都不一樣。沒有指揮，樂手靠彼此的聽覺同步，段落轉換由鐵琴發出信號。首演於紐約市政廳，門票兩美元，觀眾約一百人。",
+    bg: "1974–76 年作，全長約一小時。全曲建立在<b>十一個和弦的循環</b>上，而每個和弦持續的長度<b>由演奏者的一次呼吸決定</b>——所以每一場演出的長度都不一樣。沒有指揮，樂手靠彼此的聽覺同步，段落轉換由顫音琴（vibraphone）發出信號。1976 年在紐約的 Town Hall 音樂廳首演。",
     versions: [
       { p: "Steve Reich and Musicians", l: "ECM New Series", y: 1978, qa: "hires", t: ["ref"], q: "Steve Reich Music for 18 Musicians ECM", w: "作曲家本人參與的首錄，公認的標準版本。ECM 錄音品質極高。" },
       { p: "Ensemble Modern", l: "RCA", y: 1998, qa: "hifi", t: [], q: "Steve Reich Music for 18 Musicians Ensemble Modern", w: "節奏精準度更高的版本。" },

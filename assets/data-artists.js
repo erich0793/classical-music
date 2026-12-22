@@ -134,7 +134,7 @@ window.ARTISTS = {
           d: "以 Mozart 與 Chopin 聞名，聲音<b>細膩、內斂</b>。她 1996 年錄的 Chopin 夜曲全集，是第 12 週夜曲的推薦版本之一。" },
         { id: "arrau", n: "Claudio Arrau", zh: "阿勞", y: "1903–1991", from: "智利", m: ["Arrau"],
           d: "聲音<b>深沉、厚實</b>，速度偏慢而莊重；Beethoven 與 Chopin 是他的核心曲目（第 11、12 週）。" },
-        { id: "brendel", n: "Alfred Brendel", zh: "布倫德爾", y: "1931 年生", from: "奧地利", m: ["Brendel"],
+        { id: "brendel", n: "Alfred Brendel", zh: "布倫德爾", y: "1931–2025", from: "奧地利", m: ["Brendel"],
           d: "以 Beethoven 與 Schubert 聞名，是第一位錄下 Beethoven 全部鋼琴獨奏作品的鋼琴家。第 13 週的《冬之旅》裡，他是與 Fischer-Dieskau 合作的鋼琴家。" },
         { id: "uchida", n: "Mitsuko Uchida", zh: "內田光子", y: "1948 年生", from: "日本出生的英國鋼琴家", m: ["Uchida"],
           d: "Mozart 與 Schubert 的權威詮釋者。第 10 週推薦的 Mozart 鋼琴協奏曲，是她一邊彈一邊指揮克里夫蘭管弦樂團的錄音。" },

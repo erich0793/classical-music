@@ -135,7 +135,7 @@
       where: "單元 1，以及每一個單元的最底下" },
     { group: "節奏組", id: "drums", svg: SVG.drums, name: "爵士鼓", alias: "drum kit",
       look: "一個人同時操作好幾件：大鼓、小鼓、hi-hat、<b>ride 鈸</b>",
-      sound: "<b>ride 鈸的「叮、叮ㄉ叮」是搖擺的骨架</b>；hi-hat 踩在第 2、4 拍",
+      sound: "<b>鈸的「叮、叮ㄉ叮」是搖擺的骨架</b>：搖擺年代多用 hi-hat，比波普以後改用 ride 鈸；hi-hat 也踩在第 2、4 拍",
       where: "單元 1、單元 7（Max Roach）、單元 9（Art Blakey）" },
     { group: "節奏組", id: "guitar", svg: SVG.guitar, name: "吉他", alias: "archtop guitar",
       look: "爵士常用<b>空心、有 f 孔</b>的 archtop 吉他",

@@ -9,10 +9,10 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     composer: "Benjamin Britten",
     q: "Britten Young Person's Guide to the Orchestra",
     fact: "作於 1946 年，原為英國教育影片配樂，全曲以 Purcell 之主題為基礎，依序展示管弦樂團各樂器組，其設計目的即為樂器辨識教學。",
-    pick: "附旁白版（narrated）優先，若無則任何版本皆可。",
+    pick: "做任務一的盲聽時，請選<b>沒有旁白</b>的版本——旁白會直接說出樂器名稱，等於先給答案。對完答案、想複習時，再聽附旁白版（narrated）。",
     answer: {
-      intro: "全曲＝<b>主題（6 次）→ 變奏 A–M（13 段）→ 賦格</b>。判斷點共 <b>19 個</b>（6 + 13），" +
-        "答對數 ÷ 19 就是正確率。<b>各版本演奏時間不同，所以這裡列順序與聽覺線索，不列時間碼。</b>",
+      intro: "全曲＝<b>主題（6 次）→ 變奏 A–M（13 段）→ 賦格</b>。主題 1、6 是全體合奏、不算家族，所以<b>判斷點共 17 個</b>（主題 2–5 的 4 次＋變奏 A–M 的 13 段），" +
+        "答對數 ÷ 17 就是正確率。<b>各版本演奏時間不同，所以這裡列順序與聽覺線索，不列時間碼。</b>",
       head: ["段落", "樂器", "家族", "聽覺線索"],
       rows: [
         ["主題 1", "全體合奏", "—", "Purcell 的原主題，莊嚴、齊奏"],
@@ -148,7 +148,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     composer: "J.S. Bach",
     q: "Bach Art of Fugue Contrapunctus 1",
     texture: "複音織體 Polyphony",
-    bg: "巴赫最後的作品之一，1740 年代晚期著手，未完成即逝世。全曲只用<b>一個 d 小調主題</b>，以各種對位技法寫成 14 首賦格與 4 首卡農。最特別的是巴赫<b>沒有指定樂器</b>——樂譜寫成四行開放總譜，所以大鍵琴、鋼琴、管風琴、弦樂四重奏、管樂合奏的版本都成立。最後一首賦格在他寫入 B-A-C-H（德式音名：降B-A-C-B，以自己的名字構成的動機）之後戛然而止。",
+    bg: "巴赫晚年的代表作：1740 年代初就開始寫作（現存最早的手稿約在 1742 年），晚年修訂準備出版時過世，最後一首賦格沒有完成。全曲只用<b>一個 d 小調主題</b>，以各種對位技法寫成 14 首賦格與 4 首卡農。最特別的是巴赫<b>沒有指定樂器</b>——樂譜寫成四行開放總譜，所以大鍵琴、鋼琴、管風琴、弦樂四重奏、管樂合奏的版本都成立。最後一首賦格在他寫入 B-A-C-H（德式音名：降B-A-C-B，以自己的名字構成的動機）之後戛然而止。",
     versions: [
       { p: "Pierre-Laurent Aimard（鋼琴）", l: "DG", y: 2008, qa: "hires", t: ["ref"], q: "Bach Art of Fugue Aimard", w: "鋼琴版，聲部以觸鍵分層，最容易追蹤個別旋律線。高解析首選。" },
       { p: "Akademie für Alte Musik Berlin（合奏）", l: "Harmonia Mundi", y: 2019, qa: "hires", t: ["period"], q: "Bach Art of Fugue Akademie fur Alte Musik", w: "以不同樂器承擔各聲部，四條線分得最開，本週任務最好懂的版本。" },
@@ -207,7 +207,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     composer: "Ludwig van Beethoven",
     q: "Beethoven Fur Elise",
     bg: "1810 年寫成，但 <b>Beethoven 生前從未出版</b>。直到 1867 年——他過世 40 年後——才由學者 Ludwig Nohl 依一份手稿發表，而<b>那份手稿此後下落不明</b>，無人再見過。標題上的「Elise」是誰至今沒有定論：常見說法包括 Therese Malfatti（Nohl 可能誤讀了 Beethoven 潦草的字跡）、Elisabeth Röckel 等，皆屬推測。作品存在是【史】，題獻對象是【析】。",
-    form: "迴旋曲式 Rondo（主題回歸三次）",
+    form: "迴旋曲式 Rondo（ABACA：主題共出現三次、回來兩次）",
     life: "<b>台灣垃圾車的旋律之一</b>（另一首是巴達捷芙斯卡的《少女的祈禱》）。你大概已經聽過它幾千次了——這週請把它當一首曲子聽，而不是當作要倒垃圾的信號。",
     versions: [
       { p: "Wilhelm Kempff", l: "DG", y: 1965, qa: "hifi", t: ["ref"], q: "Beethoven Fur Elise Kempff", w: "句法質樸，主題每次回歸都很好辨認。" },
@@ -222,7 +222,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     composer: "W.A. Mozart",
     q: "Mozart Symphony No 40 K 550",
     key: "g 小調 — 小調的緊張感",
-    bg: "1788 年夏天，莫札特在約六到八週內連續完成第 39、40、41 三首交響曲——這是他最後三首，而且<b>沒有證據顯示曾在他生前演出</b>。第 40 號是他僅有的兩首小調交響曲之一（另一首是第 25 號，同為 g 小調）。全曲由一個簡單的下行二度動機貫穿；開頭幾乎沒有前奏就直接切入主題，在當時極不尋常。",
+    bg: "1788 年夏天，莫札特在約六到八週內連續完成第 39、40、41 三首交響曲——這是他最後三首。<b>它們是否在他生前演出，沒有直接的紀錄</b>；不過第 40 號有一個加入單簧管的修訂版，顯示他很可能為某次演出做過準備。第 40 號是他僅有的兩首小調交響曲之一（另一首是第 25 號，同為 g 小調）。全曲由一個簡單的下行二度動機貫穿；開頭幾乎沒有前奏就直接切入主題，在當時極不尋常。",
     answer: {
       label: "🔒 奏鳴曲式地圖（答案）",
       intro: "第一樂章共 299 小節。<b>各版本速度不同，所以列結構順序與聽覺線索、不列時間碼。</b>" +
@@ -352,7 +352,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     en: "Brandenburg Concerto No. 5",
     composer: "J.S. Bach",
     q: "Bach Brandenburg Concerto No 5 BWV 1050",
-    fact: "第一樂章中段有一段極長的大鍵琴獨奏，常被視為鍵盤協奏曲的濫觴。",
+    fact: "第一樂章接近尾聲時有一段極長的大鍵琴獨奏，常被視為鍵盤協奏曲的濫觴。",
     answer: {
       intro: "第一樂章的大鍵琴獨奏（cadenza）位置：<b>在樂章最後約四分之一處</b>，不是中段。",
       head: ["階段", "聽覺線索"],
@@ -551,7 +551,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     en: "Piano Concerto No. 21 in C major",
     composer: "W.A. Mozart",
     q: "Mozart Piano Concerto No 21 K 467",
-    bg: "1785 年作於 Mozart 在維也納自辦訂閱音樂會的高峰期，<b>與第 20 號 K. 466 只相隔約四週</b>——兩首性格幾乎相反（一暗一明），可直接對照聽。兩首性格幾乎相反（一暗一明），是觀察 Mozart 如何在同一段時間內走兩條路的最佳對照。",
+    bg: "1785 年作於 Mozart 在維也納自辦訂閱音樂會的高峰期，<b>與第 20 號 K. 466 只相隔約四週</b>——兩首性格幾乎相反（一暗一明），是觀察 Mozart 如何在同一段時間內走兩條路的最佳對照。",
     pick: "第二樂章極為著名。",
     life: "第二樂章因 1967 年瑞典電影《Elvira Madigan》廣為流傳，這首協奏曲因此常被直接稱為「Elvira Madigan 協奏曲」。",
     versions: [
@@ -566,7 +566,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     en: "Le nozze di Figaro",
     composer: "W.A. Mozart",
     q: "Mozart Le nozze di Figaro",
-    bg: "1786 年首演，改編自 Beaumarchais 的舞台劇——<b>該劇因描寫僕人智取貴族，當時在維也納是禁演的</b>。劇本作者 Da Ponte 說服約瑟夫二世刪去政治敏感段落後，歌劇版才獲准製作。維也納首演反應普通，但同年在布拉格造成轟動，Mozart 寫道「這裡的人談的全是費加洛」，並因此拿到《唐喬望尼》的委託。",
+    bg: "1786 年首演，改編自 Beaumarchais 的舞台劇——<b>該劇因描寫僕人智取貴族，當時在維也納是禁演的</b>。劇本作者 Da Ponte 說服約瑟夫二世刪去政治敏感段落後，歌劇版才獲准製作。在維也納演出的場次不多（雖然安可多到皇帝下令限制），同年年底在布拉格卻造成轟動，Mozart 寫道「這裡的人談的全是費加洛」，並因此拿到《唐喬望尼》的委託。",
     pick: "<b>先聽序曲</b>（約 4 分鐘）與〈Sull'aria〉二重唱即可；完整歌劇約 3 小時，入門階段不必全聽。",
     life: "電影《刺激 1995》(The Shawshank Redemption) 中安迪播放給全獄囚犯聽的，就是本劇的〈Sull'aria〉二重唱——那一幕常被列為電影史上最著名的古典音樂場景之一。",
     versions: [
@@ -584,7 +584,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     composer: "W.A. Mozart",
     q: "Mozart Die Zauberflote",
     pick: "<b>先聽〈Der Hölle Rache〉（夜后詠嘆調）</b>，約 3 分鐘。此曲對音域的要求極端，不同女高音的差異非常明顯。",
-    bg: "1791 年首演，莫札特去世前兩個月。與《費加洛》《唐喬凡尼》不同，這是一部<b>德語的 Singspiel（歌唱劇）</b>——有口白、有喜劇也有莊嚴儀式，寫給維也納市郊的平民劇院而非宮廷。劇中有大量共濟會（Freemasonry）象徵，莫札特本人是會員。夜后的詠嘆調要求連續唱到高音 F，是花腔女高音的技術極限。",
+    bg: "1791 年首演，莫札特去世前兩個月。與《費加洛》《唐喬望尼》不同，這是一部<b>德語的 Singspiel（歌唱劇）</b>——有口白、有喜劇也有莊嚴儀式，寫給維也納市郊的平民劇院而非宮廷。劇中有大量共濟會（Freemasonry）象徵，莫札特本人是會員。夜后的詠嘆調要求連續唱到高音 F，是花腔女高音的技術極限。",
     versions: [
       { p: "René Jacobs / Akademie für Alte Musik Berlin", l: "Harmonia Mundi", y: 2010, qa: "hires", t: ["period", "ref"], q: "Mozart Die Zauberflote Rene Jacobs", w: "近年錄音規格最高，戲劇節奏鮮活。" },
       { p: "Otto Klemperer / Philharmonia", l: "EMI", y: 1964, qa: "hifi", t: ["ref"], q: "Mozart Die Zauberflote Klemperer", w: "夜后由 Lucia Popp 演唱，是這首詠嘆調最著名的錄音之一。" },
@@ -599,7 +599,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     en: "Symphony No. 3 'Eroica'",
     composer: "Ludwig van Beethoven",
     q: "Beethoven Symphony No 3 Eroica",
-    bg: "1804 年完成。<b>Beethoven 原本把此曲題獻給拿破崙</b>，總譜封面寫著「Bonaparte」；聽聞拿破崙自立為皇帝後，他勃然大怒把封面上的名字劃掉——維也納現存的那份抄本上，<b>刮除的痕跡重到把紙刮破了一個洞</b>。出版時改題為「為紀念一位偉人而作」。此曲長度約為當時交響曲慣例的兩倍，第二樂章是一首送葬進行曲——把「英雄之死」寫進交響曲，在 1804 年是前所未見的。",
+    bg: "1804 年完成。<b>Beethoven 原本以拿破崙為題</b>：維也納現存的一份抄本封面上，「Bonaparte」一字被用力刮除，<b>重到把紙刮破了一個洞</b>。據學生 Ries 的回憶，Beethoven 聽到拿破崙自立為皇帝後勃然大怒，撕掉了題獻頁。出版時改題為「為紀念一位偉人而作」。此曲長度約為當時交響曲慣例的兩倍，第二樂章是一首送葬進行曲——把「英雄之死」寫進交響曲，在 1804 年是前所未見的。",
     period: "中期",
     versions: [
       { p: "Riccardo Chailly / Gewandhausorchester", l: "Decca", y: 2009, qa: "hires", t: ["modern", "ref"], q: "Beethoven Symphony 3 Eroica Chailly", w: "近年數位錄音，速度快、結構緊，高解析首選。" },
@@ -614,9 +614,9 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     en: "Symphony No. 9 in D minor",
     composer: "Ludwig van Beethoven",
     q: "Beethoven Symphony No 9",
-    bg: "1824 年首演時 <b>Beethoven 已幾乎全聾</b>：他站在指揮旁邊比劃速度，樂曲結束後仍背對觀眾，由女低音扶他轉身，他才看見全場起立鼓掌。末樂章引入獨唱與合唱（Schiller 的〈歡樂頌〉），是交響曲史上第一次——當時被視為破壞曲類界線的越界之舉。〈歡樂頌〉旋律於 1972 年被歐洲委員會採為〈歐洲之歌〉，後成為歐盟盟歌。",
+    bg: "1824 年首演時 <b>Beethoven 已幾乎全聾</b>：他站在指揮旁邊比劃速度，樂曲結束後仍背對觀眾，由女低音扶他轉身，他才看見全場起立鼓掌。末樂章引入獨唱與合唱（Schiller 的〈快樂頌〉），在當時的交響曲裡極為罕見——被視為破壞曲類界線的越界之舉。〈快樂頌〉旋律於 1972 年被歐洲理事會（Council of Europe）採為〈歐洲之歌〉，後來也成為歐盟盟歌。",
     period: "晚期",
-    life: "第四樂章的〈歡樂頌〉主題自 1972 年起被歐洲理事會採用、1985 年成為<b>歐盟盟歌</b>（僅用旋律，不含歌詞）。",
+    life: "第四樂章的〈快樂頌〉主題自 1972 年起被歐洲理事會採用、1985 年成為<b>歐盟盟歌</b>（僅用旋律，不含歌詞）。",
     versions: [
       { p: "Riccardo Chailly / Gewandhausorchester", l: "Decca", y: 2011, qa: "hires", t: ["modern", "ref"], q: "Beethoven Symphony 9 Chailly", w: "近年錄音，合唱與樂團平衡極好，高解析首選。" },
       { p: "Simon Rattle / Berlin Phil", l: "EMI／Warner", y: 2002, qa: "hires", t: ["modern"], q: "Beethoven Symphony 9 Rattle Berlin", w: "現場錄音，數位規格佳。" },
@@ -648,7 +648,7 @@ window.WORKS = Object.assign(window.WORKS || {}, {
     q: "Beethoven String Quartet Op 131",
     period: "晚期",
     pick: "<b>先聽第一樂章</b>（賦格，約 7 分鐘）即可。全曲七樂章不間斷，約 40 分鐘。",
-    bg: "作於 1826 年，貝多芬生命的最後一年。全曲<b>七個樂章不間斷連續演奏</b>，這在當時完全無先例。舒伯特在臨終前要求聽此曲；華格納曾為它寫下長篇分析。貝多芬被問到自己最滿意哪一首四重奏時，據稱指的就是這首。<b>此時他已完全失聰，這些作品他從未親耳聽過。</b>",
+    bg: "作於 1826 年，貝多芬生命的最後一年。全曲<b>七個樂章不間斷連續演奏</b>，這在當時完全無先例。據說舒伯特在臨終前要求聽此曲；華格納曾為它寫下長篇分析。貝多芬被問到自己最滿意哪一首四重奏時，據稱指的就是這首。<b>此時他已完全失聰，這些作品他從未親耳聽過。</b>",
     versions: [
       { p: "Belcea Quartet", l: "Alpha", y: 2012, qa: "hires", t: ["ref"], q: "Beethoven String Quartets Belcea Quartet", w: "近年全集，錄音規格最高，晚期四重奏的內聲部細節清楚。" },
       { p: "Takács Quartet", l: "Decca", y: 2004, qa: "hires", t: ["ref"], q: "Beethoven Late String Quartets Takacs", w: "晚期四重奏的現行首選之一，獲獎無數。" },

@@ -530,7 +530,8 @@ group("作答欄");
       badges: [...document.querySelectorAll(".askbox span")].filter((e) => getComputedStyle(e, "::before").content.includes("必做")).length,
       struck: [...document.querySelectorAll(".chk li.dn .askbox *")].filter((e) => deco(e).includes("line-through")).length,
       task: deco(document.querySelector(".chk li.dn > label > span")),
-      check: deco(document.querySelector(".chk li.dn > span"))
+      // 自我檢核現在也包在 <label> 裡（點文字就能勾），所以找 checkbox 後面那個 span
+      check: deco(document.querySelector(".chk li.dn input[data-check] + span"))
     };
   });
   ok("「必做」標籤只出現在任務文字上，不會蓋到作答欄裡", look.badges === 0, look.badges);
@@ -922,6 +923,104 @@ group("認識演奏家");
   ok("「顯示全部」也包含〈認識演奏家〉", (await p.$$eval("#content #p-artists", (x) => x.length)) === 1);
   await go(p, "#jazz/unit-3");
   ok("爵士課沒有這一頁，版本清單也不出現演奏者介紹", !(await p.$('#nav [data-go="p-artists"]')) && !(await p.$(".who")));
+  await p.context().close();
+}
+
+/* ---------- J5. 五位檢視者之後的第一批修正 ---------- */
+group("檢視後修正：手機選單、搜尋、對答案的地方");
+{
+  const m = await page({ mobile: true });
+  await go(m, "#week-3");
+  const st = () => m.evaluate(() => ({ open: document.querySelector("#side").classList.contains("open"),
+    scrim: document.querySelector("#scrim").classList.contains("on"), exp: document.querySelector("#menuBtn").getAttribute("aria-expanded") }));
+  ok("☰ 有無障礙名稱", (await m.getAttribute("#menuBtn", "aria-label")) === "開啟選單");
+  await m.click("#menuBtn"); await m.waitForTimeout(350);
+  const o = await st();
+  ok("打開選單時蓋上遮罩", o.open && o.scrim && o.exp === "true", JSON.stringify(o));
+  const wk = await m.evaluate(() => {
+    const b = document.querySelector('#nav [data-go="week-3"]').getBoundingClientRect();
+    const w1 = document.querySelector('#nav [data-go="week-1"]'), ref = document.querySelector('#nav [data-go="p-orch"]');
+    return { top: b.top, bottom: b.bottom, order: !!(w1.compareDocumentPosition(ref) & Node.DOCUMENT_POSITION_FOLLOWING) };
+  });
+  ok("選單打開時，目前所在的那一週就在畫面上", wk.top >= 0 && wk.bottom <= 844, JSON.stringify(wk));
+  ok("週次排在參考頁前面", wk.order);
+  await m.mouse.click(370, 400); await m.waitForTimeout(350);
+  ok("點遮罩就關起來", !(await st()).open);
+  await m.click("#menuBtn"); await m.waitForTimeout(350);
+  await m.keyboard.press("Escape"); await m.waitForTimeout(350);
+  ok("按 Esc 也能關", !(await st()).open);
+  await m.click("#menuBtn"); await m.waitForTimeout(350);
+  await m.click("#sideClose"); await m.waitForTimeout(350);
+  const c = await st();
+  ok("選單裡有「✕ 關閉」", !c.open && !c.scrim && c.exp === "false");
+
+  // 觸控目標：展開曲目後，版本旁的 👤／⋯ 摘要至少 44px 高
+  await go(m, "#week-1");
+  await m.evaluate(() => document.querySelector(".work .ttl").click());
+  const hs = await m.$$eval(".work.open .vmore>summary", (x) => x.filter((e) => e.offsetParent).map((e) => Math.round(e.getBoundingClientRect().height)));
+  ok("手機上 👤／⋯ 的觸控高度 ≥ 44px", hs.length && hs.every((h) => h >= 44), hs.join(","));
+  await m.context().close();
+
+  const p = await page();
+  await go(p, "#week-8");
+  ok("分頁標題跟著頁面變", /第 8 週｜奏鳴曲式｜古典音樂｜聆聽課程/.test(await p.title()), await p.title());
+  await go(p, "#jazz/unit-3");
+  ok("換到爵士課，標題也標出課程", /爵士樂｜聆聽課程/.test(await p.title()), await p.title());
+
+  // 中文名搜得到（原本「巴哈」「卡拉揚」都是 0 筆）
+  await go(p, "#week-2");
+  // 演奏者名字在收起的曲目卡片裡看不到，所以比對每張卡片的搜尋索引（data-search，已轉小寫）
+  for (const [q, key] of [["巴哈", "bach"], ["卡拉揚", "karajan"], ["貝多芬", "beethoven"]]) {
+    await p.fill("#q", q); await p.waitForTimeout(400);
+    const r = await p.evaluate((k) => {
+      const cards = [...document.querySelectorAll("#content .work")];
+      // 背景說明提到這個人的曲目也算命中（例如 Brahms 第 4 號的說明提到巴赫），所以只要求「有」他本人的曲目
+      return { n: cards.length, all: cards.some((w) => w.getAttribute("data-search").includes(k)) };
+    }, key);
+    ok(`搜「${q}」找得到曲目`, r.n > 0 && r.all, r.n);
+  }
+  // 中文名換成原文時要從字首比對：聖桑那首提到 Offenbach，不該因為裡面有「bach」就跑出來
+  await p.fill("#q", "巴哈"); await p.waitForTimeout(400);
+  ok("搜「巴哈」不會找到 Offenbach（聖桑《動物狂歡節》）",
+    !(await p.$('#content .work[data-work="saintsaens-carnival"]')));
+  await p.click("#searchClear"); await p.waitForTimeout(500);
+  const back = { hash: await p.evaluate(() => location.hash), q: await p.inputValue("#q") };
+  ok("搜尋結果頁的「✕ 清除」回到原本那一週", back.hash === "#week-2" && back.q === "", JSON.stringify(back));
+
+  // 自我檢核：點文字也勾得起來
+  await go(p, "#week-1");
+  await p.evaluate(() => document.querySelector("input[data-check]").closest("li").querySelector("span").click());
+  ok("自我檢核點文字就能勾", await p.evaluate(() => document.querySelector("input[data-check]").checked));
+
+  // 未收藏的 ☆ 看得見（對比 ≥ 3:1）
+  for (const scheme of ["light", "dark"]) {
+    const q = await page({ ctx: { colorScheme: scheme } });
+    await go(q, "#week-1");
+    const ratio = await q.evaluate(() => {
+      const lum = (s) => { const [r, g, b] = s.match(/[\d.]+/g).slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+      const star = document.querySelector(".star:not(.on)"), bg = getComputedStyle(document.querySelector(".card")).backgroundColor;
+      const a = lum(getComputedStyle(star).color), b = lum(bg);
+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    });
+    ok(`${scheme === "dark" ? "深色" : "淺色"}主題：未收藏的 ☆ 對比 ≥ 3:1`, ratio >= 3, ratio.toFixed(2));
+    await q.context().close();
+  }
+
+  // 對答案的地方：檢視者指出、兩人以上都發現的錯誤
+  const d = await p.evaluate(() => ({
+    elise: window.WEEKS.find((w) => w.n === 3).tasks.join(""),
+    britten: window.WORKS["britten-ypg"].answer.intro,
+    brendel: window.ARTISTS.classical.groups.flatMap((g) => g.list).find((a) => a.id === "brendel").y,
+    live: JSON.stringify(window.LIVE),
+    sowhat: JSON.stringify(window.COURSES.jazz.weeks.find((w) => w.n === 8)),
+    tw7: JSON.stringify(window.COURSES.taiwan.weeks.find((w) => w.n === 7))
+  }));
+  ok("《給愛麗絲》：主題回來兩次（不是三次）", /回來兩次/.test(d.elise) && !/回來了三次/.test(d.elise));
+  ok("Britten 對照表：判斷點 17 個", /÷ 17/.test(d.britten) && !/÷ 19/.test(d.britten));
+  ok("Brendel 寫上卒年", d.brendel === "1931–2025", d.brendel);
+  ok("〈第一次去現場聽〉提醒貝五第三、四樂章不停頓", /只有兩次停頓/.test(d.live));
+  ok("〈So What〉：前兩個 A 段共 16 小節", /前兩個 A 段一共 16 小節/.test(d.sowhat));
+  ok("原住民族：17 族、五個入口", /17 族/.test(d.tw7) && /五個入口/.test(d.tw7));
   await p.context().close();
 }
 

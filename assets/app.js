@@ -643,7 +643,7 @@
       h += "<h3>自我檢核</h3><ul class=\"chk\">";
       h += wk.checks.map(function (t, i) {
         var k = ck(wk.n) + ":" + i, on = !!S.checks[k];
-        return '<li class="' + (on ? "dn" : "") + '"><input type="checkbox" data-check="' + k + '"' + (on ? " checked" : "") + "><span>" + t + "</span></li>";
+        return '<li class="' + (on ? "dn" : "") + '"><label><input type="checkbox" data-check="' + k + '"' + (on ? " checked" : "") + "><span>" + t + "</span></label></li>";
       }).join("") + "</ul>";
     }
     // 「沒有涵蓋的東西」講的是課程之外的延伸，不是本單元要做的事——收起來
@@ -1024,15 +1024,18 @@
       return (COURSE.pages || []).filter(function (pg) { return !!pg.appendix === ap; })
         .map(function (pg) { return [pg.id, pg.icon, pg.title]; });
     };
-    (COURSE.id === "classical"
+    var navItem = function (r) {
+      h += '<button class="navitem" data-go="' + r[0] + '"><span class="wn"><span>' + esc(r[1]) +
+        "</span></span><span class=\"tx\">" + esc(r[2]) + "</span></button>";
+    };
+    /* 週次（單元）排在參考頁前面：手機上打開選單，第一眼就要看到第 1 週，
+       而不是先滑過七個參考頁。「先聽這 10 首」本身就是起點，留在最上面。 */
+    var refs = COURSE.id === "classical"
       ? [["p-orch", "器", "樂器圖鑑"], ["p-artists", "人", "認識演奏家"], ["p-hires", "HR", "Hi-Res 挑選指南"],
          ["p-method", "法", "課程設計原則"], ["p-kkbox", "K", "KKBOX 操作實務"],
          ["p-geo", "圖", "音樂地圖（地理軸）"], ["p-inst", "演", "樂器的演變（樂器軸）"]]
-      : dataPages(false)
-    ).forEach(function (r) {
-      h += '<button class="navitem" data-go="' + r[0] + '"><span class="wn"><span>' + esc(r[1]) +
-        "</span></span><span class=\"tx\">" + esc(r[2]) + "</span></button>";
-    });
+      : dataPages(false);
+    refs.filter(function (r) { return r[0] === "p-start"; }).forEach(navItem);
 
     CORE.modules.forEach(function (m) {
       h += '<div class="navmod"><span>' + esc(m.label) + "</span> " + esc(m.title) + "</div>";
@@ -1044,6 +1047,9 @@
           '<span class="tx">' + esc(wk.title) + "</span></button>";
       });
     });
+
+    var more = refs.filter(function (r) { return r[0] !== "p-start"; });
+    if (more.length) { h += '<div class="navmod">參考</div>'; more.forEach(navItem); }
 
     h += '<div class="navmod">附錄</div>';
     (COURSE.id === "classical"
@@ -1259,7 +1265,7 @@
     }
     render();
     if (!opts.keepScroll) window.scrollTo(0, 0);
-    $("#side").classList.remove("open");
+    closeMenu();
   }
 
   // 切換課程：跳到該課程首頁，並套用該課程的預設（例如台灣課預設 YouTube 優先）
@@ -1273,7 +1279,7 @@
       history.replaceState(null, "", location.pathname + location.search);
     }
     view = "home"; render(); window.scrollTo(0, 0);
-    $("#side").classList.remove("open");
+    closeMenu();
     setBrand();
   }
 
@@ -1339,6 +1345,22 @@
       el.classList.toggle("active", el.getAttribute("data-go") === view);
     });
     markScrollables();
+    setTitle();
+  }
+
+  /* 分頁標題跟著頁面變：書籤、瀏覽紀錄、分頁列上才分得出是哪一週、哪一門課 */
+  function setTitle() {
+    var t = "", n = unitNum(view);
+    if (view === "search") t = "搜尋";
+    else if (view === "all") t = "顯示全部";
+    else if (n !== null) {
+      var wk = WEEKS.filter(function (w) { return w.n === n; })[0];
+      if (wk) t = "第 " + n + " " + COURSE.unitWord + "｜" + wk.title;
+    } else if (view !== "home") {
+      var it = document.querySelector('#nav .navitem[data-go="' + view + '"] .tx');
+      if (it) t = it.textContent;
+    }
+    document.title = (t ? t + "｜" : "") + (COURSE.tab || COURSE.label) + "｜聆聽課程";
   }
 
   /* ---------------- 搜尋 ----------------
@@ -1371,17 +1393,42 @@
       .filter(Boolean).join(" ").toLowerCase();
   }
 
+  /* 中文名也搜得到：資料裡作曲家與演奏家多半只寫原文，原本搜「巴哈」「卡拉揚」是 0 筆。
+     查詢裡出現已知的中文名，就多試一個換成原文的版本（data-core.js 的 SEARCH_ALIASES，
+     加上〈認識演奏家〉裡每一位的中文名）。 */
+  function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  // 換成原文的那一段要從一個字的開頭比起：搜「巴哈」不該找到 Offen「bach」（聖桑那首引用了他）
+  function aliasRe(q, zh, en) {
+    var src = "";
+    q.split(zh).forEach(function (p, i) {
+      if (i > 0) src += (src === "" ? "(?:^|[^a-z])" : "") + reEsc(en);
+      src += reEsc(p);
+    });
+    return new RegExp(src);
+  }
+  function searchVariants(q) {
+    var out = [q], A = window.SEARCH_ALIASES || {};
+    Object.keys(A).forEach(function (zh) { if (q.indexOf(zh) > -1) out.push(aliasRe(q, zh, A[zh])); });
+    artistList().forEach(function (a) {
+      if (a.zh && q.indexOf(a.zh) > -1) out.push(aliasRe(q, a.zh, a.m[0].toLowerCase()));
+    });
+    return out;
+  }
+  function searchHit(qs, t) {
+    return qs.some(function (v) { return typeof v === "string" ? t.indexOf(v) > -1 : v.test(t); });
+  }
   function runSearch(q) {
     q = q.trim().toLowerCase();
+    var qs = searchVariants(q);
     var works = Object.keys(WORKS)
-      .filter(function (id) { return searchIndex(id).indexOf(q) > -1; })
+      .filter(function (id) { return searchHit(qs, searchIndex(id)); })
       .sort(function (a, b) { return (WORK_WEEKS[a] || [99])[0] - (WORK_WEEKS[b] || [99])[0]; });
     var weeks = WEEKS.filter(function (w) {
       // 「深入一點」也搜得到：搜 rubato、卡農這類詞，應該找到講它的那一週
       var t = (w.title + " " + (w.en || "") + " " +
         (w.concept || []).map(function (c) { return c.t; }).join(" ") + " " +
         deepItems(w).map(function (d) { return d.h + " " + d.t; }).join(" ")).toLowerCase();
-      return t.indexOf(q) > -1;
+      return searchHit(qs, t);
     });
     return { works: works, weeks: weeks };
   }
@@ -1391,13 +1438,13 @@
     var res = [];
     courseList().forEach(function (cid) {
       if (cid === COURSE.id) return;
-      var c = COURSES[cid], lq = q.trim().toLowerCase(), n = 0;
+      var c = COURSES[cid], lq = q.trim().toLowerCase(), n = 0, qs = searchVariants(lq);
       Object.keys(c.works).forEach(function (id) {
         var w = c.works[id];
         var t = [w.title, w.en, w.composer, w.q, w.bg, w.fact, w.life, w.pick,
                  (w.versions || []).map(function (v) { return v.p + " " + v.l + " " + v.q; }).join(" ")]
           .filter(Boolean).join(" ").toLowerCase();
-        if (t.indexOf(lq) > -1) n++;
+        if (searchHit(qs, t)) n++;
       });
       if (n) res.push({ course: c, n: n });
     });
@@ -1408,7 +1455,8 @@
     var q = ($("#q").value || "").trim();
     var r = runSearch(q), u = COURSE.unitWord;
     var h = '<div class="card"><h2>在「' + esc(COURSE.label) + "」中搜尋「" + esc(q) + "」</h2>" +
-      '<div class="enttl">曲目 ' + r.works.length + " 首　·　" + u + "次 " + r.weeks.length + " 個</div>";
+      '<div class="enttl">曲目 ' + r.works.length + " 首　·　" + u + "次 " + r.weeks.length + " 個</div>" +
+      '<div class="rowbtns"><button class="iconbtn" id="searchClear">✕ 清除搜尋，回到原本的頁面</button></div>';
     var other = otherHits(q);
     if (!r.works.length && !r.weeks.length) {
       h += '<p class="hint">這門課裡沒有符合的結果。試試作曲家或演奏者姓名、樂種名稱（南管、歌仔戲）、' +
@@ -1597,7 +1645,7 @@
   function openDrawer(which) {
     var d = $("#drawer");
     var body = which === "fav"
-      ? '<h3>★ 重聽區</h3><p class="hint">對應課程 §2.2 建議建立的 <code>古典課程｜重聽區</code> 播放清單。</p>' + favHTML()
+      ? '<h3>★ 重聽區</h3><p class="hint">聽了有感覺的曲目都收在這裡。可以一鍵複製全部搜尋字串，到 KKBOX 建一份自己的「重聽區」播放清單。</p>' + favHTML()
       : which === "install" ? installHTML()
       : which === "sync" ? syncOutHTML()
       : which === "syncin" ? syncInHTML()
@@ -1610,6 +1658,23 @@
     d.setAttribute("data-which", which);
   }
   function closeDrawer() { $("#drawer").classList.remove("open"); $("#scrim").classList.remove("on"); }
+
+  /* 手機選單：打開時蓋上半透明遮罩，點遮罩、按 Esc、按「✕ 關閉」都能收起來——
+     原本只能點選單裡的某一項才離得開，年長者最怕「點開了回不去」。
+     打開時把目前所在的那一週捲到選單中間，不必從頭往下找。 */
+  function openMenu() {
+    var side = $("#side");
+    side.classList.add("open"); $("#scrim").classList.add("on");
+    $("#menuBtn").setAttribute("aria-expanded", "true");
+    var act = $("#nav .navitem.active");
+    if (act) side.scrollTop = Math.max(0, act.offsetTop - side.clientHeight / 2);
+  }
+  function closeMenu() {
+    if (!$("#side").classList.contains("open")) return;
+    $("#side").classList.remove("open");
+    $("#menuBtn").setAttribute("aria-expanded", "false");
+    if (!$("#drawer").classList.contains("open")) $("#scrim").classList.remove("on");
+  }
 
   /* ---------------- 在手機上使用：加到主畫面、搬到另一台裝置 ---------------- */
   // 網站的正式網址。從單一檔案版（dist/）或本機檔案開啟時，搬家連結與 QR code
@@ -1889,7 +1954,7 @@
       if (view === "all") {
         // 顯示全部模式下沿用捲動定位，不切換檢視
         var el = id === "home" ? $("#content").firstElementChild : document.getElementById(id);
-        if (el) { el.scrollIntoView({ block: "start" }); $("#side").classList.remove("open"); return; }
+        if (el) { el.scrollIntoView({ block: "start" }); closeMenu(); return; }
       }
       if ($("#q").value) $("#q").value = "";
       setView(id);
@@ -2004,8 +2069,10 @@
       }
       return;
     }
-    if (t.id === "scrim" || t.id === "drawerClose") { closeDrawer(); return; }
-    if (t.id === "menuBtn") { $("#side").classList.toggle("open"); return; }
+    if (t.id === "scrim" || t.id === "drawerClose") { closeDrawer(); closeMenu(); return; }
+    if (t.id === "menuBtn") { if ($("#side").classList.contains("open")) closeMenu(); else openMenu(); return; }
+    if (t.id === "sideClose") { closeMenu(); return; }
+    if (t.id === "searchClear") { $("#q").value = ""; onSearchInput(); return; }
     if (t.id === "favCopy") { var txt = favText(); if (txt) { copyText(txt); toast("已複製，可貼進 KKBOX 或 YouTube 逐首搜尋"); } return; }
     if (t.id === "favClear") { if (confirm("清空重聽區？")) { S.fav = {}; save(); render(); openDrawer("fav");
       setFavCount(); } return; }
@@ -2147,7 +2214,8 @@
   });
 
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && $("#drawer").classList.contains("open")) closeDrawer();
+    if (e.key !== "Escape") return;
+    if ($("#drawer").classList.contains("open")) closeDrawer(); else closeMenu();
   });
   /* 手機上完整的提示文字塞不下，會被 ★ 按鈕蓋住一半，看起來像壞掉。
      Esc 清除本來就只有實體鍵盤用得到，窄螢幕直接拿掉那段。 */
