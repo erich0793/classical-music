@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>聆聽課程｜古典音樂 · 台灣傳統音樂 · 爵士樂</title>
-<meta name="description" content="三門互相對照的聆聽課程：古典音樂 24 週、台灣傳統音樂 8 單元、爵士樂 12 單元。每首曲目附版本推薦與 KKBOX／YouTube 雙連結。">
+<title>聆聽課程｜古典音樂 · 台灣傳統音樂 · 爵士樂 · 學齡前專區</title>
+<meta name="description" content="三門互相對照的聆聽課程：古典音樂 24 週、台灣傳統音樂 8 單元、爵士樂 12 單元，另有給 0–6 歲孩子的學齡前專區 12 單元。每首曲目附版本推薦與 KKBOX／YouTube 雙連結。">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#8a5a2b">
 
@@ -12,8 +12,8 @@
      og:image 一定要寫完整網址，LINE 不吃相對路徑。換網域時這三個網址要一起改。 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="聆聽課程">
-<meta property="og:title" content="聆聽課程｜古典音樂 · 台灣傳統音樂 · 爵士樂">
-<meta property="og:description" content="三門課、133 首曲目、424 個版本推薦，KKBOX／YouTube 一鍵開啟。免費、免註冊，手機也能用。">
+<meta property="og:title" content="聆聽課程｜古典音樂 · 台灣傳統音樂 · 爵士樂 · 學齡前專區">
+<meta property="og:description" content="三門課加學齡前專區、159 首曲目、465 個版本推薦，KKBOX／YouTube 一鍵開啟。免費、免註冊，手機也能用。">
 <meta property="og:url" content="https://erich0793.github.io/classical-music/">
 <meta property="og:image" content="https://erich0793.github.io/classical-music/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -118,6 +118,17 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 .cbtn:hover{color:var(--acc)}
 .cbtn.on{background:var(--acc);color:var(--onacc)}
 .cbtn .ci{font-size:calc(13px*var(--fs))}
+/* 專區按鈕：獨立一整列，和三門課分開。名稱後面的小字說明「給誰用」。 */
+/* 名稱與小字用 flex-wrap：大字級時小字自動換到第二行，名稱本身不斷行（否則會被擠成直排） */
+.zbtn{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:1px;width:100%;margin:-6px 0 14px;padding:8px 12px;text-align:left;
+  border:1px dashed var(--line);border-radius:10px;background:var(--bg);color:var(--fg);
+  font-size:calc(13.5px*var(--fs));line-height:1.35;transition:background-color .15s,color .15s,border-color .15s}
+.zbtn:hover{border-color:var(--acc);color:var(--acc)}
+.zbtn .ci{font-size:calc(15px*var(--fs));color:var(--acc)}
+.zbtn b{white-space:nowrap}
+.zbtn small{font-size:calc(11.5px*var(--fs));color:var(--mut);font-weight:400}
+.zbtn.on{background:var(--acc);color:var(--onacc);border:1px solid var(--acc)}
+.zbtn.on .ci,.zbtn.on small{color:var(--onacc)}
 
 /* ---------- nav ---------- */
 .navmod{margin:16px 0 6px;font-size:calc(11px*var(--fs));font-weight:700;letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
@@ -744,6 +755,21 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 .oc-t{display:flex;align-items:center;gap:8px;font-size:calc(15px*var(--fs))}
 .oc-t .ci{color:var(--acc);font-size:calc(16px*var(--fs))}
 .oc-p{font-size:calc(13.5px*var(--fs));color:var(--mut);line-height:1.75}
+.zc{border:1px dashed var(--acc2);border-radius:10px;padding:12px 14px;background:var(--bg);
+  display:grid;gap:6px;justify-items:start}
+.zc .iconbtn{white-space:normal;max-width:100%;text-align:left}
+.others.zones{margin-top:14px}
+
+/* ---------- 專區首頁：孩子幾歲 ----------
+   三顆大按鈕。祖父母也會用，所以字大、觸控面積大，窄螢幕一顆一列。 */
+.agegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.agebtn{display:grid;gap:3px;justify-items:start;text-align:left;padding:14px 16px;border-radius:12px;
+  border:1px solid var(--line);background:var(--bg);color:var(--fg);min-height:64px;
+  transition:background-color .15s,border-color .15s,color .15s}
+.agebtn:hover{border-color:var(--acc)}
+.agebtn b{font-size:calc(18px*var(--fs));color:var(--acc)}
+.agebtn span{font-size:calc(13.5px*var(--fs));color:var(--mut);line-height:1.6}
+.agebtn .agedone{color:var(--acc2);font-weight:600}
 
 </style>
 <script>
@@ -6649,6 +6675,1098 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
 </script>
 <script>
+/* 學齡前專區．骨架
+   對象是家裡有 0–6 歲孩子的大人（父母、祖父母、保母），不是第四門「課」，所以標 zone: true。
+   分層標記沿用三門課的【史】【析】【選】，但在這個專區的意思是：
+     史＝可查證的事實、研究結果或官方建議（附出處）
+     析＝專家通說或詮釋（也包括只有初步、相關性的研究）
+     選＝編者建議（選曲、活動設計與判斷）
+   內容由編者整理公開資料寫成，未經幼教或醫療專業人員審閱；不代表任何學者或機構背書。
+   周育如教授的文章談的是親子共讀與對話，本專區把同樣的互動原則用在聽音樂、唱歌上——那是編者的延伸。 */
+(function () {
+  var C = (window.COURSES = window.COURSES || {});
+  var K = (C.kids = C.kids || {});
+
+  K.id = "kids";
+  K.zone = true;
+  K.label = "學齡前專區";
+  K.short = "幼";
+  K.icon = "☺";
+  K.unitWord = "單元";
+  K.brand = "學齡前音樂專區";
+  K.brandSub = "0–6 歲 · 大人陪著一起聽";
+  K.tab = "學齡前專區";
+  K.tabSub = "0–6 歲，大人帶著玩";
+  K.homeLabel = "專區首頁";
+  K.foot = "本專區由編者整理公開的研究、官方建議與專家文章寫成，未經幼教或醫療專業人員審閱，不能取代醫師或老師的個別建議。版本與搜尋字串屬編者整理，實際曲庫以各平台為準。";
+
+  /* 預設 YouTube，不是 KKBOX：最常用這個專區的人（包括阿公阿嬤）最可能沒有 KKBOX 帳號，
+     主要按鈕點下去打不開，比「會播影片」更容易讓人放棄。螢幕的問題用固定的操作規則處理：
+     大人先找好、按播放、手機螢幕朝下；關掉自動播放。兩個按鈕每首都有。
+     也不做 Hi-Res 優先：這裡的音質標記只表示錄音年代。 */
+  K.defaults = { platform: "youtube", hiresFirst: false };
+
+  // 畫面用語：三門課的「本週任務」「自我檢核」在這裡改成大人帶孩子玩的說法
+  K.words = {
+    task: "親子活動",
+    tasks: "親子活動總覽",
+    checks: "觀察看看",
+    works: "這個單元的曲子",
+    concept: "為什麼這樣玩",
+    theory: "給大人看：為什麼這樣玩",
+    cross: "大人想自己多聽一點：另外三門課"
+  };
+
+  K.core = {
+    meta: {
+      title: "學齡前音樂專區",
+      subtitle: "給 0–6 歲孩子的大人 · 每天 10 分鐘",
+      version: "v1.0"
+    },
+
+    // 音質標記在這裡只表示「錄音年代」，YouTube 上也有意義
+    quality: {
+      hires: { label: "近年錄音", short: "新", desc: "大約 2000 年以後的錄音，聲音清楚。" },
+      hifi: { label: "一般錄音", short: "一般", desc: "1950–1990 年代左右的錄音，或是「多種版本」這類年代不一定的錄音。音質正常。" },
+      historic: { label: "老錄音", short: "老", desc: "1950 年以前的錄音，會有沙沙的雜音——那是錄音本身，不是手機壞了。" }
+    },
+
+    tiers: {
+      "史": { name: "有出處的事實", en: "Facts, Research & Official Guidance", desc: "可查證的事實、研究結果或官方建議（附出處）", verify: "查得到原始研究、官方文件或可靠的報導" },
+      "析": { name: "專家通說", en: "Expert View", desc: "專業人員或學界常見的看法與詮釋；也包括只有初步、相關性結果的研究", verify: "查得到「有這種說法」，但不是定論" },
+      "選": { name: "編者建議", en: "Editor's Choice", desc: "本專區的選曲、活動設計與判斷", verify: "沒有對錯，是編者的選擇；請依孩子的情況調整" }
+    },
+
+    // 目前沒有單元使用 yt。保留設定，以備日後加大人看的示範影片
+    video: {
+      name: "YouTube 搜尋（給大人看）",
+      searchLabel: "搜尋示範影片",
+      searchBase: "https://www.youtube.com/results?search_query=",
+      why: "<b>這是給大人看的</b>：大人先看怎麼做，再關掉螢幕和孩子一起玩。孩子不用看。"
+    },
+
+    modules: [
+      { id: "k1", label: "0–1 歲", title: "抱著唱、輕輕搖", weeks: [1, 2, 3],
+        goal: "這個年紀，最好的音樂是你的聲音。不用會唱歌、不用挑曲子：抱著寶寶、看著他、慢慢唱，唱同一首也沒關係。錄音只是給大人學旋律的備用教材。" },
+      { id: "k2", label: "1–3 歲", title: "一起動、玩聲音", weeks: [4, 5, 6, 7],
+        goal: "孩子會走、會拍手了。這個階段用身體聽音樂：跟著拍子拍手踏步、音樂停就停、學動物走路，也請阿公阿嬤念小時候的念謠。" },
+      { id: "k3", label: "3–6 歲", title: "聽故事、玩快慢大小聲", weeks: [8, 9, 10, 11, 12],
+        goal: "孩子聽得懂故事、會比較了。可以一起注意音樂的快和慢、大聲和小聲、哪個樂器在扮演誰，認出換了樣子的老歌，最後自己動手做音樂。" }
+    ],
+
+    home: {
+      // 專區首頁第一張卡：依孩子年齡直接進到那個年齡段的第一個單元
+      ages: [
+        ["unit-1", "0–1 歲", "抱著唱、輕輕搖"],
+        ["unit-4", "1–3 歲", "一起動、玩聲音"],
+        ["unit-8", "3–6 歲", "聽故事、玩快慢大小聲"]
+      ],
+      agesNote: "年齡只是參考。四歲的孩子一樣喜歡被抱著唱搖籃曲，一歲多的孩子也可能愛聽《動物狂歡節》——往前、往後都可以。",
+      intro: "這個專區寫給<b>家裡有 0–6 歲孩子的大人</b>：爸爸媽媽、阿公阿嬤、保母都可以用。不用懂音樂，也不用買東西。" +
+        "<b>重點不是放音樂給孩子聽，是大人陪著一起唱、一起動。</b>每個單元有三個親子活動，第一個最簡單，5–10 分鐘就能做完。",
+      stats: [["12", "個單元"], ["$works", "首曲子"], ["3", "個年齡段"], ["10", "分鐘就夠"]],
+      guide: "<b>每個單元怎麼用</b><br>" +
+        "1. 先看「給大人看：為什麼這樣玩」，一分鐘就讀完<br>" +
+        "2. 做第一個親子活動就好。很多活動不用放音樂——<b>你唱就可以</b><br>" +
+        "3. 要放音樂時：<b>大人先找好、按下播放，再把手機螢幕朝下</b>；音量小到說話不用提高聲音<br>" +
+        "4. 孩子沒興趣就停，明天再試。<b>沒反應也沒關係</b>",
+      buttons: [
+        ["p-start", "先讀這一頁：每天 10 分鐘怎麼玩", true],
+        ["p-safe", "放音樂前先看：音量、螢幕與安全"],
+        ["p-myth", "聽莫札特會變聰明？常見說法查證"],
+        ["p-refs", "參考資料"],
+        ["all", "顯示全部（一頁瀏覽／列印）"]
+      ],
+      // 三門課首頁「家裡有小小孩？」卡片上的一句話
+      pitch: "家裡有 0–6 歲的孩子？<b>每天 10 分鐘，抱著唱、一起動、聽故事</b>。重點是大人陪著，不是放給孩子聽。",
+      done: "十二個單元都試過了？接下來不用一直找新曲子——<b>把孩子最喜歡的那幾首一直玩下去</b>就好。孩子長大一點，可以回頭試試 3–6 歲的單元，或帶他去聽一場親子音樂會。"
+    },
+
+    glossary: [
+      { t: "拍子", d: "音樂底下一直在走的脈搏，像心跳、像走路的腳步。跟著點頭、拍手的那個點就是拍子。" },
+      { t: "快慢（速度）", d: "拍子走得快還是慢。同一首歌可以唱快，也可以唱慢。" },
+      { t: "大聲小聲（強弱）", d: "音樂本身寫好的大聲和小聲。和手機音量是兩回事——手機音量請一直保持小聲。" },
+      { t: "搖籃曲", d: "哄孩子睡覺的歌。各國的搖籃曲多半慢、輕、一直重複。" },
+      { t: "念謠", d: "用念的、有節奏的童謠。〈天黑黑〉〈月光光〉最早都是念的，有些後來才被譜上旋律。" },
+      { t: "輪唱", d: "好幾個人唱同一首歌，一個接一個晚一點開始，像在追。〈兩隻老虎〉的旋律就是一首輪唱曲。" },
+      { t: "變奏", d: "同一段旋律，每次換一種樣子出現：變快、變慢、加花樣、換樂器、變成難過的調子。" },
+      { t: "小調", d: "聽起來比較暗、比較像在難過的調子。同一個旋律改成小調，感覺就不一樣了。" },
+      { t: "旁白版", d: "錄音裡有人說故事或介紹樂器，例如《彼得與狼》。" },
+      { t: "scat（擬聲唱法）", d: "爵士歌手用沒有意思的聲音（像「嘟比嘟巴」）即興唱，把嘴巴當成樂器。" },
+      { t: "管弦樂團", d: "很多人一起演奏的大樂團：小提琴、大提琴、長笛、小號、鼓……" },
+      { t: "鋼片琴（celesta）", d: "外型像小鋼琴，按下去是小槌子敲金屬片，聲音像小鈴鐺。《胡桃鉗》〈糖梅仙子之舞〉最有名。" },
+      { t: "低音提琴", d: "比大提琴還大的提琴，站著拉，聲音最低。《動物狂歡節》的〈大象〉就是它。" },
+      { t: "自我調節", d: "孩子慢慢學會控制自己的動作和情緒，例如「音樂停，我就停」。" },
+      { t: "分貝（dB）", d: "聲音大小的單位。在家裡不用去量，只要記得：大人不用提高聲音就能說話，就是適合的音量。" }
+    ],
+
+    caveats: [
+      { t: "研究多半在國外做", d: "本專區引用的研究大多來自美國、加拿大、歐洲、澳洲，樣本常常不大。台灣的孩子不一定一樣。" },
+      { t: "相關不等於因果", d: "例如「家裡常一起玩音樂的孩子，之後詞彙比較多」，可能是其他原因——也許這些家庭本來就常陪孩子說話。" },
+      { t: "每個孩子不一樣", d: "有的孩子聽到音樂就跳，有的只是盯著看。「觀察看看」是給大人的習慣清單，不是檢查，也不是發展評估。" },
+      { t: "不是醫療建議", d: "擔心孩子的聽力或說話發展，請問小兒科醫師；兒童健康手冊裡也有家長可以自己勾的紀錄與量表。" },
+      { t: "關於周育如教授", d: "周教授的研究和文章談的多半是親子共讀、對話與陪玩（只有少數幾處提到聽音樂、念謠），本專區把同樣的互動原則用在一起聽音樂、唱歌上——這是編者的延伸，不是她的說法。本專區未經周教授審閱，也不代表她推薦本站。" },
+      { t: "沒有經過專業審閱", d: "本專區是編者整理公開資料寫成的，沒有請幼教老師、醫師或語言治療師逐字審閱。" },
+      { t: "編者讀到的多半是摘要", d: "參考資料中的研究與文章，編者多半只讀到出版單位、資料庫或媒體的摘要，沒有逐字讀完原文；引用都用自己的話轉述。" },
+      { t: "歌詞", d: "有作者的歌（〈搖嬰仔歌〉〈點仔膠〉〈Summertime〉）不放歌詞；傳統念謠最多只引第一句。要完整歌詞，請找有授權的出版品，或請長輩教。" },
+      { t: "作者資料說法不一", d: "〈搖嬰仔歌〉改詞的年份、〈白鷺鷥〉〈火金姑〉的旋律作者，資料之間有出入或只有單一來源；本專區都寫明「據…」或「說法不一」。" },
+      { t: "版本與平台", d: "「多種版本」表示編者沒有指定某一張錄音。YouTube 上同名影片很多、也有廣告，請大人先聽一下再放；搜尋結果會隨平台變動。" }
+    ]
+  };
+})();
+
+</script>
+<script>
+/* 學齡前專區．曲目
+   id 一律以 k- 開頭（避免和三門課撞名，重聽區以 id 查找）。
+   每首的第一個版本＝首選。沒查到特定錄音的，用「多種版本」的通用版本（y: 0），
+   搜尋字串都含曲名或演出者，同一首內不重複。
+   古典曲目的錄音沿用本站古典課已查核的版本。
+   歌詞：有作者的歌不放歌詞；傳統念謠最多只引第一句。
+   注意：versions[].w 會被跳脫，不能放 HTML。 */
+(function () {
+  var K = (window.COURSES = window.COURSES || {}).kids;
+
+  K.works = {
+
+  /* ---------- 單元 1：唱給寶寶聽 ---------- */
+  "k-yaoying": {
+    title: "〈搖嬰仔歌〉", en: "台語搖籃曲", composer: "呂泉生 曲／盧雲生 詞",
+    q: "搖嬰仔歌 呂泉生",
+    bg: "被稱為「台灣合唱曲之父」的呂泉生，1945 年長子出生後寫的搖籃曲。據研究者整理，最早的歌詞是他的岳父蕭安居牧師寫的，戰後由畫家盧雲生重新填詞（改詞年份有 1951、1952 年兩種說法）。這首歌有作者，<b>本專區不放歌詞</b>；請長輩教，或找有授權的歌本。",
+    life: "合唱團很常演唱這首歌。",
+    pick: "<b>先聽長輩唱。</b>家裡沒有人會唱，再放錄音學旋律——學會第一句，就能哼給寶寶聽。",
+    versions: [
+      { p: "兒童合唱團或清唱版本", l: "多種版本", y: 0, qa: "hifi", t: ["entry"], q: "搖嬰仔歌 呂泉生", w: "挑速度慢、伴奏簡單的版本。有些平台把曲名寫成〈嬰仔謠〉。" },
+      { p: "合唱團演唱版本", l: "多種版本", y: 0, qa: "hifi", t: [], q: "搖嬰仔歌 合唱", w: "合唱團常唱的曲目，大人自己聽也很好聽。" }
+    ]
+  },
+
+  "k-brahms-lullaby": {
+    title: "〈布拉姆斯搖籃曲〉", en: "Wiegenlied, Op. 49 No. 4", composer: "Johannes Brahms",
+    q: "Brahms Wiegenlied Op. 49 No. 4",
+    bg: "1868 年出版。布拉姆斯為了慶祝朋友 Bertha Faber 的第二個兒子出生而寫，原本是一首人聲加鋼琴的德文歌。後來被改編成各種樂器的版本，成了全世界最常聽到的搖籃曲之一。",
+    life: "很多音樂盒、嬰兒玩具裡的「睡覺音樂」就是這個旋律。",
+    pick: "旋律很短、一直重複，<b>聽兩遍就能哼</b>。大人學會以後，把音樂關掉自己哼給寶寶聽。",
+    versions: [
+      { p: "女聲或童聲演唱版本", l: "多種版本", y: 0, qa: "hifi", t: ["entry"], q: "Brahms Wiegenlied Op. 49 No. 4", w: "這首本來就是歌，先聽有人聲的版本最容易學。" },
+      { p: "鋼琴或大提琴等器樂版本", l: "多種版本", y: 0, qa: "hifi", t: [], q: "Brahms Lullaby piano", w: "沒有歌詞、只有旋律，方便大人跟著哼。" }
+    ]
+  },
+
+  /* ---------- 單元 2：輕輕搖、慢慢哄 ---------- */
+  "k-summertime": {
+    title: "〈Summertime〉", en: "George Gershwin · Porgy and Bess", composer: "George Gershwin",
+    q: "Ella Fitzgerald Louis Armstrong Summertime",
+    bg: "蓋希文（Gershwin）1935 年的歌劇《波吉與貝絲》第一幕一開始，年輕媽媽 Clara 抱著寶寶唱的搖籃曲，後來成為爵士樂最常被演唱的歌曲之一。1957 年，爵士歌手 Ella Fitzgerald 和 Louis Armstrong 把這部歌劇的歌錄成一張合作專輯。這首歌仍有著作權，本專區不放歌詞。",
+    life: "很多大人一聽就會哼。",
+    pick: "慢、輕、一直重複，正是搖籃曲該有的樣子。<b>大人抱著寶寶，跟著音樂慢慢搖</b>。",
+    versions: [
+      { p: "Ella Fitzgerald & Louis Armstrong", l: "Verve《Porgy and Bess》", y: 1957, qa: "hifi", t: ["entry"], q: "Ella Fitzgerald Louis Armstrong Summertime Porgy and Bess", w: "1957 年 8 月錄音，Russell Garcia 指揮管弦樂團伴奏。專輯的發行年份，資料有 1958、1959 兩種說法。" }
+    ]
+  },
+
+  "k-traumerei": {
+    title: "〈夢幻曲〉", en: "Träumerei · Kinderszenen, Op. 15 No. 7", composer: "Robert Schumann",
+    q: "Schumann Traumerei",
+    bg: "舒曼 1838 年的鋼琴曲集《兒時情景》共 13 首，〈夢幻曲〉是第 7 首。這套曲子不是寫給小孩彈的，而是<b>大人回想童年</b>的音樂，每首的標題也是寫完才加上的。〈夢幻曲〉只有兩、三分鐘，旋律在同一個地方慢慢繞，很適合安靜地聽。",
+    life: "常被改編成大提琴、小提琴等樂器的版本。",
+    pick: "白天寶寶醒著、心情好的時候，大人抱著一起聽就好，不用安排活動。",
+    versions: [
+      { p: "Vladimir Horowitz", l: "Sony／RCA", y: 1962, qa: "hifi", t: ["ref"], q: "Horowitz Schumann Traumerei Kinderszenen", w: "出自 1962 年的《兒時情景》全曲錄音，是〈夢幻曲〉最著名的錄音之一。Horowitz 也常拿這首當安可曲，搜到其他年份的現場版也很好。" },
+      { p: "Martha Argerich", l: "DG", y: 1984, qa: "hifi", t: [], q: "Argerich Schumann Traumerei Kinderszenen", w: "《兒時情景》全曲錄音裡的第 7 首，彈法比較自由。" }
+    ]
+  },
+
+  /* ---------- 單元 3：咿咿呀呀，一來一往 ---------- */
+  "k-twinkle": {
+    title: "〈小星星變奏曲〉", en: "12 Variations on 'Ah vous dirai-je, Maman', K. 265", composer: "Wolfgang Amadeus Mozart",
+    q: "Mozart 12 Variations Ah vous dirai-je Maman K 265",
+    bg: "〈小星星〉的旋律原本是一首法國老歌〈Ah! vous dirai-je, maman〉（媽媽，我要告訴你）。莫札特在 1780 年代初用它寫了十二段變奏：一開始原樣出現，之後每一段換一種花樣——變快、加裝飾，其中一段還變成比較暗的小調。英文的〈Twinkle, Twinkle, Little Star〉和字母歌，也都是這個旋律。",
+    life: "幾乎每個孩子都會唱的〈小星星〉，就是這首曲子的主題。",
+    pick: "<b>先聽開頭的主題</b>，大人跟著唱〈小星星〉；之後每一段，找找旋律藏在哪裡。3 歲的孩子聽前兩三段就夠了。",
+    versions: [
+      { p: "Ingrid Haebler", l: "Philips", y: 1975, qa: "hifi", t: [], q: "Mozart Ah vous dirai-je Maman K 265 Haebler", w: "1975 年前後的錄音，收在她的莫札特鋼琴變奏曲錄音裡（後來由 Decca 再發行）。彈得乾淨、速度穩，很適合跟著唱。" },
+      { p: "鋼琴獨奏版本", l: "多種版本", y: 0, qa: "hifi", t: ["entry"], q: "Mozart Twinkle Variations K 265 piano", w: "任何鋼琴家的版本都可以；全曲十幾分鐘，聽前幾段就好。" }
+    ]
+  },
+
+  "k-huojingu": {
+    title: "〈火金姑〉", en: "台語童謠 · 螢火蟲", composer: "台語念謠（常見旋律：林福裕）",
+    q: "火金姑 台語童謠",
+    bg: "「火金姑」是台語的螢火蟲。原本是用念的童謠，各地念法不太一樣。現在常聽到的唱法，據唱片通路的作曲家介紹，出自台灣作曲家林福裕的譜曲（他也為〈天黑黑〉〈白鷺鷥〉譜過曲）。",
+    pick: "句子短，<b>唱一句、停一下、等寶寶</b>，很適合玩輪流的遊戲。",
+    versions: [
+      { p: "兒童合唱團或清唱版本", l: "多種版本", y: 0, qa: "hifi", t: ["entry"], q: "火金姑 台語童謠", w: "挑清楚、速度不快的版本。各版本的歌詞可能不太一樣。" }
+    ]
+  },
+
+  /* ---------- 單元 4：拍拍手、踏踏腳 ---------- */
+  "k-dianakao": {
+    title: "〈點仔膠〉", en: "台語童謠 · 柏油", composer: "施福珍 詞曲",
+    q: "點仔膠 施福珍",
+    bg: "「點仔膠」是台語的柏油。據《自由時報》報導，作曲家施福珍 1964 年在員林家商教音樂時，看到同事的孩子踩到剛鋪的柏油、腳被黏住，<b>大約五分鐘就寫好了詞和曲</b>。施福珍一生寫了近四百首台語童謠。這首有作者，<b>本專區不放歌詞</b>。",
+    life: "很多台灣人小時候唱過，句子短、節奏很清楚。",
+    pick: "節奏就像用念的，<b>一邊念一邊顛</b>，很適合膝上遊戲。",
+    versions: [
+      { p: "兒童合唱團或清唱版本", l: "多種版本", y: 0, qa: "hifi", t: ["entry"], q: "點仔膠 施福珍", w: "大人先聽一兩遍學節奏，之後自己念給孩子聽。" },
+      { p: "施福珍台語童謠專輯", l: "多種版本", y: 0, qa: "hifi", t: [], q: "施福珍 台語童謠 點仔膠", w: "收錄施福珍多首童謠的專輯，可以順便認識他的其他作品。" }
+    ]
+  },
+
+  "k-radetzky": {
+    title: "〈拉德茨基進行曲〉", en: "Radetzky March, Op. 228", composer: "Johann Strauss I",
+    q: "Radetzky March New Year's Concert",
+    bg: "老約翰．史特勞斯 1848 年的作品。維也納愛樂每年元旦的<b>新年音樂會，最後一首固定是它</b>：觀眾跟著拍手，指揮會轉過身來，示意大家什麼時候輕輕拍、什麼時候大聲拍。",
+    life: "維也納新年音樂會的最後一首，全場觀眾跟著拍手。",
+    pick: "<b>選新年音樂會的現場錄音</b>，聽得到觀眾一起拍手，孩子會發現「原來大家都在拍」。",
+    versions: [
+      { p: "Herbert von Karajan / Vienna Phil（1987 新年音樂會）", l: "DG", y: 1987, qa: "hifi", t: ["live"], q: "Radetzky March Karajan New Year's Concert 1987", w: "1987 年由卡拉揚指揮的新年音樂會現場錄音，聽得到觀眾跟著拍手。" },
+      { p: "Carlos Kleiber / Vienna Phil（1989 新年音樂會）", l: "CBS／Sony", y: 1989, qa: "hifi", t: ["live"], q: "Radetzky March Carlos Kleiber New Year's Concert 1989", w: "另一場著名的新年音樂會現場錄音。" },
+      { p: "Vienna Phil（最近一年的新年音樂會）", l: "每年發行", y: 0, qa: "hires", t: ["live"], q: "Radetzky March Vienna Philharmonic New Year's Concert", w: "每年的新年音樂會都會發行錄音，選最新的一年，聲音最清楚。" }
+    ]
+  },
+
+  "k-liangzhi": {
+    title: "〈兩隻老虎〉", en: "旋律：法國童謠 Frère Jacques", composer: "法國童謠旋律",
+    q: "兩隻老虎 兒歌",
+    bg: "旋律來自法國童謠〈Frère Jacques〉（賈克修士），是一首可以好幾個人一個接一個唱的「輪唱曲」。世界各地都有自己語言的歌詞；中文〈兩隻老虎〉的歌詞來歷有不同說法。",
+    pick: "幾乎每個大人都會唱，<b>不用放錄音</b>。唱熟了，可以故意唱快、唱慢。",
+    versions: [
+      { p: "兒童合唱團或清唱版本", l: "多種版本", y: 0, qa: "hifi", t: ["entry"], q: "兩隻老虎 兒歌", w: "大人不確定旋律時聽一次就好，之後自己唱。" },
+      { p: "法文原曲〈Frère Jacques〉", l: "多種版本", y: 0, qa: "hifi", t: [], q: "Frere Jacques chanson enfant", w: "聽聽同一個旋律的法文版。" }
+    ]
+  },
+
+  /* ---------- 單元 5：停停走走 ---------- */
+  "k-hungarian5": {
+    title: "〈匈牙利舞曲第 5 號〉", en: "Hungarian Dance No. 5", composer: "Johannes Brahms",
+    q: "Brahms Hungarian Dance No. 5",
+    bg: "布拉姆斯一共寫了 21 首《匈牙利舞曲》，用的是匈牙利風格的旋律，原本是鋼琴四手聯彈（兩個人一起彈一台鋼琴），後來被改編成管弦樂。第 5 號最有名。<b>它的特色是速度會突然變慢、又突然衝快</b>，很適合玩「停停走走」。",
+    life: "很多人一聽開頭的旋律就認得。",
+    pick: "大人先聽一次，記住哪裡會變慢、哪裡會突然衝快，玩的時候就能帶著孩子一起變。",
+    versions: [
+      { p: "Claudio Abbado / Vienna Phil", l: "DG", y: 1982, qa: "hifi", t: [], q: "Brahms Hungarian Dances Abbado Vienna", w: "維也納愛樂的管弦樂版，21 首全錄，找第 5 號。" },
+      { p: "Iván Fischer / Budapest Festival Orchestra", l: "Philips／Decca", y: 1998, qa: "hifi", t: [], q: "Brahms Hungarian Dance No 5 Ivan Fischer", w: "匈牙利的指揮與樂團，1998 年錄音，也是 21 首全錄。" }
+    ]
+  },
+
+  "k-linus": {
+    title: "〈Linus and Lucy〉", en: "Vince Guaraldi Trio · 1964", composer: "Vince Guaraldi",
+    q: "Vince Guaraldi Trio Linus and Lucy",
+    bg: "爵士鋼琴家 Vince Guaraldi 為《花生漫畫》（Peanuts，台灣常叫《史努比》）寫的曲子，曲名是漫畫裡的兩個角色。1964 年第一次收錄在他的三重奏專輯裡（Fantasy 唱片），隔年因為卡通《查理布朗的聖誕節》變得家喻戶曉。只有鋼琴、低音提琴、鼓三個人演奏。",
+    life: "《史努比》卡通裡大家跳舞的那段音樂。",
+    pick: "熱鬧、有彈性，中間還有比較安靜的段落，<b>很適合跳一跳、停一停</b>。",
+    versions: [
+      { p: "Vince Guaraldi Trio", l: "Fantasy《Jazz Impressions of A Boy Named Charlie Brown》", y: 1964, qa: "hifi", t: ["ref"], q: "Vince Guaraldi Trio Linus and Lucy 1964", w: "最早的錄音，1964 年由 Fantasy 發行。這首也收在 1965 年的《A Charlie Brown Christmas》原聲帶。" }
+    ]
+  },
+
+  /* ---------- 單元 6：動物來了 ---------- */
+  "k-carnival": {
+    title: "《動物狂歡節》", en: "Le Carnaval des animaux", composer: "Camille Saint-Saëns",
+    q: "Saint-Saens Carnival of the Animals",
+    bg: "聖桑 1886 年為朋友的私人音樂會寫的玩笑之作，共 14 段，每段一種動物或角色。他生前只准〈天鵝〉單獨演出，其他段落不准出版，怕這種音樂玩笑損害自己嚴肅作曲家的名聲；全曲直到他過世後的 1922 年才出版，結果成了他最有名的作品。〈烏龜〉把奧芬巴赫康康舞曲的旋律放到極慢，是作曲家開的玩笑。",
+    life: "其中的〈天鵝〉是大提琴最常單獨演奏的曲子之一，也是芭蕾獨舞《垂死的天鵝》的音樂。",
+    pick: "每段只有一、兩分鐘，<b>一次聽一兩段就好</b>。先從〈大象〉〈袋鼠〉〈烏龜〉開始。",
+    versions: [
+      { p: "Charles Dutoit / London Sinfonietta（Rogé & Ortiz 雙鋼琴）", l: "Decca", y: 1980, qa: "hifi", t: ["ref"], q: "Saint-Saens Carnival of the Animals Dutoit Roge", w: "樂器的聲音乾淨，每一段的主角樂器都很好認。" },
+      { p: "Leonard Bernstein / New York Phil", l: "Sony", y: 1962, qa: "hifi", t: ["narrated"], q: "Saint-Saens Carnival of the Animals Bernstein", w: "含英文解說的版本，可以和《彼得與狼》連著聽。" }
+    ]
+  },
+
+  "k-bailusi": {
+    title: "〈白鷺鷥〉", en: "台語童謠 · 白鷺鷥", composer: "台語念謠（常見旋律之一：林福裕）",
+    q: "白鷺鷥 台語童謠",
+    bg: "白鷺鷥是台灣田裡、河邊常見的白色水鳥。這首原本是台語念謠，各地念法不同；常聽到的一種唱法，據唱片通路的作曲家介紹，出自林福裕的譜曲。",
+    pick: "旋律輕快，<b>手臂當翅膀</b>飛一飛，唱完單腳站。",
+    versions: [
+      { p: "兒童合唱團或清唱版本", l: "多種版本", y: 0, qa: "hifi", t: ["entry"], q: "白鷺鷥 台語童謠", w: "不同版本的旋律和歌詞可能不一樣，挑長輩熟悉的那一種。" }
+    ]
+  },
+
+  /* ---------- 單元 7：阿公阿嬤的歌 ---------- */
+  "k-tianoo": {
+    title: "〈天黑黑〉", en: "台語念謠 · 天烏烏", composer: "台語念謠／林福裕 曲",
+    q: "天黑黑 台語童謠",
+    bg: "也寫作〈天烏烏〉，開頭是「天黑黑，欲落雨」。原本是閩南語念謠，台灣各縣市的歌謠採集都收錄過不同版本。現在最常唱的旋律，據維基百科等資料，是林福裕依照念謠的語調譜成，1965 年收錄在幸福男聲合唱團的《臺灣民謠集》唱片。歌詞說的是阿公挖到泥鰍，阿公想煮鹹、阿嬤想煮淡，兩人吵到把鍋子打破——<b>是一首有故事的歌</b>。",
+    life: "孫燕姿 2000 年的歌〈天黑黑〉，就把這首念謠的開頭唱進了歌裡。",
+    pick: "<b>用念的就很好聽</b>。兩個大人各演阿公、阿嬤，孩子最愛看吵架那段。",
+    versions: [
+      { p: "兒童合唱團或清唱版本", l: "多種版本", y: 0, qa: "hifi", t: ["entry"], q: "天黑黑 台語童謠", w: "大人先學旋律；長輩念的和錄音不一樣時，照長輩的念。" },
+      { p: "合唱團演唱版本", l: "多種版本", y: 0, qa: "hifi", t: [], q: "天黑黑 林福裕 合唱", w: "林福裕的旋律合唱團常唱，大人自己聽也很有味道。" }
+    ]
+  },
+
+  "k-guetgong": {
+    title: "〈月光光〉", en: "客家念謠", composer: "客家念謠（傳統）",
+    q: "月光光 客家童謠",
+    bg: "客家人流傳最廣的童謠之一，開頭常是「月光光，秀才郎」。來源已經不可考，一代一代口耳相傳，各地念法不一樣。閩南語、廣東話也都有自己的〈月光光〉。",
+    pick: "有月亮的晚上，帶孩子到窗邊念。<b>會其他語言的家人，也念自己語言的版本</b>。",
+    versions: [
+      { p: "兒童合唱團或清唱版本", l: "多種版本", y: 0, qa: "hifi", t: ["entry"], q: "月光光 客家童謠", w: "找標明「客家」的版本，其他語言也有同名的歌。" },
+      { p: "客語兒歌專輯或教材", l: "多種版本", y: 0, qa: "hifi", t: [], q: "月光光秀才郎 客語", w: "客語教材常收錄這首，有的附念法示範，適合大人先學。" }
+    ]
+  },
+
+  /* ---------- 單元 8：快快慢慢 ---------- */
+  "k-mountain-king": {
+    title: "〈山魔王的宮殿〉", en: "In the Hall of the Mountain King · Peer Gynt", composer: "Edvard Grieg",
+    q: "Grieg In the Hall of the Mountain King",
+    bg: "葛利格為易卜生的詩劇《皮爾金》寫的劇場配樂（1876 年首演），後來選進《皮爾金組曲》。劇中主角闖進山妖國王的宮殿，山妖們越來越激動。<b>整首只有一小段旋律，一直重複、越來越快、越來越大聲</b>。好玩的是，葛利格本人並不喜歡這一段，還寫信抱怨過。",
+    life: "很多人不知道曲名，但一聽就認得。",
+    pick: "大約兩分半鐘，從很小聲、很慢開始。<b>先在開頭把音量調好</b>，最後大聲時不要再調大。",
+    versions: [
+      { p: "Neeme Järvi / Gothenburg SO", l: "DG", y: 1987, qa: "hifi", t: ["ref"], q: "Grieg In the Hall of the Mountain King Neeme Jarvi", w: "北歐樂團的代表錄音，收在《皮爾金》配樂的錄音裡。" },
+      { p: "Paavo Järvi / Estonian National SO", l: "Virgin／Erato", y: 2005, qa: "hires", t: [], q: "Grieg Peer Gynt Mountain King Paavo Jarvi", w: "比較新的錄音，聲音清楚。" }
+    ]
+  },
+
+  "k-cancan": {
+    title: "康康舞曲（《天堂與地獄》）", en: "Galop infernal · Orphée aux enfers", composer: "Jacques Offenbach",
+    q: "Offenbach Orpheus in the Underworld Can Can",
+    bg: "奧芬巴赫 1858 年的輕歌劇《天堂與地獄》（原名《地獄中的奧菲歐》）裡，有一段眾神在地獄狂歡的快版舞曲，後來大家都叫它「康康舞曲」，也常出現在這部歌劇序曲的結尾。聖桑《動物狂歡節》的〈烏龜〉，就是把這段旋律放到極慢。",
+    life: "旋律一聽就認得，很多人直接叫它「康康舞」。",
+    pick: "找單獨的康康舞曲（兩分多鐘），或序曲的最後一段。<b>快版配快腳步</b>。",
+    versions: [
+      { p: "管弦樂團版本", l: "多種版本", y: 0, qa: "hifi", t: ["entry"], q: "Offenbach Orpheus in the Underworld Can Can", w: "任何管弦樂團的版本都可以；挑標題有 Can Can 或 Galop 的。" },
+      { p: "序曲全曲（結尾是康康舞曲）", l: "多種版本", y: 0, qa: "hifi", t: [], q: "Offenbach Orpheus in the Underworld Overture", w: "將近十分鐘，最後一兩分鐘是康康舞曲。" }
+    ]
+  },
+
+  /* ---------- 單元 9：大聲小聲 ---------- */
+  "k-surprise": {
+    title: "《驚愕》交響曲 第二樂章", en: "Symphony No. 94 'Surprise', II. Andante", composer: "Joseph Haydn",
+    q: "Haydn Symphony 94 Surprise Andante",
+    bg: "海頓 1792 年在倫敦首演的交響曲。第二樂章開頭是很輕、很小聲的簡單旋律，<b>重複一次時，突然全團大聲「碰！」</b>——「驚愕」這個名字就是這樣來的。常聽到「為了叫醒打瞌睡的聽眾」的說法，但據海頓晚年告訴傳記作者葛利辛格（Griesinger）的說法，他是想用新鮮的東西讓倫敦的聽眾驚喜。之後同一段旋律還會再出現四次，每次換一種樣子。",
+    pick: "只聽第二樂章（大約七、八分鐘）。<b>孩子最在意的是開頭半分鐘左右的那一聲</b>，聽完那裡就可以停。",
+    versions: [
+      { p: "Colin Davis / Concertgebouw", l: "Philips", y: 1981, qa: "hifi", t: ["ref", "modern"], q: "Haydn Symphony 94 Colin Davis", w: "現代樂器的標準版本。找專輯裡第 94 號的第二樂章（Andante）。" },
+      { p: "Marc Minkowski / Les Musiciens du Louvre", l: "Naïve", y: 2009, qa: "hires", t: ["period"], q: "Haydn Symphony 94 Surprise Minkowski", w: "用古代樂器演奏，大小聲的對比更強烈，那一聲更嚇人。" }
+    ]
+  },
+
+  "k-bolero": {
+    title: "《波麗露》", en: "Boléro", composer: "Maurice Ravel",
+    q: "Ravel Bolero",
+    bg: "拉威爾 1928 年為舞者伊達．魯賓斯坦寫的芭蕾音樂。<b>大約十五分鐘裡，旋律和小鼓的節奏從頭到尾都不變</b>，變的只有「誰在演奏」和「多大聲」：一開始是小鼓輕輕地敲、長笛吹旋律，接著樂器一個一個加進來，最後整個樂團一起，非常大聲。",
+    life: "1984 年冬季奧運，英國冰舞選手用這首曲子的節目拿下滿分金牌。",
+    pick: "孩子不用聽完，<b>聽開頭一分鐘和最後一分鐘</b>比一比就好。大人有空，值得自己完整聽一次。",
+    versions: [
+      { p: "Charles Dutoit / Montréal SO", l: "Decca", y: 1981, qa: "hifi", t: ["ref"], q: "Ravel Bolero Dutoit", w: "每件樂器加進來的時候都聽得很清楚。" }
+    ]
+  },
+
+  /* ---------- 單元 10：用故事聽樂器 ---------- */
+  "k-peter": {
+    title: "《彼得與狼》", en: "Peter and the Wolf, Op. 67", composer: "Sergei Prokofiev",
+    q: "Prokofiev Peter and the Wolf",
+    bg: "普羅高菲夫 1936 年受莫斯科中央兒童劇院委託而寫，<b>目的就是讓孩子認識管弦樂團的樂器</b>。故事和旁白台詞也是他自己寫的：小男孩彼得和小鳥、鴨子、貓一起，最後抓住了大野狼。每個角色都有固定的樂器和旋律。結尾鴨子被狼吞下去，卻還在狼肚子裡叫——這個細節也是他自己加的。",
+    life: "常被用來介紹管弦樂器，很多大人小時候也聽過。",
+    pick: "全曲大約 25 分鐘，<b>分兩天聽</b>：第一天聽到狼出場，第二天聽完。旁白是英文也沒關係，大人用中文當旁白。",
+    versions: [
+      { p: "Claudio Abbado / Chamber Orch of Europe（旁白：Sting）", l: "DG", y: 1990, qa: "hifi", t: ["ref", "narrated"], q: "Prokofiev Peter and the Wolf Abbado Sting", w: "英文旁白，錄音清楚。一開始旁白會讓每個角色的樂器先出來一次。" },
+      { p: "Leonard Bernstein / New York Phil", l: "Sony", y: 1960, qa: "hifi", t: ["narrated"], q: "Prokofiev Peter and the Wolf Bernstein", w: "伯恩斯坦親自用英文旁白，說得比較慢。" }
+    ]
+  },
+
+  "k-ypg": {
+    title: "《青少年管弦樂入門》", en: "The Young Person's Guide to the Orchestra, Op. 34", composer: "Benjamin Britten",
+    q: "Britten Young Person's Guide to the Orchestra",
+    bg: "布瑞頓 1946 年為一部介紹管弦樂團的教育影片而寫。主題借自 17 世紀英國作曲家浦賽爾（Purcell）的旋律：先由全團演奏，再由木管、銅管、弦樂、打擊樂輪流演奏，接著<b>一種一種樂器輪流出場</b>，最後大家像接力一樣追著同一段旋律，一起收尾。",
+    pick: "適合 5–6 歲。<b>旁白版會報出樂器名稱</b>，孩子可以邊聽邊認；全曲約 17 分鐘，挑幾段聽就好。",
+    versions: [
+      { p: "Leonard Bernstein / New York Phil", l: "Sony", y: 1961, qa: "hifi", t: ["narrated"], q: "Britten Young Person's Guide Bernstein", w: "伯恩斯坦用英文介紹每一件樂器。" },
+      { p: "Simon Rattle / City of Birmingham SO", l: "EMI／Warner", y: 1990, qa: "hifi", t: ["ref"], q: "Britten Young Person's Guide Rattle", w: "沒有旁白，每件樂器都很清楚；大人可以自己當旁白。" }
+    ]
+  },
+
+  /* ---------- 單元 11：同一首歌，換一件衣服 ---------- */
+  "k-mahler1": {
+    title: "馬勒《第一號交響曲》第三樂章", en: "Symphony No. 1, III", composer: "Gustav Mahler",
+    q: "Mahler Symphony No. 1 third movement",
+    bg: "馬勒的第一號交響曲 1889 年在布達佩斯首演。第三樂章一開始，定音鼓輕輕地敲，<b>一把低音提琴獨自拉出〈兩隻老虎〉（Frère Jacques）的旋律——但改成了小調、放得很慢</b>，像一支送葬的隊伍。接著其他樂器一個接一個進來輪唱。",
+    pick: "孩子只要聽<b>開頭一、兩分鐘</b>。大人先聽一次，確定從哪裡開始。",
+    versions: [
+      { p: "管弦樂團版本", l: "多種版本", y: 0, qa: "hifi", t: ["entry"], q: "Mahler Symphony No. 1 third movement", w: "任何版本都可以；找第三樂章（III），從頭聽。" }
+    ]
+  },
+
+  "k-sugarplum": {
+    title: "〈糖梅仙子之舞〉", en: "Dance of the Sugar Plum Fairy · The Nutcracker", composer: "Pyotr Ilyich Tchaikovsky",
+    q: "Tchaikovsky Dance of the Sugar Plum Fairy",
+    bg: "柴可夫斯基的芭蕾舞劇《胡桃鉗》1892 年在聖彼得堡首演。這一段用了當時很新的樂器<b>鋼片琴</b>：外型像小鋼琴，按下去是小槌子敲金屬片，聲音像小鈴鐺。據說柴可夫斯基 1891 年在巴黎發現這種樂器，還請出版商幫他保密，不要讓別的作曲家搶先使用。",
+    life: "聖誕節前後很常聽到。",
+    pick: "大約兩分鐘。<b>叮叮噹噹的就是鋼片琴</b>，讓孩子用手指在空中「彈」。",
+    versions: [
+      { p: "管弦樂團版本", l: "多種版本", y: 0, qa: "hifi", t: ["entry"], q: "Tchaikovsky Dance of the Sugar Plum Fairy", w: "《胡桃鉗》組曲或全劇錄音都有這一段，任何樂團的版本都可以。" }
+    ]
+  },
+
+  "k-sugarrum": {
+    title: "〈Sugar Rum Cherry〉", en: "Duke Ellington · The Nutcracker Suite · 1960", composer: "Duke Ellington & Billy Strayhorn（改編自 Tchaikovsky）",
+    q: "Duke Ellington Sugar Rum Cherry",
+    bg: "1960 年，爵士大樂團隊長艾靈頓公爵（Duke Ellington）和作曲搭檔 Billy Strayhorn，把柴可夫斯基的《胡桃鉗組曲》改編成爵士（Columbia 唱片）。〈糖梅仙子之舞〉變成了〈Sugar Rum Cherry〉：節奏變成慢慢搖擺的爵士，<b>主角從叮叮噹噹的鋼片琴，換成慢吞吞、懶洋洋的次中音薩克斯風</b>（Paul Gonsalves 吹奏）。",
+    pick: "先聽柴可夫斯基的原曲，再聽這首。<b>不用先說是同一首</b>，讓孩子自己發現。",
+    versions: [
+      { p: "Duke Ellington and His Orchestra", l: "Columbia《The Nutcracker Suite》", y: 1960, qa: "hifi", t: ["ref"], q: "Duke Ellington Nutcracker Suite Sugar Rum Cherry", w: "這首錄於 1960 年 6 月 3 日，是專輯的第 4 首。" }
+    ]
+  },
+
+  /* ---------- 單元 12：一起來做音樂 ---------- */
+  "k-typewriter": {
+    title: "〈打字機〉", en: "The Typewriter", composer: "Leroy Anderson",
+    q: "Leroy Anderson The Typewriter",
+    bg: "美國作曲家安德森 1950 年寫的管弦樂小品，1953 年第一次錄音。<b>樂器裡有一台真的打字機</b>，通常由打擊樂手「演奏」：喀喀喀的打字聲、換行時「叮」的一聲，都是音樂的一部分。",
+    pick: "大約兩分鐘，節奏很清楚。<b>孩子用手指在桌上「打字」</b>，聽到「叮」就舉手。",
+    versions: [
+      { p: "管弦樂團版本（打字機由打擊樂手演奏）", l: "多種版本", y: 0, qa: "hifi", t: ["entry"], q: "Leroy Anderson The Typewriter", w: "任何管弦樂團的版本都可以。" },
+      { p: "Leonard Slatkin / BBC Concert Orchestra", l: "Naxos《Leroy Anderson: Orchestral Music, Vol. 3》", y: 2007, qa: "hires", t: [], q: "Leroy Anderson Typewriter Slatkin BBC Concert Orchestra", w: "2007 年錄音，打字機由打擊樂手 Alasdair Malloy 演奏。同一張還有安德森的其他小品，可以順便聽聽。" }
+    ]
+  },
+
+  "k-atisket": {
+    title: "〈A-Tisket, A-Tasket〉", en: "Chick Webb Orchestra & Ella Fitzgerald · 1938", composer: "Ella Fitzgerald & Al Feldman",
+    q: "Ella Fitzgerald A-Tisket A-Tasket",
+    bg: "1938 年，21 歲的 Ella Fitzgerald 和 Chick Webb 的搖擺樂團錄下這首歌。<b>歌詞是她根據一首 19 世紀的童謠改寫的</b>（唱片上與 Al Feldman 共同署名，各資料的署名方式不完全一致）。唱片大賣，讓 Ella 和樂團一起走紅；1986 年入選葛萊美名人堂。",
+    life: "一首童謠，變成了爵士名曲。",
+    pick: "節奏輕快、很好跟著打拍子。<b>老錄音有沙沙聲，那不是手機壞了</b>。",
+    versions: [
+      { p: "Chick Webb and His Orchestra（演唱：Ella Fitzgerald）", l: "Decca", y: 1938, qa: "historic", t: ["ref"], q: "Ella Fitzgerald Chick Webb A-Tisket A-Tasket 1938", w: "原始錄音，1938 年 5 月 2 日在紐約錄製。" },
+      { p: "童謠版本（兒歌）", l: "多種版本", y: 0, qa: "hifi", t: ["entry"], q: "A Tisket A Tasket nursery rhyme", w: "先跟著兒歌版唱熟，再聽 Ella 的版本比一比。" }
+    ]
+  }
+
+  };
+})();
+
+</script>
+<script>
+/* 學齡前專區．12 個單元（三個年齡段）
+   欄位與三門課相同（n / m / title / concept / works / tasks / checks / tw…）。
+   tw[i] 是第 i 項親子活動對應的曲目（活動也會出現在那首曲目卡片的任務摺疊裡）；
+   [] 表示這項活動不用放音樂。tw 的長度必須與 tasks 一致，build.js 會檢查。
+   第 1 項活動是「必做」：在家 5–10 分鐘做得到，寫出孩子可能的反應，也寫「沒反應也沒關係」。
+   「觀察看看」（checks）是大人的習慣與觀察，不是孩子的測驗。
+   概念段落一律標 tier：史＝研究與官方建議，析＝專家通說，選＝編者建議。 */
+(function () {
+  var K = (window.COURSES = window.COURSES || {}).kids;
+
+  K.weeks = [
+
+  /* ================= 0–1 歲 ================= */
+  {
+    n: 1, m: "k1", title: "唱給寶寶聽", en: "Sing to Your Baby",
+    tw: [["k-yaoying", "k-brahms-lullaby"], ["k-brahms-lullaby"], ["k-yaoying"]],
+    banner: "這個單元只有一件事：<b>你唱，寶寶聽</b>。不用會唱歌、不用記歌詞，走音也沒關係。對寶寶來說，最好聽的聲音，就是每天抱他的那個人。",
+    concept: [
+      { tier: "史", t: "研究發現，6 個月大的寶寶<b>看媽媽唱歌的錄影，比看媽媽說話的錄影專注得更久</b>（Nakata 與 Trehub，2004）。另一個實驗裡，寶寶聽唱歌時能保持平靜的時間，大約是聽說話的兩倍（Corbeil、Trehub 與 Peretz，2016）。" },
+      { tier: "史", t: "常被引用的語言研究：9 個月大的寶寶跟<b>真人</b>互動時，學得到外語的語音；只看錄影或只聽錄音，就學不到（Kuhl 等人，2003）。這是語言的研究，不是音樂的研究，但它提醒我們：<b>錄音不能取代真人</b>。" },
+      { tier: "選", t: "所以這個單元的錄音，是給<b>大人學旋律</b>用的：聽一兩遍，記住調子，然後關掉，換你唱。唱什麼都可以——國語、台語、客語、族語、英語，兒歌、老歌、流行歌都行。" },
+      { tier: "史選", t: "郭羽倫與清華大學周育如教授的研究（151 位 3–6 歲的孩子）發現，孩子看同伴戴口罩時，辨認情緒變得困難，有時連開心和不開心都會弄混。這是關於口罩與情緒的研究，不是關於唱歌；編者的延伸是：唱歌時<b>讓孩子看得到你的臉</b>，表情也是歌的一部分。" }
+    ],
+    key: "<b>錄音是給你學旋律的；真正要給寶寶聽的，是你的聲音。</b>",
+    works: ["k-yaoying", "k-brahms-lullaby"],
+    tasks: [
+      "<b>必做・5 分鐘</b>：抱著寶寶，臉對著臉，挑一首你會的歌，<b>慢慢唱兩遍</b>。想不到歌的話，哼〈搖嬰仔歌〉或〈布拉姆斯搖籃曲〉的調子就好，不用歌詞。看看寶寶：可能盯著你的嘴、手腳停下來，或動得更起勁——這些都是在聽。<b>沒反應也沒關係</b>，可能只是累了、餓了，換個時間再試。",
+      "放〈布拉姆斯搖籃曲〉最上面的版本，<b>音量小到你說話不用提高聲音</b>，手機螢幕朝下。第一遍你跟著哼；第二遍把音樂關掉，自己哼。不用比較寶寶比較喜歡哪一種——這一步是讓你把調子記起來。",
+      "如果家裡長輩會唱〈搖嬰仔歌〉或其他小時候的歌，<b>請他唱給寶寶聽</b>，你在旁邊學。長輩不住在一起，打視訊電話唱也可以（美國兒科醫學會把視訊通話排除在「避免螢幕」之外）。家裡沒人會唱，就放一個版本，大人先學會第一句。"
+    ],
+    checks: [
+      "這星期至少有三天，我對寶寶唱了歌（哼的也算）",
+      "我注意到寶寶聽我唱歌時的一個小反應（看我、停下來、笑、手腳動）",
+      "我能不看歌詞、不放錄音，自己唱完一首歌"
+    ],
+    note: { tier: "選", t: "覺得自己五音不全？<b>寶寶不會打分數。</b>害羞的話，從換尿布、洗澡這種只有你們兩個的時候，小聲哼開始。" }
+  },
+
+  {
+    n: 2, m: "k1", title: "輕輕搖、慢慢哄", en: "Rock Gently, Soothe Slowly",
+    tw: [["k-summertime", "k-traumerei"], ["k-summertime"], ["k-traumerei"]],
+    banner: "搖籃曲是全世界都有的歌。這個單元學兩件事：<b>用歌聲和慢慢的搖晃讓寶寶放鬆</b>，以及<b>搖的時候一定要記得的安全原則</b>。",
+    concept: [
+      { tier: "史", t: "哈佛大學的研究者讓 144 位美國寶寶（約 7 個月大）聽<b>從沒聽過的外國歌曲</b>。寶寶聽到外國的搖籃曲時，心跳變慢、瞳孔變小，比聽其他種類的歌更放鬆（Bainbridge 等人，2021）。搖籃曲的慢、輕、重複，似乎有一些各國共通的地方。" },
+      { tier: "選", t: "所以不必找「專門的寶寶音樂」。<b>慢、輕、一直重複</b>的歌都合適：舒曼的鋼琴小品、爵士歌手唱的〈Summertime〉，或你小時候聽過的台語、客語搖囝仔歌。" },
+      { tier: "史", t: "<b>搖的時候要注意</b>：國民健康署提醒安撫哭鬧寶寶的「3不2要」——<b>不亂晃</b>（不要抓著腋下猛搖、不要放在大腿上劇烈晃動）、<b>不拋接</b>、<b>不撞擊</b>；<b>要支撐</b>（抱起時雙手托住頭和脖子）、<b>要耐心</b>（一時安撫不了，可以換人接手，或用寶寶喜歡的玩具、音樂轉移注意力）。劇烈搖晃可能造成嚴重的腦傷；衛福部引述兒科醫學會的說明：日常抱著輕輕搖、和寶寶玩時的輕微晃動，通常不會造成傷害。" },
+      { tier: "史選", t: "國健署也建議先想想寶寶哭鬧的「5 問」：是不是餓了、尿布濕了、想睡了、肚子脹氣、想撒嬌。唱歌是安撫的方法之一，不是萬靈丹——<b>哭得停不下來，不是你唱得不好</b>。" }
+    ],
+    key: "<b>輕輕搖、慢慢唱</b>：搖的速度跟著歌，比走路還慢；手一定托住頭和脖子。",
+    works: ["k-summertime", "k-traumerei"],
+    tasks: [
+      "<b>必做・5–10 分鐘</b>：睡前或寶寶想睡的時候，抱穩（一手托住頭和脖子），<b>一邊慢慢唱或哼，一邊左右輕輕搖</b>，搖的速度跟著你的歌。唱什麼都可以，同一首唱五遍也行。寶寶可能打哈欠、眼睛眨得變慢、身體變軟；也可能一直扭來扭去——<b>沒睡著也沒關係</b>，能安靜下來一會兒就很好。",
+      "放 Ella Fitzgerald 與 Louis Armstrong 的〈Summertime〉，音量放小、手機螢幕朝下，<b>抱著寶寶跟著音樂慢慢搖</b>。注意歌的速度：比走路還慢。這首在歌劇裡，就是一位媽媽唱給懷裡寶寶聽的搖籃曲。",
+      "白天寶寶醒著、心情好的時候，放舒曼〈夢幻曲〉（兩、三分鐘），<b>大人什麼都不做，只是抱著一起聽</b>。看看寶寶會不會轉頭找聲音。聽完說一句「好好聽喔」就結束——不用每次都有活動。"
+    ],
+    checks: [
+      "我知道「3不2要」，搖寶寶時都有托住頭和脖子",
+      "我有一首固定的「睡前歌」（寶寶還沒有反應也沒關係）",
+      "我自己快受不了的時候，知道可以先換人接手"
+    ],
+    note: { tier: "史", t: "放白噪音或助眠機的話：美國一項研究測試市售的嬰兒助眠機，<b>開到最大聲時，在 30 公分處都超過 50 分貝</b>。研究者建議放得離嬰兒床遠一點、不要放在床裡、用最小聲、不要整夜開著（Hugh 等人，2014）。" },
+    cross: [
+      { c: "jazz", v: "unit-6", to: "單元 6 大樂團與歌手", t: "唱〈Summertime〉的 Ella Fitzgerald，在爵士樂課這個單元還有一首柏林現場錄音〈How High the Moon〉，是 scat（擬聲唱法）的經典示範。大人想多認識爵士歌手，可以從這裡開始。" },
+      { c: "classical", v: "week-12", to: "第 12 週 鋼琴詩人", t: "〈夢幻曲〉出自舒曼的《兒時情景》——大人回想童年的 13 首小品。古典音樂課這一週把整套放在一起聽。" }
+    ]
+  },
+
+  {
+    n: 3, m: "k1", title: "咿咿呀呀，一來一往", en: "Baby Babble, Back and Forth",
+    tw: [[], ["k-twinkle"], ["k-huojingu"]],
+    banner: "寶寶「啊—」一聲，你也「啊—」一聲，然後等他。<b>這是最早的對話，也是最早的合唱。</b>這個單元練習的是「等」：唱一句，停下來，看寶寶怎麼回你。",
+    concept: [
+      { tier: "史選", t: "清華大學幼兒教育學系周育如教授的書叫《聽寶寶說話》（親子天下，增訂版 2021）。依書籍介紹，書裡從親職、腦力、學習、情緒、品格五個方向，談 0–6 歲孩子的發展。<b>她談的是說話與互動，不是音樂</b>；本單元把「先聽寶寶、再回應」用在聲音遊戲上，這是編者的延伸。" },
+      { tier: "史", t: "語言研究常提到「輪流」：大人和孩子你一句、我一句。一項用錄音器材記錄家中整天聲音的研究發現，<b>電視開著的時候</b>，大人對孩子說的話、孩子自己發出的聲音、一來一往的對話次數都比較少（Christakis 等人，2009）。" },
+      { tier: "選", t: "怎麼玩：模仿寶寶的聲音（他「ba」，你也「ba」），或唱一句〈小星星〉就停下來，<b>等三、四秒</b>。寶寶可能出聲、踢腳、笑，也可能轉頭看別的東西——轉頭也是一種回答：「我先休息一下」。" },
+      { tier: "選", t: "寶寶累了，會用身體告訴你：轉開頭、揉眼睛、皺眉、開始哭。這時候就停。<b>跟著寶寶的反應決定要不要繼續</b>，比玩滿幾分鐘重要。" }
+    ],
+    key: "<b>唱一句，停一下，等寶寶回你。</b>寶寶的「咿—呀—」，就是他那一句。",
+    works: ["k-twinkle", "k-huojingu"],
+    tasks: [
+      "<b>必做・5 分鐘</b>：寶寶醒著、心情好的時候，臉對著臉，<b>模仿他發出的聲音</b>：他「啊—」你就「啊—」，他「噗」你就「噗」，然後停下來等他。他可能又出聲、笑、揮手，也可能看別的地方。<b>沒回應也沒關係</b>——你已經在讓他知道：出聲，就會有人回應。這個活動不用放音樂。",
+      "唱〈小星星〉，<b>每唱一句就停下來</b>，看著寶寶等三、四秒，再唱下一句。熟了以後，可以在最後一個字前面停住，寶寶可能用聲音或動作「接」你。大人想先記旋律，可以聽莫札特〈小星星變奏曲〉開頭的主題。",
+      "唱或念〈火金姑〉（台語的螢火蟲）。台語不熟，就放一個版本跟著哼。<b>唱到寶寶有反應的那一句，就重複那一句</b>——重複不是偷懶，很多孩子就是愛聽同一句。"
+    ],
+    checks: [
+      "我會在唱歌或說話中間停下來，等寶寶回應",
+      "我看得出寶寶「想休息了」的訊號（轉開頭、揉眼睛、皺眉）",
+      "家裡沒人在看的時候，電視是關著的"
+    ],
+    note: { tier: "選", t: "寶寶發出的聲音沒有對錯。你模仿他，他會慢慢發現：<b>我出聲，就有人回應我</b>。在學會任何一首歌之前，這件事就開始了。" },
+    cross: [
+      { c: "jazz", v: "unit-5", to: "單元 5 阿姆斯壯", t: "爵士樂裡也有「沒有意思的聲音」：Louis Armstrong 在〈West End Blues〉裡用 scat（擬聲唱法）和單簧管一問一答。<b>像在哪裡</b>：都是你一句、我一句；<b>不像在哪裡</b>：那是大人精心設計的音樂，寶寶的咿呀是在學說話。" }
+    ]
+  },
+
+  /* ================= 1–3 歲 ================= */
+  {
+    n: 4, m: "k2", title: "拍拍手、踏踏腳", en: "Clap and Stomp: Finding the Beat",
+    tw: [["k-dianakao"], ["k-radetzky"], ["k-liangzhi"]],
+    banner: "音樂底下有一個一直在走的「拍子」，像心跳、像走路。這個單元用身體找拍子：<b>坐在腿上顛、拍手、踏步</b>。",
+    concept: [
+      { tier: "史", t: "加拿大麥克馬斯特大學的研究：14 個月大的寶寶被大人抱著，<b>跟另一位大人一起照著音樂的拍子上下彈</b>；動作同步的寶寶，之後比較願意幫那位大人撿起掉在地上的東西（Cirelli、Einarson 與 Trainor，2014）。一起動，似乎會拉近人和人的距離。" },
+      { tier: "史", t: "另一項研究讓 6 個月大的寶寶和爸媽一起上 6 個月的親子音樂課：一組是<b>大家一起唱、一起動、一起敲樂器</b>，另一組是一邊玩玩具、一邊聽播放的音樂。一起參與的那組寶寶，後來比較常用手勢溝通，社交表現也比較好（Gerry、Unrau 與 Trainor，2012）。兩個都是小型研究，效果不大。" },
+      { tier: "選", t: "1–3 歲的孩子常常拍不準，<b>這很正常</b>。大人負責穩穩地打拍子，孩子跟著「感覺」就好。先從被大人帶著動（坐在腿上顛）開始，再到自己拍手、踏步。" },
+      { tier: "選", t: "注意安全：坐在腿上顛的時候，動作要<b>小而穩</b>，手一直扶著孩子的身體；不拋高、不甩。" }
+    ],
+    key: "<b>大人穩穩打拍子，孩子跟著感覺。</b>拍不準沒關係，一起動才是重點。",
+    works: ["k-dianakao", "k-radetzky", "k-liangzhi"],
+    tasks: [
+      "<b>必做・5 分鐘</b>：讓孩子坐在你腿上（面對你或背靠著你，手扶好），<b>一邊念或唱〈點仔膠〉，一邊跟著拍子輕輕顛</b>。不會唱就用念的，或放一個版本。最後一句可以讓腿輕輕往下一沉（手扶好、不放手）——很多孩子會笑著要你「再一次」。他不想玩就停——<b>沒興趣也沒關係</b>，換一天再試。",
+      "放〈拉德茨基進行曲〉（維也納新年音樂會的最後一首），<b>大人跟著拍手，孩子自己決定要不要拍</b>。音樂變小聲時你就輕輕拍，變大聲時大力一點——這就是新年音樂會觀眾的玩法，指揮會轉身示意大家小聲、大聲。孩子可能亂拍、可能只盯著你的手看，<b>都算有在玩</b>。",
+      "唱〈兩隻老虎〉，<b>一邊唱一邊在家裡踏步繞圈</b>，每一拍踏一步。唱熟了以後，故意唱快一點、慢一點，腳步跟著變。孩子跟不上也沒關係，他會慢慢發現「歌變快，腳也要變快」。"
+    ],
+    checks: [
+      "我能一邊唱歌，一邊穩穩地拍手或踏步",
+      "孩子聽到熟悉的歌，會自己晃身體、拍手或踏腳（偶爾也算）",
+      "顛孩子的時候，我的手一直扶著他"
+    ],
+    note: { tier: "選", t: "不用糾正孩子「拍錯了」。大人一直拍穩，孩子自然會慢慢靠近拍子；一直被糾正，反而容易不想玩。" },
+    cross: [
+      { c: "jazz", v: "unit-1", to: "單元 1 搖擺與節奏組", t: "大人想玩進階版：爵士樂的拍手不是每一拍都拍，而是拍在<b>第 2、4 拍</b>。<b>像在哪裡</b>：都是跟著穩定的拍子拍手；<b>不像在哪裡</b>：進行曲拍得整整齊齊，爵士故意拍在後面，感覺就「搖擺」起來。先讓孩子跟著進行曲拍熟，3–6 歲再試爵士拍法（單元 12）。" }
+    ]
+  },
+
+  {
+    n: 5, m: "k2", title: "停停走走", en: "Stop and Go",
+    tw: [["k-hungarian5", "k-linus"], ["k-hungarian5"], ["k-linus"]],
+    banner: "音樂一停，大家就變成木頭人。幾乎每個孩子都喜歡這個遊戲，它練的是一件很重要的事：<b>聽到了，身體能停下來</b>。",
+    concept: [
+      { tier: "史", t: "清華大學 2025 年的新聞稿介紹周育如教授與郭崇涵副教授的研究：在一百多位 4–6 歲的孩子身上，<b>自我控制能力比較好的孩子，攻擊行為比較少、也比較會分享和幫忙</b>（論文發表於《Behavioral and Brain Functions》，2024）。新聞稿和媒體報導也提到，周教授正在清大附幼試驗用<b>聽音樂、跟著節奏打拍子、跳舞</b>的活動，幫孩子練習控制自己的行為和情緒；報導說效果不錯，但編者還沒看到這部分正式發表的結果。" },
+      { tier: "史", t: "澳洲一項在幼兒園做的隨機分組研究：老師帶孩子做 8 週的節奏與律動活動，之後<b>老師評的自我調節能力，這組孩子進步得比較多</b>（昆士蘭科技大學 RAMSR 研究，2023）。這是老師填寫的評量，不代表每個孩子都會這樣。" },
+      { tier: "選", t: "這些研究都還在起步，本專區不說「玩這個遊戲會讓孩子更乖」。選它，是因為它<b>好玩、簡單、全家都能玩</b>，而且孩子能在遊戲裡一次又一次練習「停下來」。" },
+      { tier: "選", t: "1–3 歲的孩子常常停不住，或停了又忍不住笑著動——<b>這就是這個年紀的樣子</b>。大人誇張地示範「凍住」，比說明規則有用。" }
+    ],
+    key: "<b>音樂走，我們走；音樂停，我們停。</b>停不住也沒關係，笑著再來一次。",
+    works: ["k-hungarian5", "k-linus"],
+    tasks: [
+      "<b>必做・5 分鐘</b>：放一首孩子喜歡的曲子（或你自己唱），大家跟著音樂走路、擺手；<b>大人按暫停（或停止唱歌），大家馬上不動</b>，數「1、2、3」再繼續。先讓孩子看你誇張地「凍住」。他停不住、一直笑、跑走——都沒關係，玩兩三輪就好。",
+      "放布拉姆斯〈匈牙利舞曲第 5 號〉：這首<b>自己就會忽快忽慢</b>，有些地方會突然慢下來、像要停住。音樂快就小碎步，慢就大步慢慢走，像要停住時就不動。大人不用按暫停，讓音樂當老師。孩子跟不上變化，<b>跟著大人的動作做也算</b>。",
+      "放〈Linus and Lucy〉（卡通《史努比》的音樂）：熱鬧的地方跳一跳，變安靜的地方蹲下來。玩熟了，<b>換孩子當「按暫停的人」</b>，讓大人當木頭人——3 歲左右的孩子通常很喜歡指揮大人。"
+    ],
+    checks: [
+      "孩子玩木頭人時，至少有一次真的停住了（一秒也算）",
+      "我會用誇張的動作示範「停」，而不是一直說「不要動」",
+      "玩完之後，我們用一首慢歌讓身體靜下來"
+    ],
+    note: { tier: "選", t: "玩到太興奮停不下來？換一首慢歌，大家一起躺在地上當「睡著的木頭人」，慢慢呼吸。<b>從動到靜，也是這個遊戲的一部分。</b>" }
+  },
+
+  {
+    n: 6, m: "k2", title: "動物來了", en: "Here Come the Animals",
+    tw: [["k-carnival"], ["k-carnival"], ["k-bailusi"]],
+    banner: "大象走路很重，袋鼠一跳一跳，烏龜慢慢爬。作曲家用樂器扮演動物——<b>你和孩子用身體扮演</b>。",
+    concept: [
+      { tier: "史", t: "聖桑 1886 年為朋友的私人聚會寫了《動物狂歡節》，共 14 段，每段一種動物或角色。他生前不准這部作品出版（只准〈天鵝〉單獨演出），直到他過世後的 1922 年才出版，結果成了他最有名的作品。" },
+      { tier: "選", t: "這個年紀不用講樂器的名稱。<b>先用身體感覺</b>：重重的聲音就重重地走，跳跳的聲音就跳。孩子會自己發現「這個聲音好像大象」。" },
+      { tier: "析選", t: "周育如教授在親子天下的文章〈6種陪玩方法，取代手機養小孩〉裡，把聽音樂列為感官遊戲的一種，也提到扮演遊戲（依轉載文章的摘要）。本單元把兩種遊戲合在一起——這是編者的組合。" },
+      { tier: "選", t: "也可以配台灣的動物：〈白鷺鷥〉唱的是田裡常見的白色水鳥。唱的時候把手臂當翅膀，唱完單腳站一下。" }
+    ],
+    table: {
+      head: ["段落", "動物", "聽起來", "一起怎麼動"],
+      rows: [
+        ["第 1 段", "獅王", "鋼琴低低地「吼」", "手當爪子，大步走"],
+        ["第 4 段", "烏龜", "很慢很慢的旋律", "趴下來慢慢爬"],
+        ["第 5 段", "大象", "低音提琴，又低又重", "雙腳重重地踩，手臂當鼻子"],
+        ["第 6 段", "袋鼠", "跳跳的、忽快忽停", "雙腳跳，停一下再跳"],
+        ["第 7 段", "水族館", "叮叮咚咚，像水滴", "手當魚鰭，慢慢游"]
+      ]
+    },
+    key: "<b>聲音重，腳步就重；聲音跳，身體就跳。</b>不用說樂器名稱，身體先聽懂。",
+    works: ["k-carnival", "k-bailusi"],
+    tasks: [
+      "<b>必做・5–10 分鐘</b>：先在地板清出一塊空間（光腳比穿襪子不容易滑）。放《動物狂歡節》的〈大象〉（第 5 段，一分多鐘），<b>和孩子一起當大象</b>：腳重重地踩、手臂當長鼻子甩。再放〈袋鼠〉（第 6 段），換成雙腳跳。孩子可能只想當其中一種、一直當大象，或只站在旁邊看——<b>都沒關係，讓他選</b>。",
+      "放〈烏龜〉（第 4 段），<b>大家趴在地上慢慢爬</b>。問孩子：「烏龜走得快還是慢？」他用爬的回答就好，不用說出來。到了 3 歲以上，單元 8 會聽到這段旋律原本的「快版」。",
+      "唱〈白鷺鷥〉（不會唱就放一個版本），<b>把手臂當翅膀慢慢飛</b>，唱完單腳站一下，看誰站得久。出門看到田裡或河邊的白鷺鷥，指給孩子看：「那就是歌裡的鳥！」"
+    ],
+    checks: [
+      "孩子聽到〈大象〉或〈袋鼠〉時會做出動作（跟著大人做也算）",
+      "我們玩的時候，地板有清出空間，不會撞到家具",
+      "我有一次把音樂和生活連起來（例如看到真的動物、鳥）"
+    ],
+    note: { tier: "選", t: "孩子想自己發明動物？很好。隨便放一段音樂，問他「這像什麼動物？」——沒有標準答案。<b>這是在練習用想像力聽音樂。</b>" },
+    cross: [
+      { c: "classical", v: "week-1", to: "第 1 週 音色與樂器辨識", t: "大人想知道每一段是哪個樂器在扮演動物，古典音樂課第 1 週有完整的 14 段對照表。" }
+    ]
+  },
+
+  {
+    n: 7, m: "k2", title: "阿公阿嬤的歌：母語念謠", en: "Grandparents' Songs in Our Mother Tongues",
+    tw: [["k-tianoo", "k-guetgong"], ["k-tianoo"], ["k-guetgong"]],
+    banner: "很多阿公阿嬤小時候是念著〈天黑黑〉〈月光光〉長大的。這個單元請家裡的長輩當老師：<b>用台語、客語、族語，念給孫子聽</b>。",
+    concept: [
+      { tier: "史", t: "〈天黑黑〉（也寫作〈天烏烏〉）原本是閩南語念謠，各地有不同版本。現在最常唱的旋律，據維基百科等資料，是作曲家林福裕依照念謠的語調譜成，1965 年收錄在幸福男聲合唱團的唱片裡。歌詞講阿公挖到泥鰍，阿公想煮鹹、阿嬤想煮淡，兩人吵到把鍋子打破。" },
+      { tier: "史析", t: "〈月光光〉是客家人流傳最廣的童謠之一，開頭常是「月光光，秀才郎」；來源已經不可考，一代一代口耳相傳。閩南語、廣東話也都有自己的〈月光光〉。" },
+      { tier: "析選", t: "周育如教授在〈6種陪玩方法，取代手機養小孩〉（親子天下，2018）裡，把<b>念謠、說故事</b>歸在「語言遊戲」（依轉載文章的摘要）。她談的是陪孩子玩，不是音樂；本單元把念謠當成音樂來玩，是編者的延伸。" },
+      { tier: "選", t: "念謠的好處是<b>不用會唱歌</b>：照著說話的節奏念，一邊念一邊拍手或輕拍孩子的背，就是音樂了。長輩念的和網路上的版本不一樣？<b>照長輩的念</b>——各地本來就有不同版本。" }
+    ],
+    key: "<b>請長輩當老師。</b>念謠不用唱得好聽，照說話的節奏念，就是音樂。",
+    works: ["k-tianoo", "k-guetgong"],
+    tasks: [
+      "<b>必做・5–10 分鐘</b>：請家裡會說台語、客語或族語的長輩，<b>念或唱一首他小時候的歌給孩子聽</b>；你在旁邊跟著學，也可以用手機錄下聲音（只錄聲音就好）。長輩不住在一起，用電話也行。孩子可能聽得很專心，也可能跑去玩——<b>沒關係，下次再念</b>。",
+      "一起念〈天黑黑〉。念到阿公阿嬤吵架那段（一個要煮鹹、一個要煮淡），<b>兩個大人各演一邊</b>，最後「鍋子破了！」大家一起拍手。3 歲以上的孩子可以當阿公或阿嬤。",
+      "晚上看得到月亮時，帶孩子到窗邊或陽台念〈月光光〉（不會客語就放一個版本跟著哼）。<b>會說其他語言的家人，也念自己語言的月亮歌</b>——同一個月亮，好幾種語言。"
+    ],
+    checks: [
+      "孩子聽過家裡長輩用母語念或唱的歌",
+      "我記下（或錄下）了一首長輩小時候的歌",
+      "我們家有一首「自己家的歌」，孩子聽得出來"
+    ],
+    note: { tier: "選", t: "家裡沒有人會母語？也很常見。放一個版本，大人和孩子<b>一起當學生</b>。孩子看到大人也在學，本身就是很好的示範。" },
+    cross: [
+      { c: "taiwan", v: "unit-5", to: "單元 5 客家山歌", t: "大人想多認識客家歌謠，台灣傳統音樂課這個單元從山歌聽起。<b>像在哪裡</b>：都是客語、都是一代一代口傳；<b>不像在哪裡</b>：山歌是大人唱的歌，老山歌的節奏非常自由，不像念謠照說話的拍子走。" },
+      { c: "taiwan", v: "unit-7", to: "單元 7 原住民族歌謠", t: "本專區沒有收錄原住民族的兒歌——編者找不到能查證的版本。大人可以從這個單元認識各族的歌謠，再請族人長輩教孩子。" }
+    ]
+  },
+
+  /* ================= 3–6 歲 ================= */
+  {
+    n: 8, m: "k3", title: "快快慢慢", en: "Fast and Slow",
+    tw: [["k-mountain-king"], ["k-cancan", "k-carnival"], []],
+    banner: "同一段旋律，可以快得像跑步，也可以慢得像烏龜。這個單元用身體聽「速度」：<b>音樂變快，我們變快；音樂變慢，我們變慢</b>。",
+    concept: [
+      { tier: "史", t: "〈山魔王的宮殿〉是葛利格為易卜生的詩劇《皮爾金》寫的配樂（1876 年首演）。整首只有一小段旋律，一直重複，<b>越來越快、越來越大聲</b>，最後像被山妖追著跑。好玩的是，葛利格自己並不喜歡這一段，還寫信抱怨過。" },
+      { tier: "史析", t: "聖桑在《動物狂歡節》的〈烏龜〉裡，把奧芬巴赫輕歌劇《天堂與地獄》裡那段出名的快版舞曲（大家叫它康康舞曲）<b>故意放到非常慢</b>。一般認為這是作曲家開的玩笑：最快的舞，給最慢的動物跳。" },
+      { tier: "選", t: "3–6 歲的孩子開始會比較了。<b>先用身體感覺快慢，再用嘴巴說</b>：「剛剛那段是快的還是慢的？」說錯也沒關係，再聽一次。" }
+    ],
+    key: "<b>先用腳聽快慢，再用嘴巴說。</b>",
+    works: ["k-mountain-king", "k-cancan"],
+    extraWorks: ["k-carnival"],
+    tasks: [
+      "<b>必做・5 分鐘</b>：放〈山魔王的宮殿〉（約兩分半鐘）。一開始大家<b>踮著腳尖、偷偷地走</b>；音樂越來越快，腳步就越來越快（在家裡用原地踏步代替跑步，比較不會撞到）；最後大聲的地方可以跺腳、揮手。孩子跟不上變快<b>也沒關係</b>；覺得有點可怕的話，抱著他一起聽也可以，不喜歡就換下一首。",
+      "先放奧芬巴赫的康康舞曲，大家原地快快踏步；再放《動物狂歡節》的〈烏龜〉，<b>趴下來慢慢爬</b>。問孩子：「烏龜的歌，跟剛剛那首是不是很像？」聽不出來很正常，大人可以用快、慢兩種速度哼給他聽。",
+      "玩「快慢火車」：大人唱一首孩子熟的歌（〈兩隻老虎〉就很好），<b>孩子當火車頭決定快慢</b>——他走快你就唱快，他走慢你就唱慢。這一次換孩子指揮你。這個活動不用放音樂。"
+    ],
+    checks: [
+      "孩子能用身體跟上音樂變快（跟著大人也算）",
+      "孩子說過「這首好快」「這首好慢」之類的話（還沒有也沒關係）",
+      "在家裡玩跑跳遊戲前，我會先清出空間"
+    ],
+    note: { tier: "選", t: "覺得〈山魔王〉太嚇人？對一些孩子來說是的。可以先說好：「這是山妖在跳舞，不是真的。」或者只聽前面小聲的那一段。<b>孩子說不要，就尊重他。</b>" },
+    cross: [
+      { c: "classical", v: "week-17", to: "第 17 週 國民樂派", t: "〈山魔王的宮殿〉出自葛利格的《皮爾金組曲》。大人想聽完整的組曲——還有〈晨曲〉其實描寫的是摩洛哥沙漠的日出——古典音樂課這一週有。" }
+    ]
+  },
+
+  {
+    n: 9, m: "k3", title: "大聲小聲", en: "Loud and Soft",
+    tw: [["k-surprise"], ["k-bolero"], []],
+    banner: "音樂裡的大聲和小聲，是作曲家故意寫的。這個單元玩一首「突然大聲」和一首「慢慢變大聲」的曲子——<b>但手機音量一直保持小聲</b>。",
+    concept: [
+      { tier: "史析", t: "海頓的《驚愕》交響曲（第 94 號，1792 年在倫敦首演）第二樂章，一開始是很輕、很小聲的旋律，<b>然後突然「碰！」一聲全團大聲</b>。流傳最廣的說法是「為了叫醒打瞌睡的聽眾」；但據海頓晚年告訴傳記作者的說法，他是想<b>用新鮮的東西讓聽眾驚喜</b>。" },
+      { tier: "史", t: "拉威爾的《波麗露》（1928 年）從頭到尾是同一段旋律、同一個小鼓節奏，<b>大約十五分鐘裡，從很小聲一路變到很大聲</b>。一開始是小鼓輕輕地敲、長笛吹旋律，最後整個樂團一起演奏。" },
+      { tier: "選", t: "<b>音樂裡的大聲，不等於把喇叭開大聲。</b>請在音樂最小聲的地方把音量調好（小到可以輕鬆說話），之後就不要再調大。聽到大聲的段落，是音樂自己變大，不是手機。" },
+      { tier: "選", t: "大聲小聲也可以用身體表現：小聲時蹲低、輕輕拍；大聲時站起來、張開手。3–6 歲的孩子也可以試著<b>用一句話說出感覺</b>：「嚇一跳」「好大」「好安靜」。" }
+    ],
+    key: "<b>大聲小聲是音樂自己的事，手機音量一直小聲。</b>",
+    works: ["k-surprise", "k-bolero"],
+    tasks: [
+      "<b>必做・5 分鐘</b>：放海頓《驚愕》的第二樂章。先跟孩子說：「這首歌會有一個驚喜，聽到就跳起來！」大家蹲著、輕輕地聽，<b>聽到「碰！」就一起跳起來</b>（大約在開始後半分鐘，依版本不同）。孩子可能被嚇到、大笑、要你再放一次，也可能沒什麼反應——<b>都沒關係</b>，想再聽就再放。被嚇哭的話，抱著他，告訴他「是樂團在開玩笑」。",
+      "放《波麗露》的<b>開頭一分鐘</b>，再跳到<b>最後一分鐘</b>（不用聽完十五分鐘；跳到結尾前不要調大音量）。問孩子：「哪一段比較大聲？哪一段樂器比較多？」開頭時大家蹲著輕輕拍，最後站起來大大地拍。",
+      "玩「大聲小聲指揮家」：大人用手勢當指揮，<b>手張開就唱大聲、手合起來就唱小聲</b>，唱一首孩子熟的歌；然後換孩子當指揮。大聲是「用力唱」，不是尖叫——可以說「大聲到像在公園叫朋友，不是像警車」。這個活動不用放音樂。"
+    ],
+    checks: [
+      "我放音樂前，會先在小聲的段落把音量調好",
+      "孩子能用動作或一句話，表達「大聲」和「小聲」的不同",
+      "孩子當過一次指揮"
+    ],
+    note: { tier: "史選", t: "世界衛生組織與國際電信聯盟訂的安全聆聽標準，<b>兒童的建議上限比成人更低</b>（每週 40 小時、平均 75 分貝；成人是 80 分貝），並建議聽音樂的裝置提供家長控制音量的功能（WHO–ITU H.870，2019）。在家裡不用去量分貝：<b>大人不用提高聲音就能說話，就是適合的音量</b>。" },
+    cross: [
+      { c: "classical", v: "week-3", to: "第 3 週 曲式", t: "《驚愕》第二樂章其實是「主題與變奏」：同一段旋律出現五次，每次換一種樣子。古典音樂課第 3 週有完整的聽法。" },
+      { c: "classical", v: "week-18", to: "第 18 週 印象派", t: "大人想完整聽一次《波麗露》十五分鐘的累積，以及每一輪是哪個樂器在吹旋律，古典音樂課第 18 週有對照表。" }
+    ]
+  },
+
+  {
+    n: 10, m: "k3", title: "用故事聽樂器", en: "Stories That Introduce Instruments",
+    tw: [["k-peter"], ["k-peter"], ["k-ypg"]],
+    banner: "小鳥是長笛，鴨子是雙簧管，大野狼是法國號。《彼得與狼》用故事帶孩子認識樂器——<b>最好的旁白，是你</b>。",
+    concept: [
+      { tier: "史", t: "普羅高菲夫 1936 年受莫斯科一家兒童劇院委託，寫了《彼得與狼》，<b>目的就是讓孩子認識樂器</b>。故事和旁白也是他自己寫的。每個角色都由固定的樂器扮演（見下表），這是他寫在樂譜上的安排，不是後人的解釋。" },
+      { tier: "史選", t: "周育如教授與張鑑如教授 2008 年的研究，請孩子在親子共讀前後各講一次同一本圖畫書的故事，分析孩子會不會說出角色「在想什麼、為什麼這樣做」（發表於《教育心理學報》）。<b>這是關於說故事的研究，不是音樂</b>；編者把同樣的問法用在聽音樂故事上：狼出場時，問孩子「小鳥現在在想什麼？」" },
+      { tier: "選", t: "3–4 歲的孩子記住一兩個角色就很好，例如「小鳥＝高高的、快快的聲音」「狼＝低低的、可怕的聲音」。5–6 歲可以挑戰全部七個角色，或聽布瑞頓的《青少年管弦樂入門》，認識更多樂器。" }
+    ],
+    table: {
+      head: ["角色", "樂器", "聽起來"],
+      rows: [
+        ["彼得", "弦樂（小提琴等）", "明亮、輕快"],
+        ["小鳥", "長笛", "很高、很快，像在飛"],
+        ["鴨子", "雙簧管", "有點鼻音，搖搖擺擺"],
+        ["貓", "單簧管", "低低的，一步一步躡手躡腳"],
+        ["爺爺", "低音管", "很低，像在碎碎念"],
+        ["大野狼", "三支法國號", "低沉，有點可怕"],
+        ["獵人", "木管，加上定音鼓、大鼓", "行進的腳步；槍聲是鼓"]
+      ]
+    },
+    key: "<b>一個角色，一個樂器。</b>先認兩個就好：高高快快的小鳥，低低可怕的狼。",
+    works: ["k-peter", "k-ypg"],
+    tasks: [
+      "<b>必做・10 分鐘</b>：放《彼得與狼》的<b>開頭介紹</b>（旁白會讓每個角色的樂器先出來一次）。旁白是英文也沒關係：<b>每出現一個新角色就按暫停，用中文說「小鳥來了！是長笛」</b>，一起模仿那個角色的動作。今天只聽到狼出場為止。孩子可能一直要你「再放小鳥」——那就再放。",
+      "隔天聽<b>後半段</b>（狼出現之後）。按暫停問孩子：「小鳥現在在想什麼？」「貓為什麼爬到樹上？」<b>孩子的答案沒有對錯</b>，亂編也很好——他在練習想別人的心情。故事裡鴨子被狼吞下去，有的孩子會難過；可以告訴他：「仔細聽，最後鴨子還在狼的肚子裡叫呢。」",
+      "5–6 歲的孩子：放布瑞頓《青少年管弦樂入門》中間<b>樂器一種一種輪流出場</b>的部分（旁白版會報出樂器名稱），再一起找找家裡「長得像」的東西：笛子像吸管、鼓像鍋子。3–4 歲的孩子可以跳過這項。"
+    ],
+    checks: [
+      "孩子聽到長笛（小鳥）或法國號（狼）時，認得出是哪個角色（一個也算）",
+      "我們邊聽邊聊過角色的心情",
+      "故事讓孩子害怕時，我有陪著他，或先暫停"
+    ],
+    note: { tier: "選", t: "孩子聽了一次就說「我不要聽狼」？很多孩子都這樣。可以先只聽小鳥和鴨子的段落，<b>等他想聽狼的時候再聽</b>；也可以抱著他一起聽，告訴他：「狼是法國號吹的，不是真的狼。」" },
+    cross: [
+      { c: "classical", v: "week-1", to: "第 1 週 音色與樂器辨識", t: "《彼得與狼》《青少年管弦樂入門》都是古典音樂課第 1 週的曲子。大人想自己先把樂器聽熟，可以從那裡開始。" },
+      { c: "taiwan", v: "p-inst", to: "樂器辨識", t: "台灣也有自己的樂器：嗩吶、月琴、殼仔弦、口簧琴……台灣傳統音樂課的樂器辨識頁有手繪線稿，可以和孩子一起看圖、猜聲音。" },
+      { c: "jazz", v: "p-inst", to: "樂器辨識", t: "爵士樂團的小號、薩克斯風、低音提琴、爵士鼓怎麼分辨，爵士樂課有一頁整理。" }
+    ]
+  },
+
+  {
+    n: 11, m: "k3", title: "同一首歌，換一件衣服", en: "Same Song, New Clothes",
+    tw: [["k-mahler1"], ["k-sugarplum", "k-sugarrum"], ["k-twinkle"]],
+    banner: "〈兩隻老虎〉可以變成悲傷的慢歌，芭蕾舞曲可以變成爵士，〈小星星〉可以變成莫札特的鋼琴曲。這個單元玩「<b>認出老朋友</b>」：聽聽同一首歌換了什麼衣服。",
+    concept: [
+      { tier: "史", t: "〈兩隻老虎〉的旋律是法國童謠〈Frère Jacques〉。馬勒在第一號交響曲（1889 年首演）的第三樂章，<b>把它改成小調、放慢，變成像送葬隊伍的慢歌</b>，開頭由定音鼓和一把低音提琴獨奏。" },
+      { tier: "史析", t: "柴可夫斯基的芭蕾舞劇《胡桃鉗》（1892 年首演）裡，〈糖梅仙子之舞〉用了當時很新的樂器<b>鋼片琴</b>，聲音像小鈴鐺；據說他特地請出版商保密，不讓別的作曲家先用。1960 年，艾靈頓公爵（Duke Ellington）和 Billy Strayhorn 把整套《胡桃鉗》改編成爵士，這一段叫〈Sugar Rum Cherry〉，主角換成了低沉的薩克斯風。" },
+      { tier: "史", t: "〈小星星〉的旋律來自一首法國老歌，莫札特用它寫了<b>十二段變奏</b>；英文的〈Twinkle, Twinkle, Little Star〉和字母歌，也是同一個旋律。" },
+      { tier: "史選", t: "周育如教授與黃迺毓教授 2010 年的研究發現，親子共讀時，<b>大人說明「角色因為想了什麼，所以有這種情緒」</b>，和孩子理解情緒的能力有關；而台灣父母共讀時，多半只說出情緒的名稱（發表於《教育科學研究期刊》）。這是共讀的研究；編者把它用在聽音樂上：聽到悲傷版的〈兩隻老虎〉時，問孩子「老虎怎麼了？為什麼聽起來難過？」" }
+    ],
+    key: "<b>先認出老朋友，再聽它換了什麼</b>：變快了？變慢了？換樂器了？變難過了？",
+    works: ["k-mahler1", "k-sugarplum", "k-sugarrum"],
+    extraWorks: ["k-twinkle"],
+    tasks: [
+      "<b>必做・5 分鐘</b>：先一起唱一次〈兩隻老虎〉，再放馬勒第一號交響曲第三樂章的<b>開頭一、兩分鐘</b>。問孩子：「你聽到什麼歌？」認出來的話，再問：「老虎怎麼了？為什麼聽起來這麼慢、這麼難過？」<b>孩子亂編故事也很好</b>；沒認出來也沒關係，大人跟著哼一次，他就會發現。",
+      "放柴可夫斯基〈糖梅仙子之舞〉，再放艾靈頓公爵的〈Sugar Rum Cherry〉。先不說是同一首，<b>問孩子：「這兩首有沒有哪裡很像？」</b>再問：「哪一首像仙子？哪一首像晚上在散步？」沒有標準答案。",
+      "放莫札特〈小星星變奏曲〉，<b>每聽到孩子認得的〈小星星〉旋律，就舉手</b>；旋律藏起來的段落，大家一起歪頭「咦？去哪裡了？」3 歲的孩子聽前兩三段就夠了。"
+    ],
+    checks: [
+      "孩子在另一個版本裡認出過熟悉的旋律（一次也算）",
+      "我們聊過「這首聽起來開心還是難過，為什麼」",
+      "我能說出一首曲子「換了什麼衣服」：變快、變慢、換樂器或變難過"
+    ],
+    note: { tier: "選", t: "這個單元大人也會有收穫：很多大人是第一次發現，〈小星星〉、字母歌和莫札特是同一個旋律。<b>把你的驚訝說出來</b>，孩子會跟著好奇。" },
+    cross: [
+      { c: "jazz", v: "unit-6", to: "單元 6 大樂團與歌手", t: "〈Sugar Rum Cherry〉是艾靈頓公爵的大樂團演奏的。大人想知道他的樂團特別在哪裡——他依照每一位團員的聲音寫曲——爵士樂課這個單元有。" }
+    ]
+  },
+
+  {
+    n: 12, m: "k3", title: "一起來做音樂", en: "Let's Make Music Together",
+    tw: [[], ["k-atisket"], ["k-typewriter"]],
+    banner: "最後一個單元，換孩子當樂手：<b>用家裡的東西做樂器，跟著音樂一起敲、一起搖</b>。做得好不好不重要，一起做才重要。",
+    concept: [
+      { tier: "史", t: "德國馬克斯普朗克研究所的研究：4 歲的孩子一起唱歌、玩音樂遊戲之後，和玩沒有音樂的遊戲的孩子相比，<b>比較願意互相幫忙、合作</b>（Kirschner 與 Tomasello，2010）。不過 2021 年另一組研究者在幼兒園重做類似的實驗，<b>沒有看到同樣的效果</b>（Baier 等人）。所以目前只能說：可能有幫助，還不確定。" },
+      { tier: "史", t: "澳洲一項追蹤約三千個孩子的研究發現，孩子 2–3 歲時家裡<b>常一起唱歌、玩音樂</b>，和孩子之後的詞彙、數數、專注和社交表現有小小的關聯（Williams 等人，2015）。這是「相關」，不能證明是音樂造成的——也可能是常一起玩音樂的家庭，本來就常陪孩子。" },
+      { tier: "史選", t: "做樂器要注意安全：經濟部標準檢驗局的玩具安全資料指出，給 3 歲以下孩子的玩具不得含有小零件，因為可能被吞下、噎到。自己做沙鈴時，<b>裡面的米粒、豆子就是小零件</b>：瓶蓋要用膠帶封牢，大人全程在旁邊，每次玩之前檢查有沒有裂開；3 歲以下的孩子，建議大人搖給他聽就好。" },
+      { tier: "析", t: "會發出聲音的玩具樂器，有些其實很大聲。美國聽力語言學會（ASHA）建議挑可以調音量或有開關的玩具，太吵的可以在喇叭上貼膠帶。" }
+    ],
+    key: "<b>孩子敲，你跟；你唱，孩子敲。</b>節奏亂掉很正常，笑著繼續就好。",
+    works: ["k-typewriter", "k-atisket"],
+    tasks: [
+      "<b>必做・10 分鐘</b>：和孩子一起做沙鈴：乾淨的空寶特瓶放一小把米或豆子，<b>瓶蓋旋緊，再用膠帶繞幾圈封牢</b>。做好後一起搖，唱一首孩子熟的歌。孩子可能只想一直亂搖、對不上拍子——<b>沒關係，那就是他的音樂</b>。玩完收到孩子拿不到的地方。（3 歲以下：大人搖給他聽，不讓他自己拿。）",
+      "放 Ella Fitzgerald 的〈A-Tisket, A-Tasket〉，<b>大家拿沙鈴、鍋蓋、湯匙一起伴奏</b>（小心別敲到手指和臉）。這首歌是 Ella 把一首老童謠改成的爵士歌。想挑戰的話，試試在第 2、4 拍搖（數「1、2、3、4」，搖在 2 和 4）——搖不到也完全沒關係。",
+      "放安德森〈打字機〉（大約兩分鐘）：<b>打字機在這首曲子裡是樂器</b>！聽到打字聲，大家用手指在桌上「打字」；聽到「叮！」就舉手。之後一起找找看：家裡還有什麼東西可以當樂器？"
+    ],
+    checks: [
+      "自製樂器的蓋子封牢了，玩完有收好",
+      "孩子跟著音樂敲過或搖過（亂敲也算）",
+      "我們一起想出至少一樣「家裡的樂器」"
+    ],
+    note: { tier: "史選", t: "想帶孩子去聽現場音樂？國內有樂團和場館辦過專為 0–3 歲或親子設計的音樂會，有的標明可以隨時進出座位（場次每年不同，請查各單位最新公告）。<b>挑這種場次，坐在走道旁，幼兒戴耳罩（不要用耳塞），孩子累了就離開</b>——第一次去，聽十分鐘就很成功。" },
+    after: "<b>十二個單元都玩過了？</b>接下來不用一直找新曲子。把孩子最喜歡的那幾首一直玩下去，或回到前面的單元換一種玩法。孩子長大，音樂也會跟著長大。",
+    cross: [
+      { c: "jazz", v: "unit-1", to: "單元 1 搖擺與節奏組", t: "〈A-Tisket, A-Tasket〉是搖擺樂時代的歌。大人想知道「搖擺」是什麼、為什麼要拍在第 2、4 拍，可以從爵士樂課單元 1 開始。" }
+    ]
+  }
+
+  ];
+})();
+
+</script>
+<script>
+/* 學齡前專區．參考頁面（資料驅動，由 app.js 的 pageHTML() 渲染）
+   appendix: true 的頁面排在側邊欄的「附錄」區。
+   注意：folds[].t 會被跳脫，只能放純文字；folds[].sub、p、ul 等可以放 HTML。 */
+(function () {
+  var K = (window.COURSES = window.COURSES || {}).kids;
+  var core = K.core;
+  var A = function (url, text) { return '<a href="' + url + '" target="_blank" rel="noopener">' + text + "</a>"; };
+
+  K.pages = [
+  /* ---------------------------------------------------------------- */
+  {
+    id: "p-start", icon: "始", title: "先從這裡開始", en: "Start Here · Ten Minutes a Day",
+    blocks: [
+      { p: "這個專區有 12 個單元，每個單元有三個親子活動。<b>你不用照順序，也不用每個都做。</b>先讀這一頁，五分鐘就夠。" },
+      { banner: "<b>只要記得三件事：</b><br>① 你的聲音最重要，錄音是給大人學旋律用的<br>② 一起唱、一起動，比安靜坐著聽更好玩<br>③ 孩子沒興趣就停，明天再試" },
+
+      { h3: "每天 10 分鐘，可以這樣安排", tier: "選" },
+      { ol: [
+        "<b>挑一個固定的時間</b>：洗完澡、換完尿布、睡前、坐車時都可以。時間固定，比較容易變成習慣。",
+        "<b>先唱一首孩子熟的歌</b>（約 2 分鐘）：熟悉的歌最容易開始。",
+        "<b>做單元裡的一個活動</b>（約 5 分鐘）：第一個活動最簡單，很多不用放音樂。",
+        "<b>用一首慢歌收尾</b>（約 2 分鐘）：從動到靜，也讓孩子知道「結束了」。",
+        "<b>今天沒做也沒關係。</b>一星期玩三、四天就很好。"
+      ] },
+
+      { h3: "五個原則" },
+      { tier: "史選", p: "<b>1. 你的聲音最重要。</b>寶寶看人唱歌時，比看人說話專注得更久（Nakata 與 Trehub，2004）；語言研究也發現，寶寶從真人身上學得到的，從錄影、錄音學不到（Kuhl 等人，2003）。所以本專區的錄音，是給大人學旋律用的：聽一兩遍，然後換你唱。" },
+      { tier: "史", p: "<b>2. 一起唱、一起動。</b>大家一起參與的親子音樂課，比只在旁邊放音樂，寶寶的溝通手勢和社交表現比較好（Gerry 等人，2012）；被抱著一起跟拍子動的寶寶，之後比較願意幫忙（Cirelli 等人，2014）。都是小型研究，效果不大，但方向一致。" },
+      { tier: "選", p: "<b>3. 重複是好事。</b>孩子一直要聽同一首，不是沒進步，是他正在熟悉它。大人聽膩了，可以換一種玩法：唱快一點、唱慢一點、換成台語唱。（這一條是編者的判斷。）" },
+      { tier: "選", p: "<b>4. 跟著孩子的反應走。</b>孩子轉開頭、揉眼睛、開始鬧，就停；他笑著要「再一次」，就再一次。<b>沒反應也沒關係</b>——可能只是累了，或正在用自己的方式聽。" },
+      { tier: "史", p: "<b>5. 聽聲音，不看螢幕。</b>世界衛生組織不建議 2 歲以下的孩子看螢幕；衛福部也建議 2 歲以下不看、2 歲以上每天不超過 1 小時。要放音樂時，<b>大人先找好、按下播放，再把手機螢幕朝下</b>。" },
+      { note: "<b>關於周育如教授：</b>本專區參考了清華大學幼兒教育學系周育如教授關於親子互動、親子共讀的研究與文章（見「參考資料」）。周教授的研究和文章談的多半是親子共讀、對話與陪玩（只有少數幾處提到聽音樂、念謠），本專區把同樣的互動原則用在一起聽音樂、唱歌上——這是編者的延伸，不是她的說法。本專區未經周教授審閱，也不代表她推薦本站。" },
+
+      { h3: "三首先試試", tier: "選" },
+      { picks: [
+        { label: "〈布拉姆斯搖籃曲〉", sub: "0–1 歲 · 單元 1。<b>旋律短、一直重複</b>，聽兩遍大人就能哼", q: "Brahms Wiegenlied Op. 49 No. 4", qa: "hifi" },
+        { label: "〈拉德茨基進行曲〉", sub: "1–3 歲 · 單元 4。新年音樂會的現場錄音，<b>聽得到全場觀眾一起拍手</b>", q: "Radetzky March Karajan New Year's Concert 1987", qa: "hifi" },
+        { label: "《動物狂歡節》〈大象〉", sub: "1–6 歲 · 單元 6。低音提琴扮大象，<b>一分多鐘，一起重重地走</b>", q: "Saint-Saens Carnival of the Animals The Elephant", qa: "hifi" }
+      ] },
+
+      { h3: "常見的疑問" },
+      { folds: [
+        { t: "我不會唱歌，也記不住歌詞", blocks: [
+          { tier: "選", p: "寶寶不會打分數。<b>哼調子、唱「啦啦啦」、用念的，都算。</b>記不住歌詞就自己編：用一首你會的旋律，配上眼前的事——「寶寶要洗澡了，洗洗小手、洗洗腳」——就是一首新歌。" },
+          { p: "想學新歌：放錄音聽一兩遍，先記住第一句就好，下次再學第二句。" } ] },
+        { t: "孩子都沒反應，是不是不喜歡？", blocks: [
+          { tier: "選", p: "很多孩子聽音樂時<b>看起來沒在聽，其實有</b>：他可能停下手上的動作、盯著你看，或過幾天突然自己哼出來。也可能那天累了、餓了。換個時間再試，或換一首。" },
+          { tier: "史", p: "如果你擔心的是<b>聽力</b>，而不是喜不喜歡音樂：兒童健康手冊的家長紀錄事項裡，2 歲以下有「聽力簡易居家行為量表」，家長可以自己勾；勾「否」超過 3 項，衛福部建議帶去做聽力篩檢。也可以直接問小兒科醫師。" } ] },
+        { t: "家裡有不同年紀的孩子", blocks: [
+          { tier: "選", p: "挑大孩子的活動，請他當「小老師」帶弟弟妹妹——3–6 歲的孩子很喜歡示範。小的孩子抱在身上一起動就好。〈兩隻老虎〉〈天黑黑〉這種全家都會的歌，最適合一起玩。" } ] },
+        { t: "為什麼播放按鈕預設是 YouTube？", blocks: [
+          { tier: "選", p: "因為最常用這個專區的人——包括阿公阿嬤——不一定有 KKBOX 帳號。YouTube 免費、不用登入，台語童謠的版本也比較多。缺點是<b>會播影片、會自動播放下一支、有廣告</b>，所以請記得三句話：<b>大人先找好、按播放、螢幕朝下；關掉自動播放；廣告出現先調小聲。</b>" },
+          { p: "家裡有 KKBOX 的話，到 <b>⚙ 設定 → 播放平台</b> 改成 KKBOX——只有聲音，孩子比較不會被畫面吸引。每首曲子兩個平台的按鈕都有。" } ] },
+        { t: "這個專區是誰寫的？", blocks: [
+          { p: "本專區由編者整理公開的研究、官方建議與專家文章寫成，<b>沒有經過幼教老師、醫師或語言治療師審閱</b>，不能取代他們的個別建議。引用的研究都寫了作者和年份，完整清單在「參考資料」。" },
+          { p: "每一段前面都標了來源的種類：【史】有出處的事實、研究結果或官方建議；【析】專家通說，或只有初步、相關性結果的研究；【選】編者的建議。" } ] }
+      ] }
+    ]
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
+    id: "p-safe", icon: "安", title: "放音樂前先看：音量、螢幕與安全", en: "Before You Press Play · Volume, Screens & Safety",
+    blocks: [
+      { p: "和孩子一起聽音樂時，最常被問到的安全問題整理在這一頁。<b>先看下面四句話，有疑問再點開細節。</b>" },
+      { banner: "<b>四句話：</b><br>① 音量小到大人不用提高聲音就能說話<br>② 要放音樂時，手機螢幕朝下<br>③ 抱著搖的時候托住頭和脖子，動作小而慢<br>④ 自製樂器要封牢，大人在旁邊" },
+
+      { h3: "一、音量" },
+      { tier: "史", p: "世界衛生組織與國際電信聯盟訂的安全聆聽標準（H.870，2019），<b>兒童的建議上限比成人更低</b>：每週 40 小時、平均 75 分貝（成人是 80 分貝），並建議聽音樂的裝置提供家長控制音量的功能。" },
+      { tier: "選", p: "在家裡不用去量分貝。簡單的判斷法：<b>大人不用提高聲音就能說話，就是適合的音量。</b>放之前先在最小聲的段落調好，之後就不要再調大。" },
+      { folds: [
+        { t: "耳機：0–6 歲建議不要戴", sub: "編者判斷", blocks: [
+          { tier: "選", p: "編者沒有找到官方「幾歲以下不能戴耳機」的明文，官方指引多半談的是音量上限。但本專區建議 0–6 歲<b>不要戴耳機聽音樂</b>：聲音直接進耳朵，大人不知道實際有多大聲，孩子也不會說「太大聲了」。用喇叭小聲放、大家一起聽，本來就比較好玩。" },
+          { tier: "史", p: "一定要用的時候（例如長途搭機）：美國國家耳聾與溝通障礙研究所（NIDCD）提醒，即使是標示「限音」的兒童耳機，大人仍要注意音量和使用時間；一項實測 6 款兒童耳機的研究也發現，標示「限音」的耳機接上筆電或 CD 音響時，有的音量仍然遠超過 85 分貝（Stone 等人，2019）。" } ] },
+        { t: "白噪音機、助眠機", blocks: [
+          { tier: "史", p: "美國一項研究測試市售的嬰兒助眠機：<b>開到最大聲時，在 30 公分處都超過 50 分貝</b>。研究者建議：放得離嬰兒床遠一點、不要放在床裡、用最小聲、不要長時間開著（Hugh 等人，2014）。" } ] },
+        { t: "會發出聲音的玩具", blocks: [
+          { tier: "析", p: "有些玩具樂器、發聲玩具其實很大聲，孩子又常把它拿得很近。美國聽力語言學會（ASHA）建議挑可以調音量或有開關的玩具，太吵的可以在喇叭上貼膠帶；美國加州大學爾灣分校醫療中心（UCI Health）的文章建議，用手臂伸直的距離試聽玩具的音量。" } ] },
+        { t: "帶孩子去音樂會、演唱會", blocks: [
+          { tier: "史", p: "世界衛生組織 2022 年為表演場館訂了安全聆聽的建議，包括控制音量、提供聽力保護、設置安靜區。美國兒科醫學會建議，太吵的場合就離開，或讓孩子戴耳罩；美國聽力語言學會也建議兒童用<b>耳罩，不要用耳塞</b>——耳塞是小東西，有噎到的風險。" },
+          { tier: "選", p: "第一次帶孩子聽現場，<b>挑專為幼兒或親子設計的場次</b>：時間短，有的可以隨時進出。坐在走道旁，孩子累了、怕了就離開。很吵的演唱會、跨年晚會，建議等孩子大一點再說。" } ] }
+      ] },
+
+      { h3: "二、螢幕" },
+      { p: "YouTube 會播影片，也會自動播放下一支。各單位對幼兒看螢幕的建議整理如下（這些建議談的是<b>看螢幕</b>的時間）：" },
+      { table: {
+        head: ["年齡", "世界衛生組織（2019）", "美國兒科醫學會（2016）", "衛福部"],
+        rows: [
+          ["未滿 1 歲半", "不建議看螢幕", "避免看螢幕（視訊通話除外）", "2 歲以下不看螢幕"],
+          ["1 歲半到 2 歲", "不建議看螢幕", "要看的話，挑優質的內容，大人陪著看", "2 歲以下不看螢幕"],
+          ["2–5 歲", "每天不超過 1 小時，越少越好（指引涵蓋到 4 歲）", "每天不超過 1 小時，大人陪著看", "每天不超過 1 小時；看 30 分鐘休息 10 分鐘"]
+        ] } },
+      { tier: "選", p: "本專區的做法：<b>大人先找好、按下播放，再把手機螢幕朝下</b>（或放在孩子看不到的高處）；關掉 YouTube 的自動播放；廣告出現時先調小聲。孩子一直想搶手機看畫面，就換成你自己唱。" },
+      { tier: "史", p: "電視開著當背景也有影響：一項用錄音器材記錄家中整天聲音的研究發現，電視聲音出現時，大人對孩子說的話、孩子自己發出的聲音、一來一往的對話都比較少（Christakis 等人，2009）。沒人在看，就關掉。" },
+      { tier: "析", p: "清華大學周育如教授在親子天下的文章〈6種陪玩方法，取代手機養小孩〉中提到，用手機影片哄孩子，會讓孩子變成被動的接收者；她建議的替代方式裡，包括聽音樂這類感官遊戲（依轉載文章的摘要）。" },
+
+      { h3: "三、抱著搖的時候" },
+      { tier: "史", p: "國民健康署提醒安撫哭鬧寶寶的「<b>3不2要</b>」：<b>不亂晃</b>（不要抓著腋下猛搖、不要放在大腿上劇烈晃動）、<b>不拋接</b>、<b>不撞擊</b>；<b>要支撐</b>（抱起時雙手托住頭和脖子）、<b>要耐心</b>（安撫不了時換人接手，或用寶寶喜歡的玩具、音樂轉移注意力）。衛福部引述兒科醫學會的說明：日常抱著輕輕搖、和寶寶玩時的輕微晃動，通常不會造成傷害；會造成腦傷的是劇烈搖晃。" },
+      { tier: "選", p: "跟著音樂搖或顛的時候，動作<b>小而慢</b>，手一直扶著孩子。不拋高、不甩。自己覺得快受不了的時候，先把寶寶放在安全的床上，或請別人接手。" },
+
+      { h3: "四、自製樂器與小零件" },
+      { tier: "史", p: "經濟部標準檢驗局的玩具安全資料指出：<b>給 3 歲以下孩子的玩具，不得含有小零件</b>，因為可能被吞下或噎到；3 歲以上的玩具如果含有小零件，要標示警語。" },
+      { tier: "選", p: "本專區的做法：" },
+      { ul: [
+        "沙鈴裡的米、豆子、珠子<b>就是小零件</b>：瓶蓋旋緊，再用膠帶繞幾圈封牢。",
+        "每次玩之前，檢查瓶子有沒有裂開、膠帶有沒有鬆。",
+        "大人全程在旁邊；玩完收到孩子拿不到的地方。",
+        "3 歲以下：大人搖給他聽就好，不讓他自己拿。",
+        "敲鍋蓋、湯匙時，小心手指和臉；不要敲玻璃或陶瓷。"
+      ] },
+
+      { h3: "五、聽力與說話：什麼時候問醫師" },
+      { tier: "史", p: "台灣的新生兒聽力篩檢，自民國 101 年起由國民健康署全面補助（出生未滿 3 個月）。衛福部提醒，<b>通過篩檢，也不代表以後一定沒問題</b>——有些聽力損失是後來才出現的。" },
+      { ul: [
+        "<b>兒童預防保健</b>：未滿 7 歲有 9 次兒童預防保健（民國 115 年 7 月起由 7 次增為 9 次）和 6 次兒童發展篩檢，可以順便問醫師聽力和說話的問題。",
+        "<b>兒童健康手冊</b>：2 歲以下有「聽力簡易居家行為量表」，家長可以自己勾；勾「否」超過 3 項，建議做聽力篩檢。衛福部也建議 3–4 歲再做一次聽力篩檢。",
+        "<b>叫名字很少有反應、說話明顯比同齡孩子慢、說不清楚</b>：請帶去看醫師。",
+        "醫師認為需要進一步評估時，會轉介到<b>兒童發展聯合評估中心</b>（民國 114 年國健署補助全國 88 家）。"
+      ] },
+      { note: "<b>這一頁不是醫療建議。</b>每個孩子的情況不同，有疑問請直接問醫師；帶孩子做兒童預防保健的時候，就是問問題的好機會。" }
+    ]
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
+    id: "p-myth", icon: "查", title: "常見說法查證", en: "Common Claims, Checked",
+    blocks: [
+      { p: "關於孩子和音樂，網路上有很多說法。下面七則，每一則都寫了<b>目前知道的事</b>（附出處）和<b>編者的建議</b>。" },
+      { banner: "<b>一句話版本：</b>沒有哪一首曲子能讓孩子變聰明。研究看到的好處，多半來自<b>大人和孩子一起唱、一起動</b>——而且效果不大。所以放輕鬆，好玩最重要。" },
+      { folds: [
+        { t: "「聽莫札特會變聰明」", sub: "莫札特效應", blocks: [
+          { tier: "史", p: "這個說法來自 1993 年刊在《自然》期刊的一項研究：36 位<b>大學生</b>聽了 10 分鐘莫札特的雙鋼琴奏鳴曲後，一項空間推理作業的成績短暫進步，效果只維持大約 10–15 分鐘（Rauscher 等人，1993）。研究對象不是嬰兒，測的也不是智力。" },
+          { tier: "史", p: "之後很多研究者重做，結果不一致。1999 年的整合分析認為效果很小（Chabris，1999）；2010 年維也納大學的研究者整合更多研究，結論是<b>沒有可靠的證據支持莫札特效應</b>（Pietschnig 等人，2010）。" },
+          { tier: "史", p: "但這個說法當時傳得很快：1998 年，美國喬治亞州州長提議編列預算，送每個新生兒一張古典音樂 CD。" },
+          { tier: "選", p: "莫札特的音樂很好聽，值得聽——<b>理由是好聽，不是變聰明。</b>" } ] },
+        { t: "「懷孕時要聽胎教音樂」", blocks: [
+          { tier: "史", p: "寶寶在肚子裡確實聽得到聲音。芬蘭的一項研究讓媽媽在懷孕最後幾個月常放〈小星星〉，寶寶出生後和 4 個月大時，腦波對這首歌的反應和沒聽過的寶寶不一樣（Partanen 等人，2013）。也就是說，寶寶會「記得」聽過的聲音。不過樣本很小，也沒有證明這對之後的發展有什麼好處。" },
+          { tier: "選", p: "編者沒有找到官方建議孕婦聽特定的胎教音樂。喜歡的話，<b>唱歌、跟肚子裡的寶寶說話</b>就很好。不建議把耳機貼在肚子上放音樂：沒有證據說有幫助，也沒辦法知道寶寶聽到多大聲。" } ] },
+        { t: "「樂器要越早學越好」", blocks: [
+          { tier: "析", p: "教育部的《幼兒園教保活動課程大綱》把「美感」列為六大領域之一，重點是探索、表現和欣賞，不是技巧訓練；也有教學資料特別提醒，美感領域不等於才藝課。（編者讀到的是研究與教學資料的摘要，不是大綱原文。）" },
+          { tier: "選", p: "學齡前的孩子，<b>玩音樂比學樂器重要</b>：唱歌、跟著拍子動、敲敲打打、聽音樂故事。孩子自己對某個樂器有興趣，再找適合的老師就好。" } ] },
+        { t: "「一直放音樂，孩子就會有音感」", blocks: [
+          { tier: "史", p: "語言研究發現，9 個月大的寶寶從真人身上學得到外語的語音，只聽錄音或看錄影就學不到（Kuhl 等人，2003）；電視開著當背景時，家裡的對話也會變少（Christakis 等人，2009）。這些不是音樂的研究，但提醒我們：<b>聲音一直開著，不等於孩子在學。</b>" },
+          { tier: "選", p: "與其整天開著音樂當背景，不如<b>每天專心一起聽、一起唱 10 分鐘</b>，其他時間留一點安靜，讓大人和孩子可以說話。" } ] },
+        { t: "「寶寶聽不懂，唱什麼都一樣」", blocks: [
+          { tier: "史", p: "寶寶確實聽不懂歌詞，但對「歌的樣子」有反應。哈佛大學的研究者讓美國寶寶聽從沒聽過的外國歌曲，聽到外國搖籃曲時，寶寶比聽其他歌更放鬆（Bainbridge 等人，2021）。" },
+          { tier: "選", p: "所以唱什麼語言都可以。哄睡時挑<b>慢、輕、一直重複</b>的歌；玩的時候唱<b>節奏清楚、快一點</b>的歌。最重要的，還是你在唱。" } ] },
+        { t: "「一起玩音樂，孩子會比較合作」", blocks: [
+          { tier: "史", p: "德國的研究發現，4 歲孩子一起唱歌、玩音樂遊戲之後，比較願意互相幫忙（Kirschner 與 Tomasello，2010）；但 2021 年另一組研究者在幼兒園重做類似的實驗，沒有看到同樣的效果（Baier 等人，2021）。另一項研究發現，14 個月大的寶寶被抱著和大人一起跟拍子動之後，比較會幫那位大人撿東西（Cirelli 等人，2014）。" },
+          { tier: "析", p: "目前比較保守的說法是：一起動、一起唱，<b>可能</b>讓人覺得彼此比較親近，但效果有多大、能維持多久，還不清楚。" } ] },
+        { t: "「音樂遊戲可以訓練自制力」", blocks: [
+          { tier: "史", p: "澳洲一項隨機分組研究，讓老師帶幼兒園的孩子做 8 週的節奏與律動遊戲，之後老師評的自我調節能力，這組孩子進步得比較多（昆士蘭科技大學 RAMSR 研究，2023）。清華大學 2025 年的新聞稿和媒體報導也提到，周育如教授正在清大附幼試驗用聽音樂、跟著節奏打拍子、跳舞的活動，幫孩子練習控制自己的行為和情緒；報導說效果不錯，但編者還沒看到正式發表的結果。" },
+          { tier: "析", p: "方向看起來不錯，但研究還少，評量也多半是老師填寫的。<b>把它當成好玩的遊戲就好</b>，不要期待孩子因此「變乖」。" } ] }
+      ] },
+      { note: "本專區的原則：<b>不說哪首曲子會讓孩子變聰明、變乖。</b>研究看到的好處都不大，而且多半來自大人的陪伴。一起玩音樂讓你們都很開心，那就已經值得了。" }
+    ]
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
+    id: "p-refs", icon: "參", title: "參考資料", en: "References", appendix: true,
+    blocks: [
+      { p: "本專區引用的研究、官方建議與文章。<b>編者讀到的多半是出版單位、資料庫或媒體的摘要，沒有逐字讀完原文</b>；網站上的內容都是用自己的話轉述。要查證細節，請以原始出處為準。箭頭後面是用到它的地方。" },
+      { banner: "<b>每一段前面的標記：</b>【史】有出處的事實、研究結果或官方建議　【析】專家通說，或只有初步、相關性結果的研究　【選】編者的建議（選曲、活動設計與判斷）" },
+
+      { h3: "周育如教授（國立清華大學幼兒教育學系）" },
+      { note: "周教授的研究和文章談的多半是親子共讀、對話與陪玩（只有少數幾處提到聽音樂、念謠），本專區把同樣的互動原則用在一起聽音樂、唱歌上——這是編者的延伸，不是她的說法。本專區未經周教授審閱，也不代表她推薦本站。" },
+      { ul: [
+        "《聽寶寶說話【暢銷增訂版】：用愛塑腦，掌握0～6歲幼兒發展關鍵五力》，親子天下，2021（" + A("https://www.books.com.tw/products/E050114178", "博客來書籍頁") + "）→ 單元 3",
+        "〈6種陪玩方法，取代手機養小孩〉，親子天下，2018（" + A("https://www.cosmiccare.org/Counseling/Detail/e29c288f-3867-4c3f-a771-de3f00514951", "轉載頁") + "）→ 單元 6、單元 7、放音樂前先看",
+        "清華大學新聞〈善良是可以教出來的　清華大學研究新發現〉，2025（" + A("https://www.nthu.edu.tw/hotNews/content/1209", "清華新聞") + "；" + A("https://udn.com/news/story/6928/8604744", "聯合報報導") + "）；論文：Lee 等人（2024），<i>Behavioral and Brain Functions</i> 20:32（" + A("https://pubmed.ncbi.nlm.nih.gov/39609920/", "PubMed") + "）→ 單元 5、常見說法",
+        "周育如、黃迺毓（2010）〈親子共讀情緒言談與幼兒情緒理解能力之關係檢視〉，《教育科學研究期刊》55(3)，33–60（" + A("https://doaj.org/article/b66d3f80f10b4a6387f3259451621aae", "DOAJ 索引") + "）→ 單元 11",
+        "周育如、張鑑如（2008）〈親子共讀對幼兒敘說故事主角心智狀態的影響效果〉，《教育心理學報》40(2)，261–281（" + A("https://scholars.nthu.edu.tw/esploro/outputs/journalArticle/親子共讀對幼兒敘說故事主角心智狀態的影響效果/9957769574006774", "清華學術資料庫") + "）→ 單元 10",
+        "郭羽倫、周育如〈幼兒對戴口罩同儕之情緒辨識能力與線索使用〉，151 位 3–6 歲幼兒（" + A("https://ericdata.com/tw/detail.aspx?no=531562", "摘要頁") + "）→ 單元 1",
+        "親子天下線上學校的周育如課程（" + A("https://learning.parenting.com.tw/categories/master-chou", "課程列表") + "）——背景參考，編者只讀到課程介紹",
+        "作者介紹：" + A("https://gdece.site.nthu.edu.tw/p/404-1587-259091.php?Lang=zh-tw", "清華大學幼兒教育學系師資頁") + "、" + A("https://www.parenting.com.tw/author/117", "親子天下作者頁")
+      ] },
+
+      { h3: "唱歌、一起動與寶寶的研究" },
+      { ul: [
+        "Nakata 與 Trehub（2004），<i>Infant Behavior and Development</i> 27（轉引自 " + A("https://www.frontiersin.org/articles/10.3389/fpsyg.2013.00372", "Frontiers in Psychology 2013 的文章") + "）→ 單元 1",
+        "Corbeil、Trehub 與 Peretz（2016），<i>Infancy</i>（" + A("https://www.utm.utoronto.ca/node/4951", "多倫多大學新聞") + "）→ 單元 1",
+        "Kuhl、Tsao 與 Liu（2003），<i>PNAS</i>（" + A("https://pubmed.ncbi.nlm.nih.gov/12861072/", "PubMed") + "）→ 單元 1、常見說法",
+        "Bainbridge 等人（2021），<i>Nature Human Behaviour</i> 5（" + A("https://www.nature.com/articles/s41562-020-00963-z", "期刊頁") + "；" + A("https://news.harvard.edu/gazette/story/2020/10/research-shows-lullabies-in-any-language-relax-babies", "哈佛公報") + "）→ 單元 2、常見說法",
+        "Christakis 等人（2009），<i>Archives of Pediatrics & Adolescent Medicine</i> 163（" + A("https://pubmed.ncbi.nlm.nih.gov/19487612/", "PubMed") + "）→ 單元 3、放音樂前先看",
+        "Gerry、Unrau 與 Trainor（2012），<i>Developmental Science</i> 15（" + A("https://pubmed.ncbi.nlm.nih.gov/22490179/", "PubMed") + "）→ 單元 4",
+        "Cirelli、Einarson 與 Trainor（2014），<i>Developmental Science</i> 17（" + A("https://pubmed.ncbi.nlm.nih.gov/25513669/", "PubMed") + "）→ 單元 4、常見說法",
+        "昆士蘭科技大學 RAMSR 節奏與律動研究：2019 先導研究（" + A("https://www.sciencedaily.com/releases/2019/08/190815101544.htm", "ScienceDaily") + "）、2023 隨機分組試驗（" + A("https://qut.edu.au/news?id=190709", "QUT 新聞") + "）→ 單元 5、常見說法",
+        "Kirschner 與 Tomasello（2010），<i>Evolution and Human Behavior</i> 31（" + A("https://www.eva.mpg.de/documents/Elsevier/Kirschner_Joint_EvolHumBeh_2010_1552719.pdf", "全文 PDF") + "）→ 單元 12、常見說法",
+        "Baier 等人（2021），<i>Frontiers in Psychology</i>（" + A("https://www.frontiersin.org/articles/10.3389/fpsyg.2021.784255", "全文") + "）→ 單元 12、常見說法",
+        "Williams 等人（2015），<i>Early Childhood Research Quarterly</i> 31（" + A("https://www.news.uq.edu.au/node/117948", "昆士蘭大學新聞") + "）→ 單元 12"
+      ] },
+
+      { h3: "莫札特效應與胎教" },
+      { ul: [
+        "Rauscher、Shaw 與 Ky（1993），<i>Nature</i> 365（" + A("https://pubmed.ncbi.nlm.nih.gov/8413624/", "PubMed") + "）",
+        "Chabris（1999），<i>Nature</i> 400（" + A("https://doi.org/10.1038/23608", "期刊頁") + "）",
+        "Pietschnig、Voracek 與 Formann（2010），<i>Intelligence</i> 38（" + A("https://medienportal.univie.ac.at/media/aktuelle-pressemeldungen/detailansicht/artikel/mozarts-music-does-not-make-you-smarter", "維也納大學新聞稿") + "；" + A("https://www.npr.org/2010/06/28/128104580/mozart-effect-was-just-what-we-wanted-to-hear", "NPR 報導") + "）",
+        "美國喬治亞州 1998 年的新生兒古典 CD 提案（" + A("https://www.npr.org/1998/01/13/1036899/georgia-music", "NPR") + "；" + A("https://www.georgiaencyclopedia.org/articles/government-politics/zell-miller-b-1932", "New Georgia Encyclopedia") + "）",
+        "Partanen 等人（2013），<i>PLoS ONE</i>（" + A("https://pmc.ncbi.nlm.nih.gov/articles/PMC3813619", "全文") + "）"
+      ] },
+
+      { h3: "官方與專業建議" },
+      { ul: [
+        "世界衛生組織（2019）五歲以下兒童身體活動、久坐與睡眠指引（" + A("https://www.who.int/publications/i/item/9789241550536", "WHO") + "；" + A("https://www.who.int/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more", "新聞稿") + "）",
+        "美國兒科醫學會（2016）Media and Young Minds，<i>Pediatrics</i>（" + A("https://www.sciencedaily.com/releases/2016/10/161021121843.htm", "ScienceDaily 報導") + "）",
+        "衛生福利部：3C 產品使用建議（" + A("https://mohw.gov.tw/cp-2704-21201-1.html", "衛福部") + "）",
+        "世界衛生組織與國際電信聯盟 H.870 安全聆聽裝置標準（" + A("https://www.who.int/publications/i/item/9789241515276", "WHO") + "）；Make Listening Safe（" + A("https://www.who.int/activities/making-listening-safe", "WHO") + "）；表演場館安全聆聽標準，2022（" + A("https://www.who.int/publications/i/item/9789240043114", "WHO") + "）",
+        "美國國家耳聾與溝通障礙研究所（NIDCD）：限音耳機（" + A("https://noisyplanet.nidcd.nih.gov/have-you-heard/volume-limiting-headphones-safe-for-your-child", "Noisy Planet") + "）、保護孩子的聽力（" + A("https://www.nidcd.nih.gov/health/protect-your-childs-hearing", "NIDCD") + "）",
+        "Stone 等人（2019），兒童耳機「限音」功能的實測，<i>Trends in Hearing</i> 23（" + A("https://pmc.ncbi.nlm.nih.gov/articles/PMC6928536", "全文") + "）→ 放音樂前先看",
+        "Hugh 等人（2014），嬰兒助眠機的音量，<i>Pediatrics</i>（" + A("https://pubmed.ncbi.nlm.nih.gov/24590753/", "PubMed") + "）→ 單元 2",
+        "美國聽力語言學會 ASHA（" + A("https://www.asha.org/news/2022/tis-the-season-to-protect-your-hearing/", "2022") + "）；美國兒科醫學會 噪音（" + A("https://www.aap.org/en/patient-care/environmental-health/promoting-healthy-environments-for-children/noise/", "AAP") + "）；UCI Health 吵鬧玩具（" + A("https://www.ucihealth.org/blog/2017/12/noisy-toys", "2017") + "）",
+        "經濟部標準檢驗局：玩具安全資料（3 歲以下玩具不得含小零件）→ 單元 12"
+      ] },
+
+      { h3: "台灣的資源" },
+      { ul: [
+        "新生兒聽力篩檢與兒童預防保健（衛福部：" + A("https://mohw.gov.tw/cp-2704-85326-1.html", "新聞稿") + "；兒童預防保健由 7 次增為 9 次：" + A("https://mohw.gov.tw/cp-2704-85990-1.html", "新聞稿") + "）",
+        "聽力簡易居家行為量表、3–4 歲再篩檢（衛福部：" + A("https://mohw.gov.tw/cp-16-49244-1.html", "新聞稿") + "）",
+        "兒童發展聯合評估中心（衛福部：" + A("https://mohw.gov.tw/cp-2704-82154-1.html", "新聞稿") + "）",
+        "嬰兒搖晃與「3不2要」（衛福部：" + A("https://mohw.gov.tw/cp-16-74773-1.html", "新聞稿") + "、" + A("https://mohw.gov.tw/cp-2704-80314-1.html", "新聞稿") + "）→ 單元 2",
+        "閱讀起步走：教育部的嬰幼兒閱讀推廣，由各縣市公共圖書館辦理（例如" + A("https://www.library.taichung.gov.tw/df_ufiles/public/閱讀從0歲開始-父母手冊.pdf", "臺中市立圖書館父母手冊") + "）",
+        "教育部《幼兒園教保活動課程大綱》（全國教保資訊網）——編者未讀到原文，只讀到相關資料的摘要"
+      ] },
+
+      { h3: "曲目資料" },
+      { ul: [
+        "〈搖嬰仔歌〉：" + A("https://www.thenewslens.com/article/181534", "關鍵評論網") + "、" + A("http://www.laijohn.com/archives/pc/Lu/Lu,Cseng/songs/enn-a/story/Loa,Hna.htm", "賴永祥長老史料庫"),
+        "〈點仔膠〉：" + A("https://news.ltn.com.tw/news/life/paper/655737", "自由時報"),
+        "〈天黑黑〉：" + A("https://zh.wikipedia.org/wiki/%E5%A4%A9%E7%83%8F%E7%83%8F", "維基百科〈天烏烏〉") + "；林福裕介紹：" + A("https://www.books.com.tw/web/sys_av_persona/0000007328", "博客來"),
+        "〈月光光〉：" + A("https://society.huanqiu.com/article/9CaKrnJMfWi", "環球網"),
+        "古典曲目的錄音多數沿用本站古典音樂課已整理的版本；新增的錄音資料主要依據唱片公司、MusicBrainz 與維基百科的條目。"
+      ] },
+
+      { folds: [
+        { t: "名詞速查", sub: "拍子、念謠、變奏、鋼片琴……", blocks: [
+          { table: { head: ["名詞", "意思"], rows: core.glossary.map(function (g) { return ["<b>" + g.t + "</b>", g.d]; }) } } ] },
+        { t: "限制與說明", sub: "研究的限制、歌詞與版本", blocks: [
+          { table: { head: ["項目", "說明"], rows: core.caveats.map(function (c) { return ["<b>" + c.t + "</b>", c.d]; }) } } ] }
+      ] }
+    ]
+  }
+  ];
+})();
+
+</script>
+<script>
 (function () {
   "use strict";
   /* ---------------- 課程註冊 ----------------
@@ -6683,8 +7801,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       coreNote: "（15 分鐘最低標準）"
     }
   });
-  var ORDER = ["classical", "taiwan", "jazz"];
+  /* 學齡前專區（kids）也用同一套課程機制，但它不是第四門「課」，而是給家裡有 0–6 歲孩子的大人用的專區：
+     對象、用法都不同。所以它標 zone: true，切換列上不跟三門課擠在一起（三顆並排已經很窄），
+     另外放一顆自己的按鈕；「另外兩門課」的清單也只列三門課，專區另外介紹。 */
+  var ORDER = ["classical", "taiwan", "jazz", "kids"];
   function courseList() { return ORDER.filter(function (id) { return COURSES[id]; }); }
+  function adultCourses() { return courseList().filter(function (id) { return !COURSES[id].zone; }); }
+  function zoneList() { return courseList().filter(function (id) { return !!COURSES[id].zone; }); }
+  /* 畫面用語。三門課共用「本週任務」「自我檢核」這些說法；學齡前專區是大人帶孩子玩，
+     改叫「親子活動」「觀察看看」——寫在各課的 words 欄位，沒寫的就用原本的說法。 */
+  function L(key, def) { return (COURSE && COURSE.words && COURSE.words[key]) || def; }
 
   // 目前作用中的課程。CORE / WORKS / WEEKS 隨之切換，其餘程式碼照舊使用它們。
   var COURSE, CORE, WORKS, WEEKS;
@@ -6968,7 +8094,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var tk = taskStatus(id, wk);
     var taskFold = tk
       ? foldHTML("f-task" + (tk.left ? "" : " done"),
-          (tk.left ? "▸ <b>本週任務</b>　還有 " + tk.left + " 項" : "✓ <b>本週任務</b>　已完成"),
+          (tk.left ? "▸ <b>" + L("task", "本週任務") + "</b>　還有 " + tk.left + " 項" : "✓ <b>" + L("task", "本週任務") + "</b>　已完成"),
           taskBoxHTML(id, wk))
       : "";
 
@@ -7250,7 +8376,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (wk.banner) thy += '<div class="banner">' + wk.banner + "</div>";
 
     if (wk.concept && wk.concept.length) {
-      thy += "<h3>本" + COURSE.unitWord + "核心概念</h3>";
+      thy += "<h3>" + L("concept", "本" + COURSE.unitWord + "核心概念") + "</h3>";
       wk.concept.forEach(function (c) { thy += "<p>" + tierTags(c.tier) + c.t + "</p>"; });
     }
     if (wk.table) thy += tableHTML(wk.table);
@@ -7263,12 +8389,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (dp) thy += thy ? foldHTML("f-deep", "▸ <b>深入一點</b>" + '<span class="hint">' + deepCount(wk) + " 則延伸筆記</span>", dp) : dp;
     if (thy) {
       h += '<details class="theory" data-theory="' + ck(wk.n) + '"' + (S.theory[ck(wk.n)] === false ? "" : " open") + ">" +
-        "<summary>本" + COURSE.unitWord + "概念與背景<span class=\"hint\">（重聽時可收起，直接跳到曲目）</span></summary>" +
+        "<summary>" + L("theory", "本" + COURSE.unitWord + "概念與背景") + "<span class=\"hint\">（重聽時可收起，直接跳到曲目）</span></summary>" +
         thy + "</details>";
     }
 
     if (wk.works && wk.works.length) {
-      h += "<h3>必聽曲目與版本建議 " + tierTags("選") + "</h3>";
+      h += "<h3>" + L("works", "必聽曲目與版本建議") + " " + tierTags("選") + "</h3>";
       h += '<div class="hint" style="margin-bottom:8px">點曲名展開。' +
         (S.hideHistoric ? "已隱藏歷史錄音。" : "") + "</div>";
       h += wk.works.map(function (id) { return workHTML(id, wk); }).join("");
@@ -7300,7 +8426,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     if (wk.yt) h += musecowHTML(wk.yt);
     if (wk.tasks && wk.tasks.length) {
-      h += "<h3>聆聽任務總覽</h3>";
+      h += "<h3>" + L("tasks", "聆聽任務總覽") + "</h3>";
       h += '<div class="hint" style="margin-bottom:8px">與各曲目下方的任務是<b>同一份</b>，勾選會同步。這裡列出全部，方便一次檢視本' + COURSE.unitWord + '要做的事。</div>';
       h += '<ul class="chk">';
       h += wk.tasks.map(function (t, i) {
@@ -7311,7 +8437,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }).join("") + "</ul>";
     }
     if (wk.checks && wk.checks.length) {
-      h += "<h3>自我檢核</h3><ul class=\"chk\">";
+      h += "<h3>" + L("checks", "自我檢核") + "</h3><ul class=\"chk\">";
       h += wk.checks.map(function (t, i) {
         var k = ck(wk.n) + ":" + i, on = !!S.checks[k];
         return '<li class="' + (on ? "dn" : "") + '"><label><input type="checkbox" data-check="' + k + '"' + (on ? " checked" : "") + "><span>" + t + "</span></label></li>";
@@ -7331,7 +8457,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ["主要場館", esc(CORE.local.venues)], ["主要樂團", esc(CORE.local.orchestras)], ["售票平台", esc(CORE.local.tickets)] ] });
     }
     if (wk.after) h += '<div class="banner">' + wk.after + "</div>";
-    if (window.LIVE && wk === WEEKS[WEEKS.length - 1]) {
+    if (window.LIVE && !COURSE.zone && wk === WEEKS[WEEKS.length - 1]) {
       h += '<div class="rowbtns"><button class="iconbtn on" data-go="' + window.LIVE.id + '">🎫 ' + esc(window.LIVE.title) +
         "：買票、座位、什麼時候拍手 →</button></div>";
     }
@@ -7488,7 +8614,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       $hires: Object.keys(WORKS).reduce(function (a, k) {
         return a + (WORKS[k].versions || []).filter(function (v) { return v.qa === "hires"; }).length; }, 0)
     };
-    var h = thisWeekHTML();
+    var h = H.ages ? agesHTML(H.ages) : thisWeekHTML();
     h += '<div class="card"><h2>' + esc(CORE.meta.title) + "</h2>" +
       '<div class="enttl">' + esc(CORE.meta.subtitle) + " · " + esc(CORE.meta.version) + "</div>";
     if (H.intro) h += "<p>" + H.intro + "</p>";
@@ -7511,16 +8637,38 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      第三門課加進來時就得在每門課的首頁各補一段——改成依課程清單自動產生，
      每門課只提供自己的一句話（home.pitch）。 */
   function otherCoursesHTML() {
-    var others = courseList().filter(function (id) { return id !== COURSE.id; });
+    // 專區首頁列的是「大人自己的課」；課程首頁列另外幾門課，專區另外放一張卡片
+    var others = adultCourses().filter(function (id) { return id !== COURSE.id; });
     if (!others.length) return "";
     var num = ["", "一", "兩", "三", "四", "五"][others.length] || String(others.length);
-    return '<div class="others"><div class="devhelp-hd">' + (others.length > 1 ? "另外" + num + "門課" : "另一門課") + "</div>" +
-      others.map(function (id) {
-        var c = COURSES[id], H = homeSpec(c);
-        return '<div class="oc"><div class="oc-t"><span class="ci">' + c.icon + "</span><b>" + esc(c.label) + "</b></div>" +
-          (H.pitch ? '<div class="oc-p">' + H.pitch + "</div>" : "") +
-          '<button class="iconbtn" data-course="' + id + '">切換到' + esc(c.label) + " →</button></div>";
-      }).join("") + "</div>";
+    var hd = COURSE.zone ? "大人自己的" + num + "門課" : (others.length > 1 ? "另外" + num + "門課" : "另一門課");
+    var card = function (id, cls) {
+      var c = COURSES[id], H = homeSpec(c);
+      return '<div class="' + cls + '"><div class="oc-t"><span class="ci">' + c.icon + "</span><b>" + esc(c.label) + "</b></div>" +
+        (H.pitch ? '<div class="oc-p">' + H.pitch + "</div>" : "") +
+        '<button class="iconbtn" data-course="' + id + '">切換到' + esc(c.label) + " →</button></div>";
+    };
+    var h = '<div class="others"><div class="devhelp-hd">' + hd + "</div>" +
+      others.map(function (id) { return card(id, "oc"); }).join("") + "</div>";
+    if (!COURSE.zone) {
+      h += zoneList().map(function (id) {
+        return '<div class="others zones"><div class="devhelp-hd">家裡有小小孩？</div>' + card(id, "zc") + "</div>";
+      }).join("");
+    }
+    return h;
+  }
+
+  /* 專區首頁的第一張卡片：問孩子幾歲，直接帶到那個年齡段的第一個單元。
+     課程首頁的「接下來：第 N 單元」在這裡不適用——家裡是四歲的孩子，不必從「0–1 歲」走起。 */
+  function agesHTML(ages) {
+    return '<div class="card thisweek"><div class="eyebrow">從這裡開始</div><h2>孩子現在幾歲？</h2>' +
+      '<div class="agegrid">' + ages.map(function (a) {
+        var n = unitNum(a[0]), done = n && S.done[ck(n)];
+        return '<button class="agebtn" data-go="' + esc(a[0]) + '"><b>' + esc(a[1]) + "</b>" +
+          (a[2] ? "<span>" + esc(a[2]) + "</span>" : "") + (done ? '<span class="agedone">✓ 做過了</span>' : "") + "</button>";
+      }).join("") + "</div>" +
+      (homeSpec().agesNote ? '<div class="hint" style="margin-top:10px">' + homeSpec().agesNote + "</div>" : "") +
+      "</div>";
   }
   /* 「在這台裝置上」三顆按鈕：字級、加到主畫面、搬家。
      三件事都跟課程內容無關，卻決定了能不能順手用下去，所以集中放在首頁一處，
@@ -7683,14 +8831,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function navHTML() {
     // 課程切換器。一次只看一門課，側邊欄才不會被兩門課的單元灌爆。
     var h = '<div class="cswitch" role="group" aria-label="切換課程">' +
-      courseList().map(function (id) {
+      adultCourses().map(function (id) {
         var c = COURSES[id];
         return '<button class="cbtn' + (id === COURSE.id ? " on" : "") + '" data-course="' + id + '"' +
           (id === COURSE.id ? ' aria-current="true"' : "") + '><span class="ci">' + c.icon + "</span>" +
           esc(c.tab || c.label) + "</button>";
       }).join("") + "</div>";
+    // 專區各一整列：名稱後面帶一句「給誰用」，一眼就知道它和上面三門課不同
+    h += zoneList().map(function (id) {
+      var c = COURSES[id];
+      return '<button class="zbtn' + (id === COURSE.id ? " on" : "") + '" data-course="' + id + '"' +
+        (id === COURSE.id ? ' aria-current="true"' : "") + '><span class="ci">' + c.icon + "</span>" +
+        "<b>" + esc(c.tab || c.label) + "</b>" + (c.tabSub ? "<small>" + esc(c.tabSub) + "</small>" : "") + "</button>";
+    }).join("");
 
-    h += '<button class="navitem" data-go="home"><span class="wn"><span>◎</span></span><span class="tx">課程總覽</span></button>';
+    h += '<button class="navitem" data-go="home"><span class="wn"><span>◎</span></span><span class="tx">' +
+      esc(COURSE.homeLabel || "課程總覽") + "</span></button>";
     var dataPages = function (ap) {
       return (COURSE.pages || []).filter(function (pg) { return !!pg.appendix === ap; })
         .map(function (pg) { return [pg.id, pg.icon, pg.title]; });
@@ -7731,7 +8887,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         "</span></span><span class=\"tx\">" + esc(r[2]) + "</span></button>";
     });
     h += '<div class="navmod">其他</div>';
-    if (window.LIVE) h += '<button class="navitem" data-go="' + window.LIVE.id + '"><span class="wn"><span>' + esc(window.LIVE.icon) +
+    if (window.LIVE && !COURSE.zone) h += '<button class="navitem" data-go="' + window.LIVE.id + '"><span class="wn"><span>' + esc(window.LIVE.icon) +
       '</span></span><span class="tx">' + esc(window.LIVE.title) + "</span></button>";
     h += '<button class="navitem" data-go="all"><span class="wn"><span>全</span></span><span class="tx">顯示全部（列印用）</span></button>';
     return h;
@@ -7740,7 +8896,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* 另外兩門課的同一件事。原本古典課 24 週沒有一處連到另外兩門課——對照只寫在台灣、爵士課那邊，
      而且多半拿古典當尺。現在寫在古典課的概念區裡、可以直接點過去，說法和那兩門課的對照頁一致。 */
   function crossHTML(list) {
-    return '<div class="cross"><h4>另外兩門課的同一件事</h4><ul>' + list.map(function (x) {
+    return '<div class="cross"><h4>' + esc(L("cross", "另外兩門課的同一件事")) + '</h4><ul>' + list.map(function (x) {
       var c = COURSES[x.c];
       if (!c) return "";
       return '<li><a class="xlink" href="#' + x.c + "/" + x.v + '">' + esc(c.icon) + " " + esc(c.label) + "｜" + esc(x.to) + " →</a>" +
@@ -8200,7 +9356,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      各課的曲目分組顯示，各自標明課程。 */
   function favHTML() {
     var ids = Object.keys(S.fav).filter(function (k) { return S.fav[k] && findWork(k); });
-    if (!ids.length) return '<p class="hint">還沒有收藏。點任一曲目左邊的 ☆ 就會加進來。<br><br>建議用法：課程進行中凡是聽了有感覺的曲目立即收藏，最後統計哪個時期／樂種／作曲家佔比最高——那就是你的品味起點。<br><br><b>所有課程的收藏會放在一起</b>，所以你可以直接看出自己在' + courseList().map(function (id) { return COURSES[id].label; }).join('、') + '之間偏向哪一邊。</p>';
+    if (!ids.length) return '<p class="hint">還沒有收藏。點任一曲目左邊的 ☆ 就會加進來。<br><br>建議用法：課程進行中凡是聽了有感覺的曲目立即收藏，最後統計哪個時期／樂種／作曲家佔比最高——那就是你的品味起點。<br><br><b>所有課程的收藏會放在一起</b>，所以你可以直接看出自己在' + adultCourses().map(function (id) { return COURSES[id].label; }).join('、') + '之間偏向哪一邊。</p>';
     var h = '<div class="rowbtns"><button class="iconbtn" id="favCopy">複製全部搜尋字串（' + ids.length + " 首）</button>" +
       '<button class="iconbtn" id="favClear">清空</button></div>';
     courseList().forEach(function (cid) {
@@ -8475,6 +9631,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       });
     });
     Object.keys(c).forEach(function (p) {
+      var packed = packCourse(c[p]);
+      if (packed !== null) { c[p] = packed; return; }
       ["t", "k"].forEach(function (f) {
         var flat = [];
         Object.keys(c[p][f]).forEach(function (n) { flat.push(+n, c[p][f][n]); });
@@ -8492,12 +9650,64 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (Object.keys(ans).length) o.a = ans;
     return o;
   }
+  /* 每門課的進度壓成一個字串「完成.任務.檢核」。原本寫成 {d:[1,2,…,24], t:[1,7,2,7,…], k:[…]}，
+     四個區塊全部勾完光這一段就七百多字元，再加上收藏，QR code 就放不下了。
+       完成：每 6 個單元一個字元，一個位元代表一個單元；
+       任務、檢核：每個單元一個字元，位元代表該單元第幾項勾了（最多 6 項）。
+     舊格式（物件）照樣讀得懂；某門課有單元超過 6 項時，那門課自動退回舊格式。
+     舊版網站收到新格式只會讀不到進度，不會當掉（字串上查 .d／.t／.k 都是 undefined）。 */
+  var B64 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_";
+  function packCourse(g) {
+    var maxN = 0, ok = true;
+    g.d.forEach(function (n) { if (n > maxN) maxN = n; });
+    ["t", "k"].forEach(function (f) {
+      Object.keys(g[f]).forEach(function (n) { if (+n > maxN) maxN = +n; if (g[f][n] >= 64) ok = false; });
+    });
+    if (!ok || maxN > 300) return null;
+    var d = "", t = "", k = "";
+    for (var i = 0; i < maxN; i += 6) {
+      var v = 0;
+      for (var b = 0; b < 6; b++) if (g.d.indexOf(i + b + 1) > -1) v += Math.pow(2, b);
+      d += B64.charAt(v);
+    }
+    for (var n = 1; n <= maxN; n++) { t += B64.charAt(g.t[n] || 0); k += B64.charAt(g.k[n] || 0); }
+    var trim = function (x) { return x.replace(/0+$/, ""); };
+    return trim(d) + "." + trim(t) + "." + trim(k);
+  }
+  function unpackCourse(str) {
+    var parts = String(str).split("."), g = { d: [], t: {}, k: {} };
+    (parts[0] || "").split("").forEach(function (ch, i) {
+      var v = B64.indexOf(ch);
+      for (var b = 0; b < 6; b++) if (v > 0 && Math.floor(v / Math.pow(2, b)) % 2 === 1) g.d.push(i * 6 + b + 1);
+    });
+    [["t", 1], ["k", 2]].forEach(function (pr) {
+      (parts[pr[1]] || "").split("").forEach(function (ch, i) {
+        var v = B64.indexOf(ch);
+        if (v > 0) g[pr[0]][i + 1] = v;
+      });
+    });
+    return g;
+  }
+
   // 展開成與 localStorage 相同的鍵，合併與計數都用這個
   function unpackState(o) {
     var out = { done: {}, tasks: {}, checks: {}, fav: {}, links: {}, answers: {} };
     var c = (o && o.c) || {};
     Object.keys(c).forEach(function (p) {
       var pre = p ? p + ":" : "";
+      if (typeof c[p] === "string") {
+        var g = unpackCourse(c[p]);
+        g.d.forEach(function (n) { out.done[pre + n] = true; });
+        [["t", "tasks"], ["k", "checks"]].forEach(function (pair) {
+          Object.keys(g[pair[0]]).forEach(function (n) {
+            for (var b = 0; b < 6; b++) {
+              if (Math.floor(g[pair[0]][n] / Math.pow(2, b)) % 2 === 1) out[pair[1]][pre + n + ":" + b] = true;
+            }
+          });
+        });
+        return;
+      }
+      if (!c[p] || typeof c[p] !== "object") return;
       (c[p].d || []).forEach(function (n) { out.done[pre + n] = true; });
       [["t", "tasks"], ["k", "checks"]].forEach(function (pair) {
         var a = c[p][pair[0]] || [];

@@ -32,8 +32,16 @@
       coreNote: "（15 分鐘最低標準）"
     }
   });
-  var ORDER = ["classical", "taiwan", "jazz"];
+  /* 學齡前專區（kids）也用同一套課程機制，但它不是第四門「課」，而是給家裡有 0–6 歲孩子的大人用的專區：
+     對象、用法都不同。所以它標 zone: true，切換列上不跟三門課擠在一起（三顆並排已經很窄），
+     另外放一顆自己的按鈕；「另外兩門課」的清單也只列三門課，專區另外介紹。 */
+  var ORDER = ["classical", "taiwan", "jazz", "kids"];
   function courseList() { return ORDER.filter(function (id) { return COURSES[id]; }); }
+  function adultCourses() { return courseList().filter(function (id) { return !COURSES[id].zone; }); }
+  function zoneList() { return courseList().filter(function (id) { return !!COURSES[id].zone; }); }
+  /* 畫面用語。三門課共用「本週任務」「自我檢核」這些說法；學齡前專區是大人帶孩子玩，
+     改叫「親子活動」「觀察看看」——寫在各課的 words 欄位，沒寫的就用原本的說法。 */
+  function L(key, def) { return (COURSE && COURSE.words && COURSE.words[key]) || def; }
 
   // 目前作用中的課程。CORE / WORKS / WEEKS 隨之切換，其餘程式碼照舊使用它們。
   var COURSE, CORE, WORKS, WEEKS;
@@ -317,7 +325,7 @@
     var tk = taskStatus(id, wk);
     var taskFold = tk
       ? foldHTML("f-task" + (tk.left ? "" : " done"),
-          (tk.left ? "▸ <b>本週任務</b>　還有 " + tk.left + " 項" : "✓ <b>本週任務</b>　已完成"),
+          (tk.left ? "▸ <b>" + L("task", "本週任務") + "</b>　還有 " + tk.left + " 項" : "✓ <b>" + L("task", "本週任務") + "</b>　已完成"),
           taskBoxHTML(id, wk))
       : "";
 
@@ -599,7 +607,7 @@
     if (wk.banner) thy += '<div class="banner">' + wk.banner + "</div>";
 
     if (wk.concept && wk.concept.length) {
-      thy += "<h3>本" + COURSE.unitWord + "核心概念</h3>";
+      thy += "<h3>" + L("concept", "本" + COURSE.unitWord + "核心概念") + "</h3>";
       wk.concept.forEach(function (c) { thy += "<p>" + tierTags(c.tier) + c.t + "</p>"; });
     }
     if (wk.table) thy += tableHTML(wk.table);
@@ -612,12 +620,12 @@
     if (dp) thy += thy ? foldHTML("f-deep", "▸ <b>深入一點</b>" + '<span class="hint">' + deepCount(wk) + " 則延伸筆記</span>", dp) : dp;
     if (thy) {
       h += '<details class="theory" data-theory="' + ck(wk.n) + '"' + (S.theory[ck(wk.n)] === false ? "" : " open") + ">" +
-        "<summary>本" + COURSE.unitWord + "概念與背景<span class=\"hint\">（重聽時可收起，直接跳到曲目）</span></summary>" +
+        "<summary>" + L("theory", "本" + COURSE.unitWord + "概念與背景") + "<span class=\"hint\">（重聽時可收起，直接跳到曲目）</span></summary>" +
         thy + "</details>";
     }
 
     if (wk.works && wk.works.length) {
-      h += "<h3>必聽曲目與版本建議 " + tierTags("選") + "</h3>";
+      h += "<h3>" + L("works", "必聽曲目與版本建議") + " " + tierTags("選") + "</h3>";
       h += '<div class="hint" style="margin-bottom:8px">點曲名展開。' +
         (S.hideHistoric ? "已隱藏歷史錄音。" : "") + "</div>";
       h += wk.works.map(function (id) { return workHTML(id, wk); }).join("");
@@ -649,7 +657,7 @@
     }
     if (wk.yt) h += musecowHTML(wk.yt);
     if (wk.tasks && wk.tasks.length) {
-      h += "<h3>聆聽任務總覽</h3>";
+      h += "<h3>" + L("tasks", "聆聽任務總覽") + "</h3>";
       h += '<div class="hint" style="margin-bottom:8px">與各曲目下方的任務是<b>同一份</b>，勾選會同步。這裡列出全部，方便一次檢視本' + COURSE.unitWord + '要做的事。</div>';
       h += '<ul class="chk">';
       h += wk.tasks.map(function (t, i) {
@@ -660,7 +668,7 @@
       }).join("") + "</ul>";
     }
     if (wk.checks && wk.checks.length) {
-      h += "<h3>自我檢核</h3><ul class=\"chk\">";
+      h += "<h3>" + L("checks", "自我檢核") + "</h3><ul class=\"chk\">";
       h += wk.checks.map(function (t, i) {
         var k = ck(wk.n) + ":" + i, on = !!S.checks[k];
         return '<li class="' + (on ? "dn" : "") + '"><label><input type="checkbox" data-check="' + k + '"' + (on ? " checked" : "") + "><span>" + t + "</span></label></li>";
@@ -680,7 +688,7 @@
         ["主要場館", esc(CORE.local.venues)], ["主要樂團", esc(CORE.local.orchestras)], ["售票平台", esc(CORE.local.tickets)] ] });
     }
     if (wk.after) h += '<div class="banner">' + wk.after + "</div>";
-    if (window.LIVE && wk === WEEKS[WEEKS.length - 1]) {
+    if (window.LIVE && !COURSE.zone && wk === WEEKS[WEEKS.length - 1]) {
       h += '<div class="rowbtns"><button class="iconbtn on" data-go="' + window.LIVE.id + '">🎫 ' + esc(window.LIVE.title) +
         "：買票、座位、什麼時候拍手 →</button></div>";
     }
@@ -837,7 +845,7 @@
       $hires: Object.keys(WORKS).reduce(function (a, k) {
         return a + (WORKS[k].versions || []).filter(function (v) { return v.qa === "hires"; }).length; }, 0)
     };
-    var h = thisWeekHTML();
+    var h = H.ages ? agesHTML(H.ages) : thisWeekHTML();
     h += '<div class="card"><h2>' + esc(CORE.meta.title) + "</h2>" +
       '<div class="enttl">' + esc(CORE.meta.subtitle) + " · " + esc(CORE.meta.version) + "</div>";
     if (H.intro) h += "<p>" + H.intro + "</p>";
@@ -860,16 +868,38 @@
      第三門課加進來時就得在每門課的首頁各補一段——改成依課程清單自動產生，
      每門課只提供自己的一句話（home.pitch）。 */
   function otherCoursesHTML() {
-    var others = courseList().filter(function (id) { return id !== COURSE.id; });
+    // 專區首頁列的是「大人自己的課」；課程首頁列另外幾門課，專區另外放一張卡片
+    var others = adultCourses().filter(function (id) { return id !== COURSE.id; });
     if (!others.length) return "";
     var num = ["", "一", "兩", "三", "四", "五"][others.length] || String(others.length);
-    return '<div class="others"><div class="devhelp-hd">' + (others.length > 1 ? "另外" + num + "門課" : "另一門課") + "</div>" +
-      others.map(function (id) {
-        var c = COURSES[id], H = homeSpec(c);
-        return '<div class="oc"><div class="oc-t"><span class="ci">' + c.icon + "</span><b>" + esc(c.label) + "</b></div>" +
-          (H.pitch ? '<div class="oc-p">' + H.pitch + "</div>" : "") +
-          '<button class="iconbtn" data-course="' + id + '">切換到' + esc(c.label) + " →</button></div>";
-      }).join("") + "</div>";
+    var hd = COURSE.zone ? "大人自己的" + num + "門課" : (others.length > 1 ? "另外" + num + "門課" : "另一門課");
+    var card = function (id, cls) {
+      var c = COURSES[id], H = homeSpec(c);
+      return '<div class="' + cls + '"><div class="oc-t"><span class="ci">' + c.icon + "</span><b>" + esc(c.label) + "</b></div>" +
+        (H.pitch ? '<div class="oc-p">' + H.pitch + "</div>" : "") +
+        '<button class="iconbtn" data-course="' + id + '">切換到' + esc(c.label) + " →</button></div>";
+    };
+    var h = '<div class="others"><div class="devhelp-hd">' + hd + "</div>" +
+      others.map(function (id) { return card(id, "oc"); }).join("") + "</div>";
+    if (!COURSE.zone) {
+      h += zoneList().map(function (id) {
+        return '<div class="others zones"><div class="devhelp-hd">家裡有小小孩？</div>' + card(id, "zc") + "</div>";
+      }).join("");
+    }
+    return h;
+  }
+
+  /* 專區首頁的第一張卡片：問孩子幾歲，直接帶到那個年齡段的第一個單元。
+     課程首頁的「接下來：第 N 單元」在這裡不適用——家裡是四歲的孩子，不必從「0–1 歲」走起。 */
+  function agesHTML(ages) {
+    return '<div class="card thisweek"><div class="eyebrow">從這裡開始</div><h2>孩子現在幾歲？</h2>' +
+      '<div class="agegrid">' + ages.map(function (a) {
+        var n = unitNum(a[0]), done = n && S.done[ck(n)];
+        return '<button class="agebtn" data-go="' + esc(a[0]) + '"><b>' + esc(a[1]) + "</b>" +
+          (a[2] ? "<span>" + esc(a[2]) + "</span>" : "") + (done ? '<span class="agedone">✓ 做過了</span>' : "") + "</button>";
+      }).join("") + "</div>" +
+      (homeSpec().agesNote ? '<div class="hint" style="margin-top:10px">' + homeSpec().agesNote + "</div>" : "") +
+      "</div>";
   }
   /* 「在這台裝置上」三顆按鈕：字級、加到主畫面、搬家。
      三件事都跟課程內容無關，卻決定了能不能順手用下去，所以集中放在首頁一處，
@@ -1032,14 +1062,22 @@
   function navHTML() {
     // 課程切換器。一次只看一門課，側邊欄才不會被兩門課的單元灌爆。
     var h = '<div class="cswitch" role="group" aria-label="切換課程">' +
-      courseList().map(function (id) {
+      adultCourses().map(function (id) {
         var c = COURSES[id];
         return '<button class="cbtn' + (id === COURSE.id ? " on" : "") + '" data-course="' + id + '"' +
           (id === COURSE.id ? ' aria-current="true"' : "") + '><span class="ci">' + c.icon + "</span>" +
           esc(c.tab || c.label) + "</button>";
       }).join("") + "</div>";
+    // 專區各一整列：名稱後面帶一句「給誰用」，一眼就知道它和上面三門課不同
+    h += zoneList().map(function (id) {
+      var c = COURSES[id];
+      return '<button class="zbtn' + (id === COURSE.id ? " on" : "") + '" data-course="' + id + '"' +
+        (id === COURSE.id ? ' aria-current="true"' : "") + '><span class="ci">' + c.icon + "</span>" +
+        "<b>" + esc(c.tab || c.label) + "</b>" + (c.tabSub ? "<small>" + esc(c.tabSub) + "</small>" : "") + "</button>";
+    }).join("");
 
-    h += '<button class="navitem" data-go="home"><span class="wn"><span>◎</span></span><span class="tx">課程總覽</span></button>';
+    h += '<button class="navitem" data-go="home"><span class="wn"><span>◎</span></span><span class="tx">' +
+      esc(COURSE.homeLabel || "課程總覽") + "</span></button>";
     var dataPages = function (ap) {
       return (COURSE.pages || []).filter(function (pg) { return !!pg.appendix === ap; })
         .map(function (pg) { return [pg.id, pg.icon, pg.title]; });
@@ -1080,7 +1118,7 @@
         "</span></span><span class=\"tx\">" + esc(r[2]) + "</span></button>";
     });
     h += '<div class="navmod">其他</div>';
-    if (window.LIVE) h += '<button class="navitem" data-go="' + window.LIVE.id + '"><span class="wn"><span>' + esc(window.LIVE.icon) +
+    if (window.LIVE && !COURSE.zone) h += '<button class="navitem" data-go="' + window.LIVE.id + '"><span class="wn"><span>' + esc(window.LIVE.icon) +
       '</span></span><span class="tx">' + esc(window.LIVE.title) + "</span></button>";
     h += '<button class="navitem" data-go="all"><span class="wn"><span>全</span></span><span class="tx">顯示全部（列印用）</span></button>';
     return h;
@@ -1089,7 +1127,7 @@
   /* 另外兩門課的同一件事。原本古典課 24 週沒有一處連到另外兩門課——對照只寫在台灣、爵士課那邊，
      而且多半拿古典當尺。現在寫在古典課的概念區裡、可以直接點過去，說法和那兩門課的對照頁一致。 */
   function crossHTML(list) {
-    return '<div class="cross"><h4>另外兩門課的同一件事</h4><ul>' + list.map(function (x) {
+    return '<div class="cross"><h4>' + esc(L("cross", "另外兩門課的同一件事")) + '</h4><ul>' + list.map(function (x) {
       var c = COURSES[x.c];
       if (!c) return "";
       return '<li><a class="xlink" href="#' + x.c + "/" + x.v + '">' + esc(c.icon) + " " + esc(c.label) + "｜" + esc(x.to) + " →</a>" +
@@ -1549,7 +1587,7 @@
      各課的曲目分組顯示，各自標明課程。 */
   function favHTML() {
     var ids = Object.keys(S.fav).filter(function (k) { return S.fav[k] && findWork(k); });
-    if (!ids.length) return '<p class="hint">還沒有收藏。點任一曲目左邊的 ☆ 就會加進來。<br><br>建議用法：課程進行中凡是聽了有感覺的曲目立即收藏，最後統計哪個時期／樂種／作曲家佔比最高——那就是你的品味起點。<br><br><b>所有課程的收藏會放在一起</b>，所以你可以直接看出自己在' + courseList().map(function (id) { return COURSES[id].label; }).join('、') + '之間偏向哪一邊。</p>';
+    if (!ids.length) return '<p class="hint">還沒有收藏。點任一曲目左邊的 ☆ 就會加進來。<br><br>建議用法：課程進行中凡是聽了有感覺的曲目立即收藏，最後統計哪個時期／樂種／作曲家佔比最高——那就是你的品味起點。<br><br><b>所有課程的收藏會放在一起</b>，所以你可以直接看出自己在' + adultCourses().map(function (id) { return COURSES[id].label; }).join('、') + '之間偏向哪一邊。</p>';
     var h = '<div class="rowbtns"><button class="iconbtn" id="favCopy">複製全部搜尋字串（' + ids.length + " 首）</button>" +
       '<button class="iconbtn" id="favClear">清空</button></div>';
     courseList().forEach(function (cid) {
@@ -1824,6 +1862,8 @@
       });
     });
     Object.keys(c).forEach(function (p) {
+      var packed = packCourse(c[p]);
+      if (packed !== null) { c[p] = packed; return; }
       ["t", "k"].forEach(function (f) {
         var flat = [];
         Object.keys(c[p][f]).forEach(function (n) { flat.push(+n, c[p][f][n]); });
@@ -1841,12 +1881,64 @@
     if (Object.keys(ans).length) o.a = ans;
     return o;
   }
+  /* 每門課的進度壓成一個字串「完成.任務.檢核」。原本寫成 {d:[1,2,…,24], t:[1,7,2,7,…], k:[…]}，
+     四個區塊全部勾完光這一段就七百多字元，再加上收藏，QR code 就放不下了。
+       完成：每 6 個單元一個字元，一個位元代表一個單元；
+       任務、檢核：每個單元一個字元，位元代表該單元第幾項勾了（最多 6 項）。
+     舊格式（物件）照樣讀得懂；某門課有單元超過 6 項時，那門課自動退回舊格式。
+     舊版網站收到新格式只會讀不到進度，不會當掉（字串上查 .d／.t／.k 都是 undefined）。 */
+  var B64 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_";
+  function packCourse(g) {
+    var maxN = 0, ok = true;
+    g.d.forEach(function (n) { if (n > maxN) maxN = n; });
+    ["t", "k"].forEach(function (f) {
+      Object.keys(g[f]).forEach(function (n) { if (+n > maxN) maxN = +n; if (g[f][n] >= 64) ok = false; });
+    });
+    if (!ok || maxN > 300) return null;
+    var d = "", t = "", k = "";
+    for (var i = 0; i < maxN; i += 6) {
+      var v = 0;
+      for (var b = 0; b < 6; b++) if (g.d.indexOf(i + b + 1) > -1) v += Math.pow(2, b);
+      d += B64.charAt(v);
+    }
+    for (var n = 1; n <= maxN; n++) { t += B64.charAt(g.t[n] || 0); k += B64.charAt(g.k[n] || 0); }
+    var trim = function (x) { return x.replace(/0+$/, ""); };
+    return trim(d) + "." + trim(t) + "." + trim(k);
+  }
+  function unpackCourse(str) {
+    var parts = String(str).split("."), g = { d: [], t: {}, k: {} };
+    (parts[0] || "").split("").forEach(function (ch, i) {
+      var v = B64.indexOf(ch);
+      for (var b = 0; b < 6; b++) if (v > 0 && Math.floor(v / Math.pow(2, b)) % 2 === 1) g.d.push(i * 6 + b + 1);
+    });
+    [["t", 1], ["k", 2]].forEach(function (pr) {
+      (parts[pr[1]] || "").split("").forEach(function (ch, i) {
+        var v = B64.indexOf(ch);
+        if (v > 0) g[pr[0]][i + 1] = v;
+      });
+    });
+    return g;
+  }
+
   // 展開成與 localStorage 相同的鍵，合併與計數都用這個
   function unpackState(o) {
     var out = { done: {}, tasks: {}, checks: {}, fav: {}, links: {}, answers: {} };
     var c = (o && o.c) || {};
     Object.keys(c).forEach(function (p) {
       var pre = p ? p + ":" : "";
+      if (typeof c[p] === "string") {
+        var g = unpackCourse(c[p]);
+        g.d.forEach(function (n) { out.done[pre + n] = true; });
+        [["t", "tasks"], ["k", "checks"]].forEach(function (pair) {
+          Object.keys(g[pair[0]]).forEach(function (n) {
+            for (var b = 0; b < 6; b++) {
+              if (Math.floor(g[pair[0]][n] / Math.pow(2, b)) % 2 === 1) out[pair[1]][pre + n + ":" + b] = true;
+            }
+          });
+        });
+        return;
+      }
+      if (!c[p] || typeof c[p] !== "object") return;
       (c[p].d || []).forEach(function (n) { out.done[pre + n] = true; });
       [["t", "tasks"], ["k", "checks"]].forEach(function (pair) {
         var a = c[p][pair[0]] || [];

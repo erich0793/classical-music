@@ -89,8 +89,10 @@ group("每一頁都能正常顯示");
   await go(p, "");
   // 課程清單從切換器讀，不寫死——以後再加一門課，這段測試不用改
   const courses = await p.$$eval(".cswitch [data-course]", (b) => b.map((x) => x.getAttribute("data-course")));
+  // 專區（學齡前）不在三門課的切換列上，另有一顆按鈕——每一頁照樣要走過
+  const zones = await p.$$eval(".zbtn[data-course]", (b) => b.map((x) => x.getAttribute("data-course")));
   const views = [], navCount = {};
-  for (const cid of courses) {
+  for (const cid of courses.concat(zones)) {
     const base = cid === "classical" ? "#" : "#" + cid + "/";
     await go(p, cid === "classical" ? "" : "#" + cid);
     const nav = await p.$$eval("#nav [data-go]", (b) => b.map((x) => x.getAttribute("data-go")));
@@ -98,7 +100,8 @@ group("每一頁都能正常顯示");
     [...new Set(nav)].forEach((v) => views.push(v === "home" ? (cid === "classical" ? "" : "#" + cid) : base + v));
   }
   ok(`三門課都在：${courses.join("、")}`, courses.join() === "classical,taiwan,jazz", courses.join());
-  ok("每門課的導覽列都列出頁面", navCount.classical > 30 && navCount.taiwan > 12 && navCount.jazz > 16, JSON.stringify(navCount));
+  ok(`學齡前專區在切換列下方另有一顆按鈕：${zones.join("、")}`, zones.join() === "kids", zones.join());
+  ok("每門課的導覽列都列出頁面", navCount.classical > 30 && navCount.taiwan > 12 && navCount.jazz > 16 && navCount.kids > 12, JSON.stringify(navCount));
 
   const blank = [], literal = [];
   for (const v of views) {
@@ -473,7 +476,7 @@ group("搬到另一台裝置");
   await e.reload(); await e.waitForSelector(".card");
   await e.click('.devhelp [data-open="sync"]'); await e.waitForTimeout(200);
   const full = await e.evaluate(() => ({ url: document.querySelector("#syncUrl").value, qr: document.querySelectorAll("#drawer .qr svg").length }));
-  ok(`三門課全部完成＋全部 ${total.fav} 首收藏，連結仍 < 1600 字元、QR code 畫得出來`, full.url.length < 1600 && full.qr === 1, full.url.length + " 字元");
+  ok(`四個區塊全部完成＋全部 ${total.fav} 首收藏，連結仍 < 1600 字元、QR code 畫得出來（${full.url.length} 字元）`, full.url.length < 1600 && full.qr === 1, full.url.length + " 字元");
   const f2 = await page({ mobile: true });
   await f2.goto(full.url.replace(/^https?:\/\/[^/]+\/(classical-music\/)?/, U)); await f2.waitForSelector(".card"); await f2.waitForTimeout(150);
   await f2.click("#syncMerge"); await f2.waitForTimeout(150);
@@ -483,6 +486,19 @@ group("搬到另一台裝置");
   });
   ok("另一台裝置一項不差地收到：週次、任務、檢核、每一首收藏", JSON.stringify(got) === JSON.stringify(total), `寄出 ${JSON.stringify(total)}　收到 ${JSON.stringify(got)}`);
   await f2.context().close();
+
+  // 舊版網站產生的連結（每門課寫成 {d, t, k} 陣列）改版後照樣要讀得懂
+  const legacy = Buffer.from(JSON.stringify({ v: 1, c: { "": { d: [3], t: [3, 5], k: [3, 1] }, jazz: { d: [2], t: [], k: [] } } })).toString("base64")
+    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const f3 = await page({ mobile: true });
+  await f3.goto(U + "?sync=" + legacy); await f3.waitForSelector(".card"); await f3.waitForTimeout(150);
+  await f3.click("#syncMerge"); await f3.waitForTimeout(150);
+  const old = await f3.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem("cmc.v1"));
+    return [Object.keys(s.done).sort().join(), Object.keys(s.tasks).sort().join(), Object.keys(s.checks).sort().join()].join(" | ");
+  });
+  ok("舊格式的搬家連結照樣讀得懂", old === "3,jazz:2 | 3:0,3:2 | 3:0", old);
+  await f3.context().close();
   for (const x of [a, b, c, e]) await x.context().close();
 }
 
@@ -1249,6 +1265,133 @@ group("第三批：古典課推薦錄音查核、台灣課的權威錄音");
 }
 
 /* ---------- K. 單一檔案版 ---------- */
+group("學齡前專區");
+{
+  const p = await page({ mobile: true });
+  await go(p, "#kids");
+  const home = await p.evaluate(() => ({
+    h2: [...document.querySelectorAll("#content .card h2")].map((e) => e.textContent).join(" ／ "),
+    units: document.querySelectorAll("#nav [data-week]").length,
+    ages: [...document.querySelectorAll(".agegrid .agebtn")].map((b) => b.getAttribute("data-go") + ":" + b.querySelector("b").textContent).join(),
+    mods: [...document.querySelectorAll("#nav .navmod span")].map((e) => e.textContent).join(),
+    others: [...document.querySelectorAll(".others .oc [data-course]")].map((b) => b.getAttribute("data-course")).join(),
+    othersHd: (document.querySelector(".others .devhelp-hd") || {}).textContent,
+    zoneCard: document.querySelectorAll(".others.zones").length,
+    cbtns: [...document.querySelectorAll(".cswitch .cbtn")].map((b) => b.getAttribute("data-course")).join(),
+    zon: !!document.querySelector('.zbtn.on[data-course="kids"]'),
+    homeLabel: [...document.querySelectorAll("#nav a, #nav button")].map((e) => e.textContent).filter((t) => /專區首頁/.test(t)).length,
+    live: [...document.querySelectorAll("#nav [data-go], #nav a")].some((e) => /p-live/.test(e.getAttribute("data-go") || e.getAttribute("href") || ""))
+  }));
+  ok("專區首頁、12 個單元、三個年齡段（0–1、1–3、3–6 歲）",
+    /學齡前音樂專區/.test(home.h2) && home.units === 12 && home.mods === "0–1 歲,1–3 歲,3–6 歲", JSON.stringify({ h2: home.h2, units: home.units, mods: home.mods }));
+  ok("首頁第一張卡片問「孩子現在幾歲？」，三顆按鈕各帶到該年齡段的第一個單元",
+    /孩子現在幾歲/.test(home.h2) && home.ages === "unit-1:0–1 歲,unit-4:1–3 歲,unit-8:3–6 歲", home.ages);
+  ok("專區首頁列出「大人自己的三門課」，不再列專區自己", home.others === "classical,taiwan,jazz" && /大人自己的三門課/.test(home.othersHd || "") && !home.zoneCard, `${home.othersHd}：${home.others}`);
+  ok("上方的課程切換器仍然只有三門課；專區按鈕另外一顆、亮著", home.cbtns === "classical,taiwan,jazz" && home.zon, home.cbtns);
+  ok("選單第一項叫「專區首頁」", home.homeLabel === 1, home.homeLabel);
+  ok("專區選單裡沒有「第一次聽音樂會」（那是給大人的）", !home.live);
+
+  await p.click('.agebtn[data-go="unit-4"]'); await p.waitForTimeout(200);
+  ok("按「1–3 歲」直接到單元 4", /#kids\/unit-4$/.test(p.url()) && /拍拍手/.test(await p.$eval("#content", (e) => e.innerText)), p.url());
+
+  // 用詞：專區把「本週任務」「自我檢核」換成親子的說法
+  await go(p, "#kids/unit-2");
+  const words = await p.evaluate(() => {
+    document.querySelectorAll("#content details").forEach((d) => { d.open = true; });
+    const t = document.querySelector("#content").innerText;
+    return {
+      theory: (document.querySelector("details.theory > summary") || {}).textContent || "",
+      h3: [...document.querySelectorAll("#content h3")].map((h) => h.textContent).join(" | "),
+      fold: [...document.querySelectorAll(".f-task > summary")].map((s) => s.textContent).join(" | "),
+      cross: (document.querySelector(".cross h4") || {}).textContent || "",
+      old: /本週任務|自我檢核|聆聽任務總覽|必聽曲目與版本建議/.test(t)
+    };
+  });
+  ok("單元頁的標題改成「親子活動總覽」「觀察看看」「這個單元的曲子」",
+    /親子活動總覽/.test(words.h3) && /觀察看看/.test(words.h3) && /這個單元的曲子/.test(words.h3), words.h3);
+  ok("說明區叫「給大人看：為什麼這樣玩」、曲目上的摺疊列叫「親子活動」",
+    /給大人看：為什麼這樣玩/.test(words.theory) && /親子活動/.test(words.fold), `${words.theory} ／ ${words.fold}`);
+  ok("專區頁面上看不到「本週任務」「自我檢核」這類大人課程的用詞", !words.old);
+  ok("連到大人課程的區塊標題是「大人想自己多聽一點」", /大人想自己多聽一點/.test(words.cross), words.cross);
+
+  // 從專區點進大人的課，會真的切換到那門課
+  await p.evaluate(() => { document.querySelector('.cross a.xlink[href="#jazz/unit-6"]').click(); });
+  await p.waitForTimeout(250);
+  ok("專區單元 2 的延伸連結帶到爵士樂課單元 6，而且切換器跟著換到爵士樂",
+    /#jazz\/unit-6$/.test(p.url()) && /爵士樂/.test(await p.$eval(".cbtn.on", (b) => b.textContent)), p.url());
+
+  // 最後一個單元不出現「第一次聽音樂會」按鈕
+  await go(p, "#kids/unit-12");
+  ok("專區最後一個單元沒有「買票、座位、什麼時候拍手」按鈕", !(await p.evaluate(() => !!document.querySelector('#content [data-go="p-live"]'))));
+
+  // 大人的課程首頁底下有一張專區的卡片
+  for (const h of ["", "#taiwan", "#jazz"]) {
+    await go(p, h);
+    const z = await p.evaluate(() => {
+      const c = document.querySelector(".others.zones");
+      return c ? c.innerText.replace(/\s+/g, " ") : "";
+    });
+    ok(`${h || "古典課"}首頁有「家裡有小小孩？」卡片，可以切到學齡前專區`, /家裡有小小孩/.test(z) && /切換到學齡前專區/.test(z), z.slice(0, 60));
+  }
+  await p.click('.others.zones [data-course="kids"]'); await p.waitForTimeout(200);
+  ok("按了卡片就到專區首頁", /#kids\/?$/.test(p.url()) && /孩子現在幾歲/.test(await p.$eval("#content", (e) => e.innerText)), p.url());
+  await p.context().close();
+
+  // 預設：專區用 YouTube（阿公阿嬤不一定有 KKBOX），不做 Hi-Res 優先排序
+  const q = await page({ mobile: true });
+  await go(q, "#jazz");
+  await q.evaluate(() => { document.querySelector('.zbtn[data-course="kids"]').click(); });
+  await q.waitForTimeout(200);
+  const st = await q.evaluate(() => JSON.parse(localStorage.getItem("cmc.v1")));
+  ok("從爵士課切到專區：主要平台換成 YouTube、不做 Hi-Res 優先", st.platform === "youtube" && st.hiresFirst === false, `platform=${st.platform} hiresFirst=${st.hiresFirst}`);
+  await q.context().close();
+
+  // 隱藏歷史錄音時，〈A-Tisket, A-Tasket〉仍然有能按的版本（兒歌版）
+  const r = await page({ mobile: true, state: { hideHistoric: true } });
+  await go(r, "#kids/unit-12");
+  await r.evaluate(() => document.querySelector('.work[data-work="k-atisket"] .ttl').click());
+  await r.waitForTimeout(100);
+  const top = await r.evaluate(() => {
+    const t = document.querySelector('.work[data-work="k-atisket"] .vlist.top');
+    return t ? t.innerText : "";
+  });
+  ok("隱藏歷史錄音時，〈A-Tisket, A-Tasket〉最上面換成兒歌版，照樣能播", /童謠版本/.test(top), top.slice(0, 40));
+  await r.context().close();
+
+  // 參考資料：周育如教授的文章有出處、有「未經審閱」的說明，外部連結都開新分頁
+  const s = await page();
+  await go(s, "#kids/p-refs");
+  const refs = await s.evaluate(() => {
+    const links = [...document.querySelectorAll("#content a[href^='http']")];
+    const t = document.querySelector("#content").innerText;
+    return {
+      n: links.length,
+      safe: links.every((a) => a.target === "_blank" && /noopener/.test(a.rel)),
+      chou: /周育如教授（國立清華大學幼兒教育學系）/.test(t) && /未經周教授審閱/.test(t) && /不代表她推薦本站/.test(t),
+      books: links.filter((a) => /books\.com\.tw|cosmiccare|nthu\.edu\.tw|doaj|ericdata/.test(a.href)).length
+    };
+  });
+  ok(`參考資料頁有 ${refs.n} 個外部連結，全部開新分頁、帶 noopener`, refs.n >= 40 && refs.safe, refs.n);
+  ok("周育如教授的書、文章、論文都附連結，並寫明「編者的延伸、未經她審閱」", refs.chou && refs.books >= 6, `連結 ${refs.books} 個`);
+  await go(s, "#kids/p-start");
+  ok("「先從這裡開始」也寫明專區沒有經過幼教老師、醫師或語言治療師審閱",
+    /沒有經過幼教老師、醫師或語言治療師審閱/.test(await s.evaluate(() => { document.querySelectorAll("#content details").forEach((d) => { d.open = true; }); return document.querySelector("#content").innerText; })));
+  await s.context().close();
+
+  // 最大字級、最窄的手機：專區按鈕的字不能被切掉、不能擠成直排
+  for (const f of [1, 1.75]) {
+    const m = await page({ mobile: true, width: 320, state: { fs: f } });
+    await go(m, "#kids");
+    await m.click("#menuBtn"); await m.waitForTimeout(250);
+    const z = await m.$eval('.zbtn[data-course="kids"]', (b) => {
+      const label = b.querySelector("b");
+      return { clip: b.scrollWidth > b.clientWidth + 1, oneLine: label.getClientRects().length === 1 };
+    });
+    ok(`字級 ×${f}、320px 寬：專區按鈕「學齡前專區」完整、在同一行`, !z.clip && z.oneLine, JSON.stringify(z));
+    await m.context().close();
+  }
+}
+
 group("單一檔案版（dist/）");
 {
   const p = await page({ state: { done: { 1: true } } });

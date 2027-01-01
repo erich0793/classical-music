@@ -85,6 +85,17 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 .cbtn:hover{color:var(--acc)}
 .cbtn.on{background:var(--acc);color:var(--onacc)}
 .cbtn .ci{font-size:calc(13px*var(--fs))}
+/* 專區按鈕：獨立一整列，和三門課分開。名稱後面的小字說明「給誰用」。 */
+/* 名稱與小字用 flex-wrap：大字級時小字自動換到第二行，名稱本身不斷行（否則會被擠成直排） */
+.zbtn{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:1px;width:100%;margin:-6px 0 14px;padding:8px 12px;text-align:left;
+  border:1px dashed var(--line);border-radius:10px;background:var(--bg);color:var(--fg);
+  font-size:calc(13.5px*var(--fs));line-height:1.35;transition:background-color .15s,color .15s,border-color .15s}
+.zbtn:hover{border-color:var(--acc);color:var(--acc)}
+.zbtn .ci{font-size:calc(15px*var(--fs));color:var(--acc)}
+.zbtn b{white-space:nowrap}
+.zbtn small{font-size:calc(11.5px*var(--fs));color:var(--mut);font-weight:400}
+.zbtn.on{background:var(--acc);color:var(--onacc);border:1px solid var(--acc)}
+.zbtn.on .ci,.zbtn.on small{color:var(--onacc)}
 
 /* ---------- nav ---------- */
 .navmod{margin:16px 0 6px;font-size:calc(11px*var(--fs));font-weight:700;letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
@@ -711,3 +722,18 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 .oc-t{display:flex;align-items:center;gap:8px;font-size:calc(15px*var(--fs))}
 .oc-t .ci{color:var(--acc);font-size:calc(16px*var(--fs))}
 .oc-p{font-size:calc(13.5px*var(--fs));color:var(--mut);line-height:1.75}
+.zc{border:1px dashed var(--acc2);border-radius:10px;padding:12px 14px;background:var(--bg);
+  display:grid;gap:6px;justify-items:start}
+.zc .iconbtn{white-space:normal;max-width:100%;text-align:left}
+.others.zones{margin-top:14px}
+
+/* ---------- 專區首頁：孩子幾歲 ----------
+   三顆大按鈕。祖父母也會用，所以字大、觸控面積大，窄螢幕一顆一列。 */
+.agegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.agebtn{display:grid;gap:3px;justify-items:start;text-align:left;padding:14px 16px;border-radius:12px;
+  border:1px solid var(--line);background:var(--bg);color:var(--fg);min-height:64px;
+  transition:background-color .15s,border-color .15s,color .15s}
+.agebtn:hover{border-color:var(--acc)}
+.agebtn b{font-size:calc(18px*var(--fs));color:var(--acc)}
+.agebtn span{font-size:calc(13.5px*var(--fs));color:var(--mut);line-height:1.6}
+.agebtn .agedone{color:var(--acc2);font-weight:600}

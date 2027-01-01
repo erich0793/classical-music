@@ -156,16 +156,83 @@ let html = read("index.html");
       if (!J.weeks.some((u) => u.n === n)) problems.push(`jazz/${m.label}：列了不存在的單元 ${n}`);
     }
 
-    // ★ 重聽區跨課程共用，以曲目 id 查找——三門課之間 id 重複，就會顯示成別門課的曲子
+    // ★ 重聽區跨課程共用，以曲目 id 查找——各課之間 id 重複，就會顯示成別門課的曲子
     const tw = { window: { COURSES: {} } };
     new Function("window", read("assets/tw/data-tw-core.js") + "\n" + read("assets/tw/data-tw-works.js"))(tw.window);
+    const kd = { window: { COURSES: {} } };
+    new Function("window", read("assets/kids/data-kids-core.js") + "\n" + read("assets/kids/data-kids-works.js"))(kd.window);
     const owner = {};
-    for (const [cid, works] of [["classical", sandbox.window.WORKS], ["taiwan", tw.window.COURSES.taiwan.works], ["jazz", J.works]]) {
+    for (const [cid, works] of [["classical", sandbox.window.WORKS], ["taiwan", tw.window.COURSES.taiwan.works], ["jazz", J.works], ["kids", kd.window.COURSES.kids.works]]) {
       for (const id of Object.keys(works)) {
         if (owner[id]) problems.push(`曲目 id "${id}" 同時出現在 ${owner[id]} 與 ${cid}——重聽區會分不清`);
         owner[id] = cid;
       }
     }
+  }
+
+  // 學齡前專區：曲目有古典、台灣童謠、爵士三類，沒有單一的「作曲家」或「樂種」規則可套。
+  // 改為要求搜尋字串至少含曲名裡連續兩個字、作曲家姓氏或演出者名字之一——
+  // 只寫「兒歌」「搖籃曲」這種泛稱，會搜到一整片不相干的東西。
+  {
+    const kb = { window: { COURSES: {} } };
+    for (const f of ["data-kids-core.js", "data-kids-works.js", "data-kids-units.js", "data-kids-pages.js"]) {
+      new Function("window", read("assets/kids/" + f))(kb.window);
+    }
+    const K = kb.window.COURSES.kids;
+    if (!K || !K.works || !K.weeks || !K.pages || !K.zone) {
+      console.error("學齡前專區資料不完整（works／weeks／pages，或缺 zone: true）");
+      process.exit(1);
+    }
+    const lat = (x) => (x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const cjk = (x) => (x || "").replace(/<[^>]+>/g, "").replace(/[^\u4e00-\u9fff]/g, " ").split(/\s+/).filter((t) => t.length >= 2);
+    const words = (x) => (lat(x).match(/[a-z]{4,}/g) || [])
+      .filter((t) => !["with", "orchestra", "quintet", "quartet", "trio", "band", "live", "choir", "versions", "various"].includes(t));
+    for (const [id, w] of Object.entries(K.works)) {
+      if (!/^k-/.test(id)) problems.push(`kids/${id}：曲目 id 要以 k- 開頭（避免和其他課撞名）`);
+      if (!w.versions || !w.versions.length) problems.push(`kids/${id}：沒有任何版本`);
+      const seen = new Set();
+      const keysCJK = cjk(w.title);
+      for (const v of w.versions || []) {
+        if (!v.q) { problems.push(`kids/${id} / ${v.p}：缺搜尋字串`); continue; }
+        if (!K.core.quality[v.qa]) problems.push(`kids/${id} / ${v.p}：音質標記「${v.qa}」不存在`);
+        const q = lat(v.q);
+        const byTitle = keysCJK.some((t) => [...Array(t.length - 1).keys()].some((i) => v.q.includes(t.slice(i, i + 2))));
+        const byName = words(w.composer).concat(words(v.p), words(w.title), words(w.en)).some((t) => q.includes(t));
+        if (!byTitle && !byName) problems.push(`kids/${id} / ${v.p}：搜尋字串沒有曲名、作曲家或演出者 → "${v.q}"`);
+        if (seen.has(q)) problems.push(`kids/${id}：兩個版本的搜尋字串相同 → "${v.q}"`);
+        seen.add(q);
+        if ((v.t || []).includes("first") && !(v.t || []).includes("ref"))
+          problems.push(`kids/${id} / ${v.p}：固定排第一（first）的版本也要是公認代表版（ref）`);
+      }
+      if ((w.versions || []).filter((v) => (v.t || []).includes("first")).length > 1)
+        problems.push(`kids/${id}：有兩個以上的版本標了 first`);
+    }
+    for (const u of K.weeks) {
+      for (const id of [].concat(u.works || [], u.extraWorks || [])) {
+        if (!K.works[id]) problems.push(`kids/單元 ${u.n}：引用了不存在的曲目 "${id}"`);
+      }
+      if ((u.tw || []).length !== (u.tasks || []).length)
+        problems.push(`kids/單元 ${u.n}：tw 長度 ${(u.tw || []).length} 與 tasks 長度 ${(u.tasks || []).length} 不符`);
+      for (const ids of u.tw || []) for (const id of ids) {
+        if (!K.works[id]) problems.push(`kids/單元 ${u.n}：tw 指向不存在的曲目 "${id}"`);
+      }
+      for (const c of u.concept || []) if (!/^[史析選]+$/.test(c.tier || "")) problems.push(`kids/單元 ${u.n}：概念段落缺 tier（史／析／選）`);
+    }
+    for (const m of K.core.modules) for (const n of m.weeks) {
+      if (!K.weeks.some((u) => u.n === n)) problems.push(`kids/${m.label}：列了不存在的單元 ${n}`);
+    }
+    const inMod = new Set(K.core.modules.flatMap((m) => m.weeks));
+    for (const u of K.weeks) if (!inMod.has(u.n)) problems.push(`kids/單元 ${u.n}：不在任何一個年齡段（模組）裡，側邊欄會漏掉它`);
+    for (const a of (K.core.home || {}).ages || []) {
+      const m = /^unit-(\d+)$/.exec(a[0]);
+      if (m ? !K.weeks.some((u) => u.n === Number(m[1])) : !K.pages.some((p) => p.id === a[0]))
+        problems.push(`kids 首頁年齡按鈕「${a[1]}」指向不存在的「${a[0]}」`);
+    }
+    const walkW = (blocks, where) => (blocks || []).forEach((b) => {
+      for (const id of b.works || []) if (!K.works[id]) problems.push(`kids/${where}：引用了不存在的曲目 "${id}"`);
+      (b.folds || []).forEach((f) => walkW(f.blocks, where + " › " + f.t));
+    });
+    for (const pg of K.pages) walkW(pg.blocks, pg.id);
   }
 
   // 作答欄（data-asks.js）以「週次:任務序號」掛在任務底下。任務在中間被插入或刪掉時
@@ -175,8 +242,10 @@ let html = read("index.html");
     new Function("window", read("assets/data-weeks.js"))(box.window);
     new Function("window", read("assets/tw/data-tw-core.js") + "\n" + read("assets/tw/data-tw-units.js"))(box.window);
     new Function("window", read("assets/jazz/data-jazz-core.js") + "\n" + read("assets/jazz/data-jazz-units.js"))(box.window);
+    new Function("window", read("assets/kids/data-kids-core.js") + "\n" + read("assets/kids/data-kids-units.js"))(box.window);
     new Function("window", read("assets/data-asks.js"))(box.window);
-    const weeksOf = { classical: box.window.WEEKS, taiwan: (box.window.COURSES.taiwan || {}).weeks, jazz: (box.window.COURSES.jazz || {}).weeks };
+    const weeksOf = { classical: box.window.WEEKS, taiwan: (box.window.COURSES.taiwan || {}).weeks, jazz: (box.window.COURSES.jazz || {}).weeks,
+      kids: (box.window.COURSES.kids || {}).weeks };
     const strip = (s) => String(s).replace(/<[^>]+>/g, "");
     for (const [cid, asks] of Object.entries(box.window.ASKS || {})) {
       const weeks = weeksOf[cid];
@@ -251,8 +320,12 @@ let html = read("index.html");
     // 對照頁的 cmp 一定要同時寫「像在哪裡」與「不像在哪裡」——只寫像的，又會回到「就是同一件事」的老毛病。
     new Function("window", read("assets/tw/data-tw-pages.js"))(box.window);
     new Function("window", read("assets/jazz/data-jazz-pages.js"))(box.window);
+    new Function("window", read("assets/kids/data-kids-pages.js"))(box.window);
+    // 古典課的參考頁多半是 app.js 裡的函式頁，不在資料檔裡，這裡列出來；p-live 是各課共用的頁
+    const CLASSICAL_PAGES = ["p-orch", "p-artists", "p-hires", "p-method", "p-kkbox", "p-geo", "p-inst", "p-tiers", "p-glossary", "p-caveats"];
     const viewOK = (cid, v) => {
-      const c = cid === "classical" ? { weeks: box.window.WEEKS, pages: [] } : box.window.COURSES[cid];
+      if (v === "p-live" && (cid === "classical" || box.window.COURSES[cid])) return true;
+      const c = cid === "classical" ? { weeks: box.window.WEEKS, pages: CLASSICAL_PAGES.map((id) => ({ id })) } : box.window.COURSES[cid];
       if (!c) return false;
       const m = /^(?:week|unit)-(\d+)$/.exec(v);
       if (m) return (c.weeks || []).some((w) => w.n === Number(m[1]));
@@ -261,7 +334,7 @@ let html = read("index.html");
     for (const [cid, weeks] of Object.entries(weeksOf)) {
       for (const w of weeks || []) for (const x of w.cross || []) {
         if (!x.c || !x.v || !x.to || !x.t) problems.push(`${cid} 第 ${w.n} 單元 cross：缺少 c／v／to／t`);
-        else if (x.c === cid) problems.push(`${cid} 第 ${w.n} 單元 cross：連到自己這門課（應該是另外兩門課）`);
+        else if (x.c === cid) problems.push(`${cid} 第 ${w.n} 單元 cross：連到自己這門課（應該是其他課）`);
         else if (!viewOK(x.c, x.v)) problems.push(`${cid} 第 ${w.n} 單元 cross：「${x.c}/${x.v}」不存在`);
       }
     }
@@ -269,7 +342,7 @@ let html = read("index.html");
       if (b.cmp && (!b.cmp.same || !b.cmp.diff)) problems.push(`${where}：cmp 要同時有 same（像在哪裡）與 diff（不像在哪裡）`);
       (b.folds || []).forEach((f) => walk(f.blocks, where + " › " + f.t));
     });
-    for (const cid of ["taiwan", "jazz"]) for (const pg of (box.window.COURSES[cid] || {}).pages || []) walk(pg.blocks, `${cid}/${pg.id}`);
+    for (const cid of ["taiwan", "jazz", "kids"]) for (const pg of (box.window.COURSES[cid] || {}).pages || []) walk(pg.blocks, `${cid}/${pg.id}`);
   }
 
   if (problems.length) {
