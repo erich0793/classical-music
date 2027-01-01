@@ -759,9 +759,20 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 
 /* ================= 學齡前專區：家長檢視之後的調整 ================= */
 /* 單元最上面的「先做這個」：一句話、幾分鐘、要不要放音樂 */
-/* 專區單元：「先做這個」下面的「記住這一句」——做法的要領，比說明區的研究重要，所以不收起來 */
-.zkey{margin:12px 0 6px;padding:2px 0 2px 14px;border-left:3px solid var(--acc);font-size:calc(15px*var(--fs));line-height:1.75}
-.zkeyl{display:block;font-size:calc(12px*var(--fs));font-weight:700;color:var(--acc);letter-spacing:.04em;margin-bottom:2px}
+/* 專區單元：標題底下的第一句話（重點那一句）。不加框、不加標籤——畫面上的框越多，看起來字越多 */
+.zlead{font-size:calc(16px*var(--fs));line-height:1.75;margin:4px 0 12px;color:var(--fg)}
+/* 親子活動：平常只看到一句話，完整做法收在「怎麼玩」（沿用 .vmore 的小摺疊樣式） */
+.tkt{font-weight:650}
+.tkmore{margin:4px 0 2px 25px}
+.tkfull{font-size:calc(14px*var(--fs));line-height:1.85;margin:6px 0 4px;padding:9px 13px;background:var(--sel);border-radius:8px}
+@media(max-width:520px){ .tkmore{margin-left:32px} }
+/* 說一次就好的操作提示，旁邊一顆「知道了」 */
+.phgen{display:flex;align-items:center;gap:10px}
+.phgen>span{flex:1;min-width:0}
+.phgen>.iconbtn{flex:none}
+.iconbtn.sm{padding:4px 12px;font-size:calc(12.5px*var(--fs))}
+/* 專區首頁的「大人自己的三門課」：一排按鈕，不附介紹 */
+.others.compact .oc{display:contents}
 .quick{margin:14px 0 8px;padding:14px 16px;border:2px solid var(--acc);border-radius:12px;background:var(--bg)}
 .qk-h{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:4px}
 .qk-t{font-size:calc(17px*var(--fs));font-weight:650;line-height:1.6}
@@ -868,6 +879,8 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
   html.bigtext .vmore .rowbtns{flex-direction:column;align-items:stretch}
 }
 @media print{ .quick .rowbtns,.how,.mkdone,.playhint,.zret,.zline,.sharebox,.tiptip{display:none!important} }
+/* 列印前所有摺疊都會打開（app.js 的 beforeprint）；「怎麼玩」這個標籤就不用印了 */
+@media print{ .tkmore>summary{display:none} }
 
 </style>
 <!-- 鍵盤使用者按第一下 Tab 就會看到這個，可以直接跳過整排側邊欄 -->
@@ -6784,7 +6797,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   K.tab = "學齡前專區";
   K.tabSub = "0–6 歲，大人帶著玩";
   K.homeLabel = "專區首頁";
-  K.foot = "本專區由編者整理公開的研究、官方建議與專家文章寫成，未經幼教或醫療專業人員審閱，不能取代醫師或老師的個別建議。版本與搜尋字串屬編者整理，實際曲庫以各平台為準。";
+  // 每一頁都會出現，只留最要緊的一句；錄音與搜尋字串的說明在〈先從這裡開始〉的「這個專區是誰寫的？」
+  K.foot = "本專區整理自公開的研究與官方建議，未經幼教或醫療專業人員審閱，不能取代醫師或老師的建議。";
 
   /* 預設 YouTube，不是 KKBOX：最常用這個專區的人（包括阿公阿嬤）最可能沒有 KKBOX 帳號，
      主要按鈕點下去打不開，比「會播影片」更容易讓人放棄。螢幕的問題用固定的操作規則處理：
@@ -6795,7 +6809,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // 畫面用語：三門課的「本週任務」「自我檢核」在這裡改成大人帶孩子玩的說法
   K.words = {
     task: "親子活動",
-    tasks: "三個親子活動：完整做法",
+    tasks: "三個親子活動",
     checks: "觀察看看",
     works: "這個單元的曲子",
     concept: "為什麼這樣玩",
@@ -6858,15 +6872,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ["unit-4", "1–3 歲", "一起動、玩聲音"],
         ["unit-8", "3–6 歲", "聽故事、玩快慢大小聲"]
       ],
-      agesNote: "年齡只是參考。四歲的孩子一樣喜歡被抱著唱搖籃曲，一歲多的孩子也可能愛聽《動物狂歡節》——往前、往後都可以。",
-      intro: "這個專區寫給<b>家裡有 0–6 歲孩子的大人</b>：爸爸媽媽、阿公阿嬤、保母都可以用。不用懂音樂，也不用買東西。" +
-        "<b>重點不是放音樂給孩子聽，是大人陪著一起唱、一起動。</b>每個單元有三個親子活動，第一個最簡單，5–10 分鐘就能做完。",
-      stats: [["12", "個單元"], ["$works", "首曲子"], ["3", "個年齡段"], ["10", "分鐘就夠"]],
-      guide: "<b>每個單元怎麼用</b><br>" +
-        "1. 打開單元，最上面的「<b>先做這個</b>」就是今天要玩的，一句話、幾分鐘<br>" +
-        "2. 很多活動不用放音樂——<b>你唱就可以</b>；要放的，旁邊就有播放鈕<br>" +
-        "3. 要放音樂時：<b>大人先找好、按下播放，再把手機螢幕朝下</b>；音量小到說話不用提高聲音<br>" +
-        "4. 孩子沒興趣就停，明天再試。<b>沒反應也沒關係</b>。想知道為什麼這樣玩，單元裡有一格可以點開",
+      agesNote: "年齡只是參考，往前、往後都可以。",
+      /* 首頁只講三件事，其餘（怎麼安排每天 10 分鐘、五個原則、常見疑問）在〈先從這裡開始〉。
+         原本這裡有一段介紹、四個數字格和四點說明，專區首頁要滑 3.3 個螢幕（最大字級 6.5 個）。 */
+      intro: "不用懂音樂、不用買東西。<b>重點是大人陪著一起唱、一起動</b>，不是放音樂給孩子聽。",
+      guide: "⏱ 一天做一個「<b>先做這個</b>」，5–10 分鐘<br>" +
+        "🎤 很多活動<b>你唱就好</b>，不用放音樂<br>" +
+        "🙂 孩子沒興趣就停，明天再試",
       // 年齡按鈕下面的兩個捷徑
       agesMore: [
         ["p-together", "家裡有兩個不同年紀的孩子 →"],
@@ -6874,19 +6886,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ],
       // 首頁最下面「把專區傳給家人」：傳的是專區自己的網址，LINE 預覽會是專區的標題和圖
       share: {
-        title: "把專區傳給家人",
-        btn: "📤 傳給家人（LINE、訊息）",
+        btn: "📤 把專區傳給家人（LINE、訊息）",
         path: "kids/",
         shareTitle: "學齡前音樂專區｜0–6 歲，大人陪著一起唱、一起玩",
-        shareText: "每天 10 分鐘，不用懂音樂。打開就是學齡前專區。",
-        hint: "傳出去的連結會直接打開學齡前專區，不會先看到古典音樂課。阿公阿嬤、保母都可以用。"
+        shareText: "每天 10 分鐘，不用懂音樂。打開就是學齡前專區。"
       },
       buttons: [
-        ["p-start", "先讀這一頁：每天 10 分鐘怎麼玩", true],
-        ["p-safe", "放音樂前先看：音量、螢幕與安全"],
-        ["p-myth", "聽莫札特會變聰明？常見說法查證"],
+        ["p-start", "每天 10 分鐘怎麼玩", true],
+        ["p-safe", "放音樂前先看（安全）"],
+        ["p-myth", "聽莫札特會變聰明？"],
         ["p-refs", "參考資料"],
-        ["all", "顯示全部（一頁瀏覽／列印）"]
+        ["all", "一頁看全部／列印"]
       ],
       // 三門課首頁「家裡有小小孩？」卡片上的一句話
       pitch: "家裡有 0–6 歲的孩子？<b>每天 10 分鐘，抱著唱、一起動、聽故事</b>。重點是大人陪著，不是放給孩子聽。",
@@ -7268,6 +7278,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    how[i] 標出第 i 項活動要不要放音樂：sing／quiet＝不用放，play＝要放，either＝唱或放都行，
    elder＝請長輩唱；要放的，活動底下直接出現那首曲子的播放鈕（照 tw[i]）。
    寫成 { m: "play", t: "…" } 可以換掉預設的那一句說明。how 的長度必須與 tasks 一致，build.js 會檢查。
+   tt[i] 是第 i 項活動平常看得到的那一句話（完整做法收在「怎麼玩」裡）；tt[0] 寫 null＝沿用 quick。
+   要緊的安全要點（托住頭和脖子、瓶蓋封牢、3 歲以下大人拿）要留在看得到的地方：key、quick、tt 或 how。
+   key 是單元標題底下的第一句話；banner（開場的一段話）收在「為什麼這樣玩？」裡。
    概念段落一律標 tier：史＝研究與官方建議，析＝專家通說，選＝編者建議。 */
 (function () {
   var K = (window.COURSES = window.COURSES || {}).kids;
@@ -7280,6 +7293,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     tw: [["k-yaoying", "k-brahms-lullaby"], ["k-brahms-lullaby"], ["k-yaoying"]],
     quick: "抱著寶寶、臉對著臉，慢慢唱一首你會的歌，唱兩遍。",
     how: ["sing", "play", "elder"],
+    tt: [null, "放〈布拉姆斯搖籃曲〉：第一遍跟著哼，第二遍關掉自己哼。", "請家裡的長輩唱〈搖嬰仔歌〉給寶寶聽，你在旁邊學。"],
     banner: "這個單元只有一件事：<b>你唱，寶寶聽</b>。不用會唱歌、不用記歌詞，走音也沒關係。對寶寶來說，最好聽的聲音，就是每天抱他的那個人。",
     concept: [
       { tier: "史", t: "研究發現，6 個月大的寶寶<b>看媽媽唱歌的錄影，比看媽媽說話的錄影專注得更久</b>（Nakata 與 Trehub，2004）。另一個實驗裡，寶寶聽唱歌時能保持平靜的時間，大約是聽說話的兩倍（Corbeil、Trehub 與 Peretz，2016）。" },
@@ -7307,6 +7321,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     tw: [["k-summertime", "k-traumerei"], ["k-summertime"], ["k-traumerei"]],
     quick: "睡前抱穩寶寶，一邊慢慢唱或哼，一邊左右輕輕搖。",
     how: ["sing", "play", "play"],
+    tt: [null, "放〈Summertime〉，抱著寶寶跟著音樂慢慢搖。", "白天放〈夢幻曲〉，什麼都不做，抱著一起聽。"],
     banner: "搖籃曲是全世界都有的歌。這個單元學兩件事：<b>用歌聲和慢慢的搖晃讓寶寶放鬆</b>，以及<b>搖的時候一定要記得的安全原則</b>。",
     concept: [
       { tier: "史", t: "哈佛大學的研究者讓 144 位美國寶寶（約 7 個月大）聽<b>從沒聽過的外國歌曲</b>。寶寶聽到外國的搖籃曲時，心跳變慢、瞳孔變小，比聽其他種類的歌更放鬆（Bainbridge 等人，2021）。搖籃曲的慢、輕、重複，似乎有一些各國共通的地方。" },
@@ -7338,6 +7353,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     tw: [[], ["k-twinkle"], ["k-huojingu"]],
     quick: "寶寶出聲，你就學他出聲，然後停下來等他回你。",
     how: [{ m: "quiet", t: "🎤 不用放音樂" }, { m: "either", t: "🎤 你唱就好；想先記旋律，放一次聽聽開頭" }, "either"],
+    tt: [null, "唱〈小星星〉，每唱一句就停下來，等寶寶三、四秒。", "唱或念〈火金姑〉，寶寶有反應的那一句就多唱幾次。"],
     banner: "寶寶「啊—」一聲，你也「啊—」一聲，然後等他。<b>這是最早的對話，也是最早的合唱。</b>這個單元練習的是「等」：唱一句，停下來，看寶寶怎麼回你。",
     concept: [
       { tier: "史選", t: "清華大學幼兒教育學系周育如教授的書叫《聽寶寶說話》（親子天下，增訂版 2021）。依書籍介紹，書裡從親職、腦力、學習、情緒、品格五個方向，談 0–6 歲孩子的發展。<b>她談的是說話與互動，不是音樂</b>；本單元把「先聽寶寶、再回應」用在聲音遊戲上，這是編者的延伸。" },
@@ -7369,6 +7385,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     tw: [["k-dianakao"], ["k-radetzky"], ["k-liangzhi"]],
     quick: "讓孩子坐在你腿上，一邊念〈點仔膠〉，一邊跟著拍子輕輕顛。",
     how: ["either", "play", "sing"],
+    tt: [null, "放〈拉德茨基進行曲〉，大人跟著拍手：小聲輕拍、大聲大拍。", "唱〈兩隻老虎〉，在家裡踏步繞圈，一拍踏一步。"],
     banner: "音樂底下有一個一直在走的「拍子」，像心跳、像走路。這個單元用身體找拍子：<b>坐在腿上顛、拍手、踏步</b>。",
     concept: [
       { tier: "史", t: "加拿大麥克馬斯特大學的研究：14 個月大的寶寶被大人抱著，<b>跟另一位大人一起照著音樂的拍子上下彈</b>；動作同步的寶寶，之後比較願意幫那位大人撿起掉在地上的東西（Cirelli、Einarson 與 Trainor，2014）。一起動，似乎會拉近人和人的距離。" },
@@ -7399,6 +7416,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     tw: [["k-hungarian5", "k-linus"], ["k-hungarian5"], ["k-linus"]],
     quick: "跟著音樂走路；音樂一停，大家就當木頭人。",
     how: [{ m: "either", t: "🎵 放一首孩子喜歡的曲子，或你自己唱" }, "play", "play"],
+    tt: [null, "放〈匈牙利舞曲第 5 號〉：快就小碎步，慢就大步走，停就不動。", "放〈Linus and Lucy〉：熱鬧就跳一跳，安靜就蹲下來。"],
     banner: "音樂一停，大家就變成木頭人。幾乎每個孩子都喜歡這個遊戲，它練的是一件很重要的事：<b>聽到了，身體能停下來</b>。",
     concept: [
       { tier: "史", t: "清華大學 2025 年的新聞稿介紹周育如教授與郭崇涵副教授的研究：在一百多位 4–6 歲的孩子身上，<b>自我控制能力比較好的孩子，攻擊行為比較少、也比較會分享和幫忙</b>（論文發表於《Behavioral and Brain Functions》，2024）。新聞稿和媒體報導也提到，周教授正在清大附幼試驗用<b>聽音樂、跟著節奏打拍子、跳舞</b>的活動，幫孩子練習控制自己的行為和情緒；報導說效果不錯，但編者還沒看到這部分正式發表的結果。" },
@@ -7426,6 +7444,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     tw: [["k-carnival"], ["k-carnival"], ["k-bailusi"]],
     quick: "放〈大象〉和〈袋鼠〉，和孩子一起學動物走路。",
     how: ["play", "play", "either"],
+    tt: [null, "放〈烏龜〉，大家趴在地上慢慢爬。", "唱〈白鷺鷥〉，手臂當翅膀慢慢飛，唱完單腳站。"],
     banner: "大象走路很重，袋鼠一跳一跳，烏龜慢慢爬。作曲家用樂器扮演動物——<b>你和孩子用身體扮演</b>。",
     concept: [
       { tier: "史", t: "聖桑 1886 年為朋友的私人聚會寫了《動物狂歡節》，共 14 段，每段一種動物或角色。他生前不准這部作品出版（只准〈天鵝〉單獨演出），直到他過世後的 1922 年才出版，結果成了他最有名的作品。" },
@@ -7465,7 +7484,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     n: 7, m: "k2", title: "阿公阿嬤的歌：母語念謠", en: "Grandparents' Songs in Our Mother Tongues",
     tw: [["k-tianoo", "k-guetgong"], ["k-tianoo"], ["k-guetgong"]],
     quick: "請家裡的長輩，念或唱一首他小時候的歌給孩子聽。",
-    how: ["elder", { m: "either", t: "🎤 一起念；不會念的話，放音樂跟著學" }, "either"],
+    how: [{ m: "elder", t: "👵 請長輩念或唱；阿公阿嬤自己帶孫，長輩就是你" }, { m: "either", t: "🎤 一起念；不會念的話，放音樂跟著學" }, "either"],
+    tt: [null, "一起念〈天黑黑〉，兩個大人各演阿公、阿嬤。", "看得到月亮的晚上，到窗邊念〈月光光〉。"],
     banner: "很多阿公阿嬤小時候是念著〈天黑黑〉〈月光光〉長大的。這個單元請家裡的長輩當老師：<b>用台語、客語、族語，念給孫子聽</b>。<br>阿公阿嬤自己帶孫的話：下面寫「請長輩念」的地方，<b>長輩就是你</b>——直接念給孫子聽就好。",
     concept: [
       { tier: "史", t: "〈天黑黑〉（也寫作〈天烏烏〉）原本是閩南語念謠，各地有不同版本。現在最常唱的旋律，據維基百科等資料，是作曲家林福裕依照念謠的語調譜成，1965 年收錄在幸福男聲合唱團的唱片裡。歌詞講阿公挖到泥鰍，阿公想煮鹹、阿嬤想煮淡，兩人吵到把鍋子打破。" },
@@ -7498,6 +7518,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     tw: [["k-mountain-king"], ["k-cancan", "k-carnival"], []],
     quick: "放〈山魔王的宮殿〉，音樂越來越快，腳步也越來越快。",
     how: ["play", "play", { m: "quiet", t: "🎤 不用放音樂，大人唱" }],
+    tt: [null, "康康舞曲快快踏步，〈烏龜〉慢慢爬，比比看像不像。", "玩「快慢火車」：孩子走快你就唱快，走慢就唱慢。"],
     banner: "同一段旋律，可以快得像跑步，也可以慢得像烏龜。這個單元用身體聽「速度」：<b>音樂變快，我們變快；音樂變慢，我們變慢</b>。",
     concept: [
       { tier: "史", t: "〈山魔王的宮殿〉是葛利格為易卜生的詩劇《皮爾金》寫的配樂（1876 年首演）。整首只有一小段旋律，一直重複，<b>越來越快、越來越大聲</b>，最後像被山妖追著跑。好玩的是，葛利格自己並不喜歡這一段，還寫信抱怨過。" },
@@ -7528,6 +7549,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     tw: [["k-surprise"], ["k-bolero"], []],
     quick: "放海頓《驚愕》，大家蹲著聽，聽到「碰！」就跳起來。",
     how: ["play", "play", { m: "quiet", t: "🎤 不用放音樂，大人唱" }],
+    tt: [null, "聽《波麗露》的開頭一分鐘和最後一分鐘，比比看哪段大聲。", "玩「大聲小聲指揮家」：手張開唱大聲，合起來唱小聲。"],
     banner: "音樂裡的大聲和小聲，是作曲家故意寫的。這個單元玩一首「突然大聲」和一首「慢慢變大聲」的曲子——<b>但手機音量一直保持小聲</b>。",
     concept: [
       { tier: "史析", t: "海頓的《驚愕》交響曲（第 94 號，1792 年在倫敦首演）第二樂章，一開始是很輕、很小聲的旋律，<b>然後突然「碰！」一聲全團大聲</b>。流傳最廣的說法是「為了叫醒打瞌睡的聽眾」；但據海頓晚年告訴傳記作者的說法，他是想<b>用新鮮的東西讓聽眾驚喜</b>。" },
@@ -7559,6 +7581,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     tw: [["k-peter"], ["k-peter"], ["k-ypg"]],
     quick: "放《彼得與狼》的開頭，每出現一個角色就按暫停，一起學牠。",
     how: ["play", "play", "play"],
+    tt: [null, "隔天聽後半段，按暫停聊聊角色在想什麼。", "5–6 歲：聽《青少年管弦樂入門》，找家裡長得像樂器的東西。"],
     banner: "小鳥是長笛，鴨子是雙簧管，大野狼是法國號。《彼得與狼》用故事帶孩子認識樂器——<b>最好的旁白，是你</b>。",
     concept: [
       { tier: "史", t: "普羅高菲夫 1936 年受莫斯科一家兒童劇院委託，寫了《彼得與狼》，<b>目的就是讓孩子認識樂器</b>。故事和旁白也是他自己寫的。每個角色都由固定的樂器扮演（見下表），這是他寫在樂譜上的安排，不是後人的解釋。" },
@@ -7602,6 +7625,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     tw: [["k-mahler1"], ["k-sugarplum", "k-sugarrum"], ["k-twinkle"]],
     quick: "先唱〈兩隻老虎〉，再聽馬勒把它變成慢慢的、難過的樣子。",
     how: [{ m: "play", t: "🎵 先一起唱〈兩隻老虎〉，再放音樂" }, "play", "play"],
+    tt: [null, "聽〈糖梅仙子之舞〉和爵士版，問孩子哪裡很像。", "聽〈小星星變奏曲〉，聽到〈小星星〉就舉手。"],
     banner: "〈兩隻老虎〉可以變成悲傷的慢歌，芭蕾舞曲可以變成爵士，〈小星星〉可以變成莫札特的鋼琴曲。這個單元玩「<b>認出老朋友</b>」：聽聽同一首歌換了什麼衣服。",
     concept: [
       { tier: "史", t: "〈兩隻老虎〉的旋律是法國童謠〈Frère Jacques〉。馬勒在第一號交響曲（1889 年首演）的第三樂章，<b>把它改成小調、放慢，變成像送葬隊伍的慢歌</b>，開頭由定音鼓和一把低音提琴獨奏。" },
@@ -7631,8 +7655,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   {
     n: 12, m: "k3", title: "一起來做音樂", en: "Let's Make Music Together",
     tw: [[], ["k-atisket"], ["k-typewriter"]],
-    quick: "用空寶特瓶和米做一個沙鈴，一起搖、一起唱。",
-    how: [{ m: "quiet", t: "🎤 不用放音樂，唱一首孩子熟的歌" }, "play", "play"],
+    quick: "用空寶特瓶和米做一個沙鈴（瓶蓋封牢），一起搖、一起唱。",
+    how: [{ m: "quiet", t: "🎤 不用放音樂，唱孩子熟的歌；3 歲以下，大人搖給他聽" }, "play", "play"],
+    tt: [null, "放〈A-Tisket, A-Tasket〉，拿沙鈴、鍋蓋一起伴奏。", "放〈打字機〉，聽到打字聲就用手指「打字」。"],
     banner: "最後一個單元，換孩子當樂手：<b>用家裡的東西做樂器，跟著音樂一起敲、一起搖</b>。做得好不好不重要，一起做才重要。",
     concept: [
       { tier: "史", t: "德國馬克斯普朗克研究所的研究：4 歲的孩子一起唱歌、玩音樂遊戲之後，和玩沒有音樂的遊戲的孩子相比，<b>比較願意互相幫忙、合作</b>（Kirschner 與 Tomasello，2010）。不過 2021 年另一組研究者在幼兒園重做類似的實驗，<b>沒有看到同樣的效果</b>（Baier 等人）。所以目前只能說：可能有幫助，還不確定。" },
@@ -7685,25 +7710,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   {
     id: "p-start", icon: "始", title: "先從這裡開始", en: "Start Here · Ten Minutes a Day",
     blocks: [
-      { p: "這個專區有 12 個單元，每個單元有三個親子活動。<b>你不用照順序，也不用每個都做。</b>先讀這一頁，五分鐘就夠。" },
-      { banner: "<b>只要記得三件事：</b><br>① 你的聲音最重要，錄音是給大人學旋律用的<br>② 一起唱、一起動，比安靜坐著聽更好玩<br>③ 孩子沒興趣就停，明天再試" },
+      { p: "12 個單元，<b>不用照順序，也不用每個都做。</b>" },
 
       { h3: "每天 10 分鐘，可以這樣安排", tier: "選" },
       { ol: [
-        "<b>挑一個固定的時間</b>：洗完澡、換完尿布、睡前、坐車時都可以。時間固定，比較容易變成習慣。",
-        "<b>先唱一首孩子熟的歌</b>（約 2 分鐘）：熟悉的歌最容易開始。",
-        "<b>做單元裡的一個活動</b>（約 5 分鐘）：第一個活動最簡單，很多不用放音樂。",
-        "<b>用一首慢歌收尾</b>（約 2 分鐘）：從動到靜，也讓孩子知道「結束了」。",
-        "<b>今天沒做也沒關係。</b>一星期玩三、四天就很好。"
+        "<b>挑一個固定的時間</b>：洗完澡、換完尿布、睡前、坐車時都可以",
+        "<b>先唱一首孩子熟的歌</b>（約 2 分鐘）",
+        "<b>做單元裡的一個活動</b>（約 5 分鐘）：第一個最簡單",
+        "<b>用一首慢歌收尾</b>（約 2 分鐘）：讓孩子知道「結束了」",
+        "<b>今天沒做也沒關係。</b>一星期玩三、四天就很好"
       ] },
 
+      // 五個原則：標題就是結論，研究與出處點開才看（和〈放音樂前先看〉同一個做法）
       { h3: "五個原則" },
-      { tier: "史選", p: "<b>1. 你的聲音最重要。</b>寶寶看人唱歌時，比看人說話專注得更久（Nakata 與 Trehub，2004）；語言研究也發現，寶寶從真人身上學得到的，從錄影、錄音學不到（Kuhl 等人，2003）。所以本專區的錄音，是給大人學旋律用的：聽一兩遍，然後換你唱。" },
-      { tier: "史", p: "<b>2. 一起唱、一起動。</b>大家一起參與的親子音樂課，比只在旁邊放音樂，寶寶的溝通手勢和社交表現比較好（Gerry 等人，2012）；被抱著一起跟拍子動的寶寶，之後比較願意幫忙（Cirelli 等人，2014）。都是小型研究，效果不大，但方向一致。" },
-      { tier: "選", p: "<b>3. 重複是好事。</b>孩子一直要聽同一首，不是沒進步，是他正在熟悉它。大人聽膩了，可以換一種玩法：唱快一點、唱慢一點、換成台語唱。（這一條是編者的判斷。）" },
-      { tier: "選", p: "<b>4. 跟著孩子的反應走。</b>孩子轉開頭、揉眼睛、開始鬧，就停；他笑著要「再一次」，就再一次。<b>沒反應也沒關係</b>——可能只是累了，或正在用自己的方式聽。" },
-      { tier: "史", p: "<b>5. 聽聲音，不看螢幕。</b>世界衛生組織不建議 2 歲以下的孩子看螢幕；衛福部也建議 2 歲以下不看、2 歲以上每天不超過 1 小時。要放音樂時，<b>大人先找好、按下播放，再把手機螢幕朝下</b>。" },
-      { note: "<b>關於周育如教授：</b>本專區參考了清華大學幼兒教育學系周育如教授關於親子互動、親子共讀的研究與文章（見「參考資料」）。周教授的研究和文章談的多半是親子共讀、對話與陪玩（只有少數幾處提到聽音樂、念謠），本專區把同樣的互動原則用在一起聽音樂、唱歌上——這是編者的延伸，不是她的說法。本專區未經周教授審閱，也不代表她推薦本站。" },
+      { folds: [
+        { t: "1. 你的聲音最重要：錄音是給大人學旋律的", blocks: [
+          { tier: "史選", p: "寶寶看人唱歌時，比看人說話專注得更久（Nakata 與 Trehub，2004）；語言研究也發現，寶寶從真人身上學得到的，從錄影、錄音學不到（Kuhl 等人，2003）。所以本專區的錄音，是給大人學旋律用的：聽一兩遍，然後換你唱。" } ] },
+        { t: "2. 一起唱、一起動，比只在旁邊放音樂好", blocks: [
+          { tier: "史", p: "大家一起參與的親子音樂課，比只在旁邊放音樂，寶寶的溝通手勢和社交表現比較好（Gerry 等人，2012）；被抱著一起跟拍子動的寶寶，之後比較願意幫忙（Cirelli 等人，2014）。都是小型研究，效果不大，但方向一致。" } ] },
+        { t: "3. 重複是好事：一直要聽同一首，就一直玩", blocks: [
+          { tier: "選", p: "孩子一直要聽同一首，不是沒進步，是他正在熟悉它。大人聽膩了，可以換一種玩法：唱快一點、唱慢一點、換成台語唱。（這一條是編者的判斷。）" } ] },
+        { t: "4. 跟著孩子的反應走：累了就停，笑了就再一次", blocks: [
+          { tier: "選", p: "孩子轉開頭、揉眼睛、開始鬧，就停；他笑著要「再一次」，就再一次。<b>沒反應也沒關係</b>——可能只是累了，或正在用自己的方式聽。" } ] },
+        { t: "5. 聽聲音，不看螢幕：放音樂時手機螢幕朝下", blocks: [
+          { tier: "史", p: "世界衛生組織不建議 2 歲以下的孩子看螢幕；衛福部也建議 2 歲以下不看、2 歲以上每天不超過 1 小時。要放音樂時，<b>大人先找好、按下播放，再把手機螢幕朝下</b>。" } ] }
+      ] },
 
       { h3: "三首先試試", tier: "選" },
       { picks: [
@@ -7728,7 +7759,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           { p: "家裡有 KKBOX 的話，到 <b>⚙ 設定 → 播放平台</b> 改成 KKBOX——只有聲音，孩子比較不會被畫面吸引。每首曲子兩個平台的按鈕都有。" } ] },
         { t: "這個專區是誰寫的？", blocks: [
           { p: "本專區由編者整理公開的研究、官方建議與專家文章寫成，<b>沒有經過幼教老師、醫師或語言治療師審閱</b>，不能取代他們的個別建議。引用的研究都寫了作者和年份，完整清單在「參考資料」。" },
-          { p: "每一段前面都標了來源的種類：【史】有出處的事實、研究結果或官方建議；【析】專家通說，或只有初步、相關性結果的研究；【選】編者的建議。" } ] }
+          { p: "每一段前面都標了來源的種類：【史】有出處的事實、研究結果或官方建議；【析】專家通說，或只有初步、相關性結果的研究；【選】編者的建議。" },
+          { note: "<b>關於周育如教授：</b>本專區參考了清華大學幼兒教育學系周育如教授關於親子互動、親子共讀的研究與文章（見「參考資料」）。周教授的研究和文章談的多半是親子共讀、對話與陪玩（只有少數幾處提到聽音樂、念謠），本專區把同樣的互動原則用在一起聽音樂、唱歌上——這是編者的延伸，不是她的說法。本專區未經周教授審閱，也不代表她推薦本站。" },
+          { p: "錄音版本與搜尋字串由編者整理；各平台實際有哪些錄音，以平台為準。" } ] }
       ] },
 
       // 讀完這一頁，直接選孩子的年齡開始——原本讀完只能回首頁或打開選單找
@@ -7743,7 +7776,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     id: "p-safe", icon: "安", title: "放音樂前先看：音量、螢幕與安全", nav: "放音樂前先看（安全）", top: true,
     en: "Before You Press Play · Volume, Screens & Safety",
     blocks: [
-      { p: "和孩子一起聽音樂時，最常被問到的安全問題整理在這一頁。<b>先看下面四句話，有疑問再點開細節</b>——每一格的標題就是結論。" },
+      { p: "<b>先記住這四句話</b>，有疑問再點開下面的細節。" },
       { banner: "<b>四句話：</b><br>① 音量小到大人不用提高聲音就能說話<br>② 要放音樂時，手機螢幕朝下<br>③ 抱著搖的時候托住頭和脖子，動作小而慢<br>④ 自製樂器要封牢，大人在旁邊" },
       { p: "<b>不用全部看完：</b>0–1 歲先看「音量」和「抱著搖」；1–3 歲先看「音量」和「螢幕」；3–6 歲先看「螢幕」和「自製樂器」。擔心聽力或說話，看最後一格。" },
 
@@ -7851,7 +7884,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   {
     id: "p-together", icon: "伴", title: "兩個孩子、不同年紀：一起玩的方法", nav: "兩個孩子一起玩", en: "Siblings of Different Ages",
     blocks: [
-      { p: "家裡有一個寶寶、一個大一點的孩子，不用分開玩。<b>挑大孩子的活動，請他當小老師；小的那個抱在身上一起動</b>就好。下面是專區裡最適合兩個孩子一起玩的活動，點後面的按鈕可以看完整做法。" },
+      { p: "家裡有一個寶寶、一個大一點的孩子，不用分開玩：<b>挑大孩子的活動，請他當小老師；小的抱在身上一起動</b>就好。" },
       { banner: "<b>三個原則：</b><br>① 大孩子當「小老師」或「指揮」，小的跟著玩<br>② 小的抱在身上、坐在腿上，大人的動作就是他的動作<br>③ 會放進嘴巴的東西（沙鈴、小零件），只給 3 歲以上的孩子拿" },
 
       { h3: "寶寶（0–1 歲）＋ 3–6 歲的哥哥姊姊", tier: "選" },
@@ -8068,7 +8101,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     links: {},
     // 上次用的是哪門課、各門課上次看到第幾單元。從主畫面圖示打開（網址沒有 #）時回到那門課，
     // 專區首頁顯示「上次看到：第 N 單元」——原本一律打開古典課首頁，家長每次都要重找一遍。
-    lastC: "", lastU: {}
+    lastC: "", lastU: {},
+    // 按過「知道了」的提示（{ playhint: true }）。同一句操作說明看過一次就夠，不必每張卡片都重講
+    seen: {}
   };
   /* 每次都給一份全新的預設值。原本用 Object.assign({}, DEFAULTS) 是淺拷貝，
      S.links／S.answers 會和 DEFAULTS 指向同一個物件——之後寫進去的東西其實寫進了
@@ -8286,11 +8321,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             esc(v.l) + (v.y ? " · " + v.y : "") + "</div>" +
           (v.w ? '<div class="why">' + esc(v.w) + "</div>" : "") +
         "</div>" +
-        '<div class="acts">' + playLinksHTML(v.q) + "</div>" +
-        '<div class="vx"><details class="vmore"><summary>找不到這首歌？</summary>' +
-          '<div class="qline">到 YouTube 或 KKBOX 搜尋這幾個字：<code>' + esc(v.q) + "</code></div>" +
-          '<div class="rowbtns"><button class="copy" data-copy="' + esc(v.q) + '">複製這幾個字</button></div>' +
-        "</details></div></li>";
+        '<div class="acts">' + playLinksHTML(v.q) + "</div>" + zoneFindHTML(v.q) + "</li>";
     }
     return '<li class="v ' + v.qa + (pin ? " pinned" : "") + '">' +
       "<div>" +
@@ -8372,10 +8403,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     /* 專區：播放鈕底下一行提醒。按鈕打開的是搜尋結果、不是直接播放（家長以為按了就有聲音）；
        螢幕朝下、音量小聲這兩件事，要在按下播放的那一刻看到，而不是埋在「作品背景」裡。
        〈山魔王〉這種越來越大聲的曲子，另外寫出要在開頭就把音量調好（works 的 vol 欄位）。 */
-    var playHint = COURSE.zone && top
+    var phGen = !(S.seen && S.seen.playhint);
+    var playHint = COURSE.zone && top && (w.vol || phGen)
       ? '<div class="playhint">' + (w.vol ? '<div class="pvol">🔊 ' + w.vol + "</div>" : "") +
-        "按了會打開 " + (S.platform === "youtube" ? "YouTube" : "KKBOX") + " 的搜尋結果，挑一支來播。播放之後：<b>手機螢幕朝下、音量小聲</b>。</div>"
+        (phGen ? '<div class="phgen"><span>按了會打開 ' + (S.platform === "youtube" ? "YouTube" : "KKBOX") +
+          " 的搜尋結果，挑一支來播。播放之後：<b>手機螢幕朝下、音量小聲</b>。</span>" +
+          '<button class="iconbtn sm" data-seen="playhint">知道了</button></div>' : "") + "</div>"
       : "";
+    var wsub = COURSE.zone ? zoneSub(w) : (w.en || "") + " · " + w.composer;
 
     return '<div class="work" data-work="' + esc(id) + '" data-search="' +
         esc((w.title + " " + (w.en || "") + " " + w.composer + " " + w.q + " " + (w.versions || []).map(function (v) { return v.p; }).join(" ")).toLowerCase()) + '">' +
@@ -8383,7 +8418,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<button class="star' + (fav ? " on" : "") + '" data-fav="' + esc(id) + '" title="加入／移出重聽區">' + (fav ? "★" : "☆") + "</button>" +
         /* .ttl 必須是 button：原本的 <div> 無法聚焦，鍵盤使用者根本展不開曲目。
            不把整個 .workhd 變成 button，否則會嵌套 .star。 */
-        '<button class="ttl" aria-expanded="false"><b>' + esc(w.title) + "</b><em>" + esc(w.en || "") + " · " + esc(w.composer) + "</em></button>" +
+        '<button class="ttl" aria-expanded="false"><b>' + esc(w.title) + "</b>" + (wsub ? "<em>" + esc(wsub) + "</em>" : "") + "</button>" +
         '<span class="chev" aria-hidden="true"></span>' +
       "</div>" +
       '<div class="workbd">' +
@@ -8427,6 +8462,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* 把本週指派給這首曲目的聆聽任務，直接放在播放按鈕正上方。
      原本任務統一放在週的最下方，使用者往往點了 KKBOX 就離開，
      根本沒看到「這次要聽什麼」——那等於架空了本課程的核心方法。 */
+  /* 專區的曲名副標：只留以中文為主的片段，去掉和曲名、和其他片段重複的。
+     外文曲名、作曲家的外文名對阿公阿嬤是雜訊（「客家念謠 · 客家念謠（傳統）」這種重複也是）；
+     大人要查，展開曲目有「找不到這首歌？」。 */
+  function zoneSub(w) {
+    var segs = [];
+    [w.en, w.composer].forEach(function (x) { if (x) segs = segs.concat(String(x).split(" · ")); });
+    segs = segs.map(function (x) { return x.trim(); }).filter(function (x) {
+      var c = (x.match(/[\u3400-\u9fff]/g) || []).length, l = (x.match(/[A-Za-z\u00c0-\u024f]/g) || []).length;
+      return c && c >= l && String(w.title).indexOf(x) < 0;
+    });
+    return segs.filter(function (x, i) {
+      return segs.indexOf(x) === i && !segs.some(function (y) { return y !== x && y.indexOf(x) > -1; });
+    }).join(" · ");
+  }
+
+  // 專區：播放鈕後面的「找不到這首歌？」（大人課是「搜尋字串與釘選」）
+  function zoneFindHTML(q) {
+    return '<div class="vx"><details class="vmore"><summary>找不到這首歌？</summary>' +
+      '<div class="qline">到 YouTube 或 KKBOX 搜尋這幾個字：<code>' + esc(q) + "</code></div>" +
+      '<div class="rowbtns"><button class="copy" data-copy="' + esc(q) + '">複製這幾個字</button></div></details></div>';
+  }
+
   function taskBoxHTML(workId, wk) {
     if (!wk || !wk.tw) return "";
     var hits = [];
@@ -8435,8 +8492,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return '<ul class="chk">' +
       hits.map(function (i) {
         var k = ck(wk.n) + ":" + i, sp = i === 0 ? splitMust(wk.tasks[i]) : { text: wk.tasks[i], min: "" };
-        return chkItemHTML("data-task", k, sp.text, { on: !!S.tasks[k], must: i === 0, min: sp.min, after: aiHTML(k) + askHTML(k) });
+        var a = actParts(wk, i, sp.text);
+        return chkItemHTML("data-task", k, a.text, { on: !!S.tasks[k], must: i === 0, min: sp.min, after: a.more + aiHTML(k) + askHTML(k) });
       }).join("") + "</ul>";
+  }
+  /* 專區的親子活動：平常只看到一句話（資料裡的 tt；第 1 項沿用「先做這個」的 quick），
+     完整做法——孩子可能的反應、沒反應怎麼辦、替代做法——收在「怎麼玩」裡。
+     原本每項活動是一段 70–140 字的文字，一個單元三段，「沒關係」在 36 段裡出現 14 次。 */
+  function actTitle(wk, i) { return (wk.tt && wk.tt[i]) || (i === 0 ? wk.quick || "" : ""); }
+  function actParts(wk, i, full) {
+    var tt = COURSE.zone ? actTitle(wk, i) : "";
+    if (!tt) return { text: full, more: "" };
+    return { text: '<span class="tkt">' + tt + "</span>",
+      more: '<details class="vmore tkmore"><summary>怎麼玩</summary><div class="tkfull">' + full + "</div></details>" };
   }
 
   /* 勾選項目（任務、觀察看看）。原本整段文字包在 <label> 裡，點到文字就勾上、整段變淡劃線——
@@ -8490,7 +8558,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var top = sortVersions(w.versions || [])[0];
       return playOneHTML(top ? top.q : w.q, "放" + w.title);
     }).join("");
-    return '<div class="how"><div class="howt">' + txt + "</div>" + (btns ? '<div class="howb">' + btns + "</div>" : "") + "</div>";
+    var vols = (m === "sing" || m === "quiet") ? [] : (wk.tw[i] || []).filter(function (id) { return WORKS[id] && WORKS[id].vol; })
+      .map(function (id) { return '<div class="pvol">🔊 ' + WORKS[id].vol + "</div>"; });
+    return '<div class="how"><div class="howt">' + txt + "</div>" + (btns ? '<div class="howb">' + btns + "</div>" : "") + vols.join("") + "</div>";
   }
   /* 專區單元最上面的「先做這個」：一句話說今天玩什麼、要多久、要不要放音樂。
      檢視時五位家長都卡在同一件事——打開單元先看到一整片研究，要滑兩到五個螢幕才找到要做什麼。 */
@@ -8500,7 +8570,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return '<div class="quick"><div class="qk-h"><span class="mustb">' + esc(L("must", "必做")) + "</span>" +
         (sp.min ? '<span class="ckmin">⏱ ' + esc(sp.min) + "</span>" : "") + "</div>" +
       '<div class="qk-t">' + wk.quick + "</div>" + howHTML(wk, 0) +
-      '<div class="rowbtns"><button class="iconbtn" data-jump="acts-' + wk.n + '">看完整做法 ↓</button></div></div>';
+      '<div class="rowbtns"><button class="iconbtn" data-jump="acts-' + wk.n + '" data-jopen="1">看完整做法 ↓</button></div></div>';
   }
 
   /* 參考資料頁每一條後面寫著「→ 單元 3、放音樂前先看」。反過來整理成「每個單元用到哪幾條」，
@@ -8746,17 +8816,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!zone) h += '<div class="enttl">' + esc(wk.en || "") + "</div>";
     /* 專區：開場的一段話和「先做這個」留在外面，研究與出處收進下面預設關著的說明區。
        實測手機標準字級，原本要往下滑 1,656–2,529px 才看到活動，超大字級要滑五個螢幕。 */
+    /* 專區：標題底下只有兩樣東西——重點那一句（做法的要領，例如第 2 單元「手一定托住頭和脖子」）
+       和「先做這個」。開場的一段話、研究與出處都在下面預設關著的「為什麼這樣玩？」裡。 */
     if (zone) {
-      if (wk.banner) h += '<div class="banner">' + wk.banner + "</div>";
+      if (wk.key) h += '<p class="zlead">' + wk.key + "</p>";
       h += quickHTML(wk);
-      // 「記住這一句」也留在外面：是做法的要領（例如第 2 單元「手一定托住頭和脖子」），不是研究
-      if (wk.key) h += '<div class="zkey"><span class="zkeyl">記住這一句</span>' + wk.key + "</div>";
     }
 
     /* 概念與背景放進可摺疊區。課程要求每首曲目重複聽 4–6 次，同一週會回訪多次，
        概念只在第一次要讀；不摺疊的話每次都得滑過最多 1,365px 才看到播放鈕。
        用原生 <details> 而非自製摺疊，因為 <summary> 本身就可聚焦、可用 Enter/Space 開合。 */
     var thy = "";
+    if (zone && wk.banner) thy += '<div class="banner">' + wk.banner + "</div>";
     if (zone) thy += tierKeyHTML();
     // 時期概覽（模組首週）
     if (mod.period && mod.weeks[0] === wk.n) thy += periodHTML(CORE.periods[mod.period]);
@@ -8787,8 +8858,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     if (wk.works && wk.works.length) {
       h += "<h3>" + L("works", "必聽曲目與版本建議") + " " + tierTags("選") + "</h3>";
-      h += '<div class="hint" style="margin-bottom:8px">點曲名展開。' +
-        (S.hideHistoric ? "已隱藏歷史錄音。" : "") + "</div>";
+      var wh = (zone ? "" : "點曲名展開。") + (S.hideHistoric ? "已隱藏歷史錄音。" : "");
+      if (wh) h += '<div class="hint" style="margin-bottom:8px">' + wh + "</div>";
       h += wk.works.map(function (id) { return workHTML(id, wk); }).join("");
     }
     if (wk.compare) {
@@ -8814,13 +8885,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
     }
     if (wk.extraWorks && wk.extraWorks.length) {
-      h += "<h3>延伸（深化）</h3>" + wk.extraWorks.map(function (id) { return workHTML(id, wk); }).join("");
+      // 專區的延伸曲目都是活動會用到的，直接接在「這個單元的曲子」後面；「延伸（深化）」是大人課的分級用語
+      h += (COURSE.zone ? "" : "<h3>延伸（深化）</h3>") + wk.extraWorks.map(function (id) { return workHTML(id, wk); }).join("");
     }
     if (wk.yt) h += musecowHTML(wk.yt);
     if (wk.tasks && wk.tasks.length) {
       h += '<h3 class="jumpto" id="acts-' + wk.n + '">' + L("tasks", "聆聽任務總覽") + "</h3>";
       h += zone
-        ? '<div class="hint" style="margin-bottom:8px">做過的可以打勾，下次打開就知道做到哪裡。' +
+        ? '<div class="hint" style="margin-bottom:8px">孩子沒反應、不想玩，都沒關係，換一天再試。' +
             '<button class="wlink safelink" data-go="p-safe">⚠ 放音樂前先看：音量、螢幕 →</button></div>'
         : '<div class="hint" style="margin-bottom:8px">與各曲目下方的任務是<b>同一份</b>，勾選會同步。這裡列出全部，方便一次檢視本' + COURSE.unitWord + '要做的事。</div>';
       var uDone = !!S.done[ck(wk.n)];
@@ -8832,8 +8904,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var mk = zone && i === 0
           ? '<button class="iconbtn mkdone' + (uDone ? " on" : "") + '" data-done="' + ck(wk.n) + '">' + (uDone ? "✓ 已完成" : "✓ 這個單元做完了") + "</button>"
           : "";
-        return chkItemHTML("data-task", k, sp.text, { on: !!S.tasks[k], must: i === 0, min: sp.min,
-          after: (zone ? howHTML(wk, i) : "") + mk + aiHTML(k) + askHTML(k) });
+        var a = actParts(wk, i, sp.text);
+        return chkItemHTML("data-task", k, a.text, { on: !!S.tasks[k], must: i === 0, min: sp.min,
+          after: (zone ? howHTML(wk, i) : "") + a.more + mk + aiHTML(k) + askHTML(k) });
       }).join("") + "</ul>";
     }
     if (wk.checks && wk.checks.length) {
@@ -9054,7 +9127,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* 把專區傳給家人。專區有自己的分享網址（kids/），LINE 預覽會顯示專區的標題和圖，
      而不是「古典音樂 24 週」——阿嬤點開才不會以為兒子傳錯。 */
   function shareHTML(sh) {
-    return '<div class="sharebox"><div class="devhelp-hd">' + esc(sh.title) + "</div>" +
+    return '<div class="sharebox">' + (sh.title ? '<div class="devhelp-hd">' + esc(sh.title) + "</div>" : "") +
       '<div class="rowbtns"><button class="iconbtn on" data-share="' + esc(sh.path) + '">' + esc(sh.btn) + "</button></div>" +
       (sh.hint ? '<div class="hint">' + sh.hint + "</div>" : "") + "</div>";
   }
@@ -9074,6 +9147,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         (H.pitch ? '<div class="oc-p">' + H.pitch + "</div>" : "") +
         '<button class="iconbtn" data-course="' + id + '">切換到' + esc(c.label) + " →</button></div>";
     };
+    if (COURSE.zone) {
+      return '<div class="others compact"><div class="devhelp-hd">' + hd + '</div><div class="rowbtns">' +
+        others.map(function (id) {
+          var c = COURSES[id];
+          return '<span class="oc"><button class="iconbtn" data-course="' + id + '"><span class="ci">' + c.icon + "</span> " + esc(c.label) + "</button></span>";
+        }).join("") + "</div></div>";
+    }
     var h = '<div class="others"><div class="devhelp-hd">' + hd + "</div>" +
       others.map(function (id) { return card(id, "oc"); }).join("") + "</div>";
     if (!COURSE.zone) {
@@ -9091,7 +9171,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     // 上次看到哪個單元：在捷運上先看好、回家打開就接得上
     var last = S.lastU && S.lastU[COURSE.id];
     var lw = last && WEEKS.filter(function (w) { return w.n === last; })[0];
-    return '<div class="card thisweek"><div class="eyebrow">從這裡開始</div><h2>孩子現在幾歲？</h2>' +
+    return '<div class="card thisweek"><h2>孩子現在幾歲？</h2>' +
       (lw ? '<div class="rowbtns lastu"><button class="iconbtn on" data-go="' + unitView(lw.n) + '">上次看到：第 ' + lw.n + " " +
         COURSE.unitWord + "　" + esc(lw.title) + " →</button></div>" : "") +
       agesGridHTML(ages) +
@@ -9395,6 +9475,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (b.works) h += b.works.map(function (id) { return workHTML(id, null); }).join("");
       if (b.picks) {
         h += '<ul class="vlist">' + b.picks.map(function (k) {
+          if (COURSE.zone) return '<li class="v ' + (k.qa || "hifi") + '"><div><div class="p">' + k.label + "</div>" +
+            (k.sub ? '<div class="sub">' + k.sub + "</div>" : "") + "</div>" +
+            '<div class="acts">' + playLinksHTML(k.q) + "</div>" + zoneFindHTML(k.q) + "</li>";
           return '<li class="v ' + (k.qa || "hifi") + '"><div><div class="p">' + k.label + "</div>" +
             (k.sub ? '<div class="sub">' + k.sub + "</div>" : "") +
             '<details class="vmore"><summary>搜尋字串</summary>' +
@@ -10498,7 +10581,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var jp = find("data-jump");
     if (jp) {
       var jt = document.getElementById(jp.getAttribute("data-jump"));
+      if (jt && jp.hasAttribute("data-jopen")) {
+        var ul = jt.nextElementSibling;
+        while (ul && !(ul.tagName === "UL" && ul.classList.contains("chk"))) ul = ul.nextElementSibling;
+        var d1 = ul && ul.querySelector("details.tkmore");
+        if (d1) d1.open = true;
+      }
       if (jt) { jt.scrollIntoView({ block: "start", behavior: "smooth" }); if (jt.focus) jt.focus({ preventScroll: true }); }
+      return;
+    }
+    // 提示按了「知道了」：這台裝置之後不再出現（音量提醒不在此列，每次都會顯示）
+    var sn = find("data-seen");
+    if (sn) {
+      S.seen = S.seen || {}; S.seen[sn.getAttribute("data-seen")] = true; save();
+      [].slice.call(document.querySelectorAll(".phgen")).forEach(function (e) {
+        var box = e.parentNode; box.removeChild(e);
+        if (box.classList.contains("playhint") && !box.children.length) box.parentNode.removeChild(box);
+      });
+      toast("好，之後不再提醒");
       return;
     }
     var shb = find("data-share");

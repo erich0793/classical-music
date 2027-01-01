@@ -229,6 +229,17 @@ let html = read("index.html");
         if (["play", "either", "elder"].includes(m) && !((u.tw || [])[i] || []).length)
           problems.push(`kids/單元 ${u.n}：第 ${i + 1} 項活動標了要放音樂（${m}），tw 卻沒有曲子`);
       });
+      // 活動平常只顯示一句話（tt），完整做法收在「怎麼玩」：少了 tt，畫面上就只剩一個空白的勾選框
+      if ((u.tt || []).length !== (u.tasks || []).length)
+        problems.push(`kids/單元 ${u.n}：tt 長度 ${(u.tt || []).length} 與 tasks 長度 ${(u.tasks || []).length} 不符`);
+      (u.tt || []).forEach((t, i) => {
+        if (i === 0 ? !(t === null || (typeof t === "string" && t.trim())) : !(typeof t === "string" && t.trim()))
+          problems.push(`kids/單元 ${u.n}：第 ${i + 1} 項活動的 tt 要是一句話${i === 0 ? "（或 null＝沿用 quick）" : ""}`);
+        // 以畫面寬度算：中文一個字算 1，英文字母、數字、空白大約半個字寬
+        else if (t && [...t.replace(/<[^>]+>/g, "")].reduce((w, c) => w + (c.charCodeAt(0) < 0x2e80 ? 0.55 : 1), 0) > 30)
+          problems.push(`kids/單元 ${u.n}：第 ${i + 1} 項活動的 tt 超過 30 個中文字寬——平常看得到的就是這一句，要短`);
+      });
+      if (!u.key) problems.push(`kids/單元 ${u.n}：缺 key（單元標題底下的第一句話）`);
       if (!/^<b>必做・[^<]+<\/b>[：:]/.test((u.tasks || [])[0] || ""))
         problems.push(`kids/單元 ${u.n}：第 1 項活動要以「<b>必做・N 分鐘</b>：」開頭（畫面上拆成「先做這個」標籤和時間）`);
     }

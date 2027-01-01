@@ -757,9 +757,20 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 
 /* ================= 學齡前專區：家長檢視之後的調整 ================= */
 /* 單元最上面的「先做這個」：一句話、幾分鐘、要不要放音樂 */
-/* 專區單元：「先做這個」下面的「記住這一句」——做法的要領，比說明區的研究重要，所以不收起來 */
-.zkey{margin:12px 0 6px;padding:2px 0 2px 14px;border-left:3px solid var(--acc);font-size:calc(15px*var(--fs));line-height:1.75}
-.zkeyl{display:block;font-size:calc(12px*var(--fs));font-weight:700;color:var(--acc);letter-spacing:.04em;margin-bottom:2px}
+/* 專區單元：標題底下的第一句話（重點那一句）。不加框、不加標籤——畫面上的框越多，看起來字越多 */
+.zlead{font-size:calc(16px*var(--fs));line-height:1.75;margin:4px 0 12px;color:var(--fg)}
+/* 親子活動：平常只看到一句話，完整做法收在「怎麼玩」（沿用 .vmore 的小摺疊樣式） */
+.tkt{font-weight:650}
+.tkmore{margin:4px 0 2px 25px}
+.tkfull{font-size:calc(14px*var(--fs));line-height:1.85;margin:6px 0 4px;padding:9px 13px;background:var(--sel);border-radius:8px}
+@media(max-width:520px){ .tkmore{margin-left:32px} }
+/* 說一次就好的操作提示，旁邊一顆「知道了」 */
+.phgen{display:flex;align-items:center;gap:10px}
+.phgen>span{flex:1;min-width:0}
+.phgen>.iconbtn{flex:none}
+.iconbtn.sm{padding:4px 12px;font-size:calc(12.5px*var(--fs))}
+/* 專區首頁的「大人自己的三門課」：一排按鈕，不附介紹 */
+.others.compact .oc{display:contents}
 .quick{margin:14px 0 8px;padding:14px 16px;border:2px solid var(--acc);border-radius:12px;background:var(--bg)}
 .qk-h{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:4px}
 .qk-t{font-size:calc(17px*var(--fs));font-weight:650;line-height:1.6}
@@ -866,3 +877,5 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
   html.bigtext .vmore .rowbtns{flex-direction:column;align-items:stretch}
 }
 @media print{ .quick .rowbtns,.how,.mkdone,.playhint,.zret,.zline,.sharebox,.tiptip{display:none!important} }
+/* 列印前所有摺疊都會打開（app.js 的 beforeprint）；「怎麼玩」這個標籤就不用印了 */
+@media print{ .tkmore>summary{display:none} }

@@ -1318,8 +1318,8 @@ group("學齡前專區");
       old: /本週任務|自我檢核|聆聽任務總覽|必聽曲目與版本建議/.test(t)
     };
   });
-  ok("單元頁的標題是「三個親子活動：完整做法」「觀察看看」「這個單元的曲子」",
-    /三個親子活動：完整做法/.test(words.h3) && /觀察看看/.test(words.h3) && /這個單元的曲子/.test(words.h3), words.h3);
+  ok("單元頁的標題是「三個親子活動」「觀察看看」「這個單元的曲子」",
+    /三個親子活動/.test(words.h3) && /觀察看看/.test(words.h3) && /這個單元的曲子/.test(words.h3), words.h3);
   ok("說明區叫「為什麼這樣玩？研究和出處」、曲目上的摺疊列叫「親子活動」",
     /為什麼這樣玩？研究和出處/.test(words.theory) && /親子活動/.test(words.fold), `${words.theory} ／ ${words.fold}`);
   ok("專區頁面上看不到「本週任務」「自我檢核」這類大人課程的用詞", !words.old);
@@ -1416,18 +1416,20 @@ group("學齡前專區：家長檢視後的改進");
     await go(p, "#kids/unit-" + n);
     rows.push(await p.evaluate((n) => {
       const q = document.querySelector(".quick"), th = document.querySelector("details.theory"), w = document.querySelector("#content .work"),
-        k = document.querySelector("#content .zkey");
+        k = document.querySelector("#content .zlead");
       const Y = (e) => (e ? e.getBoundingClientRect().top + scrollY : 1e9);
       return {
         n, ok: !!q && Y(q) < Y(th) && Y(q) < Y(w) && Y(q) < innerHeight && !th.open &&
           !!q.querySelector(".mustb") && q.querySelector(".qk-t").textContent.length > 6 &&
           !!q.querySelector('[data-jump="acts-' + n + '"]') && !!document.getElementById("acts-" + n) &&
-          !!k && !k.closest("details") && Y(k) > Y(q) && Y(k) < Y(th)
+          !!k && !k.closest("details") && Y(k) < Y(q) &&
+          // 開場那一段話（banner）收進「為什麼這樣玩？」，不擋在「先做這個」前面（第 12 單元最後的「接下來呢」在頁尾，不算）
+          [...document.querySelectorAll("#content .banner")].every((b) => b.closest("details.theory") || Y(b) > Y(q))
       };
     }, n));
   }
   const badQ = rows.filter((r) => !r.ok).map((r) => r.n);
-  ok("12 個單元：一打開第一個畫面就看到「先做這個」，底下是「記住這一句」，研究說明預設收起", !badQ.length, badQ.join(","));
+  ok("12 個單元：標題底下一句重點，接著就是「先做這個」；開場說明和研究收在「為什麼這樣玩？」", !badQ.length, badQ.join(","));
   await go(p, "#kids/unit-8");
   const how = await p.evaluate(() => {
     const b = document.querySelector(".quick .how .howplay");
@@ -1438,7 +1440,9 @@ group("學齡前專區：家長檢視後的改進");
   ok("不用放音樂的活動寫「不用放音樂，你唱就好」，不放播放鈕",
     await p.evaluate(() => /不用放音樂/.test(document.querySelector(".quick .how").textContent) && !document.querySelector(".quick .howplay")));
   await p.tap('.quick [data-jump="acts-1"]'); await p.waitForTimeout(700);
-  ok("「看完整做法 ↓」跳到三個親子活動", await p.evaluate(() => Math.abs(document.getElementById("acts-1").getBoundingClientRect().top) < 140));
+  ok("「看完整做法 ↓」跳到三個親子活動，第一項的「怎麼玩」自動打開", await p.evaluate(() =>
+    Math.abs(document.getElementById("acts-1").getBoundingClientRect().top) < 140 &&
+    document.querySelector("#acts-1 ~ ul.chk details.tkmore").open));
 
   // 勾選：只有方框能勾、勾完標「✓ 做過了」；勾了「先做這個」就出現「這個單元做完了」
   const li = "#acts-1 ~ ul.chk li.must";
@@ -1620,6 +1624,99 @@ group("學齡前專區：家長檢視後的改進");
   ok("最大字級：☰ 旁邊寫「選單」，上方一列不超出螢幕", t0.lbl !== "none" && t0.fav !== "none" && !t0.over, JSON.stringify(t0));
   ok("最大字級：點 🔍 展開搜尋框、可以直接打字（★ ⚙ 先讓位）", t1.q >= 150 && t1.fav === "none" && t1.focus === "q", JSON.stringify(t1));
   await g.context().close();
+}
+
+/* ---------- K3. 學齡前專區：少字版 ---------- */
+// 站長覺得「說明文字好多」之後的改版：每件事只說一次、一項活動一句話、細節點開才看、提示說一次就好
+group("學齡前專區：少字版");
+{
+  const p = await page({ mobile: true });
+  const chars = () => p.evaluate(() => document.querySelector("#content").innerText.replace(/\s+/g, "").length);
+
+  await go(p, "#kids/");
+  const home = await p.evaluate(() => ({
+    stats: !!document.querySelector("#content .stats"),
+    guide: ((document.querySelector("#content .banner") || {}).innerHTML || "").split(/<br\s*\/?>/).length,
+    others: [...document.querySelectorAll(".others.compact [data-course]")].map((b) => b.getAttribute("data-course")).join(),
+    otherText: ((document.querySelector(".others.compact") || {}).innerText || "").replace(/\s+/g, ""),
+    shareHd: !!document.querySelector(".sharebox .devhelp-hd")
+  }));
+  const hc = await chars();
+  ok("專區首頁：一句介紹、三行重點，沒有數字格", !home.stats && home.guide === 3, JSON.stringify(home));
+  ok("「大人自己的三門課」只剩一排按鈕，不附介紹", home.others === "classical,taiwan,jazz" && home.otherText.length < 30 && !home.shareHd, home.otherText);
+  // 字數上限：防止之後又慢慢長回去（改版前：首頁約 920 字、單元頁 880–1150、〈先從這裡開始〉1330）
+  ok(`專區首頁 ${hc} 字（上限 450）`, hc <= 450, hc);
+
+  const acts = [], unitChars = [];
+  for (let n = 1; n <= 12; n++) {
+    await go(p, "#kids/unit-" + n);
+    unitChars.push(await chars());
+    acts.push(await p.evaluate((n) => {
+      const ul = document.querySelector("#acts-" + n + " ~ ul.chk");
+      const lis = ul ? [...ul.querySelectorAll(":scope > li")] : [];
+      const bad = lis.filter((li) => {
+        const t = li.querySelector(".cktx .tkt"), m = li.querySelector("details.tkmore"), f = m && m.querySelector(".tkfull");
+        // 收起的 <details> 裡的東西，新版 Chromium 仍有版面框，要用 checkVisibility() 判斷看不看得到
+        return !t || !m || m.open || !f || f.checkVisibility() || f.textContent.length <= t.textContent.length ||
+          !!m.closest("label") || m.querySelector("summary").getBoundingClientRect().height < 44;
+      }).length;
+      return { n, count: lis.length, bad };
+    }, n));
+  }
+  const badA = acts.filter((a) => a.bad || a.count !== 3).map((a) => a.n);
+  ok("12 個單元 × 3 項活動：平常只看到一句話，完整做法收在「怎麼玩」（預設收起、不在勾選框裡、好按）", !badA.length, JSON.stringify(acts.filter((a) => badA.includes(a.n))));
+  ok(`單元頁 ${Math.min(...unitChars)}–${Math.max(...unitChars)} 字（上限 750）`, Math.max(...unitChars) <= 750, unitChars.join(","));
+
+  // 收起完整做法之後，要緊的安全提醒還是看得到
+  await go(p, "#kids/unit-8");
+  const u8 = await p.evaluate(() => (document.querySelector(".quick .pvol") || {}).textContent || "");
+  ok("第 8 單元〈山魔王的宮殿〉越來越大聲：「先做這個」裡就有音量提醒", /越來越大聲/.test(u8), u8);
+  ok("專區的曲目清單沒有「延伸（深化）」這種大人課的分級用語（活動要用的曲子直接列在一起）",
+    await p.evaluate(() => !/深化/.test(document.querySelector("#content").innerText) && !!document.querySelector('#content .work[data-work="k-carnival"]')));
+  await go(p, "#kids/unit-12");
+  const u12 = await p.evaluate(() => document.querySelector(".quick").innerText);
+  ok("第 12 單元做沙鈴：「先做這個」就寫瓶蓋封牢、3 歲以下大人搖", /瓶蓋封牢/.test(u12) && /3 歲以下/.test(u12), u12.slice(0, 80));
+  await go(p, "#kids/unit-2");
+  ok("第 2 單元抱著搖：標題底下那一句就寫「托住頭和脖子」", /托住頭和脖子/.test(await p.$eval("#content .zlead", (e) => e.textContent)));
+
+  // 曲名底下只留中文、不重複
+  const subs = [];
+  for (const n of [1, 3, 6, 7, 11, 12]) {
+    await go(p, "#kids/unit-" + n);
+    subs.push(...(await p.evaluate(() => [...document.querySelectorAll("#content .work .ttl em")].map((e) => e.textContent))));
+  }
+  const badSub = subs.filter((t) => (t.match(/[A-Za-z]/g) || []).length > (t.match(/[\u3400-\u9fff]/g) || []).length || /客家念謠 · 客家念謠/.test(t));
+  ok("專區曲名底下的副標只留中文（作曲家外文名、英文曲名拿掉），也不重複", subs.length >= 4 && !badSub.length, badSub.join(" ; ") || subs.join(" ; "));
+
+  await go(p, "#kids/p-start");
+  const ps = await p.evaluate(() => {
+    const f = [...document.querySelectorAll("#content details.f-page")];
+    return {
+      pr: f.filter((d) => /^[1-5]\. /.test(d.querySelector("summary").textContent.trim())).length,
+      open: f.some((d) => d.open),
+      dup: /只要記得三件事/.test(document.querySelector("#content").innerText)
+    };
+  });
+  const pc = await chars();
+  ok("〈先從這裡開始〉：五個原則一條一句結論，研究和出處點開才看；不再另外重複一次「三件事」", ps.pr === 5 && !ps.open && !ps.dup, JSON.stringify(ps));
+  ok(`〈先從這裡開始〉${pc} 字（上限 800）`, pc <= 800, pc);
+  ok("少字版的頁面沒有程式錯誤", !p.errors.length, p.errors.slice(0, 2).join(" | "));
+  await p.context().close();
+
+  // 「按了會打開搜尋結果…螢幕朝下」這種操作提示只說一次；音量提醒每次都在
+  const h = await page({ mobile: true });
+  await go(h, "#kids/unit-8");
+  await h.evaluate(() => document.querySelector('.work[data-work="k-mountain-king"] .ttl').click()); await h.waitForTimeout(150);
+  const b0 = await h.evaluate(() => ({ gen: !!document.querySelector(".work.open .phgen"), vol: !!document.querySelector(".work.open .pvol") }));
+  await h.tap(".work.open [data-seen]"); await h.waitForTimeout(150);
+  const b1 = await h.evaluate(() => ({ gen: !!document.querySelector(".phgen"), vol: !!document.querySelector(".work.open .pvol"), seen: (JSON.parse(localStorage.getItem("cmc.v1")).seen || {}).playhint === true }));
+  await go(h, "#kids/unit-1");
+  await h.evaluate(() => document.querySelector("#content .work .ttl").click()); await h.waitForTimeout(150);
+  const b2 = await h.evaluate(() => ({ open: !!document.querySelector(".work.open"), gen: !!document.querySelector(".phgen") }));
+  ok("曲子底下的操作提示按「知道了」就不再出現（換單元也不會）", b0.gen && !b1.gen && b1.seen && b2.open && !b2.gen, JSON.stringify({ b0, b1, b2 }));
+  ok("音量提醒不跟著消失：〈山魔王的宮殿〉越來越大聲的提醒還在", b0.vol && b1.vol);
+  ok("按「知道了」沒有程式錯誤", !h.errors.length, h.errors.slice(0, 2).join(" | "));
+  await h.context().close();
 }
 
 group("單一檔案版（dist/）");
