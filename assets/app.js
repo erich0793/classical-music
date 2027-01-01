@@ -884,7 +884,7 @@
       h += '<h3 class="jumpto" id="acts-' + wk.n + '">' + L("tasks", "聆聽任務總覽") + "</h3>";
       h += zone
         ? '<div class="hint" style="margin-bottom:8px">孩子沒反應、不想玩，都沒關係，換一天再試。' +
-            '<button class="wlink safelink" data-go="p-safe">⚠ 放音樂前先看：音量、螢幕 →</button></div>'
+            '<button class="wlink safelink" data-go="p-safe">⚠ 放音樂：音量小聲、手機螢幕朝下 →</button></div>'
         : '<div class="hint" style="margin-bottom:8px">與各曲目下方的任務是<b>同一份</b>，勾選會同步。這裡列出全部，方便一次檢視本' + COURSE.unitWord + '要做的事。</div>';
       var uDone = !!S.done[ck(wk.n)];
       h += '<ul class="chk">';

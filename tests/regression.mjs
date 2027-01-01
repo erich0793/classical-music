@@ -1676,8 +1676,18 @@ group("學齡前專區：少字版");
   await go(p, "#kids/unit-12");
   const u12 = await p.evaluate(() => document.querySelector(".quick").innerText);
   ok("第 12 單元做沙鈴：「先做這個」就寫瓶蓋封牢、3 歲以下大人搖", /瓶蓋封牢/.test(u12) && /3 歲以下/.test(u12), u12.slice(0, 80));
-  await go(p, "#kids/unit-2");
-  ok("第 2 單元抱著搖：標題底下那一句就寫「托住頭和脖子」", /托住頭和脖子/.test(await p.$eval("#content .zlead", (e) => e.textContent)));
+  // 完整做法收進「怎麼玩」之後，做之前就該知道的安全要點，不點開也要看得到（innerText 不含收起來的內容）
+  const SAFE = {
+    2: ["托住頭和脖子", "抱穩"], 4: ["手扶好"], 6: ["先清出一塊空間"], 8: ["原地踏步", "把音量調小"],
+    9: ["音量在開頭調好", "不要調大"], 12: ["瓶蓋封牢", "3 歲以下", "玩完收好", "小心手指和臉"]
+  };
+  const hid = [];
+  for (let n = 1; n <= 12; n++) {
+    await go(p, "#kids/unit-" + n);
+    const t = await p.evaluate(() => document.querySelector("#content").innerText);
+    for (const k of ["音量小聲", "手機螢幕朝下", ...(SAFE[n] || [])]) if (!t.includes(k)) hid.push(`單元 ${n}：${k}`);
+  }
+  ok("12 個單元：音量小聲、螢幕朝下，以及各活動的安全要點，不用點開就看得到", !hid.length, hid.join("；"));
 
   // 曲名底下只留中文、不重複
   const subs = [];

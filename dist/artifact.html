@@ -7279,7 +7279,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    elder＝請長輩唱；要放的，活動底下直接出現那首曲子的播放鈕（照 tw[i]）。
    寫成 { m: "play", t: "…" } 可以換掉預設的那一句說明。how 的長度必須與 tasks 一致，build.js 會檢查。
    tt[i] 是第 i 項活動平常看得到的那一句話（完整做法收在「怎麼玩」裡）；tt[0] 寫 null＝沿用 quick。
-   要緊的安全要點（托住頭和脖子、瓶蓋封牢、3 歲以下大人拿）要留在看得到的地方：key、quick、tt 或 how。
+   完整做法裡的安全要點（托住頭和脖子、手扶好、先清出空間、原地踏步不要跑、瓶蓋封牢、3 歲以下大人拿、
+   小心手指和臉）一定要在看得到的地方也寫一次：key、quick、tt 或 how。收進「怎麼玩」裡等於沒講。
    key 是單元標題底下的第一句話；banner（開場的一段話）收在「為什麼這樣玩？」裡。
    概念段落一律標 tier：史＝研究與官方建議，析＝專家通說，選＝編者建議。 */
 (function () {
@@ -7383,7 +7384,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   {
     n: 4, m: "k2", title: "拍拍手、踏踏腳", en: "Clap and Stomp: Finding the Beat",
     tw: [["k-dianakao"], ["k-radetzky"], ["k-liangzhi"]],
-    quick: "讓孩子坐在你腿上，一邊念〈點仔膠〉，一邊跟著拍子輕輕顛。",
+    quick: "讓孩子坐在你腿上、手扶好，一邊念〈點仔膠〉，一邊跟著拍子輕輕顛。",
     how: ["either", "play", "sing"],
     tt: [null, "放〈拉德茨基進行曲〉，大人跟著拍手：小聲輕拍、大聲大拍。", "唱〈兩隻老虎〉，在家裡踏步繞圈，一拍踏一步。"],
     banner: "音樂底下有一個一直在走的「拍子」，像心跳、像走路。這個單元用身體找拍子：<b>坐在腿上顛、拍手、踏步</b>。",
@@ -7442,7 +7443,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   {
     n: 6, m: "k2", title: "動物來了", en: "Here Come the Animals",
     tw: [["k-carnival"], ["k-carnival"], ["k-bailusi"]],
-    quick: "放〈大象〉和〈袋鼠〉，和孩子一起學動物走路。",
+    quick: "先清出一塊空間，放〈大象〉和〈袋鼠〉，和孩子一起學動物走路。",
     how: ["play", "play", "either"],
     tt: [null, "放〈烏龜〉，大家趴在地上慢慢爬。", "唱〈白鷺鷥〉，手臂當翅膀慢慢飛，唱完單腳站。"],
     banner: "大象走路很重，袋鼠一跳一跳，烏龜慢慢爬。作曲家用樂器扮演動物——<b>你和孩子用身體扮演</b>。",
@@ -7516,7 +7517,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   {
     n: 8, m: "k3", title: "快快慢慢", en: "Fast and Slow",
     tw: [["k-mountain-king"], ["k-cancan", "k-carnival"], []],
-    quick: "放〈山魔王的宮殿〉，音樂越來越快，腳步也越來越快。",
+    quick: "放〈山魔王的宮殿〉，音樂越來越快，原地踏步也越來越快。",
     how: ["play", "play", { m: "quiet", t: "🎤 不用放音樂，大人唱" }],
     tt: [null, "康康舞曲快快踏步，〈烏龜〉慢慢爬，比比看像不像。", "玩「快慢火車」：孩子走快你就唱快，走慢就唱慢。"],
     banner: "同一段旋律，可以快得像跑步，也可以慢得像烏龜。這個單元用身體聽「速度」：<b>音樂變快，我們變快；音樂變慢，我們變慢</b>。",
@@ -7656,7 +7657,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     n: 12, m: "k3", title: "一起來做音樂", en: "Let's Make Music Together",
     tw: [[], ["k-atisket"], ["k-typewriter"]],
     quick: "用空寶特瓶和米做一個沙鈴（瓶蓋封牢），一起搖、一起唱。",
-    how: [{ m: "quiet", t: "🎤 不用放音樂，唱孩子熟的歌；3 歲以下，大人搖給他聽" }, "play", "play"],
+    how: [{ m: "quiet", t: "🎤 不用放音樂，唱孩子熟的歌；3 歲以下，大人搖給他聽；玩完收好" }, { m: "play", t: "🎵 要放音樂；敲的時候小心手指和臉" }, "play"],
     tt: [null, "放〈A-Tisket, A-Tasket〉，拿沙鈴、鍋蓋一起伴奏。", "放〈打字機〉，聽到打字聲就用手指「打字」。"],
     banner: "最後一個單元，換孩子當樂手：<b>用家裡的東西做樂器，跟著音樂一起敲、一起搖</b>。做得好不好不重要，一起做才重要。",
     concept: [
@@ -8893,7 +8894,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       h += '<h3 class="jumpto" id="acts-' + wk.n + '">' + L("tasks", "聆聽任務總覽") + "</h3>";
       h += zone
         ? '<div class="hint" style="margin-bottom:8px">孩子沒反應、不想玩，都沒關係，換一天再試。' +
-            '<button class="wlink safelink" data-go="p-safe">⚠ 放音樂前先看：音量、螢幕 →</button></div>'
+            '<button class="wlink safelink" data-go="p-safe">⚠ 放音樂：音量小聲、手機螢幕朝下 →</button></div>'
         : '<div class="hint" style="margin-bottom:8px">與各曲目下方的任務是<b>同一份</b>，勾選會同步。這裡列出全部，方便一次檢視本' + COURSE.unitWord + '要做的事。</div>';
       var uDone = !!S.done[ck(wk.n)];
       h += '<ul class="chk">';
