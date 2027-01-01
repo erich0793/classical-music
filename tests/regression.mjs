@@ -537,22 +537,29 @@ group("作答欄");
   await p.reload(); await p.waitForSelector(".card");
   ok("重新整理後答案還在", /弦、木管/.test(await p.$eval('.askbox[data-ask="1:0"]', (b) => b.innerText)));
 
-  // 版面：任務列的「必做」標籤與劃線不能波及作答欄
+  // 版面：任務列的「必做」標籤不能波及作答欄；做過的任務不劃線、不變淡，改標「✓ 做過了」
+  // （家長檢視：一手抱孩子時點到文字就勾上、整段變淡劃線，正要照著做的步驟反而看不清楚）
   await p.evaluate(() => localStorage.setItem("cmc.v1", JSON.stringify({ tasks: { "1:0": true }, checks: { "1:0": true }, answers: { "1:0": "弦" } })));
   await p.reload(); await p.waitForSelector(".card");
   const look = await p.evaluate(() => {
     const deco = (e) => getComputedStyle(e).textDecorationLine;
+    const li = document.querySelector(".chk li.dn input[data-task]").closest("li");
+    const cli = document.querySelector(".chk li.dn input[data-check]").closest("li");
     return {
-      badges: [...document.querySelectorAll(".askbox span")].filter((e) => getComputedStyle(e, "::before").content.includes("必做")).length,
-      struck: [...document.querySelectorAll(".chk li.dn .askbox *")].filter((e) => deco(e).includes("line-through")).length,
-      task: deco(document.querySelector(".chk li.dn > label > span")),
-      // 自我檢核現在也包在 <label> 裡（點文字就能勾），所以找 checkbox 後面那個 span
-      check: deco(document.querySelector(".chk li.dn input[data-check] + span"))
+      badges: document.querySelectorAll(".askbox .mustb").length,
+      mustOnTask: !!li.querySelector(".cktx .mustb"),
+      struck: [...document.querySelectorAll(".chk li.dn *")].filter((e) => deco(e).includes("line-through")).length,
+      faded: getComputedStyle(li.querySelector(".cktx")).opacity,
+      tag: getComputedStyle(li.querySelector(".dntag")).display,
+      check: getComputedStyle(cli.querySelector(".dntag")).display,
+      // 只有方框能勾：文字不在 <label> 裡
+      textInLabel: !!document.querySelector(".chk .cktx").closest("label")
     };
   });
-  ok("「必做」標籤只出現在任務文字上，不會蓋到作答欄裡", look.badges === 0, look.badges);
-  ok("勾完任務時任務文字劃掉，但你寫的答案不會被劃掉", look.task === "line-through" && look.struck === 0, JSON.stringify(look));
-  ok("自我檢核勾完時一樣會劃掉", look.check === "line-through");
+  ok("「必做」標籤只出現在任務文字上，不會蓋到作答欄裡", look.badges === 0 && look.mustOnTask, JSON.stringify(look));
+  ok("勾完的任務不劃線、不變淡（你寫的答案也不會被劃掉），前面標「✓ 做過了」", look.struck === 0 && look.faded === "1" && look.tag !== "none", JSON.stringify(look));
+  ok("自我檢核勾完時一樣標「✓ 做過了」", look.check !== "none");
+  ok("只有方框能勾，點到文字不會誤勾", !look.textInLabel);
 
   // 切到 KKBOX／YouTube（頁面進背景）時，還在等待中的內容要立刻存
   // 用本週總覽裡那一份（曲目卡片裡的那份在收起的摺疊列中，看不到也點不到）
@@ -643,10 +650,11 @@ group("爵士課與三門課的串接");
   ok("爵士課首頁、12 個單元、4 個模組", /爵士樂聆聽課程/.test(home.h2) && home.units === 12 && home.mods === 4, JSON.stringify(home));
   ok("爵士課首頁列出另外兩門課，各有切換按鈕", home.others === "classical,taiwan", home.others);
   ok("課程切換器標示目前在爵士樂", /爵士樂/.test(home.tab || ""), home.tab);
-  for (const [h, want] of [["", "taiwan,jazz"], ["#taiwan", "classical,jazz"]]) {
+  // （網址沒有 # 時會回到上次用的那門課，所以古典課首頁要明確寫 #classical）
+  for (const [h, want] of [["#classical", "taiwan,jazz"], ["#taiwan", "classical,jazz"]]) {
     await go(p, h);
     const o = await p.$$eval(".others .oc [data-course]", (b) => b.map((x) => x.getAttribute("data-course")).join());
-    ok(`${h || "古典課"}首頁也列出另外兩門課`, o === want, o);
+    ok(`${h === "#classical" ? "古典課" : h}首頁也列出另外兩門課`, o === want, o);
   }
   await go(p, "#jazz");
   await p.click('.others [data-course="classical"]'); await p.waitForTimeout(200);
@@ -701,7 +709,7 @@ group("爵士課與三門課的串接");
   ok("#jazz/p-glossary 是爵士課的名詞速查", /walking bass/.test(await look("#jazz/p-glossary")));
 
   // 搜尋：在古典課搜爵士樂手，要告訴你另一門課有結果
-  await go(r, "");
+  await go(r, "#classical");
   await r.fill("#q", "Coltrane"); await r.waitForTimeout(400);
   ok("在古典課搜「Coltrane」，提示爵士課有結果", !!(await r.$('#content .banner [data-course="jazz"]')));
   await r.fill("#q", ""); await r.waitForTimeout(300);
@@ -810,7 +818,7 @@ group("版面與內容深度");
       ok(`另外兩門課也有：${v}`, (await p.evaluate(() => document.querySelectorAll(".theory .deep").length)) >= 2);
     }
     // 搜得到「深入一點」裡的詞：搜 rubato 應該找到講彈性速度的第 12 週
-    await go(p, "");
+    await go(p, "#classical");
     await p.fill("#q", "rubato"); await p.waitForTimeout(400);
     ok("搜尋也涵蓋「深入一點」的內容", !!(await p.$('#content [data-go="week-12"]')));
     await p.fill("#q", ""); await p.waitForTimeout(300);
@@ -846,7 +854,7 @@ group("KKBOX AI 歌單與現場指南");
   await go(p, "#week-4");
   const order = await p.$eval('.aibtn[data-aicopy="4:2"]', (b) => {
     const li = b.closest("li"), kids = [...li.children].map((c) => c.className);
-    return { label: /判定大調或小調/.test(li.querySelector("label").textContent), ai: kids.indexOf("aibox"), ask: kids.findIndex((c) => /askbox/.test(c)) };
+    return { label: /判定大調或小調/.test(li.querySelector(".cktx").textContent), ai: kids.indexOf("aibox"), ask: kids.findIndex((c) => /askbox/.test(c)) };
   });
   ok("AI 指令掛在對的任務底下，排在作答欄前面（先做清單、再寫答案）", order.label && order.ai > -1 && order.ai < order.ask, JSON.stringify(order));
   ok("指令內容預設收起", await p.$eval('.aibtn[data-aicopy="4:2"] ~ details.aimore', (d) => !d.open));
@@ -1003,10 +1011,13 @@ group("檢視後修正：手機選單、搜尋、對答案的地方");
   const back = { hash: await p.evaluate(() => location.hash), q: await p.inputValue("#q") };
   ok("搜尋結果頁的「✕ 清除」回到原本那一週", back.hash === "#week-2" && back.q === "", JSON.stringify(back));
 
-  // 自我檢核：點文字也勾得起來
+  // 自我檢核：方框（含周圍的觸控範圍）勾得起來；點到文字不會誤勾
+  // （家長檢視：一手抱孩子、一手滑手機時，常常點到文字就勾上了）
   await go(p, "#week-1");
-  await p.evaluate(() => document.querySelector("input[data-check]").closest("li").querySelector("span").click());
-  ok("自我檢核點文字就能勾", await p.evaluate(() => document.querySelector("input[data-check]").checked));
+  await p.evaluate(() => document.querySelector("input[data-check]").closest("li").querySelector(".cktx").click());
+  const byText = await p.evaluate(() => document.querySelector("input[data-check]").checked);
+  await p.evaluate(() => document.querySelector("input[data-check]").closest("li").querySelector(".ckbox").click());
+  ok("自我檢核點方框就能勾；點到文字不會誤勾", !byText && await p.evaluate(() => document.querySelector("input[data-check]").checked));
 
   // 未收藏的 ☆ 看得見（對比 ≥ 3:1）
   for (const scheme of ["light", "dark"]) {
@@ -1307,10 +1318,10 @@ group("學齡前專區");
       old: /本週任務|自我檢核|聆聽任務總覽|必聽曲目與版本建議/.test(t)
     };
   });
-  ok("單元頁的標題改成「親子活動總覽」「觀察看看」「這個單元的曲子」",
-    /親子活動總覽/.test(words.h3) && /觀察看看/.test(words.h3) && /這個單元的曲子/.test(words.h3), words.h3);
-  ok("說明區叫「給大人看：為什麼這樣玩」、曲目上的摺疊列叫「親子活動」",
-    /給大人看：為什麼這樣玩/.test(words.theory) && /親子活動/.test(words.fold), `${words.theory} ／ ${words.fold}`);
+  ok("單元頁的標題是「三個親子活動：完整做法」「觀察看看」「這個單元的曲子」",
+    /三個親子活動：完整做法/.test(words.h3) && /觀察看看/.test(words.h3) && /這個單元的曲子/.test(words.h3), words.h3);
+  ok("說明區叫「為什麼這樣玩？研究和出處」、曲目上的摺疊列叫「親子活動」",
+    /為什麼這樣玩？研究和出處/.test(words.theory) && /親子活動/.test(words.fold), `${words.theory} ／ ${words.fold}`);
   ok("專區頁面上看不到「本週任務」「自我檢核」這類大人課程的用詞", !words.old);
   ok("連到大人課程的區塊標題是「大人想自己多聽一點」", /大人想自己多聽一點/.test(words.cross), words.cross);
 
@@ -1325,13 +1336,13 @@ group("學齡前專區");
   ok("專區最後一個單元沒有「買票、座位、什麼時候拍手」按鈕", !(await p.evaluate(() => !!document.querySelector('#content [data-go="p-live"]'))));
 
   // 大人的課程首頁底下有一張專區的卡片
-  for (const h of ["", "#taiwan", "#jazz"]) {
+  for (const h of ["#classical", "#taiwan", "#jazz"]) {
     await go(p, h);
     const z = await p.evaluate(() => {
       const c = document.querySelector(".others.zones");
       return c ? c.innerText.replace(/\s+/g, " ") : "";
     });
-    ok(`${h || "古典課"}首頁有「家裡有小小孩？」卡片，可以切到學齡前專區`, /家裡有小小孩/.test(z) && /切換到學齡前專區/.test(z), z.slice(0, 60));
+    ok(`${h === "#classical" ? "古典課" : h}首頁有「家裡有小小孩？」卡片，可以切到學齡前專區`, /家裡有小小孩/.test(z) && /切換到學齡前專區/.test(z), z.slice(0, 60));
   }
   await p.click('.others.zones [data-course="kids"]'); await p.waitForTimeout(200);
   ok("按了卡片就到專區首頁", /#kids\/?$/.test(p.url()) && /孩子現在幾歲/.test(await p.$eval("#content", (e) => e.innerText)), p.url());
@@ -1390,6 +1401,225 @@ group("學齡前專區");
     ok(`字級 ×${f}、320px 寬：專區按鈕「學齡前專區」完整、在同一行`, !z.clip && z.oneLine, JSON.stringify(z));
     await m.context().close();
   }
+}
+
+/* ---------- K2. 學齡前專區：家長檢視後的改進 ---------- */
+// 五位家長（AI 模擬的不同年齡層角色）檢視專區後，三批修改的回歸測試
+group("學齡前專區：家長檢視後的改進");
+{
+  const hash = (q) => q.evaluate(() => location.hash);
+  const p = await page({ mobile: true });
+
+  // 第一批：單元頁一打開就看到「先做這個」
+  const rows = [];
+  for (let n = 1; n <= 12; n++) {
+    await go(p, "#kids/unit-" + n);
+    rows.push(await p.evaluate((n) => {
+      const q = document.querySelector(".quick"), th = document.querySelector("details.theory"), w = document.querySelector("#content .work"),
+        k = document.querySelector("#content .zkey");
+      const Y = (e) => (e ? e.getBoundingClientRect().top + scrollY : 1e9);
+      return {
+        n, ok: !!q && Y(q) < Y(th) && Y(q) < Y(w) && Y(q) < innerHeight && !th.open &&
+          !!q.querySelector(".mustb") && q.querySelector(".qk-t").textContent.length > 6 &&
+          !!q.querySelector('[data-jump="acts-' + n + '"]') && !!document.getElementById("acts-" + n) &&
+          !!k && !k.closest("details") && Y(k) > Y(q) && Y(k) < Y(th)
+      };
+    }, n));
+  }
+  const badQ = rows.filter((r) => !r.ok).map((r) => r.n);
+  ok("12 個單元：一打開第一個畫面就看到「先做這個」，底下是「記住這一句」，研究說明預設收起", !badQ.length, badQ.join(","));
+  await go(p, "#kids/unit-8");
+  const how = await p.evaluate(() => {
+    const b = document.querySelector(".quick .how .howplay");
+    return { t: b && b.textContent, href: b && b.getAttribute("href") };
+  });
+  ok("要放音樂的活動，旁邊直接有播放鈕（預設 YouTube）", /放〈山魔王的宮殿〉/.test(how.t || "") && /youtube\.com\/results/.test(how.href || ""), JSON.stringify(how));
+  await go(p, "#kids/unit-1");
+  ok("不用放音樂的活動寫「不用放音樂，你唱就好」，不放播放鈕",
+    await p.evaluate(() => /不用放音樂/.test(document.querySelector(".quick .how").textContent) && !document.querySelector(".quick .howplay")));
+  await p.tap('.quick [data-jump="acts-1"]'); await p.waitForTimeout(700);
+  ok("「看完整做法 ↓」跳到三個親子活動", await p.evaluate(() => Math.abs(document.getElementById("acts-1").getBoundingClientRect().top) < 140));
+
+  // 勾選：只有方框能勾、勾完標「✓ 做過了」；勾了「先做這個」就出現「這個單元做完了」
+  const li = "#acts-1 ~ ul.chk li.must";
+  await p.tap(`${li} .cktx`);
+  ok("點到活動文字不會誤勾", !(await p.$eval(`${li} input`, (i) => i.checked)));
+  await p.tap(`${li} .ckbox`);
+  const st = await p.$eval(li, (l) => {
+    const r = l.querySelector(".ckbox").getBoundingClientRect();
+    return { on: l.querySelector("input").checked, tag: getComputedStyle(l.querySelector(".dntag")).display, mk: getComputedStyle(l.querySelector(".mkdone")).display, w: r.width, h: r.height };
+  });
+  ok("點方框勾起來，標「✓ 做過了」，方框的觸控範圍 ≥ 44px", st.on && st.tag !== "none" && st.w >= 44 && st.h >= 44, JSON.stringify(st));
+  ok("勾了「先做這個」之後，旁邊出現「✓ 這個單元做完了」", st.mk !== "none");
+  await p.tap(`${li} .mkdone`); await p.waitForTimeout(150);
+  const dn = await p.evaluate(() => ({
+    btns: [...document.querySelectorAll('[data-done="kids:1"]')].map((b) => b.textContent).join(" / "),
+    saved: JSON.parse(localStorage.getItem("cmc.v1")).done["kids:1"],
+    prog: (document.querySelector("#nav .navprog") || {}).textContent
+  }));
+  ok("按了就記成完成，頁面底下那顆一起變「✓ 已完成」，選單上的進度也跟著變", dn.saved === true && dn.btns === "✓ 已完成 / ✓ 已完成" && dn.prog === "1／3", JSON.stringify(dn));
+
+  // 【史】【析】【選】點了有說明
+  await go(p, "#kids/unit-2");
+  await p.tap("details.theory > summary"); await p.waitForTimeout(150);
+  await p.tap(".theory .tierkey .tier"); await p.waitForTimeout(150);
+  const tip = await p.evaluate(() => { const t = document.getElementById("tiptip"); return t && t.classList.contains("on") ? t.textContent : ""; });
+  ok("點【史】【析】【選】跳出說明", /【史】有出處的事實/.test(tip), tip.slice(0, 30));
+  await p.keyboard.press("Escape");
+  ok("按 Esc 或點別的地方就收起來", !(await p.evaluate(() => document.getElementById("tiptip").classList.contains("on"))));
+  await p.context().close();
+
+  // 第二批：返回鍵先關選單、從大人的課回得來、上一頁回到原本的位置
+  const b = await page({ mobile: true });
+  await go(b, "#kids/unit-1"); await go(b, "#kids/unit-2");
+  await b.tap("#menuBtn"); await b.waitForTimeout(300);
+  await b.goBack(); await b.waitForTimeout(300);
+  ok("選單打開時按手機的返回鍵：只關選單，還在同一頁", !(await b.$eval("#side", (s) => s.classList.contains("open"))) && (await hash(b)) === "#kids/unit-2", await hash(b));
+  await b.tap("#menuBtn"); await b.waitForTimeout(300);
+  await b.tap("#sideClose"); await b.waitForTimeout(300);
+  await b.goBack(); await b.waitForTimeout(300);
+  ok("按 ✕ 關掉選單之後，返回鍵照常回上一頁（不會按了沒反應）", (await hash(b)) === "#kids/unit-1", await hash(b));
+  await go(b, "#kids/unit-5");
+  await b.tap("#menuBtn"); await b.waitForTimeout(300);
+  await b.tap('#nav .navitem[data-go="unit-9"]'); await b.waitForTimeout(300);
+  await b.goBack(); await b.waitForTimeout(300);
+  ok("從選單換頁之後按返回鍵，回到原本那頁", (await hash(b)) === "#kids/unit-5", await hash(b));
+  await b.tap("#setBtn"); await b.waitForTimeout(300);
+  await b.goBack(); await b.waitForTimeout(300);
+  ok("設定面板打開時按返回鍵：只關面板", !(await b.$eval("#drawer", (d) => d.classList.contains("open"))) && (await hash(b)) === "#kids/unit-5", await hash(b));
+
+  await go(b, "#kids/unit-2");
+  await b.evaluate(() => { document.querySelector("details.theory").open = true; });
+  const y0 = await b.evaluate(() => { document.querySelector('.cross a.xlink[href="#jazz/unit-6"]').scrollIntoView({ block: "center", behavior: "instant" }); return Math.round(scrollY); });
+  await b.tap('.cross a.xlink[href="#jazz/unit-6"]'); await b.waitForTimeout(300);
+  const bar = await b.$eval(".zret [data-zret]", (x) => x.textContent).catch(() => "");
+  ok("從專區點進大人的課：從最上面開始，最上面有「← 回學齡前專區（第 2 單元）」",
+    (await hash(b)) === "#jazz/unit-6" && (await b.evaluate(() => scrollY)) < 5 && /回學齡前專區（第 2 單元）/.test(bar), bar);
+  ok("這時不再重複顯示「家裡有 0–6 歲的小小孩？」那一行", !(await b.$(".zline")));
+  await go(b, "#jazz/unit-5");
+  ok("在大人的課裡換頁，回去的那一條還在", !!(await b.$(".zret")));
+  await b.tap(".zret [data-zret]"); await b.waitForTimeout(400);
+  const y1 = await b.evaluate(() => Math.round(scrollY));
+  ok("點了回到專區第 2 單元、剛才捲到的位置", (await hash(b)) === "#kids/unit-2" && Math.abs(y1 - y0) < 40, `${y0} → ${y1}`);
+  await b.tap('.cross a.xlink[href="#jazz/unit-6"]').catch(() => {}); await b.waitForTimeout(300);
+  await b.tap(".zret .zretx"); await b.waitForTimeout(150);
+  await go(b, "#jazz/unit-2");
+  ok("按 ✕ 關掉那一條之後就不再出現", !(await b.$(".zret")));
+
+  await go(b, "#kids/unit-4");
+  await b.tap("#content .work .workhd"); await b.waitForTimeout(100);
+  await b.evaluate(() => window.scrollTo({ top: 900, behavior: "instant" }));
+  await b.evaluate(() => document.querySelector('[data-go="p-safe"]').click()); await b.waitForTimeout(300);
+  const top = await b.evaluate(() => scrollY);
+  await b.goBack(); await b.waitForTimeout(400);
+  const back = await b.evaluate(() => ({ y: Math.round(scrollY), open: !!document.querySelector(".work.open") }));
+  ok("點連結到新的一頁從最上面開始；按上一頁回到剛才的位置，曲目也還展開著", top < 5 && Math.abs(back.y - 900) < 40 && back.open, JSON.stringify(back));
+  ok("返回鍵、回專區、回到原位置這些操作沒有程式錯誤", !b.errors.length, b.errors.slice(0, 2).join(" | "));
+  await b.context().close();
+
+  // 從主畫面圖示打開（網址沒有 #）：回到上次用的那門課、接著上次的單元
+  const r = await page({ mobile: true, state: { lastC: "kids", lastU: { kids: 6 }, done: { "kids:4": true, "kids:5": true } } });
+  await r.goto(U); await r.waitForSelector("#content .card"); await r.waitForTimeout(120);
+  ok("網址沒有 # 時，打開上次用的學齡前專區", (await hash(r)) === "#kids/", await hash(r));
+  const home = await r.evaluate(() => ({
+    last: (document.querySelector(".lastu .iconbtn") || {}).textContent || "",
+    ages: [...document.querySelectorAll(".agegrid .agebtn")].map((x) => x.getAttribute("data-go") + "|" + ((x.querySelector(".agedone") || {}).textContent || "")),
+    more: [...document.querySelectorAll(".agesmore [data-go]")].map((x) => x.getAttribute("data-go")).join()
+  }));
+  ok("專區首頁：「上次看到：第 6 單元」", /上次看到：第 6 單元/.test(home.last), home.last);
+  ok("年齡按鈕帶到還沒做的那個單元，並寫出做過幾個", home.ages[1] === "unit-6|做過 2／4", home.ages.join(" ; "));
+  ok("年齡按鈕底下有「兩個孩子」與「阿公阿嬤帶孫」的入口", home.more === "p-together,unit-7", home.more);
+  await r.context().close();
+  const r2 = await page({ mobile: true, state: { lastC: "jazz" } });
+  await go(r2, "#week-3");
+  ok("網址有 # 的照舊打開那一頁（不會被帶走）", (await hash(r2)) === "#week-3");
+  await r2.context().close();
+
+  // 愛聽的歌：每首歌都能回到它的單元
+  const f = await page({ mobile: true, state: { fav: { "k-carnival": true, "saintsaens-carnival": true } } });
+  await go(f, "#kids/unit-1");
+  await f.tap("#favBtn"); await f.waitForTimeout(300);
+  const fv = await f.evaluate(() => ({
+    hd: (document.querySelector("#drawer h3") || {}).textContent || "",
+    links: [...document.querySelectorAll("#drawer [data-gofav]")].map((x) => x.textContent).join(" ; ")
+  }));
+  ok("專區裡收藏叫「愛聽的歌」，每首歌有「看玩法：第 N 單元 →」", /愛聽的歌/.test(fv.hd) && /看玩法：第 6 單元/.test(fv.links) && /第 1 週/.test(fv.links), JSON.stringify(fv));
+  await f.tap('#drawer [data-gofav="kids|unit-6"]'); await f.waitForTimeout(300);
+  ok("點了直接到那個單元", (await hash(f)) === "#kids/unit-6" && !(await f.$eval("#drawer", (d) => d.classList.contains("open"))), await hash(f));
+  await f.context().close();
+
+  // 第三批：搜尋找得到活動與說明頁、安全頁、參考資料、大字級
+  const s = await page({ mobile: true });
+  await go(s, "#kids/");
+  const found = [];
+  for (const [q, re] of [["螢幕", /說明頁 [1-9]/], ["睡前", /單元 [1-9]/], ["拍手", /單元 [1-9]/], ["音量", /放音樂前先看/]]) {
+    await s.fill("#q", q); await s.waitForTimeout(400);
+    if (!re.test(await s.$eval("#content", (c) => c.innerText))) found.push(q);
+  }
+  ok("在專區搜「螢幕」「睡前」「拍手」「音量」，找得到活動和說明頁", !found.length, found.join(","));
+  await s.fill("#q", ""); await s.waitForTimeout(300);
+
+  await go(s, "#kids/p-safe");
+  const safe = await s.evaluate(() => {
+    document.querySelectorAll("#content details").forEach((d) => { d.open = true; });
+    const tw = document.querySelector("#content .tw.cards");
+    return {
+      folds: [...document.querySelectorAll("#content .card > details > summary, #content .card > .fold > summary, #content details.f-page > summary")].length,
+      cards: !!tw, fit: tw && tw.scrollWidth <= tw.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth,
+      labels: tw && [...tw.querySelectorAll("tbody td")].every((td) => td.getAttribute("data-label")),
+      first: tw && tw.querySelector("tbody td:nth-child(2)").getAttribute("data-label")
+    };
+  });
+  ok("「放音樂前先看」：螢幕時間表在手機上變成一張張卡片，不用左右滑", safe.cards && safe.fit && safe.labels, JSON.stringify(safe));
+  ok("螢幕時間表最先列的是台灣的衛福部", /衛福部|衛生福利部/.test(safe.first || ""), safe.first);
+  ok("選單上「放音樂前先看」排在各年齡段前面", await s.evaluate(() => {
+    const items = [...document.querySelectorAll("#nav .navitem")].map((x) => x.getAttribute("data-go"));
+    return items.indexOf("p-safe") > -1 && items.indexOf("p-safe") < items.indexOf("unit-1");
+  }));
+
+  await go(s, "#kids/p-refs");
+  const refs = await s.evaluate(() => ({
+    toc: document.querySelectorAll("#content .toc [data-jump]").length,
+    h3: document.querySelectorAll("#content h3.jumpto").length,
+    tails: [...document.querySelectorAll("#content .reftail [data-go]")].map((x) => x.getAttribute("data-go"))
+  }));
+  ok("參考資料頁最上面有目錄，點了跳到那一段", refs.toc >= 5 && refs.toc === refs.h3, `${refs.toc}／${refs.h3}`);
+  ok("出處後面「用到它的地方」點了就能過去", refs.tails.length >= 20, refs.tails.length);
+  await s.tap(`#content .reftail [data-go="${refs.tails[0]}"]`); await s.waitForTimeout(300);
+  ok("點了真的到那一頁", (await hash(s)) === "#kids/" + refs.tails[0], await hash(s));
+
+  await s.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await go(s, "#kids/");
+  if (!(await s.evaluate(() => !!navigator.share))) {
+    await s.tap("[data-share]"); await s.waitForTimeout(300);
+    const clip = await s.evaluate(() => navigator.clipboard.readText()).catch(() => "");
+    ok("「傳給家人」：沒有系統分享時，複製專區的網址", /\/classical-music\/kids\/$/.test(clip), clip);
+  }
+  ok("專區沒有程式錯誤", !s.errors.length, s.errors.slice(0, 2).join(" | "));
+  await s.context().close();
+
+  // 專區自己的分享網址：有自己的預覽圖，打開就進專區首頁
+  const kh = fs.readFileSync(path.join(ROOT, "kids/index.html"), "utf8");
+  const km = (prop) => (kh.match(new RegExp(`<meta (?:property|name)="${prop}" content="([^"]*)"`)) || [])[1] || "";
+  const kimg = path.join(ROOT, "assets/og-kids.png");
+  const kd = fs.existsSync(kimg) ? fs.readFileSync(kimg) : null;
+  ok("kids/ 分享頁：標題是專區、預覽圖是完整網址、1200×630",
+    /學齡前音樂專區/.test(km("og:title")) && /^https:\/\/.+\/assets\/og-kids\.png$/.test(km("og:image")) && km("og:url").endsWith("/kids/") &&
+    kd && kd.readUInt32BE(16) === 1200 && kd.readUInt32BE(20) === 630, km("og:image"));
+  const k = await page({ mobile: true });
+  await k.goto(U + "kids/"); await k.waitForSelector("#content .card"); await k.waitForTimeout(150);
+  ok("打開 kids/ 直接進專區首頁", /\/#kids\/$/.test(k.url()) && /孩子現在幾歲/.test(await k.$eval("#content", (c) => c.innerText)), k.url());
+  await k.context().close();
+
+  // 最大字級：搜尋框平常縮成 🔍、☰ 旁邊寫「選單」；點了 🔍 才展開
+  const g = await page({ mobile: true, width: 360, state: { fs: 1.75 } });
+  await go(g, "#kids/unit-1");
+  const t0 = await g.evaluate(() => ({ lbl: getComputedStyle(document.querySelector("#menuBtn .lbl")).display, fav: getComputedStyle(document.querySelector("#favBtn")).display, over: document.documentElement.scrollWidth > innerWidth }));
+  await g.tap(".sico"); await g.waitForTimeout(200);
+  const t1 = await g.evaluate(() => ({ q: Math.round(document.querySelector("#q").getBoundingClientRect().width), fav: getComputedStyle(document.querySelector("#favBtn")).display, focus: document.activeElement.id }));
+  ok("最大字級：☰ 旁邊寫「選單」，上方一列不超出螢幕", t0.lbl !== "none" && t0.fav !== "none" && !t0.over, JSON.stringify(t0));
+  ok("最大字級：點 🔍 展開搜尋框、可以直接打字（★ ⚙ 先讓位）", t1.q >= 150 && t1.fav === "none" && t1.focus === "q", JSON.stringify(t1));
+  await g.context().close();
 }
 
 group("單一檔案版（dist/）");

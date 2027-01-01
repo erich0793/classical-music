@@ -4,7 +4,9 @@
    搜尋字串都含曲名或演出者，同一首內不重複。
    古典曲目的錄音沿用本站古典課已查核的版本。
    歌詞：有作者的歌不放歌詞；傳統念謠最多只引第一句。
-   注意：versions[].w 會被跳脫，不能放 HTML。 */
+   注意：versions[].w 會被跳脫，不能放 HTML。
+   vol：曲子本身會突然或越來越大聲的，寫一句音量提醒，顯示在播放鈕正下方
+   （家長按下播放的那一刻要看得到，不能只寫在「小故事」裡）。 */
 (function () {
   var K = (window.COURSES = window.COURSES || {}).kids;
 
@@ -197,6 +199,7 @@
     bg: "葛利格為易卜生的詩劇《皮爾金》寫的劇場配樂（1876 年首演），後來選進《皮爾金組曲》。劇中主角闖進山妖國王的宮殿，山妖們越來越激動。<b>整首只有一小段旋律，一直重複、越來越快、越來越大聲</b>。好玩的是，葛利格本人並不喜歡這一段，還寫信抱怨過。",
     life: "很多人不知道曲名，但一聽就認得。",
     pick: "大約兩分半鐘，從很小聲、很慢開始。<b>先在開頭把音量調好</b>，最後大聲時不要再調大。",
+    vol: "這首會<b>越來越大聲</b>：在開頭把音量調小，最後大聲的時候不要再調大。",
     versions: [
       { p: "Neeme Järvi / Gothenburg SO", l: "DG", y: 1987, qa: "hifi", t: ["ref"], q: "Grieg In the Hall of the Mountain King Neeme Jarvi", w: "北歐樂團的代表錄音，收在《皮爾金》配樂的錄音裡。" },
       { p: "Paavo Järvi / Estonian National SO", l: "Virgin／Erato", y: 2005, qa: "hires", t: [], q: "Grieg Peer Gynt Mountain King Paavo Jarvi", w: "比較新的錄音，聲音清楚。" }
@@ -221,6 +224,7 @@
     q: "Haydn Symphony 94 Surprise Andante",
     bg: "海頓 1792 年在倫敦首演的交響曲。第二樂章開頭是很輕、很小聲的簡單旋律，<b>重複一次時，突然全團大聲「碰！」</b>——「驚愕」這個名字就是這樣來的。常聽到「為了叫醒打瞌睡的聽眾」的說法，但據海頓晚年告訴傳記作者葛利辛格（Griesinger）的說法，他是想用新鮮的東西讓倫敦的聽眾驚喜。之後同一段旋律還會再出現四次，每次換一種樣子。",
     pick: "只聽第二樂章（大約七、八分鐘）。<b>孩子最在意的是開頭半分鐘左右的那一聲</b>，聽完那裡就可以停。",
+    vol: "開頭很小聲，接著會<b>突然「碰！」一聲</b>：音量在開頭調好就好，不要因為開頭小聲就開很大。",
     versions: [
       { p: "Colin Davis / Concertgebouw", l: "Philips", y: 1981, qa: "hifi", t: ["ref", "modern"], q: "Haydn Symphony 94 Colin Davis", w: "現代樂器的標準版本。找專輯裡第 94 號的第二樂章（Andante）。" },
       { p: "Marc Minkowski / Les Musiciens du Louvre", l: "Naïve", y: 2009, qa: "hires", t: ["period"], q: "Haydn Symphony 94 Surprise Minkowski", w: "用古代樂器演奏，大小聲的對比更強烈，那一聲更嚇人。" }
@@ -233,6 +237,7 @@
     bg: "拉威爾 1928 年為舞者伊達．魯賓斯坦寫的芭蕾音樂。<b>大約十五分鐘裡，旋律和小鼓的節奏從頭到尾都不變</b>，變的只有「誰在演奏」和「多大聲」：一開始是小鼓輕輕地敲、長笛吹旋律，接著樂器一個一個加進來，最後整個樂團一起，非常大聲。",
     life: "1984 年冬季奧運，英國冰舞選手用這首曲子的節目拿下滿分金牌。",
     pick: "孩子不用聽完，<b>聽開頭一分鐘和最後一分鐘</b>比一比就好。大人有空，值得自己完整聽一次。",
+    vol: "從很小聲一路變到<b>很大聲</b>：在開頭把音量調好，跳到結尾之前不要調大。",
     versions: [
       { p: "Charles Dutoit / Montréal SO", l: "Decca", y: 1981, qa: "hifi", t: ["ref"], q: "Ravel Bolero Dutoit", w: "每件樂器加進來的時候都聽得很清楚。" }
     ]

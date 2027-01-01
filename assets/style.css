@@ -116,6 +116,8 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 .navitem.done .wn::after{content:"✓";font-size:calc(12px*var(--fs))}
 .navitem.done .wn span{display:none}
 .navitem .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nav.znav .navitem .tx,html.bigtext .navitem .tx{white-space:normal;overflow:visible;line-height:1.4;padding:3px 0}
+.navprog{font-style:normal;margin-left:8px;color:var(--acc);letter-spacing:0}
 
 /* ---------- progress ---------- */
 .prog{margin:14px 0 4px;font-size:calc(12px*var(--fs));color:var(--mut)}
@@ -133,7 +135,10 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 .banner{background:var(--sel);border-left:3px solid var(--acc);padding:11px 15px;border-radius:0 8px 8px 0;margin:12px 0;font-size:calc(14px*var(--fs))}
 
 /* ---------- tier tags ---------- */
-.tier{display:inline-block;font-size:calc(10.5px*var(--fs));font-weight:700;padding:1px 6px;border-radius:5px;border:1px solid;vertical-align:middle;margin-right:6px;line-height:1.6}
+.tier{display:inline-block;font-size:calc(10.5px*var(--fs));font-weight:700;padding:1px 6px;border-radius:5px;border:1px solid;vertical-align:middle;margin-right:6px;line-height:1.6;
+  cursor:pointer;position:relative}
+/* 點一下會跳出說明。方框本身很小，用看不見的外擴區域把觸控範圍撐大，不影響行高 */
+.tier::after{content:"";position:absolute;inset:-9px -5px}
 .tier.史{color:var(--t-shi);border-color:var(--t-shi)}
 .tier.析{color:var(--t-xi);border-color:var(--t-xi)}
 .tier.選{color:var(--t-xuan);border-color:var(--t-xuan)}
@@ -221,12 +226,19 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 /* ---------- checklists ---------- */
 .chk{list-style:none;padding:0;margin:8px 0;display:grid;gap:7px}
 .chk li{font-size:calc(14px*var(--fs));line-height:1.7}
-.chk li>label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+/* 只有左邊的方框能勾。原本整段文字包在 <label> 裡，一手抱孩子往下滑時點到文字就勾上，
+   整段還變淡、劃線，正要照著做的步驟反而看不清楚。 */
+.ckrow{display:flex;gap:10px;align-items:flex-start}
+.ckbox{flex:none;display:flex;cursor:pointer;margin:0}
+.cktx{flex:1;min-width:0}
 .chk input{margin-top:6px;flex:none;width:15px;height:15px;accent-color:var(--acc);cursor:pointer}
-/* 只對任務文字本身（label 裡那個 span）。寫成 .chk li.must span 的話，任務底下作答欄裡的
-   每個 span 也會被蓋上「必做」、勾完任務時連你寫的答案都被劃掉。 */
-.chk li.must>label>span::before{content:"必做";font-size:calc(10.5px*var(--fs));font-weight:700;background:var(--acc);color:var(--onacc);padding:1px 6px;border-radius:5px;margin-right:7px;vertical-align:2px}
-.chk li.dn>label>span,.chk li.dn>span{opacity:.5;text-decoration:line-through}
+.mustb{display:inline-block;font-size:calc(11px*var(--fs));font-weight:700;background:var(--acc);color:var(--onacc);
+  padding:1px 7px;border-radius:5px;margin-right:7px;vertical-align:2px;line-height:1.6}
+.ckmin{display:inline-block;font-size:calc(12.5px*var(--fs));font-weight:650;color:var(--acc);margin-right:8px}
+/* 做過的不劃線，前面標「✓ 做過了」：還看得清楚，下次要再做一次也找得到 */
+.dntag{display:none}
+.chk li.dn .dntag{display:inline-block;font-size:calc(11px*var(--fs));font-weight:700;color:var(--hires);background:var(--hiresBg);
+  padding:1px 7px;border-radius:5px;margin-right:7px;vertical-align:2px;line-height:1.6}
 
 /* ---------- 可摺疊概念區 ---------- */
 .theory{border:1px solid var(--line);border-radius:10px;background:var(--bg2);margin:14px 0 18px;padding:0 15px}
@@ -386,7 +398,8 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 /* 首頁的數字方塊。手機上原本一個一列、四個疊起來佔掉將近一整屏；改成兩兩一排 */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
-.stat{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--bg);min-width:0}
+/* 只是數字，不是按鈕：原本有外框和底色，家長以為點得下去 */
+.stat{border:0;border-left:2px solid var(--line);border-radius:0;padding:2px 0 2px 12px;background:none;min-width:0}
 .stat b{display:block;font-size:calc(26px*var(--fs));line-height:1.2;color:var(--acc)}
 .stat span{display:block;font-size:calc(12px*var(--fs));color:var(--mut);line-height:1.45}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -471,7 +484,9 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
   .side{position:fixed;left:0;top:0;width:265px;z-index:70;transform:translateX(-100%);
     transition:transform .25s,visibility 0s linear .25s;visibility:hidden}
   .side.open{transform:none;visibility:visible;transition:transform .25s;box-shadow:8px 0 40px -12px rgba(0,0,0,.35)}
-  .sideclose{display:inline-flex;align-items:center;min-height:44px;float:right;margin:-6px -4px 6px 8px}
+  /* 「✕ 關閉」跟著選單捲動停在上面：滑到選單最下面時，原本要滑回頂端才關得掉 */
+  .sideclose{display:inline-flex;align-items:center;min-height:44px;float:right;margin:-6px -4px 6px 8px;
+    position:sticky;top:0;z-index:3;box-shadow:0 3px 10px -4px rgba(0,0,0,.3)}
   .main{padding:18px 16px 90px}
   .menubtn{display:inline-block}
   .card{padding:16px 15px}
@@ -547,8 +562,9 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
   .navitem{min-height:44px}
   .wlink{min-height:36px;padding:7px 12px;display:inline-flex;align-items:center}
   .star{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0;margin:-6px 0 -6px -6px}
-  .chk input{width:22px;height:22px;margin-top:3px}
-  .chk li>label{padding:4px 0}
+  /* 方框 22px，外面的 label 撐到 44px 的觸控範圍（負邊距抵掉，不多佔版面） */
+  .chk input{width:22px;height:22px;margin:0}
+  .ckbox{padding:11px;margin:-8px -1px -8px -11px}
   /* 觸控目標 ≥ 44px：版本旁的 👤／⋯、AI 指令的說明、演奏家連結、首頁卡片的播放鈕 */
   .vmore>summary{min-height:44px}
   .aimore>summary{padding:12px 0}
@@ -588,11 +604,11 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 /* ---------- 跳到主內容 ----------
    平常看不見，按 Tab 第一下時才出現在左上角。 */
 .skip{
-  position:absolute;left:12px;top:-60px;z-index:90;
+  position:absolute;left:12px;top:0;transform:translateY(-140%);z-index:90;
   background:var(--acc);color:var(--onacc);padding:10px 16px;border-radius:9px;
   font-weight:700;font-size:calc(14px*var(--fs));text-decoration:none;
 }
-.skip:focus{top:calc(10px + env(safe-area-inset-top, 0px))}
+.skip:focus{transform:none;top:calc(10px + env(safe-area-inset-top, 0px))}
 #content:focus{outline:none}
 
 /* ---------- 首頁：在這台裝置上 ---------- */
@@ -737,3 +753,116 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 .agebtn b{font-size:calc(18px*var(--fs));color:var(--acc)}
 .agebtn span{font-size:calc(13.5px*var(--fs));color:var(--mut);line-height:1.6}
 .agebtn .agedone{color:var(--acc2);font-weight:600}
+
+
+/* ================= 學齡前專區：家長檢視之後的調整 ================= */
+/* 單元最上面的「先做這個」：一句話、幾分鐘、要不要放音樂 */
+/* 專區單元：「先做這個」下面的「記住這一句」——做法的要領，比說明區的研究重要，所以不收起來 */
+.zkey{margin:12px 0 6px;padding:2px 0 2px 14px;border-left:3px solid var(--acc);font-size:calc(15px*var(--fs));line-height:1.75}
+.zkeyl{display:block;font-size:calc(12px*var(--fs));font-weight:700;color:var(--acc);letter-spacing:.04em;margin-bottom:2px}
+.quick{margin:14px 0 8px;padding:14px 16px;border:2px solid var(--acc);border-radius:12px;background:var(--bg)}
+.qk-h{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:4px}
+.qk-t{font-size:calc(17px*var(--fs));font-weight:650;line-height:1.6}
+.quick .how{margin:10px 0 0}
+.quick .rowbtns{margin-top:10px}
+.jumpto,.card h3[id]{scroll-margin-top:84px}
+
+/* 每項活動底下：要不要放音樂、放哪一首 */
+.how{margin:7px 0 2px 25px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.howt{font-size:calc(13px*var(--fs));color:var(--mut);font-weight:600;line-height:1.5}
+.howb{display:flex;flex-wrap:wrap;gap:6px}
+.play.howplay{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;
+  font-size:calc(13px*var(--fs));white-space:normal;text-align:left;line-height:1.4}
+.play.howplay:hover{text-decoration:none}
+/* 勾完「先做這個」才出現的「這個單元做完了」 */
+.mkdone{display:none;margin:8px 0 2px 25px}
+.chk li.must.dn .mkdone,.mkdone.on{display:inline-flex;align-items:center}
+@media(max-width:900px){ .play.howplay{min-height:44px} }
+@media(max-width:520px){ .how,.mkdone{margin-left:32px} .quick .how{margin-left:0} }
+
+/* 研究與出處的說明區（專區預設關著）：右邊寫明「點開／收起」，不只靠一個小箭頭 */
+.theory.zt>summary::after{content:"點開";margin-left:auto;flex:none;font-size:calc(12px*var(--fs));font-weight:650;
+  color:var(--acc);border:1px solid var(--acc2);border-radius:999px;padding:1px 11px}
+.theory.zt[open]>summary::after{content:"收起"}
+.tierkey{font-size:calc(12.5px*var(--fs));color:var(--mut);margin:12px 0 4px;line-height:2.1}
+.tierkey .hint{display:inline;margin:0 0 0 4px}
+
+/* 點【史】【析】【選】跳出的說明 */
+.tiptip{position:absolute;z-index:85;display:none;background:var(--fg);color:var(--bg);border-radius:10px;
+  padding:10px 13px;font-size:calc(13px*var(--fs));line-height:1.65;box-shadow:0 8px 28px -8px rgba(0,0,0,.45)}
+.tiptip.on{display:block}
+.tiptip b{display:block;margin-bottom:2px}
+.tipv{display:block;margin-top:5px;opacity:.8;font-size:calc(12px*var(--fs))}
+
+/* 播放鈕正下方的一行：會打開搜尋結果、螢幕朝下、音量 */
+.playhint{font-size:calc(12.5px*var(--fs));color:var(--mut);margin:8px 2px 2px;line-height:1.65}
+.playhint b{color:var(--fg)}
+.pvol{color:var(--fg);background:var(--lifeBg);border-left:3px solid var(--life);padding:6px 10px;
+  border-radius:0 7px 7px 0;margin-bottom:6px}
+.hint .safelink{display:inline-flex;margin:6px 0 0;white-space:normal;text-align:left}
+
+/* 大人課首頁最上面一行：家裡有小小孩？ */
+.zline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;text-align:left;margin:0 0 14px;
+  padding:10px 14px;border:1px dashed var(--acc2);border-radius:10px;background:var(--bg2);color:var(--fg);
+  font-size:calc(14px*var(--fs));line-height:1.5;min-height:44px}
+.zline b{color:var(--acc)}
+.zline .ci{color:var(--acc)}
+.zline:hover{border-style:solid}
+/* 從專區點到大人的課：最上面一條「← 回學齡前專區」 */
+.zret{display:flex;gap:8px;align-items:stretch;margin:0 0 14px}
+.zret .iconbtn.on{flex:1;min-width:0;white-space:normal;text-align:left;font-size:calc(14px*var(--fs));font-weight:650;padding:9px 14px}
+.zret .zretx{flex:none}
+.xnote{font-weight:400;color:var(--mut);margin-left:4px}
+
+/* 專區首頁：上次看到、兩個捷徑、傳給家人 */
+.lastu{margin:0 0 12px}
+.agesmore{margin-top:10px}
+.sharebox{margin-top:20px;padding-top:16px;border-top:1px dashed var(--line)}
+.sharebox .rowbtns{margin-top:8px}
+
+/* 搜尋：專區裡大人課的結果只用一行小字 */
+.othr{margin-top:12px}
+.othr .wlink{margin:3px 3px 0 0}
+
+/* 參考資料：目錄、每條後面「→ 單元 3」的按鈕、外部連結的觸控範圍 */
+.toc{margin:10px 0 6px}
+.toc .wlink,.reftail .wlink{white-space:normal;text-align:left}
+.reftail .wlink{margin:2px 3px 2px 0}
+#p-refs li{margin:4px 0}
+#p-refs li a{display:inline-block;padding:3px 0}
+@media(max-width:900px){ #p-refs li a{padding:9px 0} }
+
+/* 表格改成一列一張卡（安全頁的螢幕時間表）：手機上四欄原本只看得到兩欄 */
+.tw.cards table{min-width:0}
+@media(max-width:640px){
+  .tw.cards table,.tw.cards tbody,.tw.cards tr,.tw.cards td{display:block;width:auto}
+  .tw.cards thead{display:none}
+  .tw.cards tr{border:1px solid var(--line);border-radius:9px;margin:0 0 10px;overflow:hidden}
+  .tw.cards td{border:0;border-top:1px solid var(--line)}
+  .tw.cards td:first-child{border-top:0;background:var(--sel);font-weight:700}
+  .tw.cards td:not(:first-child)::before{content:attr(data-label);display:block;font-size:calc(11.5px*var(--fs));
+    color:var(--mut);font-weight:700}
+}
+
+/* 設定面板的勾選項：方框和字都放大，整列可點 */
+.fld label:has(>input[type=checkbox]){display:flex;gap:10px;align-items:flex-start;font-size:calc(14px*var(--fs));
+  color:var(--fg);cursor:pointer;min-height:44px;margin-bottom:0}
+.fld input[type=checkbox]{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--acc)}
+
+/* 搜尋框旁邊的 🔍 是 label：點它就能打字 */
+.sico{cursor:text;display:inline-flex;align-items:center}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#menuBtn .lbl{display:none}
+
+/* 大字級的手機：搜尋框平常縮成一顆 🔍（原本被擠到只剩 66px），點了才展開並讓出 ★ ⚙；
+   ☰ 旁邊寫「選單」兩個字。版本底下的按鈕改成一顆一列。 */
+@media(max-width:640px){
+  html.bigtext .topbar:not(.sopen) .search{flex:0 0 auto;padding:9px 12px}
+  html.bigtext .topbar:not(.sopen) .search input{flex:0 0 0;width:0;padding:0}
+  html.bigtext .topbar.sopen #favBtn,html.bigtext .topbar.sopen #setBtn,html.bigtext .topbar.sopen #menuBtn .lbl{display:none}
+  html.bigtext .topbar #menuBtn .lbl{display:inline}
+  html.bigtext .topbar .menubtn{flex:none}
+  html.bigtext .topbar .search{margin-right:auto}
+  html.bigtext .vmore .rowbtns{flex-direction:column;align-items:stretch}
+}
+@media print{ .quick .rowbtns,.how,.mkdone,.playhint,.zret,.zline,.sharebox,.tiptip{display:none!important} }

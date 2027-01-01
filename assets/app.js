@@ -89,7 +89,10 @@
     theory: {},
     // 使用者從 KKBOX App「分享 → 複製連結」貼回來的正式網址，key = 搜尋字串。
     // 這種連結帶有專輯／歌曲 ID，手機上點擊會由 Universal Link 直接開啟 App。
-    links: {}
+    links: {},
+    // 上次用的是哪門課、各門課上次看到第幾單元。從主畫面圖示打開（網址沒有 #）時回到那門課，
+    // 專區首頁顯示「上次看到：第 N 單元」——原本一律打開古典課首頁，家長每次都要重找一遍。
+    lastC: "", lastU: {}
   };
   /* 每次都給一份全新的預設值。原本用 Object.assign({}, DEFAULTS) 是淺拷貝，
      S.links／S.answers 會和 DEFAULTS 指向同一個物件——之後寫進去的東西其實寫進了
@@ -159,7 +162,10 @@
 
   /* ---------------- 小工具 ---------------- */
   function setFavCount() {
-    $("#favBtn").innerHTML = '★<span class="lbl"> 重聽區</span> (' + Object.keys(S.fav).length + ")";
+    // 專區叫「愛聽的歌」：「重聽區」有家長第一眼讀成耳朵「重聽」
+    var nm = L("favName", "重聽區");
+    $("#favBtn").innerHTML = '★<span class="lbl"> ' + esc(nm) + "</span> (" + Object.keys(S.fav).length + ")";
+    $("#favBtn").setAttribute("aria-label", nm);
   }
 
   var toastT;
@@ -195,6 +201,41 @@
     return String(str).split("").map(function (c) { return '<span class="tier ' + c + '" title="' + esc(CORE.tiers[c] ? CORE.tiers[c].name + "：" + CORE.tiers[c].desc : "") + '">' + c + "</span>"; }).join("");
   }
   var TAGNAME = { ref: "公認代表版", period: "古樂器", modern: "現代樂器", entry: "入門友善", narrated: "附旁白", live: "現場錄音" };
+
+  /* 【史】【析】【選】點一下就跳出白話說明。原本只有滑鼠移上去才看得到 title，
+     手機上點了沒反應——檢視時好幾位家長都說看不懂這些小方框。 */
+  function tierTip(el) {
+    var c = (el.className.match(/\btier\s+(\S+)/) || [])[1];
+    var T = c && CORE.tiers && CORE.tiers[c];
+    if (!T) return;
+    var tip = $("#tiptip");
+    if (!tip) {
+      tip = document.createElement("div");
+      tip.id = "tiptip"; tip.className = "tiptip"; tip.setAttribute("role", "status");
+      document.body.appendChild(tip);
+    }
+    if (tip.classList.contains("on") && tip._for === el) { hideTip(); return; }
+    tip.innerHTML = "<b>【" + esc(c) + "】" + esc(T.name) + "</b>" + esc(T.desc) +
+      (T.verify ? '<span class="tipv">' + esc(T.verify) + "</span>" : "");
+    tip._for = el;
+    var w = Math.min(Math.round(300 * (S.fs || 1)), innerWidth - 24);
+    tip.style.width = w + "px";
+    var r = el.getBoundingClientRect();
+    tip.style.left = (Math.max(12, Math.min(r.left, innerWidth - w - 12)) + scrollX) + "px";
+    tip.style.top = (r.bottom + scrollY + 6) + "px";
+    tip.classList.add("on");
+  }
+  function hideTip() {
+    var tip = $("#tiptip");
+    if (tip && tip.classList.contains("on")) { tip.classList.remove("on"); tip._for = null; }
+  }
+  // 專區單元裡，說明區最上面的一行圖例（大人課另有〈內容性質分類〉頁）
+  function tierKeyHTML() {
+    if (!CORE.tiers) return "";
+    return '<div class="tierkey">段落前的小方框：' + Object.keys(CORE.tiers).map(function (c) {
+      return tierTags(c) + esc(CORE.tiers[c].name);
+    }).join("　") + '<span class="hint">（點一下方框，看完整說明）</span></div>';
+  }
 
   /* ---------------- 版本排序 / 過濾 ---------------- */
   var QORDER = { hires: 0, hifi: 1, historic: 2 };
@@ -259,6 +300,22 @@
         ? '<span class="tag pinTag repo" title="內建連結——隨網站部署，所有裝置都有">🔗 內建</span>' : "";
     /* 搜尋字串與「複製／貼上釘選連結」是進階功能，一般使用者只會點播放。
        原本每個版本都攤開來，光是搜尋字串那一列全站就佔掉大量篇幅——降級到 ⋯ 裡。 */
+    if (COURSE.zone) {
+      /* 專區：音質標記只留「老錄音」（提醒會有沙沙聲），「入門友善」這類標籤拿掉；
+         「搜尋字串與釘選」改成家長看得懂的「找不到這首歌？」，不放 KKBOX 釘選。 */
+      return '<li class="v ' + v.qa + '">' +
+        "<div>" +
+          '<div class="p">' + esc(v.p) + "</div>" +
+          '<div class="sub">' + (v.qa === "historic" ? '<span class="qbadge historic" title="' + esc(q.desc) + '">' + esc(q.label) + "</span>" : "") +
+            esc(v.l) + (v.y ? " · " + v.y : "") + "</div>" +
+          (v.w ? '<div class="why">' + esc(v.w) + "</div>" : "") +
+        "</div>" +
+        '<div class="acts">' + playLinksHTML(v.q) + "</div>" +
+        '<div class="vx"><details class="vmore"><summary>找不到這首歌？</summary>' +
+          '<div class="qline">到 YouTube 或 KKBOX 搜尋這幾個字：<code>' + esc(v.q) + "</code></div>" +
+          '<div class="rowbtns"><button class="copy" data-copy="' + esc(v.q) + '">複製這幾個字</button></div>' +
+        "</details></div></li>";
+    }
     return '<li class="v ' + v.qa + (pin ? " pinned" : "") + '">' +
       "<div>" +
         '<div class="p">' + esc(v.p) + " " + pinLabel + "</div>" +
@@ -329,11 +386,20 @@
           taskBoxHTML(id, wk))
       : "";
 
+    var copyAll = '<div class="rowbtns"><button class="iconbtn" data-copy="' + esc(w.q) + '">' +
+      esc(L("copyAny", "都找不到？複製通用搜尋字串")) + "</button></div>";
     var restBody = rest.length
       ? '<div class="hint" style="margin-bottom:8px">都是<b>同一首曲子的不同演出</b>，選一個聽就好。</div>' +
-        '<ul class="vlist">' + rest.map(versionHTML).join("") + "</ul>" +
-        '<div class="rowbtns"><button class="iconbtn" data-copy="' + esc(w.q) + '">都找不到？複製通用搜尋字串</button></div>'
-      : '<div class="rowbtns"><button class="iconbtn" data-copy="' + esc(w.q) + '">都找不到？複製通用搜尋字串</button></div>';
+        '<ul class="vlist">' + rest.map(versionHTML).join("") + "</ul>" + copyAll
+      : copyAll;
+
+    /* 專區：播放鈕底下一行提醒。按鈕打開的是搜尋結果、不是直接播放（家長以為按了就有聲音）；
+       螢幕朝下、音量小聲這兩件事，要在按下播放的那一刻看到，而不是埋在「作品背景」裡。
+       〈山魔王〉這種越來越大聲的曲子，另外寫出要在開頭就把音量調好（works 的 vol 欄位）。 */
+    var playHint = COURSE.zone && top
+      ? '<div class="playhint">' + (w.vol ? '<div class="pvol">🔊 ' + w.vol + "</div>" : "") +
+        "按了會打開 " + (S.platform === "youtube" ? "YouTube" : "KKBOX") + " 的搜尋結果，挑一支來播。播放之後：<b>手機螢幕朝下、音量小聲</b>。</div>"
+      : "";
 
     return '<div class="work" data-work="' + esc(id) + '" data-search="' +
         esc((w.title + " " + (w.en || "") + " " + w.composer + " " + w.q + " " + (w.versions || []).map(function (v) { return v.p; }).join(" ")).toLowerCase()) + '">' +
@@ -346,10 +412,11 @@
       "</div>" +
       '<div class="workbd">' +
         (top ? '<ul class="vlist top">' + versionHTML(top) + "</ul>" : "") +
+        playHint +
         taskFold +
-        foldHTML("f-bg", "▸ <b>作品背景</b>", bgBody) +
-        foldHTML("f-ver", "▸ <b>其他 " + rest.length + " 個版本</b>" +
-          (S.hiresFirst && rest.length ? '<span class="hint">上面那個是建議首選</span>' : ""), restBody) +
+        foldHTML("f-bg", "▸ <b>" + esc(L("bgName", "作品背景")) + "</b>", bgBody) +
+        foldHTML("f-ver", "▸ <b>" + (COURSE.zone ? "換一個錄音聽（" + rest.length + " 個）" : "其他 " + rest.length + " 個版本") + "</b>" +
+          (S.hiresFirst && rest.length && !COURSE.zone ? '<span class="hint">上面那個是建議首選</span>' : ""), restBody) +
         (w.answer ? answerHTML(w.answer, yoursHTML(id, wk)) : "") +
       "</div></div>";
   }
@@ -391,11 +458,110 @@
     if (!hits.length) return "";
     return '<ul class="chk">' +
       hits.map(function (i) {
-        var k = ck(wk.n) + ":" + i, on = !!S.tasks[k];
-        return '<li class="' + (i === 0 ? "must " : "") + (on ? "dn" : "") + '">' +
-          '<label><input type="checkbox" data-task="' + k + '"' + (on ? " checked" : "") + ">" +
-          "<span>" + wk.tasks[i] + "</span></label>" + aiHTML(k) + askHTML(k) + "</li>";
+        var k = ck(wk.n) + ":" + i, sp = i === 0 ? splitMust(wk.tasks[i]) : { text: wk.tasks[i], min: "" };
+        return chkItemHTML("data-task", k, sp.text, { on: !!S.tasks[k], must: i === 0, min: sp.min, after: aiHTML(k) + askHTML(k) });
       }).join("") + "</ul>";
+  }
+
+  /* 勾選項目（任務、觀察看看）。原本整段文字包在 <label> 裡，點到文字就勾上、整段變淡劃線——
+     一手抱孩子往下滑時最容易誤觸，正要照著做的步驟反而看不清楚。
+     現在只有左邊的方框能勾（觸控範圍 44px）；做過的不劃線，只在前面標「✓ 做過了」。 */
+  function markDoneLabel() { return L("markDone", "標記" + COURSE.unitWord + "完成"); }
+  var ckSeq = 0;
+  function chkItemHTML(attr, key, text, o) {
+    o = o || {};
+    var on = !!o.on, id = "ckt" + (++ckSeq);
+    return '<li class="' + (o.must ? "must " : "") + (on ? "dn" : "") + '">' +
+      '<div class="ckrow"><label class="ckbox"><input type="checkbox" ' + attr + '="' + esc(key) + '"' + (on ? " checked" : "") +
+        ' aria-labelledby="' + id + '"></label>' +
+      '<div class="cktx" id="' + id + '">' +
+        (o.must ? '<span class="mustb">' + esc(L("must", "必做")) + "</span>" : "") +
+        (o.min ? '<span class="ckmin">⏱ ' + esc(o.min) + "</span>" : "") +
+        '<span class="dntag">✓ 做過了</span>' + text + "</div></div>" +
+      (o.after || "") + "</li>";
+  }
+  /* 專區的第一項活動開頭寫著「<b>必做・5 分鐘</b>：」。標籤由上面另外畫，時間拆出來放在標籤旁邊，
+     免得畫面上同時出現「必做」標籤和「必做・5 分鐘」兩次。 */
+  function splitMust(t) {
+    var m = String(t).match(/^<b>必做・([^<]*)<\/b>[：:]\s*/);
+    return m ? { min: m[1], text: t.slice(m[0].length) } : { min: "", text: t };
+  }
+
+  /* 專區：每項活動底下標出「要不要放音樂、放哪一首」，要放的直接給一顆播放鈕——
+     原本要滑回上面的曲目卡片找，等找到，寶寶已經哭了。
+     各單元的 how 欄位與 tasks 一一對應：sing／quiet＝不用放音樂，play＝要放，
+     either＝唱或放都行，elder＝請長輩唱。要放的是哪一首，照 tw 的對應。 */
+  var HOWTXT = {
+    sing: "🎤 不用放音樂，你唱就好（哼的、念的都算）",
+    quiet: "🎤 不用放音樂",
+    play: "🎵 要放音樂",
+    either: "🎤 你唱或念；不會的話，放音樂跟著唱",
+    elder: "👵 請長輩唱或念；沒有的話，放音樂跟著學"
+  };
+  function playOneHTML(q, label) {
+    var yt = S.platform === "youtube";
+    return '<a class="play howplay' + (yt ? " yt" : " kkbox") + '" data-q="' + esc(q) + '" href="' + esc(yt ? ytUrl(q) : kk(q)) +
+      '" target="_blank" rel="noopener">▶ ' + esc(label) + "</a>";
+  }
+  function howHTML(wk, i) {
+    var hw = wk.how && wk.how[i];
+    if (!hw) return "";
+    var m = typeof hw === "string" ? hw : hw.m;
+    var txt = (typeof hw === "object" && hw.t) || HOWTXT[m] || "";
+    var btns = (m === "sing" || m === "quiet") ? "" : (wk.tw[i] || []).map(function (id) {
+      var w = WORKS[id];
+      if (!w) return "";
+      var top = sortVersions(w.versions || [])[0];
+      return playOneHTML(top ? top.q : w.q, "放" + w.title);
+    }).join("");
+    return '<div class="how"><div class="howt">' + txt + "</div>" + (btns ? '<div class="howb">' + btns + "</div>" : "") + "</div>";
+  }
+  /* 專區單元最上面的「先做這個」：一句話說今天玩什麼、要多久、要不要放音樂。
+     檢視時五位家長都卡在同一件事——打開單元先看到一整片研究，要滑兩到五個螢幕才找到要做什麼。 */
+  function quickHTML(wk) {
+    if (!wk.quick || !wk.tasks || !wk.tasks.length) return "";
+    var sp = splitMust(wk.tasks[0]);
+    return '<div class="quick"><div class="qk-h"><span class="mustb">' + esc(L("must", "必做")) + "</span>" +
+        (sp.min ? '<span class="ckmin">⏱ ' + esc(sp.min) + "</span>" : "") + "</div>" +
+      '<div class="qk-t">' + wk.quick + "</div>" + howHTML(wk, 0) +
+      '<div class="rowbtns"><button class="iconbtn" data-jump="acts-' + wk.n + '">看完整做法 ↓</button></div></div>';
+  }
+
+  /* 參考資料頁每一條後面寫著「→ 單元 3、放音樂前先看」。反過來整理成「每個單元用到哪幾條」，
+     放在單元最下面——家長想查「今天玩的這個，根據是什麼」，不必從頭滑整頁參考資料。 */
+  var REFNAMES = { "放音樂前先看": "p-safe", "常見說法": "p-myth", "先從這裡開始": "p-start" };
+  function refTail(item) { return String(item).match(/\s*→\s*([^→]*)$/); }
+  function refsByUnit() {
+    var map = {};
+    (COURSE.pages || []).forEach(function (pg) {
+      if (!pg.linkRefs) return;
+      (function walk(blocks) {
+        (blocks || []).forEach(function (b) {
+          (b.ul || []).forEach(function (item) {
+            var m = refTail(item);
+            if (!m) return;
+            m[1].split("、").forEach(function (s) {
+              var n = (s.trim().match(/^單元\s*(\d+)$/) || [])[1];
+              if (n) (map[n] = map[n] || []).push(item.slice(0, m.index));
+            });
+          });
+          if (b.folds) b.folds.forEach(function (f) { walk(f.blocks); });
+        });
+      })(pg.blocks);
+    });
+    return map;
+  }
+  // 「→ 單元 3、放音樂前先看」裡的每一項都做成可以點的按鈕
+  function linkRefTail(item) {
+    var m = refTail(item);
+    if (!m) return item;
+    var links = m[1].split("、").map(function (s) {
+      s = s.trim();
+      var n = (s.match(/^單元\s*(\d+)$/) || [])[1];
+      var go = n ? unitView(+n) : REFNAMES[s];
+      return go ? '<button class="wlink" data-go="' + go + '">' + esc(s) + "</button>" : esc(s);
+    });
+    return item.slice(0, m.index) + ' <span class="reftail">→ ' + links.join(" ") + "</span>";
   }
 
   /* 任務摺疊列上顯示「還有幾項」，勾選後即時更新——不展開也看得到狀態。
@@ -543,11 +709,15 @@
      字調到「特大」以上時，c2 改成上下排、c3 改回橫向捲動，免得一欄只剩三四個字。
      t.fit：兩欄表在一般字級下第一欄不換行（短標籤用）。 */
   function tableCls(n) { return n <= 2 ? "c2" : n === 3 ? "c3" : "wide"; }
+  /* t.cards：手機上改成「一列一張卡」——第一欄當卡片標題，其餘每格前面標出欄名。
+     安全頁的螢幕時間表原本四欄，手機上只看得到兩欄，往右滑時年齡那欄也跟著滑走。 */
   function tableHTML(t) {
     var n = Math.max(t.head.length, (t.rows[0] || []).length);
-    return '<div class="tw ' + tableCls(n) + (t.fit ? " fit" : "") + '"><table><thead><tr>' + t.head.map(function (h) { return "<th>" + h + "</th>"; }).join("") +
+    var lab = t.head.map(function (x) { return String(x).replace(/<[^>]+>/g, ""); });
+    return '<div class="tw ' + (t.cards ? "cards" : tableCls(n)) + (t.fit ? " fit" : "") + '"><table><thead><tr>' + t.head.map(function (h) { return "<th>" + h + "</th>"; }).join("") +
       "</tr></thead><tbody>" + t.rows.map(function (r) {
-        return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>";
+        return "<tr>" + r.map(function (c, i) {
+          return "<td" + (t.cards ? ' data-label="' + esc(lab[i] || "") + '"' : "") + ">" + c + "</td>"; }).join("") + "</tr>";
       }).join("") + "</tbody></table></div>";
   }
 
@@ -595,23 +765,34 @@
     h += '<div class="card" id="week-' + wk.n + '">';
     h += '<div class="eyebrow">' + esc(mod.label) + " · " + esc(mod.title) + "</div>";
     h += "<h2>第 " + wk.n + " " + COURSE.unitWord + "｜" + esc(wk.title) + (wk.flag ? '<span class="flag">' + esc(wk.flag) + "</span>" : "") + "</h2>";
-    h += '<div class="enttl">' + esc(wk.en || "") + "</div>";
+    // 專區不放英文副標：看到英文，家長通常直接跳過，還以為自己看不懂
+    var zone = !!COURSE.zone;
+    if (!zone) h += '<div class="enttl">' + esc(wk.en || "") + "</div>";
+    /* 專區：開場的一段話和「先做這個」留在外面，研究與出處收進下面預設關著的說明區。
+       實測手機標準字級，原本要往下滑 1,656–2,529px 才看到活動，超大字級要滑五個螢幕。 */
+    if (zone) {
+      if (wk.banner) h += '<div class="banner">' + wk.banner + "</div>";
+      h += quickHTML(wk);
+      // 「記住這一句」也留在外面：是做法的要領（例如第 2 單元「手一定托住頭和脖子」），不是研究
+      if (wk.key) h += '<div class="zkey"><span class="zkeyl">記住這一句</span>' + wk.key + "</div>";
+    }
 
     /* 概念與背景放進可摺疊區。課程要求每首曲目重複聽 4–6 次，同一週會回訪多次，
        概念只在第一次要讀；不摺疊的話每次都得滑過最多 1,365px 才看到播放鈕。
        用原生 <details> 而非自製摺疊，因為 <summary> 本身就可聚焦、可用 Enter/Space 開合。 */
     var thy = "";
+    if (zone) thy += tierKeyHTML();
     // 時期概覽（模組首週）
     if (mod.period && mod.weeks[0] === wk.n) thy += periodHTML(CORE.periods[mod.period]);
-    if (mod.goal && mod.weeks[0] === wk.n) thy += '<div class="banner"><b>本模組目標：</b>' + esc(mod.goal) + "</div>";
-    if (wk.banner) thy += '<div class="banner">' + wk.banner + "</div>";
+    if (mod.goal && mod.weeks[0] === wk.n) thy += '<div class="banner"><b>' + esc(L("goal", "本模組目標")) + "：</b>" + esc(mod.goal) + "</div>";
+    if (wk.banner && !zone) thy += '<div class="banner">' + wk.banner + "</div>";
 
     if (wk.concept && wk.concept.length) {
       thy += "<h3>" + L("concept", "本" + COURSE.unitWord + "核心概念") + "</h3>";
       wk.concept.forEach(function (c) { thy += "<p>" + tierTags(c.tier) + c.t + "</p>"; });
     }
     if (wk.table) thy += tableHTML(wk.table);
-    if (wk.key) thy += '<div class="banner">' + wk.key + "</div>";
+    if (wk.key && !zone) thy += '<div class="banner">' + wk.key + "</div>";
     if (wk.note) thy += '<div class="note">' + tierTags(wk.note.tier) + wk.note.t + "</div>";
     if (wk.cross) thy += crossHTML(wk.cross);
     // 深入一點：收在概念區最後面的摺疊裡，不加長預設畫面（資料見 data-deep.js）。
@@ -619,8 +800,12 @@
     var dp = deepFor(wk);
     if (dp) thy += thy ? foldHTML("f-deep", "▸ <b>深入一點</b>" + '<span class="hint">' + deepCount(wk) + " 則延伸筆記</span>", dp) : dp;
     if (thy) {
-      h += '<details class="theory" data-theory="' + ck(wk.n) + '"' + (S.theory[ck(wk.n)] === false ? "" : " open") + ">" +
-        "<summary>" + L("theory", "本" + COURSE.unitWord + "概念與背景") + "<span class=\"hint\">（重聽時可收起，直接跳到曲目）</span></summary>" +
+      /* 大人的課：預設打開（第一次讀概念是課程的一部分），收起來的記在 S.theory[n] = false。
+         專區：預設關著，打開的記在 S.theory[n] = true。 */
+      var thOpen = zone ? S.theory[ck(wk.n)] === true : S.theory[ck(wk.n)] !== false;
+      h += '<details class="theory' + (zone ? " zt" : "") + '" data-theory="' + ck(wk.n) + '"' + (zone ? ' data-zone="1"' : "") + (thOpen ? " open" : "") + ">" +
+        "<summary>" + L("theory", "本" + COURSE.unitWord + "概念與背景") +
+          (zone ? "" : "<span class=\"hint\">（重聽時可收起，直接跳到曲目）</span>") + "</summary>" +
         thy + "</details>";
     }
 
@@ -657,21 +842,29 @@
     }
     if (wk.yt) h += musecowHTML(wk.yt);
     if (wk.tasks && wk.tasks.length) {
-      h += "<h3>" + L("tasks", "聆聽任務總覽") + "</h3>";
-      h += '<div class="hint" style="margin-bottom:8px">與各曲目下方的任務是<b>同一份</b>，勾選會同步。這裡列出全部，方便一次檢視本' + COURSE.unitWord + '要做的事。</div>';
+      h += '<h3 class="jumpto" id="acts-' + wk.n + '">' + L("tasks", "聆聽任務總覽") + "</h3>";
+      h += zone
+        ? '<div class="hint" style="margin-bottom:8px">做過的可以打勾，下次打開就知道做到哪裡。' +
+            '<button class="wlink safelink" data-go="p-safe">⚠ 放音樂前先看：音量、螢幕 →</button></div>'
+        : '<div class="hint" style="margin-bottom:8px">與各曲目下方的任務是<b>同一份</b>，勾選會同步。這裡列出全部，方便一次檢視本' + COURSE.unitWord + '要做的事。</div>';
+      var uDone = !!S.done[ck(wk.n)];
       h += '<ul class="chk">';
       h += wk.tasks.map(function (t, i) {
-        var k = ck(wk.n) + ":" + i, on = !!S.tasks[k];
-        return '<li class="' + (i === 0 ? "must " : "") + (on ? "dn" : "") + '">' +
-          '<label><input type="checkbox" data-task="' + k + '"' + (on ? " checked" : "") + "><span>" + t + "</span></label>" +
-          aiHTML(k) + askHTML(k) + "</li>";
+        var k = ck(wk.n) + ":" + i, sp = i === 0 ? splitMust(t) : { text: t, min: "" };
+        // 專區：勾完「先做這個」，旁邊出現「這個單元做完了」——網站自己說做第一個就好，
+        // 原本卻要滑到最底按「標記單元完成」才算，選單進度一直是 0
+        var mk = zone && i === 0
+          ? '<button class="iconbtn mkdone' + (uDone ? " on" : "") + '" data-done="' + ck(wk.n) + '">' + (uDone ? "✓ 已完成" : "✓ 這個單元做完了") + "</button>"
+          : "";
+        return chkItemHTML("data-task", k, sp.text, { on: !!S.tasks[k], must: i === 0, min: sp.min,
+          after: (zone ? howHTML(wk, i) : "") + mk + aiHTML(k) + askHTML(k) });
       }).join("") + "</ul>";
     }
     if (wk.checks && wk.checks.length) {
       h += "<h3>" + L("checks", "自我檢核") + "</h3><ul class=\"chk\">";
       h += wk.checks.map(function (t, i) {
-        var k = ck(wk.n) + ":" + i, on = !!S.checks[k];
-        return '<li class="' + (on ? "dn" : "") + '"><label><input type="checkbox" data-check="' + k + '"' + (on ? " checked" : "") + "><span>" + t + "</span></label></li>";
+        var k = ck(wk.n) + ":" + i;
+        return chkItemHTML("data-check", k, t, { on: !!S.checks[k] });
       }).join("") + "</ul>";
     }
     // 「沒有涵蓋的東西」講的是課程之外的延伸，不是本單元要做的事——收起來
@@ -693,11 +886,21 @@
         "：買票、座位、什麼時候拍手 →</button></div>";
     }
 
+    // 專區：這個單元用到的出處（從參考資料頁整理過來）
+    if (zone) {
+      var refs = refsByUnit()[wk.n] || [];
+      if (refs.length) {
+        h += foldHTML("f-page f-src", "▸ <b>這個單元的出處</b><span class=\"hint\">" + refs.length + " 條</span>",
+          "<ul>" + refs.map(function (r) { return "<li>" + r + "</li>"; }).join("") + "</ul>" +
+          '<div class="rowbtns"><button class="wlink" data-go="p-refs">看全部參考資料 →</button></div>');
+      }
+    }
+
     // 底部操作
     var done = !!S.done[ck(wk.n)];
     h += '<div class="rowbtns">' +
-      '<button class="iconbtn' + (done ? " on" : "") + '" data-done="' + ck(wk.n) + '">' + (done ? "✓ 已完成" : "標記" + COURSE.unitWord + "完成") + "</button>" +
-      (wk.works && wk.works.length ?
+      '<button class="iconbtn' + (done ? " on" : "") + '" data-done="' + ck(wk.n) + '">' + (done ? "✓ 已完成" : markDoneLabel()) + "</button>" +
+      (wk.works && wk.works.length && !zone ?
         '<button class="iconbtn" data-copyweek="' + wk.n + '">複製本' + COURSE.unitWord + '全部搜尋字串' +
           (COURSE.id === "classical" ? "（建 W" + (wk.n < 10 ? "0" : "") + wk.n + " 播放清單用）" : "") + "</button>" : "") +
       "</div>";
@@ -811,9 +1014,8 @@
       var taskFold = (next.tasks && next.tasks.length)
         ? foldHTML("f-task" + (done0 ? " done" : ""),
             done0 ? "✓ <b>必做任務</b>　已完成" : "▸ <b>必做任務</b>　還有 1 項",
-            '<ul class="chk"><li class="must' + (done0 ? " dn" : "") + '">' +
-              '<label><input type="checkbox" data-task="' + k0 + '"' + (done0 ? " checked" : "") + ">" +
-              "<span>" + next.tasks[0] + "</span></label>" + askHTML(k0) + "</li></ul>")
+            '<ul class="chk">' + chkItemHTML("data-task", k0, splitMust(next.tasks[0]).text,
+              { on: done0, must: true, min: splitMust(next.tasks[0]).min, after: askHTML(k0) }) + "</ul>")
         : "";
       h += '<div class="tw-work"><div class="tw-label">本' + COURSE.unitWord + '核心必聽' +
         (homeSpec().coreNote || "") + "</div>" +
@@ -845,9 +1047,17 @@
       $hires: Object.keys(WORKS).reduce(function (a, k) {
         return a + (WORKS[k].versions || []).filter(function (v) { return v.qa === "hires"; }).length; }, 0)
     };
-    var h = H.ages ? agesHTML(H.ages) : thisWeekHTML();
+    /* 大人課首頁最上面一行：家裡有小小孩的人（例如兒子用 LINE 傳來網站首頁的阿嬤），
+       第一眼就看得到專區。原本專區卡片在古典課首頁的第 5 個螢幕。 */
+    // 剛從專區過來的（最上面已經有「← 回學齡前專區」那一條），就不再重複
+    var h = COURSE.zone || zoneReturn() ? "" : zoneList().map(function (id) {
+      var z = COURSES[id];
+      return '<button class="zline" data-course="' + id + '"><span class="ci">' + z.icon + "</span>" +
+        "家裡有 0–6 歲的小小孩？<b>" + esc(z.tab || z.label) + " →</b></button>";
+    }).join("");
+    h += H.ages ? agesHTML(H.ages) : thisWeekHTML();
     h += '<div class="card"><h2>' + esc(CORE.meta.title) + "</h2>" +
-      '<div class="enttl">' + esc(CORE.meta.subtitle) + " · " + esc(CORE.meta.version) + "</div>";
+      '<div class="enttl">' + esc(CORE.meta.subtitle) + (COURSE.zone ? "" : " · " + esc(CORE.meta.version)) + "</div>";
     if (H.intro) h += "<p>" + H.intro + "</p>";
     if (H.stats) {
       h += '<div class="stats">' + H.stats.map(function (st) {
@@ -861,7 +1071,16 @@
       }).join("") + "</div>";
     }
     if (H.note) h += '<div class="note">' + H.note + "</div>";
+    if (H.share) h += shareHTML(H.share);
     return h + otherCoursesHTML() + deviceHelpHTML() + "</div>";
+  }
+
+  /* 把專區傳給家人。專區有自己的分享網址（kids/），LINE 預覽會顯示專區的標題和圖，
+     而不是「古典音樂 24 週」——阿嬤點開才不會以為兒子傳錯。 */
+  function shareHTML(sh) {
+    return '<div class="sharebox"><div class="devhelp-hd">' + esc(sh.title) + "</div>" +
+      '<div class="rowbtns"><button class="iconbtn on" data-share="' + esc(sh.path) + '">' + esc(sh.btn) + "</button></div>" +
+      (sh.hint ? '<div class="hint">' + sh.hint + "</div>" : "") + "</div>";
   }
 
   /* 其他課程。原本古典課首頁寫死一個「另一門課：台灣傳統音樂」橫幅，
@@ -892,14 +1111,35 @@
   /* 專區首頁的第一張卡片：問孩子幾歲，直接帶到那個年齡段的第一個單元。
      課程首頁的「接下來：第 N 單元」在這裡不適用——家裡是四歲的孩子，不必從「0–1 歲」走起。 */
   function agesHTML(ages) {
+    var H = homeSpec();
+    // 上次看到哪個單元：在捷運上先看好、回家打開就接得上
+    var last = S.lastU && S.lastU[COURSE.id];
+    var lw = last && WEEKS.filter(function (w) { return w.n === last; })[0];
     return '<div class="card thisweek"><div class="eyebrow">從這裡開始</div><h2>孩子現在幾歲？</h2>' +
-      '<div class="agegrid">' + ages.map(function (a) {
-        var n = unitNum(a[0]), done = n && S.done[ck(n)];
-        return '<button class="agebtn" data-go="' + esc(a[0]) + '"><b>' + esc(a[1]) + "</b>" +
-          (a[2] ? "<span>" + esc(a[2]) + "</span>" : "") + (done ? '<span class="agedone">✓ 做過了</span>' : "") + "</button>";
-      }).join("") + "</div>" +
-      (homeSpec().agesNote ? '<div class="hint" style="margin-top:10px">' + homeSpec().agesNote + "</div>" : "") +
+      (lw ? '<div class="rowbtns lastu"><button class="iconbtn on" data-go="' + unitView(lw.n) + '">上次看到：第 ' + lw.n + " " +
+        COURSE.unitWord + "　" + esc(lw.title) + " →</button></div>" : "") +
+      agesGridHTML(ages) +
+      (H.agesMore ? '<div class="rowbtns agesmore">' + H.agesMore.map(function (b) {
+        return '<button class="iconbtn" data-go="' + esc(b[0]) + '">' + esc(b[1]) + "</button>";
+      }).join("") + "</div>" : "") +
+      (H.agesNote ? '<div class="hint" style="margin-top:10px">' + H.agesNote + "</div>" : "") +
       "</div>";
+  }
+  /* 年齡按鈕帶到那個年齡段「還沒做過」的第一個單元，按鈕上寫做過幾個。
+     原本永遠帶到第一個單元：第 4 單元做完了，按「1–3 歲」還是回到第 4 單元。 */
+  function agesGridHTML(ages) {
+    return '<div class="agegrid">' + ages.map(function (a) {
+      var go = a[0], n = unitNum(a[0]), prog = "";
+      var mod = n && CORE.modules.filter(function (m) { return m.weeks.indexOf(n) > -1; })[0];
+      if (mod) {
+        var done = mod.weeks.filter(function (x) { return S.done[ck(x)]; });
+        var next = mod.weeks.filter(function (x) { return !S.done[ck(x)]; })[0];
+        if (next) go = unitView(next);
+        if (done.length) prog = done.length === mod.weeks.length ? "✓ 全部做過了" : "做過 " + done.length + "／" + mod.weeks.length;
+      }
+      return '<button class="agebtn" data-go="' + esc(go) + '"><b>' + esc(a[1]) + "</b>" +
+        (a[2] ? "<span>" + esc(a[2]) + "</span>" : "") + (prog ? '<span class="agedone">' + prog + "</span>" : "") + "</button>";
+    }).join("") + "</div>";
   }
   /* 「在這台裝置上」三顆按鈕：字級、加到主畫面、搬家。
      三件事都跟課程內容無關，卻決定了能不能順手用下去，所以集中放在首頁一處，
@@ -1061,7 +1301,7 @@
   /* ---------------- 導覽列 ---------------- */
   function navHTML() {
     // 課程切換器。一次只看一門課，側邊欄才不會被兩門課的單元灌爆。
-    var h = '<div class="cswitch" role="group" aria-label="切換課程">' +
+    var sw = '<div class="cswitch" role="group" aria-label="切換課程">' +
       adultCourses().map(function (id) {
         var c = COURSES[id];
         return '<button class="cbtn' + (id === COURSE.id ? " on" : "") + '" data-course="' + id + '"' +
@@ -1069,18 +1309,21 @@
           esc(c.tab || c.label) + "</button>";
       }).join("") + "</div>";
     // 專區各一整列：名稱後面帶一句「給誰用」，一眼就知道它和上面三門課不同
-    h += zoneList().map(function (id) {
+    var zb = zoneList().map(function (id) {
       var c = COURSES[id];
       return '<button class="zbtn' + (id === COURSE.id ? " on" : "") + '" data-course="' + id + '"' +
         (id === COURSE.id ? ' aria-current="true"' : "") + '><span class="ci">' + c.icon + "</span>" +
         "<b>" + esc(c.tab || c.label) + "</b>" + (c.tabSub ? "<small>" + esc(c.tabSub) + "</small>" : "") + "</button>";
     }).join("");
+    /* 在專區裡，三門大人的課移到選單最下面：原本就在專區按鈕正上方，
+       老花眼、一手抱孩子的家長一按錯就整個網站換成大人的課，還看不出來。 */
+    var h = COURSE.zone ? zb : sw + zb;
 
     h += '<button class="navitem" data-go="home"><span class="wn"><span>◎</span></span><span class="tx">' +
       esc(COURSE.homeLabel || "課程總覽") + "</span></button>";
     var dataPages = function (ap) {
       return (COURSE.pages || []).filter(function (pg) { return !!pg.appendix === ap; })
-        .map(function (pg) { return [pg.id, pg.icon, pg.title]; });
+        .map(function (pg) { return [pg.id, pg.icon, pg.nav || pg.title, pg.top]; });
     };
     var navItem = function (r) {
       h += '<button class="navitem" data-go="' + r[0] + '"><span class="wn"><span>' + esc(r[1]) +
@@ -1093,10 +1336,17 @@
          ["p-method", "法", "課程設計原則"], ["p-kkbox", "K", "KKBOX 操作實務"],
          ["p-geo", "圖", "音樂地圖（地理軸）"], ["p-inst", "演", "樂器的演變（樂器軸）"]]
       : dataPages(false);
-    refs.filter(function (r) { return r[0] === "p-start"; }).forEach(navItem);
+    // 「先從這裡開始」和標了 top 的頁面（專區的安全須知）放在單元前面
+    refs.filter(function (r) { return r[0] === "p-start" || r[3]; }).forEach(navItem);
 
     CORE.modules.forEach(function (m) {
-      h += '<div class="navmod"><span>' + esc(m.label) + "</span> " + esc(m.title) + "</div>";
+      // 專區：每個年齡段後面寫做了幾個（整門課「已完成 0 / 12」對只用得到三個單元的家長沒有意義）
+      var prog = "";
+      if (COURSE.zone) {
+        var dn = m.weeks.filter(function (n) { return S.done[ck(n)]; }).length;
+        prog = '<em class="navprog">' + dn + "／" + m.weeks.length + "</em>";
+      }
+      h += '<div class="navmod"><span>' + esc(m.label) + "</span> " + esc(m.title) + prog + "</div>";
       m.weeks.forEach(function (n) {
         var wk = WEEKS.filter(function (w) { return w.n === n; })[0];
         if (!wk) return;
@@ -1106,7 +1356,7 @@
       });
     });
 
-    var more = refs.filter(function (r) { return r[0] !== "p-start"; });
+    var more = refs.filter(function (r) { return r[0] !== "p-start" && !r[3]; });
     if (more.length) { h += '<div class="navmod">參考</div>'; more.forEach(navItem); }
 
     h += '<div class="navmod">附錄</div>';
@@ -1121,6 +1371,7 @@
     if (window.LIVE && !COURSE.zone) h += '<button class="navitem" data-go="' + window.LIVE.id + '"><span class="wn"><span>' + esc(window.LIVE.icon) +
       '</span></span><span class="tx">' + esc(window.LIVE.title) + "</span></button>";
     h += '<button class="navitem" data-go="all"><span class="wn"><span>全</span></span><span class="tx">顯示全部（列印用）</span></button>';
+    if (COURSE.zone) h += '<div class="navmod">大人自己的課</div>' + sw;
     return h;
   }
 
@@ -1130,7 +1381,9 @@
     return '<div class="cross"><h4>' + esc(L("cross", "另外兩門課的同一件事")) + '</h4><ul>' + list.map(function (x) {
       var c = COURSES[x.c];
       if (!c) return "";
-      return '<li><a class="xlink" href="#' + x.c + "/" + x.v + '">' + esc(c.icon) + " " + esc(c.label) + "｜" + esc(x.to) + " →</a>" +
+      // 專區連到大人的課：寫明會離開專區（到了那邊，最上面有一條「← 回學齡前專區」）
+      return '<li><a class="xlink" href="#' + x.c + "/" + x.v + '">' + esc(c.icon) + " " + esc(c.label) + "｜" + esc(x.to) + " →" +
+        (COURSE.zone ? '<span class="xnote">（到大人的課）</span>' : "") + "</a>" +
         "<div>" + x.t + "</div></li>";
     }).join("") + "</ul></div>";
   }
@@ -1141,16 +1394,24 @@
       "<div><dt>不像在哪裡</dt><dd>" + c.diff + "</dd></div></dl>";
   }
 
-  /* 資料驅動的參考頁渲染器。blocks 可巢狀，讓長篇說明能收進摺疊列。 */
-  function blocksHTML(arr) {
+  /* 資料驅動的參考頁渲染器。blocks 可巢狀，讓長篇說明能收進摺疊列。
+     pg 是所在的頁面：頁面標了 toc 的，每個 h3 編號當目錄的跳轉點；標了 linkRefs 的，
+     清單每一條後面的「→ 單元 3」做成按鈕。 */
+  function blocksHTML(arr, pg) {
     var h = "";
     (arr || []).forEach(function (b) {
-      if (b.h3) h += "<h3>" + b.h3 + (b.tier ? " " + tierTags(b.tier) : "") + "</h3>";
+      if (b.h3) {
+        var hid = pg && pg.toc ? ' class="jumpto" id="' + esc(pg.id) + "-s" + (pg._h3 = (pg._h3 || 0) + 1) + '"' : "";
+        h += "<h3" + hid + ">" + b.h3 + (b.tier ? " " + tierTags(b.tier) : "") + "</h3>";
+      }
       if (b.p) h += "<p>" + (b.tier && !b.h3 ? tierTags(b.tier) : "") + b.p + "</p>";
       if (b.banner) h += '<div class="banner">' + b.banner + "</div>";
       if (b.note) h += '<div class="note">' + b.note + "</div>";
-      if (b.ul) h += "<ul>" + b.ul.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>";
+      if (b.ul) h += "<ul" + (b.cls ? ' class="' + esc(b.cls) + '"' : "") + ">" + b.ul.map(function (t) {
+        return "<li>" + (pg && pg.linkRefs ? linkRefTail(t) : t) + "</li>"; }).join("") + "</ul>";
       if (b.ol) h += "<ol>" + b.ol.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ol>";
+      // 年齡按鈕（專區〈先從這裡開始〉讀完，直接選孩子的年齡）
+      if (b.ages && homeSpec().ages) h += agesGridHTML(homeSpec().ages);
       if (b.table) h += tableHTML(b.table);
       if (b.cmp) h += cmpHTML(b.cmp);
       if (b.instcards) h += instCardsHTML();
@@ -1168,16 +1429,27 @@
       // 長篇說明收成摺疊列——參考頁原本是一整面文字牆，掃不動
       if (b.folds) h += b.folds.map(function (f) {
         return foldHTML("f-page", "▸ <b>" + esc(f.t) + "</b>" +
-          (f.sub ? '<span class="hint">' + f.sub + "</span>" : ""), blocksHTML(f.blocks));
+          (f.sub ? '<span class="hint">' + f.sub + "</span>" : ""), blocksHTML(f.blocks, pg && { id: pg.id, linkRefs: pg.linkRefs }), { open: f.open });
       }).join("");
     });
     return h;
   }
 
   function pageHTML(pg) {
+    pg._h3 = 0;
+    var body = blocksHTML(pg.blocks, pg);
+    // 目錄：參考資料這種長頁面，手機上有六千多 px，最上面列出各節，點了直接跳過去
+    var toc = "";
+    if (pg.toc) {
+      var n = 0;
+      toc = '<div class="rowbtns toc">' + (pg.blocks || []).filter(function (b) { return b.h3; }).map(function (b) {
+        n++;
+        return '<button class="wlink" data-jump="' + esc(pg.id) + "-s" + n + '">' + b.h3.replace(/<[^>]+>/g, "") + "</button>";
+      }).join("") + "</div>";
+    }
     return '<div class="card" id="' + esc(pg.id) + '"><h2>' + esc(pg.title) + "</h2>" +
-      (pg.en ? '<div class="enttl">' + esc(pg.en) + "</div>" : "") +
-      blocksHTML(pg.blocks) + "</div>";
+      (pg.en && !COURSE.zone ? '<div class="enttl">' + esc(pg.en) + "</div>" : "") +
+      toc + body + "</div>";
   }
 
   /* 樂器線稿卡片。改用卡片而非表格：加了圖之後表格在手機上會變成必須橫向捲動
@@ -1307,7 +1579,7 @@
 
   function viewFromHash() {
     var pr = parseHash();
-    if (pr.course !== COURSE.id) { useCourse(pr.course); applyCourseDefaults(); setBrand(); }
+    if (pr.course !== COURSE.id) { noteZoneLeave(pr.course); useCourse(pr.course); applyCourseDefaults(); setBrand(); }
     var h = pr.view, c = COURSE;
     if (!h) return "home";
     if (h === "all") return "all";
@@ -1330,33 +1602,103 @@
 
   function setView(v, opts) {
     opts = opts || {};
+    if (!opts.fromHash) rememberScroll();
     view = v;
     viewCourse = COURSE.id;
-    if (!opts.fromHash) {
-      var target = hashFor(v);
-      if (location.hash !== target) {
-        if (target) location.hash = target.slice(1);
-        else history.replaceState(null, "", location.pathname + location.search);
-      }
-    }
+    if (!opts.fromHash) goHash(hashFor(v));
     render();
-    if (!opts.keepScroll) window.scrollTo(0, 0);
+    if (!opts.keepScroll) jumpTo(0);
     closeMenu();
+  }
+  /* 換頁後直接跳到位置，不要平滑捲動：整頁內容已經換掉了，從舊位置「滑」到新位置，
+     看起來像新的那一頁在往上溜。（html 設了 scroll-behavior:smooth，這裡暫時關掉。） */
+  function jumpTo(y) {
+    var de = document.documentElement, old = de.style.scrollBehavior;
+    de.style.scrollBehavior = "auto";
+    void getComputedStyle(de).scrollBehavior;   // 先讓樣式生效，否則這一次捲動仍然是平滑的
+    window.scrollTo(0, y);
+    de.style.scrollBehavior = old;
+  }
+
+  /* 換網址的唯一入口。選單或面板開著的時候，歷史紀錄最上面是開啟時多推的那一筆（見 pushOverlay），
+     這時候換頁要「取代」那一筆，不能再往上疊——否則之後按上一頁，會先退到一筆同樣的網址，
+     看起來像按了沒反應。 */
+  function goHash(target) {
+    var url = target || location.pathname + location.search;
+    var same = (location.hash || "") === (target || "");
+    if (overlayPushed) {
+      if (same) { popOverlay(); return; }
+      overlayPushed = false;
+      history.replaceState(null, "", url);
+      return;
+    }
+    if (same) return;
+    if (target) location.hash = target.slice(1);
+    else history.replaceState(null, "", url);
   }
 
   // 切換課程：跳到該課程首頁，並套用該課程的預設（例如台灣課預設 YouTube 優先）
   function switchCourse(id) {
     if (!COURSES[id] || id === COURSE.id) return;
+    rememberScroll();
+    noteZoneLeave(id);
     useCourse(id);
     applyCourseDefaults();
     if ($("#q").value) $("#q").value = "";
-    location.hash = hashFor("home", id).slice(1) || " ";
-    if (!location.hash || location.hash === "# ") {
-      history.replaceState(null, "", location.pathname + location.search);
-    }
-    view = "home"; render(); window.scrollTo(0, 0);
+    view = "home"; viewCourse = COURSE.id;
+    goHash(hashFor("home", id));
+    render(); jumpTo(0);
     closeMenu();
     setBrand();
+  }
+
+  /* 從專區點到大人的課（單元裡「大人想自己多聽一點」的連結、選單最下面的三門課），
+     記下是從專區的哪裡離開的；到了大人的課，每一頁最上面都有一條「← 回學齡前專區」。
+     阿嬤點了連結跑到爵士樂，原本只能靠瀏覽器的上一頁回來。 */
+  var ZRET = "cmc.zret";
+  function noteZoneLeave(to) {
+    try {
+      if (COURSES[to] && COURSES[to].zone) sessionStorage.removeItem(ZRET);
+      else if (COURSE.zone) sessionStorage.setItem(ZRET, JSON.stringify({ c: COURSE.id, v: view }));
+    } catch (e) {}
+  }
+  function zoneReturn() {
+    try { var z = JSON.parse(sessionStorage.getItem(ZRET) || "null"); return z && COURSES[z.c] ? z : null; }
+    catch (e) { return null; }
+  }
+  function zretHTML() {
+    var z = !COURSE.zone && zoneReturn();
+    if (!z) return "";
+    var zc = COURSES[z.c], n = unitNum(z.v || "");
+    return '<div class="zret"><button class="iconbtn on" data-zret="1">← 回' + esc(zc.tab || zc.label) +
+      (n ? "（第 " + n + " " + esc(zc.unitWord) + "）" : "") + "</button>" +
+      '<button class="iconbtn zretx" data-zretx="1" aria-label="不用了，關掉這一條">✕</button></div>';
+  }
+
+  /* 按上一頁回到剛才那一頁時，回到剛才捲到的位置、剛才展開的曲目也展開。
+     原本一律回到最上面，曲目全部收起——在單元和「放音樂前先看」之間來回，每次都要重找。
+     點連結、點選單換頁則照舊從最上面開始。 */
+  var scrollMem = {};
+  function rememberScroll() {
+    var c = $("#content");
+    if (!c || !view) return;
+    scrollMem[viewCourse + "/" + view] = {
+      y: window.scrollY || window.pageYOffset || 0,
+      works: $$(".work.open", c).map(function (w) { return w.getAttribute("data-work"); }),
+      det: $$("details", c).map(function (d, i) { return d.open ? i : -1; }).filter(function (i) { return i > -1; })
+    };
+  }
+  function restoreScroll() {
+    var m = scrollMem[COURSE.id + "/" + view];
+    if (!m) { jumpTo(0); return; }
+    var c = $("#content"), ds = $$("details", c);
+    m.det.forEach(function (i) { if (ds[i] && !ds[i].open) ds[i].open = true; });
+    m.works.forEach(function (id) {
+      var w = c.querySelector('.work[data-work="' + id + '"]');
+      if (w) { w.classList.add("open"); var tt = w.querySelector(".ttl"); if (tt) tt.setAttribute("aria-expanded", "true"); }
+    });
+    markScrollables();
+    jumpTo(m.y);
   }
 
   /* 每門課的合理預設不同，但使用者改過的就不再覆蓋（記在 S.touched）。
@@ -1377,7 +1719,7 @@
   }
 
   function FOOT() {
-    return '<div class="foot">' + esc(COURSE.brand) + " · " + esc(CORE.meta.version) +
+    return '<div class="foot">' + esc(COURSE.brand) + (COURSE.zone ? "" : " · " + esc(CORE.meta.version)) +
       "<br>" + COURSE.foot + "</div>";
   }
 
@@ -1394,6 +1736,7 @@
   /* ---------------- 主渲染 ---------------- */
   function render() {
     $("#nav").innerHTML = navHTML();
+    $("#nav").classList.toggle("znav", !!COURSE.zone);
     var body;
     if (view === "search") {
       body = searchHTML();
@@ -1406,7 +1749,9 @@
       var tail = (COURSE.id === "classical" ? pTiersHTML() + pGlossaryHTML() + pCaveatsHTML() : "") +
         (window.LIVE ? pageHTML(window.LIVE) : "");
       body = '<div class="banner" style="margin-bottom:16px"><b>顯示全部</b>：整門課程在同一頁，適合一路瀏覽或列印。' +
-        "要回到單" + COURSE.unitWord + "檢視，點左側任一" + COURSE.unitWord + "次即可。</div>" +
+        // 「單元次」不是中文，手機上選單也不在左側
+        (COURSE.id === "classical" ? "要回到一次只看一週，從選單點任一週就可以。" :
+          "要回到一次只看一個" + COURSE.unitWord + "，從選單點任一個" + COURSE.unitWord + "就可以。") + "</div>" +
         extras + WEEKS.map(weekHTML).join("") + tail;
     } else if (unitNum(view) !== null) {
       var n = unitNum(view);
@@ -1415,13 +1760,27 @@
     } else {
       body = (PAGE(view) || homeHTML)();
     }
-    $("#content").innerHTML = body + FOOT();
+    hideTip();
+    $("#content").innerHTML = zretHTML() + body + FOOT();
     updateProgress();
+    noteLast();
+    setFavCount();
+    fitSearch();
     $$(".navitem").forEach(function (el) {
       el.classList.toggle("active", el.getAttribute("data-go") === view);
     });
     markScrollables();
     setTitle();
+  }
+
+  function noteLast() {
+    var n = unitNum(view), ch = false;
+    if (S.lastC !== COURSE.id) { S.lastC = COURSE.id; ch = true; }
+    if (n !== null && view !== "all") {
+      S.lastU = S.lastU || {};
+      if (S.lastU[COURSE.id] !== n) { S.lastU[COURSE.id] = n; ch = true; }
+    }
+    if (ch) save();
   }
 
   /* 分頁標題跟著頁面變：書籤、瀏覽紀錄、分頁列上才分得出是哪一週、哪一門課 */
@@ -1503,10 +1862,29 @@
       // 「深入一點」也搜得到：搜 rubato、卡農這類詞，應該找到講它的那一週
       var t = (w.title + " " + (w.en || "") + " " +
         (w.concept || []).map(function (c) { return c.t; }).join(" ") + " " +
-        deepItems(w).map(function (d) { return d.h + " " + d.t; }).join(" ")).toLowerCase();
+        deepItems(w).map(function (d) { return d.h + " " + d.t; }).join(" ") +
+        (COURSE.zone ? " " + zoneUnitText(w) : "")).toLowerCase();
       return searchHit(qs, t);
     });
-    return { works: works, weeks: weeks };
+    // 專區的說明頁（放音樂前先看、常見說法…）也搜得到：原本搜「螢幕」「安全」只找到單元，找不到安全須知
+    var pages = COURSE.zone ? (COURSE.pages || []).filter(function (pg) {
+      return searchHit(qs, (pg.title + " " + pageText(pg.blocks)).toLowerCase());
+    }) : [];
+    return { works: works, weeks: weeks, pages: pages };
+  }
+  function strip(h) { return String(h || "").replace(/<[^>]+>/g, " "); }
+  // 專區單元：活動、觀察看看、開場那段話也搜得到（家長搜的是「睡前」「拍手」，不是曲名）
+  function zoneUnitText(w) {
+    var mod = CORE.modules.filter(function (m) { return m.id === w.m; })[0];
+    return strip([w.banner, w.key, w.quick, (w.tasks || []).join(" "), (w.checks || []).join(" "),
+      mod ? mod.label + " " + mod.title : ""].join(" "));
+  }
+  function pageText(blocks) {
+    return (blocks || []).map(function (b) {
+      return strip([b.h3, b.p, b.banner, b.note, (b.ul || []).join(" "), (b.ol || []).join(" "),
+        b.table ? b.table.head.join(" ") + " " + b.table.rows.map(function (r) { return r.join(" "); }).join(" ") : "",
+        (b.folds || []).map(function (f) { return f.t + " " + pageText(f.blocks); }).join(" ")].join(" "));
+    }).join(" ");
   }
 
   // 另一門課裡有沒有命中？搜尋是最容易撞見跨課程關聯的地方，不該讓它靜默。
@@ -1529,16 +1907,27 @@
 
   function searchHTML() {
     var q = ($("#q").value || "").trim();
-    var r = runSearch(q), u = COURSE.unitWord;
+    var r = runSearch(q), u = COURSE.unitWord, zone = !!COURSE.zone;
+    // 「單元次」不是中文；古典課叫「週次」，其餘就叫「單元」
+    var uu = COURSE.id === "classical" ? "週次" : u;
     var h = '<div class="card"><h2>在「' + esc(COURSE.label) + "」中搜尋「" + esc(q) + "」</h2>" +
-      '<div class="enttl">曲目 ' + r.works.length + " 首　·　" + u + "次 " + r.weeks.length + " 個</div>" +
+      '<div class="enttl">' + (zone ? "歌 " : "曲目 ") + r.works.length + " 首　·　" + uu + " " + r.weeks.length + " 個" +
+        (r.pages.length ? "　·　說明頁 " + r.pages.length + " 頁" : "") + "</div>" +
       '<div class="rowbtns"><button class="iconbtn" id="searchClear">✕ 清除搜尋，回到原本的頁面</button></div>';
     var other = otherHits(q);
-    if (!r.works.length && !r.weeks.length) {
-      h += '<p class="hint">這門課裡沒有符合的結果。試試作曲家或演奏者姓名、樂種名稱（南管、歌仔戲）、' +
-        "或中文曲名關鍵字。</p>";
+    if (!r.works.length && !r.weeks.length && !r.pages.length) {
+      h += zone
+        ? '<p class="hint">專區裡沒有符合的結果。試試歌名（小星星、天黑黑）、要做的事（睡前、拍手、走路）、' +
+          "或孩子的年齡（1–3 歲）。</p>"
+        : '<p class="hint">這門課裡沒有符合的結果。試試作曲家或演奏者姓名、樂種名稱（南管、歌仔戲）、' +
+          "或中文曲名關鍵字。</p>";
     }
-    if (other.length) {
+    if (other.length && zone) {
+      // 專區：大人課的結果只用一行小字帶過，不要搶走專區自己的結果
+      h += '<div class="hint othr">大人的課裡也找得到：' + other.map(function (o) {
+        return '<button class="wlink" data-course="' + o.course.id + '">' + esc(o.course.label) + " " + o.n + " 首</button>";
+      }).join(" ") + "</div>";
+    } else if (other.length) {
       h += '<div class="banner" style="margin-top:12px"><b>另一門課有結果：</b>' +
         other.map(function (o) {
           return '<button class="iconbtn on" data-course="' + o.course.id + '" style="margin-left:6px">' +
@@ -1547,8 +1936,13 @@
         '<div class="hint" style="margin-top:8px">切過去之後再搜一次同一個關鍵字即可。</div></div>';
     }
     if (r.weeks.length) {
-      h += "<h3>" + u + "次</h3><div class=\"rowbtns\">" + r.weeks.map(function (w) {
+      h += "<h3>" + uu + "</h3><div class=\"rowbtns\">" + r.weeks.map(function (w) {
         return '<button class="iconbtn" data-go="' + unitView(w.n) + '">第 ' + w.n + " " + u + "　" + esc(w.title) + "</button>";
+      }).join("") + "</div>";
+    }
+    if (r.pages.length) {
+      h += "<h3>說明頁</h3><div class=\"rowbtns\">" + r.pages.map(function (pg) {
+        return '<button class="iconbtn" data-go="' + esc(pg.id) + '">' + esc(pg.icon || "") + " " + esc(pg.nav || pg.title) + "</button>";
       }).join("") + "</div>";
     }
     h += "</div>";
@@ -1578,7 +1972,7 @@
       if (view !== "search") searchReturn = view;
       view = "search";
       render();
-      window.scrollTo(0, 0);
+      jumpTo(0);
     }, 160);
   }
 
@@ -1587,6 +1981,7 @@
      各課的曲目分組顯示，各自標明課程。 */
   function favHTML() {
     var ids = Object.keys(S.fav).filter(function (k) { return S.fav[k] && findWork(k); });
+    if (!ids.length && COURSE.zone && L("favEmpty")) return '<p class="hint">' + L("favEmpty") + "</p>";
     if (!ids.length) return '<p class="hint">還沒有收藏。點任一曲目左邊的 ☆ 就會加進來。<br><br>建議用法：課程進行中凡是聽了有感覺的曲目立即收藏，最後統計哪個時期／樂種／作曲家佔比最高——那就是你的品味起點。<br><br><b>所有課程的收藏會放在一起</b>，所以你可以直接看出自己在' + adultCourses().map(function (id) { return COURSES[id].label; }).join('、') + '之間偏向哪一邊。</p>';
     var h = '<div class="rowbtns"><button class="iconbtn" id="favCopy">複製全部搜尋字串（' + ids.length + " 首）</button>" +
       '<button class="iconbtn" id="favClear">清空</button></div>';
@@ -1598,14 +1993,22 @@
         esc(c.label) + "　" + mine.length + " 首</div>";
       h += '<ul class="vlist">' + mine.map(function (id) {
         var w = c.works[id], top = sortVersions(w.versions || [])[0];
+        // 收藏的歌一鍵回到它所在的單元：家長收的是「孩子愛聽的歌」，要玩的時候得知道怎麼玩
+        var un = firstUnitOf(c, id);
         return '<li class="v ' + (top ? top.qa : "hifi") + '"><div>' +
           '<div class="p">' + esc(w.title) + "</div>" +
-          '<div class="sub">' + esc(w.composer) + (top ? " ｜ 推薦：" + esc(top.p) : "") + "</div></div>" +
+          '<div class="sub">' + esc(w.composer) + (top ? " ｜ 推薦：" + esc(top.p) : "") + "</div>" +
+          (un ? '<button class="wlink" data-gofav="' + cid + "|" + (cid === "classical" ? "week-" : "unit-") + un + '">' +
+            (c.zone ? "看玩法：" : "") + "第 " + un + " " + esc(c.unitWord) + " →</button>" : "") + "</div>" +
           '<div class="acts">' + playLinksHTML(top ? top.q : w.q, { short: true }) +
           '<button class="copy" data-unfav="' + esc(id) + '">移除</button></div></li>';
       }).join("") + "</ul>";
     });
     return h;
+  }
+  function firstUnitOf(c, id) {
+    var w = (c.weeks || []).filter(function (x) { return [].concat(x.works || [], x.extraWorks || []).indexOf(id) > -1; })[0];
+    return w ? w.n : null;
   }
   function favText() {
     return Object.keys(S.fav).filter(function (k) { return S.fav[k] && findWork(k); }).map(function (k) {
@@ -1644,14 +2047,18 @@
       '<div class="fld"><label>主要平台</label><select id="setPlatform">' +
         opt("kkbox", S.platform, "KKBOX") + opt("youtube", S.platform, "YouTube") + "</select>" +
         '<div class="hint"><b>兩個平台的連結永遠都在</b>，這裡只決定哪一個排在前面、用明顯的按鈕樣式。<br>' +
+        // 專區的家長不需要知道音質標記；一句話說清楚就好
+        (COURSE.zone ? "沒有 KKBOX 的話選 YouTube，不需要帳號就能聽；這個專區的歌用 YouTube 就夠了。</div></div>" :
         "沒有 KKBOX 訂閱的話選 YouTube——不需要帳號就能聽，古典音樂的完整錄音覆蓋率相當高，" +
         "<b>KKBOX 沒有的歷史錄音反而常常只有 YouTube 有</b>。<br>" +
-        "代價是 YouTube 沒有音質標記，本站的 Hi-Res／Hi-Fi 標示只對 KKBOX 有意義。</div></div>" +
+        "代價是 YouTube 沒有音質標記，本站的 Hi-Res／Hi-Fi 標示只對 KKBOX 有意義。</div></div>") +
+      // 版本排序是大人課的事（Hi-Res、單聲道），專區的家長用不到，也看不懂
+      (COURSE.zone ? "" :
       "<h3>版本排序</h3>" +
       '<div class="fld"><label><input type="checkbox" id="setHires"' + (S.hiresFirst ? " checked" : "") + '> 高解析優先排序（Hi-Res → Hi-Fi → 歷史錄音）</label>' +
         '<div class="hint">少數曲目的編者首選（例如 Kleiber 的布拉姆斯第四號）不論怎麼排都在第一個。關閉後，其餘版本照編者推薦的順序排列。</div></div>' +
       '<div class="fld"><label><input type="checkbox" id="setHideH"' + (S.hideHistoric ? " checked" : "") + '> 隱藏歷史錄音（單聲道）</label>' +
-        '<div class="hint">歷史錄音的音質先天受限，但多為詮釋史上的關鍵版本。若你只在意音質，可以關掉它們。</div></div>' +
+        '<div class="hint">歷史錄音的音質先天受限，但多為詮釋史上的關鍵版本。若你只在意音質，可以關掉它們。</div></div>') +
       "<h3>外觀</h3>" +
       '<div class="fld"><label>主題</label><select id="setTheme">' +
         opt("auto", S.theme, "跟隨系統") + opt("light", S.theme, "淺色") + opt("dark", S.theme, "深色") + "</select></div>" +
@@ -1732,7 +2139,8 @@
   function openDrawer(which) {
     var d = $("#drawer");
     var body = which === "fav"
-      ? '<h3>★ 重聽區</h3><p class="hint">聽了有感覺的曲目都收在這裡。可以一鍵複製全部搜尋字串，到 KKBOX 建一份自己的「重聽區」播放清單。</p>' + favHTML()
+      ? "<h3>★ " + esc(L("favName", "重聽區")) + '</h3><p class="hint">' +
+          L("favIntro", "聽了有感覺的曲目都收在這裡。可以一鍵複製全部搜尋字串，到 KKBOX 建一份自己的「重聽區」播放清單。") + "</p>" + favHTML()
       : which === "install" ? installHTML()
       : which === "sync" ? syncOutHTML()
       : which === "syncin" ? syncInHTML()
@@ -1742,6 +2150,7 @@
       ? '<button class="iconbtn" data-open="settings">← 回到設定</button>' : "";
     d.innerHTML = '<button class="iconbtn" id="drawerClose" style="float:right">✕ 關閉</button>' + back + body;
     var wasOpen = d.classList.contains("open");
+    if (!wasOpen) pushOverlay();
     d.classList.add("open"); $("#scrim").classList.add("on");
     d.setAttribute("data-which", which);
     d.setAttribute("aria-hidden", "false");
@@ -1750,9 +2159,11 @@
     var c = $("#drawerClose"); if (c && !wasOpen) c.focus({ preventScroll: true });
   }
   var drawerReturn = null;
-  function closeDrawer() {
+  // fromPop：使用者按了手機的返回鍵（歷史紀錄已經退了一筆，不要再退）
+  function closeDrawer(fromPop) {
     var d = $("#drawer");
     if (!d.classList.contains("open")) return;
+    if (!fromPop) popOverlay();
     d.classList.remove("open"); $("#scrim").classList.remove("on");
     d.setAttribute("aria-hidden", "true");
     if (drawerReturn && drawerReturn.focus && document.contains(drawerReturn)) drawerReturn.focus({ preventScroll: true });
@@ -1764,17 +2175,38 @@
      打開時把目前所在的那一週捲到選單中間，不必從頭往下找。 */
   function openMenu() {
     var side = $("#side");
+    pushOverlay();
     side.classList.add("open"); $("#scrim").classList.add("on");
     $("#menuBtn").setAttribute("aria-expanded", "true");
     var act = $("#nav .navitem.active");
     if (act) side.scrollTop = Math.max(0, act.offsetTop - side.clientHeight / 2);
   }
-  function closeMenu() {
+  function closeMenu(fromPop) {
     if (!$("#side").classList.contains("open")) return;
+    if (!fromPop) popOverlay();
     $("#side").classList.remove("open");
     $("#menuBtn").setAttribute("aria-expanded", "false");
     if (!$("#drawer").classList.contains("open")) $("#scrim").classList.remove("on");
   }
+
+  /* 手機的返回鍵先關掉選單或面板，而不是直接離開這一頁。
+     打開時多推一筆同樣網址的歷史紀錄，按返回鍵退掉的就是那一筆；用 ✕、遮罩、Esc 關掉時自己退掉它。 */
+  var overlayPushed = false;
+  function pushOverlay() {
+    if (overlayPushed || !history.pushState) return;
+    try { history.pushState({ ov: 1 }, "", location.href); overlayPushed = true; } catch (e) {}
+  }
+  function popOverlay() {
+    if (!overlayPushed) return;
+    overlayPushed = false;
+    history.back();
+  }
+  window.addEventListener("popstate", function (e) {
+    if (e.state && e.state.ov) return;   // 按「下一頁」又回到那一筆：什麼都不做
+    if (!overlayPushed) return;
+    overlayPushed = false;
+    closeDrawer(true); closeMenu(true);
+  });
 
   /* ---------------- 在手機上使用：加到主畫面、搬到另一台裝置 ---------------- */
   // 網站的正式網址。從單一檔案版（dist/）或本機檔案開啟時，搬家連結與 QR code
@@ -2082,6 +2514,39 @@
     if (!t || typeof t.closest !== "function") return;
     var find = function (a) { return t.closest("[" + a + "]"); };
 
+    // 【史】【析】【選】：點一下跳出說明，點別的地方收起
+    var tg = t.closest(".tier");
+    if (tg) { e.preventDefault(); tierTip(tg); return; }
+    hideTip();
+    // 同一頁裡往下跳（「看完整做法 ↓」、參考資料的目錄）
+    var jp = find("data-jump");
+    if (jp) {
+      var jt = document.getElementById(jp.getAttribute("data-jump"));
+      if (jt) { jt.scrollIntoView({ block: "start", behavior: "smooth" }); if (jt.focus) jt.focus({ preventScroll: true }); }
+      return;
+    }
+    var shb = find("data-share");
+    if (shb) { shareSite(shb.getAttribute("data-share"), shb); return; }
+    if (find("data-zret")) {
+      var z = zoneReturn();
+      if (z) { wantRestore = true; rememberScroll(); goHash(hashFor(z.v || "home", z.c)); onHash(); }
+      return;
+    }
+    if (find("data-zretx")) {
+      try { sessionStorage.removeItem(ZRET); } catch (err) {}
+      var zb = t.closest(".zret"); if (zb) zb.parentNode.removeChild(zb);
+      return;
+    }
+    var gf = find("data-gofav");
+    if (gf) {
+      var gp = gf.getAttribute("data-gofav").split("|");
+      closeDrawer(true);   // 不退歷史紀錄：下面換頁時直接取代開面板時多推的那一筆
+      rememberScroll();
+      goHash(hashFor(gp[1], gp[0]));
+      onHash();
+      return;
+    }
+
     // 開啟 KKBOX 時順手把關鍵字放進剪貼簿：萬一搜尋頁是空的，直接貼上即可
     var pn = find("data-pin");
     if (pn) {
@@ -2174,11 +2639,17 @@
       var wn = dn.getAttribute("data-done");
       S.done[wn] = !S.done[wn]; if (!S.done[wn]) delete S.done[wn];
       save();
-      dn.classList.toggle("on", !!S.done[wn]);
-      dn.textContent = S.done[wn] ? "✓ 已完成" : "標記" + COURSE.unitWord + "完成";
-      var nav = $('.navitem[data-week="' + wn + '"]');
+      // 同一個單元有兩顆完成鈕（專區的「先做這個」旁邊一顆、最底下一顆），一起更新
+      $$('[data-done="' + wn + '"]').forEach(function (b) {
+        b.classList.toggle("on", !!S.done[wn]);
+        b.textContent = S.done[wn] ? "✓ 已完成" : (b.classList.contains("mkdone") ? "✓ 這個單元做完了" : markDoneLabel());
+      });
+      var wnum = wn.split(":").pop();
+      var nav = $('.navitem[data-week="' + wnum + '"]');
       if (nav) nav.classList.toggle("done", !!S.done[wn]);
+      if (COURSE.zone) refreshNavProg();
       updateProgress();
+      if (S.done[wn]) toast(COURSE.zone ? "記下來了：這個單元做過了" : "已標記完成");
       return;
     }
     /* 用 closest 而非 t.id：★／⚙ 兩顆按鈕內含 <span class="lbl">，
@@ -2235,9 +2706,9 @@
       return;
     }
     if (t.id === "scrim" || t.id === "drawerClose") { closeDrawer(); closeMenu(); return; }
-    if (t.id === "menuBtn") { if ($("#side").classList.contains("open")) closeMenu(); else openMenu(); return; }
-    if (t.id === "sideClose") { closeMenu(); return; }
-    if (t.id === "searchClear") { $("#q").value = ""; onSearchInput(); return; }
+    if (t.closest("#menuBtn")) { if ($("#side").classList.contains("open")) closeMenu(); else openMenu(); return; }
+    if (t.closest("#sideClose")) { closeMenu(); return; }
+    if (t.id === "searchClear") { $("#q").value = ""; $(".topbar").classList.remove("sopen"); onSearchInput(); return; }
     if (t.id === "favCopy") { var txt = favText(); if (txt) { copyText(txt); toast("已複製，可貼進 KKBOX 或 YouTube 逐首搜尋"); } return; }
     if (t.id === "favClear") { if (confirm("清空重聽區？")) { S.fav = {}; save(); render(); openDrawer("fav");
       setFavCount(); } return; }
@@ -2304,6 +2775,36 @@
     }
   });
 
+  // 點的是頁面裡的 # 連結（跨課程連結）：這是「往前走」，不是按上一頁，到了新頁面從最上面開始
+  var linkNav = false, wantRestore = false, linkNavT;
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented) return;
+    linkNav = true; clearTimeout(linkNavT);
+    linkNavT = setTimeout(function () { linkNav = false; }, 1500);
+  });
+
+  // 專區選單上每個年齡段的「做了幾個」
+  function refreshNavProg() {
+    var nav = $("#nav"), act = $("#nav .navitem.active"), go = act && act.getAttribute("data-go");
+    var st = $("#side").scrollTop;
+    nav.innerHTML = navHTML();
+    if (go) $$(".navitem", nav).forEach(function (el) { el.classList.toggle("active", el.getAttribute("data-go") === go); });
+    $("#side").scrollTop = st;
+  }
+
+  /* 把專區傳給家人：手機上叫出系統的分享（LINE、訊息…），電腦上就複製網址。
+     傳的是專區自己的網址（kids/），預覽卡片是專區的，打開也直接進專區。 */
+  function shareSite(path, btn) {
+    var url = SITE_URL + (path || "");
+    var H = homeSpec(), sh = H.share || {};
+    if (navigator.share) {
+      navigator.share({ title: sh.shareTitle || document.title, text: sh.shareText || "", url: url }).catch(function () {});
+    } else {
+      copyText(url, null, function () { toast("已複製網址，貼到 LINE 或訊息裡傳出去"); });
+    }
+  }
+
   /* 跳到〈認識演奏家〉的某一位：展開他所在的那一組，捲到他的卡片並短暫標示。
      「顯示全部」模式下頁面已經在同一頁上，不切換檢視。 */
   function showArtist(id) {
@@ -2338,7 +2839,9 @@
     if (d.classList.contains("f-adv")) advOpen = d.open;
     if (!d.hasAttribute("data-theory")) return;
     var n = d.getAttribute("data-theory");
-    if (d.open) delete S.theory[n]; else S.theory[n] = false;
+    // 專區的說明區預設關著，記的是「打開了」；大人的課預設打開，記的是「收起來了」
+    if (d.hasAttribute("data-zone")) { if (d.open) S.theory[n] = true; else delete S.theory[n]; }
+    else if (d.open) delete S.theory[n]; else S.theory[n] = false;
     save();
   }, true);
 
@@ -2381,16 +2884,21 @@
 
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
+    hideTip();
     if ($("#drawer").classList.contains("open")) closeDrawer(); else closeMenu();
   });
   /* 手機上完整的提示文字塞不下，會被 ★ 按鈕蓋住一半，看起來像壞掉。
      Esc 清除本來就只有實體鍵盤用得到，窄螢幕直接拿掉那段。 */
-  (function () {
-    var el = $("#q"), full = el.getAttribute("placeholder");
-    function fit() { el.setAttribute("placeholder", innerWidth < 560 ? "搜尋曲目、作曲家…" : full); }
-    fit();
-    window.addEventListener("resize", fit);
-  })();
+  var qFull = $("#q").getAttribute("placeholder");
+  function fitSearch() {
+    var el = $("#q");
+    el.setAttribute("placeholder", COURSE.zone ? "搜尋歌名、活動…" : innerWidth < 560 ? "搜尋曲目、作曲家…" : qFull);
+  }
+  window.addEventListener("resize", fitSearch);
+  /* 大字級的窄螢幕：搜尋框平常縮成一顆 🔍（原本被擠到只剩 66px 寬，打不了幾個字），
+     點了才展開，展開時先把 ★ 和 ⚙ 讓出來。 */
+  $("#q").addEventListener("focus", function () { $(".topbar").classList.add("sopen"); });
+  $("#q").addEventListener("blur", function () { if (!this.value) $(".topbar").classList.remove("sopen"); });
 
   $("#q").addEventListener("input", onSearchInput);
   $("#q").addEventListener("keydown", function (e) {
@@ -2413,13 +2921,19 @@
   window.addEventListener("pagehide", flushAnswers);
   document.addEventListener("visibilitychange", function () { if (document.hidden) flushAnswers(); });
 
-  window.addEventListener("hashchange", function () {
+  function onHash() {
+    var restore = wantRestore || !linkNav;
+    wantRestore = false; linkNav = false;
+    var pv = view, pc = viewCourse;
+    rememberScroll();
     var v = viewFromHash();   // 會順帶切換 COURSE，所以課程也要一起比對
-    if (v !== view || COURSE.id !== viewCourse) {
-      if ($("#q").value) $("#q").value = "";
-      setView(v, { fromHash: true });
+    if (v !== pv || COURSE.id !== pc) {
+      if ($("#q").value) { $("#q").value = ""; $(".topbar").classList.remove("sopen"); }
+      setView(v, { fromHash: true, keepScroll: true });
+      if (restore) restoreScroll(); else jumpTo(0);
     }
-  });
+  }
+  window.addEventListener("hashchange", onHash);
   if (window.matchMedia) {
     var mq = window.matchMedia("(prefers-color-scheme: dark)");
     (mq.addEventListener ? mq.addEventListener.bind(mq, "change") : mq.addListener.bind(mq))(function () { if (S.theme === "auto") applyTheme(); });
@@ -2443,6 +2957,11 @@
   }, { passive: true });
 
   /* ---------------- 啟動 ---------------- */
+  // 從主畫面圖示或首頁網址打開（網址沒有 #）：回到上次用的那門課
+  if (!location.hash && S.lastC && S.lastC !== "classical" && COURSES[S.lastC] && !/[?&]sync=/.test(location.search)) {
+    try { history.replaceState(null, "", location.pathname + location.search + "#" + S.lastC + "/"); } catch (e) {}
+  }
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   useCourse(parseHash().course);
   applyCourseDefaults();
   setBrand();
@@ -2452,6 +2971,15 @@
   viewCourse = COURSE.id;   // 直接從 #taiwan/… 開啟時，之後換回古典課同名檢視才會重繪
   render();
   setFavCount();
+  // 重新整理時回到原本捲到的位置（scrollRestoration 改成手動之後，瀏覽器不再代勞）
+  try {
+    var ry = JSON.parse(sessionStorage.getItem("cmc.y") || "null");
+    var nt = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if (ry && ry.h === location.hash && nt && (nt.type === "reload" || nt.type === "back_forward")) jumpTo(ry.y);
+  } catch (e) {}
+  window.addEventListener("pagehide", function () {
+    try { sessionStorage.setItem("cmc.y", JSON.stringify({ h: location.hash, y: window.scrollY || 0 })); } catch (e) {}
+  });
   if (takeSyncFromURL()) openDrawer("syncin");
 
   // 離線快取只能在 http(s) 上註冊；本機直接開檔或單一檔案版會安靜地略過

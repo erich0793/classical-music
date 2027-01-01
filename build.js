@@ -217,17 +217,53 @@ let html = read("index.html");
         if (!K.works[id]) problems.push(`kids/單元 ${u.n}：tw 指向不存在的曲目 "${id}"`);
       }
       for (const c of u.concept || []) if (!/^[史析選]+$/.test(c.tier || "")) problems.push(`kids/單元 ${u.n}：概念段落缺 tier（史／析／選）`);
+      // 單元最上面的「先做這個」與每項活動「要不要放音樂」（家長檢視後加的）：漏了就會有單元沒有入口
+      if (!u.quick) problems.push(`kids/單元 ${u.n}：缺 quick（單元最上面「先做這個」的一句話）`);
+      if ((u.how || []).length !== (u.tasks || []).length)
+        problems.push(`kids/單元 ${u.n}：how 長度 ${(u.how || []).length} 與 tasks 長度 ${(u.tasks || []).length} 不符`);
+      (u.how || []).forEach((h, i) => {
+        const m = typeof h === "string" ? h : (h && h.m);
+        if (!["sing", "quiet", "play", "either", "elder"].includes(m))
+          problems.push(`kids/單元 ${u.n}：第 ${i + 1} 項活動的 how「${m}」不是 sing／quiet／play／either／elder`);
+        // 要放音樂的活動，一定要有對應的曲子，播放鈕才出得來
+        if (["play", "either", "elder"].includes(m) && !((u.tw || [])[i] || []).length)
+          problems.push(`kids/單元 ${u.n}：第 ${i + 1} 項活動標了要放音樂（${m}），tw 卻沒有曲子`);
+      });
+      if (!/^<b>必做・[^<]+<\/b>[：:]/.test((u.tasks || [])[0] || ""))
+        problems.push(`kids/單元 ${u.n}：第 1 項活動要以「<b>必做・N 分鐘</b>：」開頭（畫面上拆成「先做這個」標籤和時間）`);
     }
     for (const m of K.core.modules) for (const n of m.weeks) {
       if (!K.weeks.some((u) => u.n === n)) problems.push(`kids/${m.label}：列了不存在的單元 ${n}`);
     }
     const inMod = new Set(K.core.modules.flatMap((m) => m.weeks));
     for (const u of K.weeks) if (!inMod.has(u.n)) problems.push(`kids/單元 ${u.n}：不在任何一個年齡段（模組）裡，側邊欄會漏掉它`);
-    for (const a of (K.core.home || {}).ages || []) {
+    for (const a of [].concat((K.core.home || {}).ages || [], (K.core.home || {}).agesMore || [])) {
       const m = /^unit-(\d+)$/.exec(a[0]);
       if (m ? !K.weeks.some((u) => u.n === Number(m[1])) : !K.pages.some((p) => p.id === a[0]))
         problems.push(`kids 首頁年齡按鈕「${a[1]}」指向不存在的「${a[0]}」`);
     }
+    // 頁面裡的 data-go 按鈕（參考資料「→ 單元 3」、兩個孩子那一頁）指到不存在的地方，點了只會回首頁
+    const goOK = (v) => v === "home" || K.pages.some((p) => p.id === v) ||
+      (/^unit-(\d+)$/.test(v) && K.weeks.some((u) => "unit-" + u.n === v));
+    const walkGo = (x, where) => {
+      const t = typeof x === "string" ? x : JSON.stringify(x);
+      for (const m of t.matchAll(/data-go=\\?"([^"\\]+)\\?"/g)) if (!goOK(m[1])) problems.push(`kids/${where}：按鈕指向不存在的「${m[1]}」`);
+    };
+    for (const pg of K.pages) walkGo(pg.blocks, pg.id);
+    // 參考資料每一條後面的「→ 單元 N、放音樂前先看」會變成按鈕：名稱要對得上
+    const refNames = ["放音樂前先看", "常見說法", "先從這裡開始"];
+    const walkRef = (blocks) => (blocks || []).forEach((b) => {
+      for (const item of b.ul || []) {
+        const m = /\s*→\s*([^→]*)$/.exec(item);
+        if (m) for (const x of m[1].split("、").map((y) => y.trim())) {
+          const n = /^單元\s*(\d+)$/.exec(x);
+          if (n ? !K.weeks.some((u) => u.n === Number(n[1])) : !refNames.includes(x))
+            problems.push(`kids/參考資料：「→ ${x}」對不上任何單元或頁面`);
+        }
+      }
+      (b.folds || []).forEach((f) => walkRef(f.blocks));
+    });
+    for (const pg of K.pages) if (pg.linkRefs) walkRef(pg.blocks);
     const walkW = (blocks, where) => (blocks || []).forEach((b) => {
       for (const id of b.works || []) if (!K.works[id]) problems.push(`kids/${where}：引用了不存在的曲目 "${id}"`);
       (b.folds || []).forEach((f) => walkW(f.blocks, where + " › " + f.t));

@@ -118,6 +118,8 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 .navitem.done .wn::after{content:"✓";font-size:calc(12px*var(--fs))}
 .navitem.done .wn span{display:none}
 .navitem .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nav.znav .navitem .tx,html.bigtext .navitem .tx{white-space:normal;overflow:visible;line-height:1.4;padding:3px 0}
+.navprog{font-style:normal;margin-left:8px;color:var(--acc);letter-spacing:0}
 
 /* ---------- progress ---------- */
 .prog{margin:14px 0 4px;font-size:calc(12px*var(--fs));color:var(--mut)}
@@ -135,7 +137,10 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 .banner{background:var(--sel);border-left:3px solid var(--acc);padding:11px 15px;border-radius:0 8px 8px 0;margin:12px 0;font-size:calc(14px*var(--fs))}
 
 /* ---------- tier tags ---------- */
-.tier{display:inline-block;font-size:calc(10.5px*var(--fs));font-weight:700;padding:1px 6px;border-radius:5px;border:1px solid;vertical-align:middle;margin-right:6px;line-height:1.6}
+.tier{display:inline-block;font-size:calc(10.5px*var(--fs));font-weight:700;padding:1px 6px;border-radius:5px;border:1px solid;vertical-align:middle;margin-right:6px;line-height:1.6;
+  cursor:pointer;position:relative}
+/* 點一下會跳出說明。方框本身很小，用看不見的外擴區域把觸控範圍撐大，不影響行高 */
+.tier::after{content:"";position:absolute;inset:-9px -5px}
 .tier.史{color:var(--t-shi);border-color:var(--t-shi)}
 .tier.析{color:var(--t-xi);border-color:var(--t-xi)}
 .tier.選{color:var(--t-xuan);border-color:var(--t-xuan)}
@@ -223,12 +228,19 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 /* ---------- checklists ---------- */
 .chk{list-style:none;padding:0;margin:8px 0;display:grid;gap:7px}
 .chk li{font-size:calc(14px*var(--fs));line-height:1.7}
-.chk li>label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+/* 只有左邊的方框能勾。原本整段文字包在 <label> 裡，一手抱孩子往下滑時點到文字就勾上，
+   整段還變淡、劃線，正要照著做的步驟反而看不清楚。 */
+.ckrow{display:flex;gap:10px;align-items:flex-start}
+.ckbox{flex:none;display:flex;cursor:pointer;margin:0}
+.cktx{flex:1;min-width:0}
 .chk input{margin-top:6px;flex:none;width:15px;height:15px;accent-color:var(--acc);cursor:pointer}
-/* 只對任務文字本身（label 裡那個 span）。寫成 .chk li.must span 的話，任務底下作答欄裡的
-   每個 span 也會被蓋上「必做」、勾完任務時連你寫的答案都被劃掉。 */
-.chk li.must>label>span::before{content:"必做";font-size:calc(10.5px*var(--fs));font-weight:700;background:var(--acc);color:var(--onacc);padding:1px 6px;border-radius:5px;margin-right:7px;vertical-align:2px}
-.chk li.dn>label>span,.chk li.dn>span{opacity:.5;text-decoration:line-through}
+.mustb{display:inline-block;font-size:calc(11px*var(--fs));font-weight:700;background:var(--acc);color:var(--onacc);
+  padding:1px 7px;border-radius:5px;margin-right:7px;vertical-align:2px;line-height:1.6}
+.ckmin{display:inline-block;font-size:calc(12.5px*var(--fs));font-weight:650;color:var(--acc);margin-right:8px}
+/* 做過的不劃線，前面標「✓ 做過了」：還看得清楚，下次要再做一次也找得到 */
+.dntag{display:none}
+.chk li.dn .dntag{display:inline-block;font-size:calc(11px*var(--fs));font-weight:700;color:var(--hires);background:var(--hiresBg);
+  padding:1px 7px;border-radius:5px;margin-right:7px;vertical-align:2px;line-height:1.6}
 
 /* ---------- 可摺疊概念區 ---------- */
 .theory{border:1px solid var(--line);border-radius:10px;background:var(--bg2);margin:14px 0 18px;padding:0 15px}
@@ -388,7 +400,8 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 /* 首頁的數字方塊。手機上原本一個一列、四個疊起來佔掉將近一整屏；改成兩兩一排 */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
-.stat{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--bg);min-width:0}
+/* 只是數字，不是按鈕：原本有外框和底色，家長以為點得下去 */
+.stat{border:0;border-left:2px solid var(--line);border-radius:0;padding:2px 0 2px 12px;background:none;min-width:0}
 .stat b{display:block;font-size:calc(26px*var(--fs));line-height:1.2;color:var(--acc)}
 .stat span{display:block;font-size:calc(12px*var(--fs));color:var(--mut);line-height:1.45}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -473,7 +486,9 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
   .side{position:fixed;left:0;top:0;width:265px;z-index:70;transform:translateX(-100%);
     transition:transform .25s,visibility 0s linear .25s;visibility:hidden}
   .side.open{transform:none;visibility:visible;transition:transform .25s;box-shadow:8px 0 40px -12px rgba(0,0,0,.35)}
-  .sideclose{display:inline-flex;align-items:center;min-height:44px;float:right;margin:-6px -4px 6px 8px}
+  /* 「✕ 關閉」跟著選單捲動停在上面：滑到選單最下面時，原本要滑回頂端才關得掉 */
+  .sideclose{display:inline-flex;align-items:center;min-height:44px;float:right;margin:-6px -4px 6px 8px;
+    position:sticky;top:0;z-index:3;box-shadow:0 3px 10px -4px rgba(0,0,0,.3)}
   .main{padding:18px 16px 90px}
   .menubtn{display:inline-block}
   .card{padding:16px 15px}
@@ -549,8 +564,9 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
   .navitem{min-height:44px}
   .wlink{min-height:36px;padding:7px 12px;display:inline-flex;align-items:center}
   .star{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0;margin:-6px 0 -6px -6px}
-  .chk input{width:22px;height:22px;margin-top:3px}
-  .chk li>label{padding:4px 0}
+  /* 方框 22px，外面的 label 撐到 44px 的觸控範圍（負邊距抵掉，不多佔版面） */
+  .chk input{width:22px;height:22px;margin:0}
+  .ckbox{padding:11px;margin:-8px -1px -8px -11px}
   /* 觸控目標 ≥ 44px：版本旁的 👤／⋯、AI 指令的說明、演奏家連結、首頁卡片的播放鈕 */
   .vmore>summary{min-height:44px}
   .aimore>summary{padding:12px 0}
@@ -590,11 +606,11 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 /* ---------- 跳到主內容 ----------
    平常看不見，按 Tab 第一下時才出現在左上角。 */
 .skip{
-  position:absolute;left:12px;top:-60px;z-index:90;
+  position:absolute;left:12px;top:0;transform:translateY(-140%);z-index:90;
   background:var(--acc);color:var(--onacc);padding:10px 16px;border-radius:9px;
   font-weight:700;font-size:calc(14px*var(--fs));text-decoration:none;
 }
-.skip:focus{top:calc(10px + env(safe-area-inset-top, 0px))}
+.skip:focus{transform:none;top:calc(10px + env(safe-area-inset-top, 0px))}
 #content:focus{outline:none}
 
 /* ---------- 首頁：在這台裝置上 ---------- */
@@ -740,6 +756,119 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 .agebtn span{font-size:calc(13.5px*var(--fs));color:var(--mut);line-height:1.6}
 .agebtn .agedone{color:var(--acc2);font-weight:600}
 
+
+/* ================= 學齡前專區：家長檢視之後的調整 ================= */
+/* 單元最上面的「先做這個」：一句話、幾分鐘、要不要放音樂 */
+/* 專區單元：「先做這個」下面的「記住這一句」——做法的要領，比說明區的研究重要，所以不收起來 */
+.zkey{margin:12px 0 6px;padding:2px 0 2px 14px;border-left:3px solid var(--acc);font-size:calc(15px*var(--fs));line-height:1.75}
+.zkeyl{display:block;font-size:calc(12px*var(--fs));font-weight:700;color:var(--acc);letter-spacing:.04em;margin-bottom:2px}
+.quick{margin:14px 0 8px;padding:14px 16px;border:2px solid var(--acc);border-radius:12px;background:var(--bg)}
+.qk-h{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:4px}
+.qk-t{font-size:calc(17px*var(--fs));font-weight:650;line-height:1.6}
+.quick .how{margin:10px 0 0}
+.quick .rowbtns{margin-top:10px}
+.jumpto,.card h3[id]{scroll-margin-top:84px}
+
+/* 每項活動底下：要不要放音樂、放哪一首 */
+.how{margin:7px 0 2px 25px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.howt{font-size:calc(13px*var(--fs));color:var(--mut);font-weight:600;line-height:1.5}
+.howb{display:flex;flex-wrap:wrap;gap:6px}
+.play.howplay{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;
+  font-size:calc(13px*var(--fs));white-space:normal;text-align:left;line-height:1.4}
+.play.howplay:hover{text-decoration:none}
+/* 勾完「先做這個」才出現的「這個單元做完了」 */
+.mkdone{display:none;margin:8px 0 2px 25px}
+.chk li.must.dn .mkdone,.mkdone.on{display:inline-flex;align-items:center}
+@media(max-width:900px){ .play.howplay{min-height:44px} }
+@media(max-width:520px){ .how,.mkdone{margin-left:32px} .quick .how{margin-left:0} }
+
+/* 研究與出處的說明區（專區預設關著）：右邊寫明「點開／收起」，不只靠一個小箭頭 */
+.theory.zt>summary::after{content:"點開";margin-left:auto;flex:none;font-size:calc(12px*var(--fs));font-weight:650;
+  color:var(--acc);border:1px solid var(--acc2);border-radius:999px;padding:1px 11px}
+.theory.zt[open]>summary::after{content:"收起"}
+.tierkey{font-size:calc(12.5px*var(--fs));color:var(--mut);margin:12px 0 4px;line-height:2.1}
+.tierkey .hint{display:inline;margin:0 0 0 4px}
+
+/* 點【史】【析】【選】跳出的說明 */
+.tiptip{position:absolute;z-index:85;display:none;background:var(--fg);color:var(--bg);border-radius:10px;
+  padding:10px 13px;font-size:calc(13px*var(--fs));line-height:1.65;box-shadow:0 8px 28px -8px rgba(0,0,0,.45)}
+.tiptip.on{display:block}
+.tiptip b{display:block;margin-bottom:2px}
+.tipv{display:block;margin-top:5px;opacity:.8;font-size:calc(12px*var(--fs))}
+
+/* 播放鈕正下方的一行：會打開搜尋結果、螢幕朝下、音量 */
+.playhint{font-size:calc(12.5px*var(--fs));color:var(--mut);margin:8px 2px 2px;line-height:1.65}
+.playhint b{color:var(--fg)}
+.pvol{color:var(--fg);background:var(--lifeBg);border-left:3px solid var(--life);padding:6px 10px;
+  border-radius:0 7px 7px 0;margin-bottom:6px}
+.hint .safelink{display:inline-flex;margin:6px 0 0;white-space:normal;text-align:left}
+
+/* 大人課首頁最上面一行：家裡有小小孩？ */
+.zline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;text-align:left;margin:0 0 14px;
+  padding:10px 14px;border:1px dashed var(--acc2);border-radius:10px;background:var(--bg2);color:var(--fg);
+  font-size:calc(14px*var(--fs));line-height:1.5;min-height:44px}
+.zline b{color:var(--acc)}
+.zline .ci{color:var(--acc)}
+.zline:hover{border-style:solid}
+/* 從專區點到大人的課：最上面一條「← 回學齡前專區」 */
+.zret{display:flex;gap:8px;align-items:stretch;margin:0 0 14px}
+.zret .iconbtn.on{flex:1;min-width:0;white-space:normal;text-align:left;font-size:calc(14px*var(--fs));font-weight:650;padding:9px 14px}
+.zret .zretx{flex:none}
+.xnote{font-weight:400;color:var(--mut);margin-left:4px}
+
+/* 專區首頁：上次看到、兩個捷徑、傳給家人 */
+.lastu{margin:0 0 12px}
+.agesmore{margin-top:10px}
+.sharebox{margin-top:20px;padding-top:16px;border-top:1px dashed var(--line)}
+.sharebox .rowbtns{margin-top:8px}
+
+/* 搜尋：專區裡大人課的結果只用一行小字 */
+.othr{margin-top:12px}
+.othr .wlink{margin:3px 3px 0 0}
+
+/* 參考資料：目錄、每條後面「→ 單元 3」的按鈕、外部連結的觸控範圍 */
+.toc{margin:10px 0 6px}
+.toc .wlink,.reftail .wlink{white-space:normal;text-align:left}
+.reftail .wlink{margin:2px 3px 2px 0}
+#p-refs li{margin:4px 0}
+#p-refs li a{display:inline-block;padding:3px 0}
+@media(max-width:900px){ #p-refs li a{padding:9px 0} }
+
+/* 表格改成一列一張卡（安全頁的螢幕時間表）：手機上四欄原本只看得到兩欄 */
+.tw.cards table{min-width:0}
+@media(max-width:640px){
+  .tw.cards table,.tw.cards tbody,.tw.cards tr,.tw.cards td{display:block;width:auto}
+  .tw.cards thead{display:none}
+  .tw.cards tr{border:1px solid var(--line);border-radius:9px;margin:0 0 10px;overflow:hidden}
+  .tw.cards td{border:0;border-top:1px solid var(--line)}
+  .tw.cards td:first-child{border-top:0;background:var(--sel);font-weight:700}
+  .tw.cards td:not(:first-child)::before{content:attr(data-label);display:block;font-size:calc(11.5px*var(--fs));
+    color:var(--mut);font-weight:700}
+}
+
+/* 設定面板的勾選項：方框和字都放大，整列可點 */
+.fld label:has(>input[type=checkbox]){display:flex;gap:10px;align-items:flex-start;font-size:calc(14px*var(--fs));
+  color:var(--fg);cursor:pointer;min-height:44px;margin-bottom:0}
+.fld input[type=checkbox]{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--acc)}
+
+/* 搜尋框旁邊的 🔍 是 label：點它就能打字 */
+.sico{cursor:text;display:inline-flex;align-items:center}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#menuBtn .lbl{display:none}
+
+/* 大字級的手機：搜尋框平常縮成一顆 🔍（原本被擠到只剩 66px），點了才展開並讓出 ★ ⚙；
+   ☰ 旁邊寫「選單」兩個字。版本底下的按鈕改成一顆一列。 */
+@media(max-width:640px){
+  html.bigtext .topbar:not(.sopen) .search{flex:0 0 auto;padding:9px 12px}
+  html.bigtext .topbar:not(.sopen) .search input{flex:0 0 0;width:0;padding:0}
+  html.bigtext .topbar.sopen #favBtn,html.bigtext .topbar.sopen #setBtn,html.bigtext .topbar.sopen #menuBtn .lbl{display:none}
+  html.bigtext .topbar #menuBtn .lbl{display:inline}
+  html.bigtext .topbar .menubtn{flex:none}
+  html.bigtext .topbar .search{margin-right:auto}
+  html.bigtext .vmore .rowbtns{flex-direction:column;align-items:stretch}
+}
+@media print{ .quick .rowbtns,.how,.mkdone,.playhint,.zret,.zline,.sharebox,.tiptip{display:none!important} }
+
 </style>
 <!-- 鍵盤使用者按第一下 Tab 就會看到這個，可以直接跳過整排側邊欄 -->
 <a class="skip" href="#content">跳到主內容</a>
@@ -754,9 +883,9 @@ th{background:var(--sel);font-weight:700;font-size:calc(13px*var(--fs));white-sp
 
   <main class="main">
     <div class="topbar">
-      <button class="iconbtn menubtn" id="menuBtn" aria-label="開啟選單" aria-controls="side" aria-expanded="false">☰</button>
+      <button class="iconbtn menubtn" id="menuBtn" aria-label="開啟選單" aria-controls="side" aria-expanded="false">☰<span class="lbl"> 選單</span></button>
       <div class="search">
-        <span aria-hidden="true">🔍</span>
+        <label for="q" class="sico"><span aria-hidden="true">🔍</span><span class="vh">搜尋</span></label>
         <input id="q" type="search" placeholder="搜尋曲目、作曲家、演奏家…（Esc 清除）" autocomplete="off">
       </div>
       <button class="iconbtn" id="favBtn" aria-label="重聽區">★<span class="lbl"> 重聽區</span> (0)</button>
@@ -6666,12 +6795,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // 畫面用語：三門課的「本週任務」「自我檢核」在這裡改成大人帶孩子玩的說法
   K.words = {
     task: "親子活動",
-    tasks: "親子活動總覽",
+    tasks: "三個親子活動：完整做法",
     checks: "觀察看看",
     works: "這個單元的曲子",
     concept: "為什麼這樣玩",
-    theory: "給大人看：為什麼這樣玩",
-    cross: "大人想自己多聽一點：另外三門課"
+    // 說明區預設關著（研究和出處），要看的大人點開；「點開／收起」的提示由樣式畫在右邊
+    theory: "為什麼這樣玩？研究和出處",
+    cross: "大人想自己多聽一點：另外三門課",
+    goal: "這個年齡段的重點",
+    // 「必做」聽起來像作業，家長檢視時說看了有壓力
+    must: "先做這個",
+    markDone: "✓ 這個單元做完了",
+    bgName: "這首曲子的小故事",
+    copyAny: "都找不到？複製歌名去搜尋",
+    // 「重聽區」有家長第一眼讀成耳朵「重聽」
+    favName: "愛聽的歌",
+    favIntro: "孩子特別喜歡的歌，點曲名旁邊的 ☆ 收進來，要放的時候不用再找。三門大人的課收藏的曲子也會列在這裡。",
+    favEmpty: "還沒有收藏。孩子聽了特別開心、一直要再聽的歌，點曲名旁邊的 ☆，就會收在這裡。<br><br>下次要放，直接從這裡按播放；旁邊的「看玩法」會帶你回到那個單元。"
   };
 
   K.core = {
@@ -6723,10 +6863,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         "<b>重點不是放音樂給孩子聽，是大人陪著一起唱、一起動。</b>每個單元有三個親子活動，第一個最簡單，5–10 分鐘就能做完。",
       stats: [["12", "個單元"], ["$works", "首曲子"], ["3", "個年齡段"], ["10", "分鐘就夠"]],
       guide: "<b>每個單元怎麼用</b><br>" +
-        "1. 先看「給大人看：為什麼這樣玩」，一分鐘就讀完<br>" +
-        "2. 做第一個親子活動就好。很多活動不用放音樂——<b>你唱就可以</b><br>" +
+        "1. 打開單元，最上面的「<b>先做這個</b>」就是今天要玩的，一句話、幾分鐘<br>" +
+        "2. 很多活動不用放音樂——<b>你唱就可以</b>；要放的，旁邊就有播放鈕<br>" +
         "3. 要放音樂時：<b>大人先找好、按下播放，再把手機螢幕朝下</b>；音量小到說話不用提高聲音<br>" +
-        "4. 孩子沒興趣就停，明天再試。<b>沒反應也沒關係</b>",
+        "4. 孩子沒興趣就停，明天再試。<b>沒反應也沒關係</b>。想知道為什麼這樣玩，單元裡有一格可以點開",
+      // 年齡按鈕下面的兩個捷徑
+      agesMore: [
+        ["p-together", "家裡有兩個不同年紀的孩子 →"],
+        ["unit-7", "阿公阿嬤帶孫：從〈天黑黑〉開始 →"]
+      ],
+      // 首頁最下面「把專區傳給家人」：傳的是專區自己的網址，LINE 預覽會是專區的標題和圖
+      share: {
+        title: "把專區傳給家人",
+        btn: "📤 傳給家人（LINE、訊息）",
+        path: "kids/",
+        shareTitle: "學齡前音樂專區｜0–6 歲，大人陪著一起唱、一起玩",
+        shareText: "每天 10 分鐘，不用懂音樂。打開就是學齡前專區。",
+        hint: "傳出去的連結會直接打開學齡前專區，不會先看到古典音樂課。阿公阿嬤、保母都可以用。"
+      },
       buttons: [
         ["p-start", "先讀這一頁：每天 10 分鐘怎麼玩", true],
         ["p-safe", "放音樂前先看：音量、螢幕與安全"],
@@ -6780,7 +6934,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    搜尋字串都含曲名或演出者，同一首內不重複。
    古典曲目的錄音沿用本站古典課已查核的版本。
    歌詞：有作者的歌不放歌詞；傳統念謠最多只引第一句。
-   注意：versions[].w 會被跳脫，不能放 HTML。 */
+   注意：versions[].w 會被跳脫，不能放 HTML。
+   vol：曲子本身會突然或越來越大聲的，寫一句音量提醒，顯示在播放鈕正下方
+   （家長按下播放的那一刻要看得到，不能只寫在「小故事」裡）。 */
 (function () {
   var K = (window.COURSES = window.COURSES || {}).kids;
 
@@ -6973,6 +7129,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     bg: "葛利格為易卜生的詩劇《皮爾金》寫的劇場配樂（1876 年首演），後來選進《皮爾金組曲》。劇中主角闖進山妖國王的宮殿，山妖們越來越激動。<b>整首只有一小段旋律，一直重複、越來越快、越來越大聲</b>。好玩的是，葛利格本人並不喜歡這一段，還寫信抱怨過。",
     life: "很多人不知道曲名，但一聽就認得。",
     pick: "大約兩分半鐘，從很小聲、很慢開始。<b>先在開頭把音量調好</b>，最後大聲時不要再調大。",
+    vol: "這首會<b>越來越大聲</b>：在開頭把音量調小，最後大聲的時候不要再調大。",
     versions: [
       { p: "Neeme Järvi / Gothenburg SO", l: "DG", y: 1987, qa: "hifi", t: ["ref"], q: "Grieg In the Hall of the Mountain King Neeme Jarvi", w: "北歐樂團的代表錄音，收在《皮爾金》配樂的錄音裡。" },
       { p: "Paavo Järvi / Estonian National SO", l: "Virgin／Erato", y: 2005, qa: "hires", t: [], q: "Grieg Peer Gynt Mountain King Paavo Jarvi", w: "比較新的錄音，聲音清楚。" }
@@ -6997,6 +7154,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     q: "Haydn Symphony 94 Surprise Andante",
     bg: "海頓 1792 年在倫敦首演的交響曲。第二樂章開頭是很輕、很小聲的簡單旋律，<b>重複一次時，突然全團大聲「碰！」</b>——「驚愕」這個名字就是這樣來的。常聽到「為了叫醒打瞌睡的聽眾」的說法，但據海頓晚年告訴傳記作者葛利辛格（Griesinger）的說法，他是想用新鮮的東西讓倫敦的聽眾驚喜。之後同一段旋律還會再出現四次，每次換一種樣子。",
     pick: "只聽第二樂章（大約七、八分鐘）。<b>孩子最在意的是開頭半分鐘左右的那一聲</b>，聽完那裡就可以停。",
+    vol: "開頭很小聲，接著會<b>突然「碰！」一聲</b>：音量在開頭調好就好，不要因為開頭小聲就開很大。",
     versions: [
       { p: "Colin Davis / Concertgebouw", l: "Philips", y: 1981, qa: "hifi", t: ["ref", "modern"], q: "Haydn Symphony 94 Colin Davis", w: "現代樂器的標準版本。找專輯裡第 94 號的第二樂章（Andante）。" },
       { p: "Marc Minkowski / Les Musiciens du Louvre", l: "Naïve", y: 2009, qa: "hires", t: ["period"], q: "Haydn Symphony 94 Surprise Minkowski", w: "用古代樂器演奏，大小聲的對比更強烈，那一聲更嚇人。" }
@@ -7009,6 +7167,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     bg: "拉威爾 1928 年為舞者伊達．魯賓斯坦寫的芭蕾音樂。<b>大約十五分鐘裡，旋律和小鼓的節奏從頭到尾都不變</b>，變的只有「誰在演奏」和「多大聲」：一開始是小鼓輕輕地敲、長笛吹旋律，接著樂器一個一個加進來，最後整個樂團一起，非常大聲。",
     life: "1984 年冬季奧運，英國冰舞選手用這首曲子的節目拿下滿分金牌。",
     pick: "孩子不用聽完，<b>聽開頭一分鐘和最後一分鐘</b>比一比就好。大人有空，值得自己完整聽一次。",
+    vol: "從很小聲一路變到<b>很大聲</b>：在開頭把音量調好，跳到結尾之前不要調大。",
     versions: [
       { p: "Charles Dutoit / Montréal SO", l: "Decca", y: 1981, qa: "hifi", t: ["ref"], q: "Ravel Bolero Dutoit", w: "每件樂器加進來的時候都聽得很清楚。" }
     ]
@@ -7105,6 +7264,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    [] 表示這項活動不用放音樂。tw 的長度必須與 tasks 一致，build.js 會檢查。
    第 1 項活動是「必做」：在家 5–10 分鐘做得到，寫出孩子可能的反應，也寫「沒反應也沒關係」。
    「觀察看看」（checks）是大人的習慣與觀察，不是孩子的測驗。
+   quick 是單元最上面「先做這個」的一句話（第 1 項活動的縮寫，手機上一眼看完）。
+   how[i] 標出第 i 項活動要不要放音樂：sing／quiet＝不用放，play＝要放，either＝唱或放都行，
+   elder＝請長輩唱；要放的，活動底下直接出現那首曲子的播放鈕（照 tw[i]）。
+   寫成 { m: "play", t: "…" } 可以換掉預設的那一句說明。how 的長度必須與 tasks 一致，build.js 會檢查。
    概念段落一律標 tier：史＝研究與官方建議，析＝專家通說，選＝編者建議。 */
 (function () {
   var K = (window.COURSES = window.COURSES || {}).kids;
@@ -7115,6 +7278,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   {
     n: 1, m: "k1", title: "唱給寶寶聽", en: "Sing to Your Baby",
     tw: [["k-yaoying", "k-brahms-lullaby"], ["k-brahms-lullaby"], ["k-yaoying"]],
+    quick: "抱著寶寶、臉對著臉，慢慢唱一首你會的歌，唱兩遍。",
+    how: ["sing", "play", "elder"],
     banner: "這個單元只有一件事：<b>你唱，寶寶聽</b>。不用會唱歌、不用記歌詞，走音也沒關係。對寶寶來說，最好聽的聲音，就是每天抱他的那個人。",
     concept: [
       { tier: "史", t: "研究發現，6 個月大的寶寶<b>看媽媽唱歌的錄影，比看媽媽說話的錄影專注得更久</b>（Nakata 與 Trehub，2004）。另一個實驗裡，寶寶聽唱歌時能保持平靜的時間，大約是聽說話的兩倍（Corbeil、Trehub 與 Peretz，2016）。" },
@@ -7140,11 +7305,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   {
     n: 2, m: "k1", title: "輕輕搖、慢慢哄", en: "Rock Gently, Soothe Slowly",
     tw: [["k-summertime", "k-traumerei"], ["k-summertime"], ["k-traumerei"]],
+    quick: "睡前抱穩寶寶，一邊慢慢唱或哼，一邊左右輕輕搖。",
+    how: ["sing", "play", "play"],
     banner: "搖籃曲是全世界都有的歌。這個單元學兩件事：<b>用歌聲和慢慢的搖晃讓寶寶放鬆</b>，以及<b>搖的時候一定要記得的安全原則</b>。",
     concept: [
       { tier: "史", t: "哈佛大學的研究者讓 144 位美國寶寶（約 7 個月大）聽<b>從沒聽過的外國歌曲</b>。寶寶聽到外國的搖籃曲時，心跳變慢、瞳孔變小，比聽其他種類的歌更放鬆（Bainbridge 等人，2021）。搖籃曲的慢、輕、重複，似乎有一些各國共通的地方。" },
       { tier: "選", t: "所以不必找「專門的寶寶音樂」。<b>慢、輕、一直重複</b>的歌都合適：舒曼的鋼琴小品、爵士歌手唱的〈Summertime〉，或你小時候聽過的台語、客語搖囝仔歌。" },
-      { tier: "史", t: "<b>搖的時候要注意</b>：國民健康署提醒安撫哭鬧寶寶的「3不2要」——<b>不亂晃</b>（不要抓著腋下猛搖、不要放在大腿上劇烈晃動）、<b>不拋接</b>、<b>不撞擊</b>；<b>要支撐</b>（抱起時雙手托住頭和脖子）、<b>要耐心</b>（一時安撫不了，可以換人接手，或用寶寶喜歡的玩具、音樂轉移注意力）。劇烈搖晃可能造成嚴重的腦傷；衛福部引述兒科醫學會的說明：日常抱著輕輕搖、和寶寶玩時的輕微晃動，通常不會造成傷害。" },
+      { tier: "史", t: "<b>抱著輕輕搖是可以的</b>：衛福部引述兒科醫學會的說明，日常抱著輕輕搖、和寶寶玩時的輕微晃動，通常不會造成傷害。要避免的是<b>劇烈搖晃</b>，那可能造成嚴重的腦傷。國民健康署提醒安撫哭鬧寶寶的「3不2要」——<b>不亂晃</b>（不要抓著腋下猛搖、不要放在大腿上劇烈晃動）、<b>不拋接</b>、<b>不撞擊</b>；<b>要支撐</b>（抱起時雙手托住頭和脖子）、<b>要耐心</b>（一時安撫不了，可以換人接手，或用寶寶喜歡的玩具、音樂轉移注意力）。" },
       { tier: "史選", t: "國健署也建議先想想寶寶哭鬧的「5 問」：是不是餓了、尿布濕了、想睡了、肚子脹氣、想撒嬌。唱歌是安撫的方法之一，不是萬靈丹——<b>哭得停不下來，不是你唱得不好</b>。" }
     ],
     key: "<b>輕輕搖、慢慢唱</b>：搖的速度跟著歌，比走路還慢；手一定托住頭和脖子。",
@@ -7169,6 +7336,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   {
     n: 3, m: "k1", title: "咿咿呀呀，一來一往", en: "Baby Babble, Back and Forth",
     tw: [[], ["k-twinkle"], ["k-huojingu"]],
+    quick: "寶寶出聲，你就學他出聲，然後停下來等他回你。",
+    how: [{ m: "quiet", t: "🎤 不用放音樂" }, { m: "either", t: "🎤 你唱就好；想先記旋律，放一次聽聽開頭" }, "either"],
     banner: "寶寶「啊—」一聲，你也「啊—」一聲，然後等他。<b>這是最早的對話，也是最早的合唱。</b>這個單元練習的是「等」：唱一句，停下來，看寶寶怎麼回你。",
     concept: [
       { tier: "史選", t: "清華大學幼兒教育學系周育如教授的書叫《聽寶寶說話》（親子天下，增訂版 2021）。依書籍介紹，書裡從親職、腦力、學習、情緒、品格五個方向，談 0–6 歲孩子的發展。<b>她談的是說話與互動，不是音樂</b>；本單元把「先聽寶寶、再回應」用在聲音遊戲上，這是編者的延伸。" },
@@ -7198,6 +7367,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   {
     n: 4, m: "k2", title: "拍拍手、踏踏腳", en: "Clap and Stomp: Finding the Beat",
     tw: [["k-dianakao"], ["k-radetzky"], ["k-liangzhi"]],
+    quick: "讓孩子坐在你腿上，一邊念〈點仔膠〉，一邊跟著拍子輕輕顛。",
+    how: ["either", "play", "sing"],
     banner: "音樂底下有一個一直在走的「拍子」，像心跳、像走路。這個單元用身體找拍子：<b>坐在腿上顛、拍手、踏步</b>。",
     concept: [
       { tier: "史", t: "加拿大麥克馬斯特大學的研究：14 個月大的寶寶被大人抱著，<b>跟另一位大人一起照著音樂的拍子上下彈</b>；動作同步的寶寶，之後比較願意幫那位大人撿起掉在地上的東西（Cirelli、Einarson 與 Trainor，2014）。一起動，似乎會拉近人和人的距離。" },
@@ -7226,6 +7397,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   {
     n: 5, m: "k2", title: "停停走走", en: "Stop and Go",
     tw: [["k-hungarian5", "k-linus"], ["k-hungarian5"], ["k-linus"]],
+    quick: "跟著音樂走路；音樂一停，大家就當木頭人。",
+    how: [{ m: "either", t: "🎵 放一首孩子喜歡的曲子，或你自己唱" }, "play", "play"],
     banner: "音樂一停，大家就變成木頭人。幾乎每個孩子都喜歡這個遊戲，它練的是一件很重要的事：<b>聽到了，身體能停下來</b>。",
     concept: [
       { tier: "史", t: "清華大學 2025 年的新聞稿介紹周育如教授與郭崇涵副教授的研究：在一百多位 4–6 歲的孩子身上，<b>自我控制能力比較好的孩子，攻擊行為比較少、也比較會分享和幫忙</b>（論文發表於《Behavioral and Brain Functions》，2024）。新聞稿和媒體報導也提到，周教授正在清大附幼試驗用<b>聽音樂、跟著節奏打拍子、跳舞</b>的活動，幫孩子練習控制自己的行為和情緒；報導說效果不錯，但編者還沒看到這部分正式發表的結果。" },
@@ -7251,6 +7424,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   {
     n: 6, m: "k2", title: "動物來了", en: "Here Come the Animals",
     tw: [["k-carnival"], ["k-carnival"], ["k-bailusi"]],
+    quick: "放〈大象〉和〈袋鼠〉，和孩子一起學動物走路。",
+    how: ["play", "play", "either"],
     banner: "大象走路很重，袋鼠一跳一跳，烏龜慢慢爬。作曲家用樂器扮演動物——<b>你和孩子用身體扮演</b>。",
     concept: [
       { tier: "史", t: "聖桑 1886 年為朋友的私人聚會寫了《動物狂歡節》，共 14 段，每段一種動物或角色。他生前不准這部作品出版（只准〈天鵝〉單獨演出），直到他過世後的 1922 年才出版，結果成了他最有名的作品。" },
@@ -7289,7 +7464,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   {
     n: 7, m: "k2", title: "阿公阿嬤的歌：母語念謠", en: "Grandparents' Songs in Our Mother Tongues",
     tw: [["k-tianoo", "k-guetgong"], ["k-tianoo"], ["k-guetgong"]],
-    banner: "很多阿公阿嬤小時候是念著〈天黑黑〉〈月光光〉長大的。這個單元請家裡的長輩當老師：<b>用台語、客語、族語，念給孫子聽</b>。",
+    quick: "請家裡的長輩，念或唱一首他小時候的歌給孩子聽。",
+    how: ["elder", { m: "either", t: "🎤 一起念；不會念的話，放音樂跟著學" }, "either"],
+    banner: "很多阿公阿嬤小時候是念著〈天黑黑〉〈月光光〉長大的。這個單元請家裡的長輩當老師：<b>用台語、客語、族語，念給孫子聽</b>。<br>阿公阿嬤自己帶孫的話：下面寫「請長輩念」的地方，<b>長輩就是你</b>——直接念給孫子聽就好。",
     concept: [
       { tier: "史", t: "〈天黑黑〉（也寫作〈天烏烏〉）原本是閩南語念謠，各地有不同版本。現在最常唱的旋律，據維基百科等資料，是作曲家林福裕依照念謠的語調譜成，1965 年收錄在幸福男聲合唱團的唱片裡。歌詞講阿公挖到泥鰍，阿公想煮鹹、阿嬤想煮淡，兩人吵到把鍋子打破。" },
       { tier: "史析", t: "〈月光光〉是客家人流傳最廣的童謠之一，開頭常是「月光光，秀才郎」；來源已經不可考，一代一代口耳相傳。閩南語、廣東話也都有自己的〈月光光〉。" },
@@ -7319,6 +7496,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   {
     n: 8, m: "k3", title: "快快慢慢", en: "Fast and Slow",
     tw: [["k-mountain-king"], ["k-cancan", "k-carnival"], []],
+    quick: "放〈山魔王的宮殿〉，音樂越來越快，腳步也越來越快。",
+    how: ["play", "play", { m: "quiet", t: "🎤 不用放音樂，大人唱" }],
     banner: "同一段旋律，可以快得像跑步，也可以慢得像烏龜。這個單元用身體聽「速度」：<b>音樂變快，我們變快；音樂變慢，我們變慢</b>。",
     concept: [
       { tier: "史", t: "〈山魔王的宮殿〉是葛利格為易卜生的詩劇《皮爾金》寫的配樂（1876 年首演）。整首只有一小段旋律，一直重複，<b>越來越快、越來越大聲</b>，最後像被山妖追著跑。好玩的是，葛利格自己並不喜歡這一段，還寫信抱怨過。" },
@@ -7347,6 +7526,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   {
     n: 9, m: "k3", title: "大聲小聲", en: "Loud and Soft",
     tw: [["k-surprise"], ["k-bolero"], []],
+    quick: "放海頓《驚愕》，大家蹲著聽，聽到「碰！」就跳起來。",
+    how: ["play", "play", { m: "quiet", t: "🎤 不用放音樂，大人唱" }],
     banner: "音樂裡的大聲和小聲，是作曲家故意寫的。這個單元玩一首「突然大聲」和一首「慢慢變大聲」的曲子——<b>但手機音量一直保持小聲</b>。",
     concept: [
       { tier: "史析", t: "海頓的《驚愕》交響曲（第 94 號，1792 年在倫敦首演）第二樂章，一開始是很輕、很小聲的旋律，<b>然後突然「碰！」一聲全團大聲</b>。流傳最廣的說法是「為了叫醒打瞌睡的聽眾」；但據海頓晚年告訴傳記作者的說法，他是想<b>用新鮮的東西讓聽眾驚喜</b>。" },
@@ -7376,6 +7557,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   {
     n: 10, m: "k3", title: "用故事聽樂器", en: "Stories That Introduce Instruments",
     tw: [["k-peter"], ["k-peter"], ["k-ypg"]],
+    quick: "放《彼得與狼》的開頭，每出現一個角色就按暫停，一起學牠。",
+    how: ["play", "play", "play"],
     banner: "小鳥是長笛，鴨子是雙簧管，大野狼是法國號。《彼得與狼》用故事帶孩子認識樂器——<b>最好的旁白，是你</b>。",
     concept: [
       { tier: "史", t: "普羅高菲夫 1936 年受莫斯科一家兒童劇院委託，寫了《彼得與狼》，<b>目的就是讓孩子認識樂器</b>。故事和旁白也是他自己寫的。每個角色都由固定的樂器扮演（見下表），這是他寫在樂譜上的安排，不是後人的解釋。" },
@@ -7417,6 +7600,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   {
     n: 11, m: "k3", title: "同一首歌，換一件衣服", en: "Same Song, New Clothes",
     tw: [["k-mahler1"], ["k-sugarplum", "k-sugarrum"], ["k-twinkle"]],
+    quick: "先唱〈兩隻老虎〉，再聽馬勒把它變成慢慢的、難過的樣子。",
+    how: [{ m: "play", t: "🎵 先一起唱〈兩隻老虎〉，再放音樂" }, "play", "play"],
     banner: "〈兩隻老虎〉可以變成悲傷的慢歌，芭蕾舞曲可以變成爵士，〈小星星〉可以變成莫札特的鋼琴曲。這個單元玩「<b>認出老朋友</b>」：聽聽同一首歌換了什麼衣服。",
     concept: [
       { tier: "史", t: "〈兩隻老虎〉的旋律是法國童謠〈Frère Jacques〉。馬勒在第一號交響曲（1889 年首演）的第三樂章，<b>把它改成小調、放慢，變成像送葬隊伍的慢歌</b>，開頭由定音鼓和一把低音提琴獨奏。" },
@@ -7446,6 +7631,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   {
     n: 12, m: "k3", title: "一起來做音樂", en: "Let's Make Music Together",
     tw: [[], ["k-atisket"], ["k-typewriter"]],
+    quick: "用空寶特瓶和米做一個沙鈴，一起搖、一起唱。",
+    how: [{ m: "quiet", t: "🎤 不用放音樂，唱一首孩子熟的歌" }, "play", "play"],
     banner: "最後一個單元，換孩子當樂手：<b>用家裡的東西做樂器，跟著音樂一起敲、一起搖</b>。做得好不好不重要，一起做才重要。",
     concept: [
       { tier: "史", t: "德國馬克斯普朗克研究所的研究：4 歲的孩子一起唱歌、玩音樂遊戲之後，和玩沒有音樂的遊戲的孩子相比，<b>比較願意互相幫忙、合作</b>（Kirschner 與 Tomasello，2010）。不過 2021 年另一組研究者在幼兒園重做類似的實驗，<b>沒有看到同樣的效果</b>（Baier 等人）。所以目前只能說：可能有幫助，還不確定。" },
@@ -7478,12 +7665,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 <script>
 /* 學齡前專區．參考頁面（資料驅動，由 app.js 的 pageHTML() 渲染）
-   appendix: true 的頁面排在側邊欄的「附錄」區。
+   appendix: true 的頁面排在側邊欄的「附錄」區；top: true 的排在單元前面（安全須知）。
+   nav：側邊欄用的短名稱（標題太長，手機選單裡會被截掉）。
+   toc: true：頁面最上面列出各節（h3）當目錄。linkRefs: true：清單每一條後面的「→ 單元 3、常見說法」
+   變成可以點的按鈕，單元頁最下面「這個單元的出處」也是從這裡整理出來的。
+   { ages: true }：放一排年齡按鈕（和專區首頁同一組）。table 加 cards: true，手機上一列變成一張卡片。
    注意：folds[].t 會被跳脫，只能放純文字；folds[].sub、p、ul 等可以放 HTML。 */
 (function () {
   var K = (window.COURSES = window.COURSES || {}).kids;
   var core = K.core;
   var A = function (url, text) { return '<a href="' + url + '" target="_blank" rel="noopener">' + text + "</a>"; };
+  // 專區裡的頁內連結（到單元或另一頁）
+  var GO = function (v, text) { return ' <button class="wlink" data-go="' + v + '">' + text + " →</button>"; };
+  // 連到大人的課（到了那邊，最上面有「← 回學齡前專區」）
+  var X = function (hash, text) { return '<a class="xlink" href="#' + hash + '">' + text + " →</a>"; };
 
   K.pages = [
   /* ---------------------------------------------------------------- */
@@ -7526,75 +7721,90 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           { tier: "選", p: "很多孩子聽音樂時<b>看起來沒在聽，其實有</b>：他可能停下手上的動作、盯著你看，或過幾天突然自己哼出來。也可能那天累了、餓了。換個時間再試，或換一首。" },
           { tier: "史", p: "如果你擔心的是<b>聽力</b>，而不是喜不喜歡音樂：兒童健康手冊的家長紀錄事項裡，2 歲以下有「聽力簡易居家行為量表」，家長可以自己勾；勾「否」超過 3 項，衛福部建議帶去做聽力篩檢。也可以直接問小兒科醫師。" } ] },
         { t: "家裡有不同年紀的孩子", blocks: [
-          { tier: "選", p: "挑大孩子的活動，請他當「小老師」帶弟弟妹妹——3–6 歲的孩子很喜歡示範。小的孩子抱在身上一起動就好。〈兩隻老虎〉〈天黑黑〉這種全家都會的歌，最適合一起玩。" } ] },
+          { tier: "選", p: "挑大孩子的活動，請他當「小老師」帶弟弟妹妹——3–6 歲的孩子很喜歡示範。小的孩子抱在身上一起動就好。〈兩隻老虎〉〈天黑黑〉這種全家都會的歌，最適合一起玩。" },
+          { p: GO("p-together", "哪些活動適合兩個孩子一起玩") } ] },
         { t: "為什麼播放按鈕預設是 YouTube？", blocks: [
           { tier: "選", p: "因為最常用這個專區的人——包括阿公阿嬤——不一定有 KKBOX 帳號。YouTube 免費、不用登入，台語童謠的版本也比較多。缺點是<b>會播影片、會自動播放下一支、有廣告</b>，所以請記得三句話：<b>大人先找好、按播放、螢幕朝下；關掉自動播放；廣告出現先調小聲。</b>" },
           { p: "家裡有 KKBOX 的話，到 <b>⚙ 設定 → 播放平台</b> 改成 KKBOX——只有聲音，孩子比較不會被畫面吸引。每首曲子兩個平台的按鈕都有。" } ] },
         { t: "這個專區是誰寫的？", blocks: [
           { p: "本專區由編者整理公開的研究、官方建議與專家文章寫成，<b>沒有經過幼教老師、醫師或語言治療師審閱</b>，不能取代他們的個別建議。引用的研究都寫了作者和年份，完整清單在「參考資料」。" },
           { p: "每一段前面都標了來源的種類：【史】有出處的事實、研究結果或官方建議；【析】專家通說，或只有初步、相關性結果的研究；【選】編者的建議。" } ] }
-      ] }
+      ] },
+
+      // 讀完這一頁，直接選孩子的年齡開始——原本讀完只能回首頁或打開選單找
+      { h3: "讀完了？選孩子的年齡，從那裡開始" },
+      { ages: true },
+      { p: "家裡有兩個不同年紀的孩子：" + GO("p-together", "兩個孩子一起玩") }
     ]
   },
 
   /* ---------------------------------------------------------------- */
   {
-    id: "p-safe", icon: "安", title: "放音樂前先看：音量、螢幕與安全", en: "Before You Press Play · Volume, Screens & Safety",
+    id: "p-safe", icon: "安", title: "放音樂前先看：音量、螢幕與安全", nav: "放音樂前先看（安全）", top: true,
+    en: "Before You Press Play · Volume, Screens & Safety",
     blocks: [
-      { p: "和孩子一起聽音樂時，最常被問到的安全問題整理在這一頁。<b>先看下面四句話，有疑問再點開細節。</b>" },
+      { p: "和孩子一起聽音樂時，最常被問到的安全問題整理在這一頁。<b>先看下面四句話，有疑問再點開細節</b>——每一格的標題就是結論。" },
       { banner: "<b>四句話：</b><br>① 音量小到大人不用提高聲音就能說話<br>② 要放音樂時，手機螢幕朝下<br>③ 抱著搖的時候托住頭和脖子，動作小而慢<br>④ 自製樂器要封牢，大人在旁邊" },
+      { p: "<b>不用全部看完：</b>0–1 歲先看「音量」和「抱著搖」；1–3 歲先看「音量」和「螢幕」；3–6 歲先看「螢幕」和「自製樂器」。擔心聽力或說話，看最後一格。" },
 
-      { h3: "一、音量" },
-      { tier: "史", p: "世界衛生組織與國際電信聯盟訂的安全聆聽標準（H.870，2019），<b>兒童的建議上限比成人更低</b>：每週 40 小時、平均 75 分貝（成人是 80 分貝），並建議聽音樂的裝置提供家長控制音量的功能。" },
-      { tier: "選", p: "在家裡不用去量分貝。簡單的判斷法：<b>大人不用提高聲音就能說話，就是適合的音量。</b>放之前先在最小聲的段落調好，之後就不要再調大。" },
       { folds: [
-        { t: "耳機：0–6 歲建議不要戴", sub: "編者判斷", blocks: [
-          { tier: "選", p: "編者沒有找到官方「幾歲以下不能戴耳機」的明文，官方指引多半談的是音量上限。但本專區建議 0–6 歲<b>不要戴耳機聽音樂</b>：聲音直接進耳朵，大人不知道實際有多大聲，孩子也不會說「太大聲了」。用喇叭小聲放、大家一起聽，本來就比較好玩。" },
-          { tier: "史", p: "一定要用的時候（例如長途搭機）：美國國家耳聾與溝通障礙研究所（NIDCD）提醒，即使是標示「限音」的兒童耳機，大人仍要注意音量和使用時間；一項實測 6 款兒童耳機的研究也發現，標示「限音」的耳機接上筆電或 CD 音響時，有的音量仍然遠超過 85 分貝（Stone 等人，2019）。" } ] },
-        { t: "白噪音機、助眠機", blocks: [
-          { tier: "史", p: "美國一項研究測試市售的嬰兒助眠機：<b>開到最大聲時，在 30 公分處都超過 50 分貝</b>。研究者建議：放得離嬰兒床遠一點、不要放在床裡、用最小聲、不要長時間開著（Hugh 等人，2014）。" } ] },
-        { t: "會發出聲音的玩具", blocks: [
-          { tier: "析", p: "有些玩具樂器、發聲玩具其實很大聲，孩子又常把它拿得很近。美國聽力語言學會（ASHA）建議挑可以調音量或有開關的玩具，太吵的可以在喇叭上貼膠帶；美國加州大學爾灣分校醫療中心（UCI Health）的文章建議，用手臂伸直的距離試聽玩具的音量。" } ] },
-        { t: "帶孩子去音樂會、演唱會", blocks: [
-          { tier: "史", p: "世界衛生組織 2022 年為表演場館訂了安全聆聽的建議，包括控制音量、提供聽力保護、設置安靜區。美國兒科醫學會建議，太吵的場合就離開，或讓孩子戴耳罩；美國聽力語言學會也建議兒童用<b>耳罩，不要用耳塞</b>——耳塞是小東西，有噎到的風險。" },
-          { tier: "選", p: "第一次帶孩子聽現場，<b>挑專為幼兒或親子設計的場次</b>：時間短，有的可以隨時進出。坐在走道旁，孩子累了、怕了就離開。很吵的演唱會、跨年晚會，建議等孩子大一點再說。" } ] }
-      ] },
+        { t: "音量：大人不用提高聲音說話，就是對的音量", sub: "耳機、助眠機、玩具、音樂會", blocks: [
+          { tier: "選", p: "在家裡不用去量分貝。簡單的判斷法：<b>大人不用提高聲音就能說話，就是適合的音量。</b>放之前先在最小聲的段落調好，之後就不要再調大。" },
+          { tier: "史", p: "世界衛生組織與國際電信聯盟訂的安全聆聽標準（H.870，2019），<b>兒童的建議上限比成人更低</b>：每週 40 小時、平均 75 分貝（成人是 80 分貝），並建議聽音樂的裝置提供家長控制音量的功能。" },
+          { folds: [
+            { t: "耳機：0–6 歲建議不要戴", sub: "編者判斷", blocks: [
+              { tier: "選", p: "編者沒有找到官方「幾歲以下不能戴耳機」的明文，官方指引多半談的是音量上限。但本專區建議 0–6 歲<b>不要戴耳機聽音樂</b>：聲音直接進耳朵，大人不知道實際有多大聲，孩子也不會說「太大聲了」。用喇叭小聲放、大家一起聽，本來就比較好玩。" },
+              { tier: "史", p: "一定要用的時候（例如長途搭機）：美國國家耳聾與溝通障礙研究所（NIDCD）提醒，即使是標示「限音」的兒童耳機，大人仍要注意音量和使用時間；一項實測 6 款兒童耳機的研究也發現，標示「限音」的耳機接上筆電或 CD 音響時，有的音量仍然遠超過 85 分貝（Stone 等人，2019）。" } ] },
+            { t: "白噪音機、助眠機：離床遠一點、最小聲", blocks: [
+              { tier: "史", p: "美國一項研究測試市售的嬰兒助眠機：<b>開到最大聲時，在 30 公分處都超過 50 分貝</b>。研究者建議：放得離嬰兒床遠一點、不要放在床裡、用最小聲、不要長時間開著（Hugh 等人，2014）。" } ] },
+            { t: "會發出聲音的玩具：挑能調音量的", blocks: [
+              { tier: "析", p: "有些玩具樂器、發聲玩具其實很大聲，孩子又常把它拿得很近。美國聽力語言學會（ASHA）建議挑可以調音量或有開關的玩具，太吵的可以在喇叭上貼膠帶；美國加州大學爾灣分校醫療中心（UCI Health）的文章建議，用手臂伸直的距離試聽玩具的音量。" } ] },
+            { t: "音樂會、演唱會：挑親子場次，太吵就離開", blocks: [
+              { tier: "史", p: "世界衛生組織 2022 年為表演場館訂了安全聆聽的建議，包括控制音量、提供聽力保護、設置安靜區。美國兒科醫學會建議，太吵的場合就離開，或讓孩子戴耳罩；美國聽力語言學會也建議兒童用<b>耳罩，不要用耳塞</b>——耳塞是小東西，有噎到的風險。" },
+              { tier: "選", p: "第一次帶孩子聽現場，<b>挑專為幼兒或親子設計的場次</b>：時間短，有的可以隨時進出。坐在走道旁，孩子累了、怕了就離開。很吵的演唱會、跨年晚會，建議等孩子大一點再說。" } ] }
+          ] }
+        ] },
 
-      { h3: "二、螢幕" },
-      { p: "YouTube 會播影片，也會自動播放下一支。各單位對幼兒看螢幕的建議整理如下（這些建議談的是<b>看螢幕</b>的時間）：" },
-      { table: {
-        head: ["年齡", "世界衛生組織（2019）", "美國兒科醫學會（2016）", "衛福部"],
-        rows: [
-          ["未滿 1 歲半", "不建議看螢幕", "避免看螢幕（視訊通話除外）", "2 歲以下不看螢幕"],
-          ["1 歲半到 2 歲", "不建議看螢幕", "要看的話，挑優質的內容，大人陪著看", "2 歲以下不看螢幕"],
-          ["2–5 歲", "每天不超過 1 小時，越少越好（指引涵蓋到 4 歲）", "每天不超過 1 小時，大人陪著看", "每天不超過 1 小時；看 30 分鐘休息 10 分鐘"]
-        ] } },
-      { tier: "選", p: "本專區的做法：<b>大人先找好、按下播放，再把手機螢幕朝下</b>（或放在孩子看不到的高處）；關掉 YouTube 的自動播放；廣告出現時先調小聲。孩子一直想搶手機看畫面，就換成你自己唱。" },
-      { tier: "史", p: "電視開著當背景也有影響：一項用錄音器材記錄家中整天聲音的研究發現，電視聲音出現時，大人對孩子說的話、孩子自己發出的聲音、一來一往的對話都比較少（Christakis 等人，2009）。沒人在看，就關掉。" },
-      { tier: "析", p: "清華大學周育如教授在親子天下的文章〈6種陪玩方法，取代手機養小孩〉中提到，用手機影片哄孩子，會讓孩子變成被動的接收者；她建議的替代方式裡，包括聽音樂這類感官遊戲（依轉載文章的摘要）。" },
+        { t: "螢幕：放音樂時，手機螢幕朝下", sub: "各單位的螢幕時間建議", blocks: [
+          { tier: "選", p: "本專區的做法：<b>大人先找好、按下播放，再把手機螢幕朝下</b>（或放在孩子看不到的高處）；關掉 YouTube 的自動播放；廣告出現時先調小聲。孩子一直想搶手機看畫面，就換成你自己唱。" },
+          { p: "YouTube 會播影片，也會自動播放下一支。各單位對幼兒看螢幕的建議整理如下（這些建議談的是<b>看螢幕</b>的時間）：" },
+          { table: { cards: true,
+            head: ["年齡", "衛福部", "世界衛生組織（2019）", "美國兒科醫學會（2016）"],
+            rows: [
+              ["未滿 1 歲半", "2 歲以下不看螢幕", "不建議看螢幕", "避免看螢幕（視訊通話除外）"],
+              ["1 歲半到 2 歲", "2 歲以下不看螢幕", "不建議看螢幕", "要看的話，挑優質的內容，大人陪著看"],
+              ["2–5 歲", "每天不超過 1 小時；看 30 分鐘休息 10 分鐘", "每天不超過 1 小時，越少越好（指引涵蓋到 4 歲）", "每天不超過 1 小時，大人陪著看"]
+            ] } },
+          { tier: "史", p: "電視開著當背景也有影響：一項用錄音器材記錄家中整天聲音的研究發現，電視聲音出現時，大人對孩子說的話、孩子自己發出的聲音、一來一往的對話都比較少（Christakis 等人，2009）。沒人在看，就關掉。" },
+          { tier: "析", p: "清華大學周育如教授在親子天下的文章〈6種陪玩方法，取代手機養小孩〉中提到，用手機影片哄孩子，會讓孩子變成被動的接收者；她建議的替代方式裡，包括聽音樂這類感官遊戲（依轉載文章的摘要）。" }
+        ] },
 
-      { h3: "三、抱著搖的時候" },
-      { tier: "史", p: "國民健康署提醒安撫哭鬧寶寶的「<b>3不2要</b>」：<b>不亂晃</b>（不要抓著腋下猛搖、不要放在大腿上劇烈晃動）、<b>不拋接</b>、<b>不撞擊</b>；<b>要支撐</b>（抱起時雙手托住頭和脖子）、<b>要耐心</b>（安撫不了時換人接手，或用寶寶喜歡的玩具、音樂轉移注意力）。衛福部引述兒科醫學會的說明：日常抱著輕輕搖、和寶寶玩時的輕微晃動，通常不會造成傷害；會造成腦傷的是劇烈搖晃。" },
-      { tier: "選", p: "跟著音樂搖或顛的時候，動作<b>小而慢</b>，手一直扶著孩子。不拋高、不甩。自己覺得快受不了的時候，先把寶寶放在安全的床上，或請別人接手。" },
+        { t: "抱著搖：輕輕搖可以，劇烈搖晃不行", sub: "「3不2要」", blocks: [
+          { tier: "史", p: "衛福部引述兒科醫學會的說明：<b>日常抱著輕輕搖、和寶寶玩時的輕微晃動，通常不會造成傷害</b>；會造成腦傷的是劇烈搖晃。國民健康署提醒安撫哭鬧寶寶的「<b>3不2要</b>」：<b>不亂晃</b>（不要抓著腋下猛搖、不要放在大腿上劇烈晃動）、<b>不拋接</b>、<b>不撞擊</b>；<b>要支撐</b>（抱起時雙手托住頭和脖子）、<b>要耐心</b>（安撫不了時換人接手，或用寶寶喜歡的玩具、音樂轉移注意力）。" },
+          { tier: "選", p: "跟著音樂搖或顛的時候，動作<b>小而慢</b>，手一直扶著孩子。不拋高、不甩。自己覺得快受不了的時候，先把寶寶放在安全的床上，或請別人接手。" }
+        ] },
 
-      { h3: "四、自製樂器與小零件" },
-      { tier: "史", p: "經濟部標準檢驗局的玩具安全資料指出：<b>給 3 歲以下孩子的玩具，不得含有小零件</b>，因為可能被吞下或噎到；3 歲以上的玩具如果含有小零件，要標示警語。" },
-      { tier: "選", p: "本專區的做法：" },
-      { ul: [
-        "沙鈴裡的米、豆子、珠子<b>就是小零件</b>：瓶蓋旋緊，再用膠帶繞幾圈封牢。",
-        "每次玩之前，檢查瓶子有沒有裂開、膠帶有沒有鬆。",
-        "大人全程在旁邊；玩完收到孩子拿不到的地方。",
-        "3 歲以下：大人搖給他聽就好，不讓他自己拿。",
-        "敲鍋蓋、湯匙時，小心手指和臉；不要敲玻璃或陶瓷。"
-      ] },
+        { t: "自製樂器：封牢、大人在旁邊；3 歲以下大人搖", sub: "沙鈴裡的米和豆子就是小零件", blocks: [
+          { tier: "史", p: "經濟部標準檢驗局的玩具安全資料指出：<b>給 3 歲以下孩子的玩具，不得含有小零件</b>，因為可能被吞下或噎到；3 歲以上的玩具如果含有小零件，要標示警語。" },
+          { tier: "選", p: "本專區的做法：" },
+          { ul: [
+            "沙鈴裡的米、豆子、珠子<b>就是小零件</b>：瓶蓋旋緊，再用膠帶繞幾圈封牢。",
+            "每次玩之前，檢查瓶子有沒有裂開、膠帶有沒有鬆。",
+            "大人全程在旁邊；玩完收到孩子拿不到的地方。",
+            "3 歲以下：大人搖給他聽就好，不讓他自己拿。",
+            "敲鍋蓋、湯匙時，小心手指和臉；不要敲玻璃或陶瓷。"
+          ] }
+        ] },
 
-      { h3: "五、聽力與說話：什麼時候問醫師" },
-      { tier: "史", p: "台灣的新生兒聽力篩檢，自民國 101 年起由國民健康署全面補助（出生未滿 3 個月）。衛福部提醒，<b>通過篩檢，也不代表以後一定沒問題</b>——有些聽力損失是後來才出現的。" },
-      { ul: [
-        "<b>兒童預防保健</b>：未滿 7 歲有 9 次兒童預防保健（民國 115 年 7 月起由 7 次增為 9 次）和 6 次兒童發展篩檢，可以順便問醫師聽力和說話的問題。",
-        "<b>兒童健康手冊</b>：2 歲以下有「聽力簡易居家行為量表」，家長可以自己勾；勾「否」超過 3 項，建議做聽力篩檢。衛福部也建議 3–4 歲再做一次聽力篩檢。",
-        "<b>叫名字很少有反應、說話明顯比同齡孩子慢、說不清楚</b>：請帶去看醫師。",
-        "醫師認為需要進一步評估時，會轉介到<b>兒童發展聯合評估中心</b>（民國 114 年國健署補助全國 88 家）。"
+        { t: "聽力與說話：叫名字很少反應、說話明顯慢，就問醫師", sub: "兒童預防保健、居家量表", blocks: [
+          { tier: "史", p: "台灣的新生兒聽力篩檢，自民國 101 年起由國民健康署全面補助（出生未滿 3 個月）。衛福部提醒，<b>通過篩檢，也不代表以後一定沒問題</b>——有些聽力損失是後來才出現的。" },
+          { ul: [
+            "<b>兒童預防保健</b>：未滿 7 歲有 9 次兒童預防保健（民國 115 年 7 月起由 7 次增為 9 次）和 6 次兒童發展篩檢，可以順便問醫師聽力和說話的問題。",
+            "<b>兒童健康手冊</b>：2 歲以下有「聽力簡易居家行為量表」，家長可以自己勾；勾「否」超過 3 項，建議做聽力篩檢。衛福部也建議 3–4 歲再做一次聽力篩檢。",
+            "<b>叫名字很少有反應、說話明顯比同齡孩子慢、說不清楚</b>：請帶去看醫師。",
+            "醫師認為需要進一步評估時，會轉介到<b>兒童發展聯合評估中心</b>（民國 114 年國健署補助全國 88 家）。"
+          ] }
+        ] }
       ] },
       { note: "<b>這一頁不是醫療建議。</b>每個孩子的情況不同，有疑問請直接問醫師；帶孩子做兒童預防保健的時候，就是問問題的好機會。" }
     ]
@@ -7636,10 +7846,47 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   },
 
   /* ---------------------------------------------------------------- */
+  /* 家長檢視時問得最多的情況之一：一個寶寶、一個大一點的孩子，要怎麼一起玩。
+     內容都取自各單元已有的活動，這一頁只是把適合一起玩的挑出來放在一起。 */
   {
-    id: "p-refs", icon: "參", title: "參考資料", en: "References", appendix: true,
+    id: "p-together", icon: "伴", title: "兩個孩子、不同年紀：一起玩的方法", nav: "兩個孩子一起玩", en: "Siblings of Different Ages",
     blocks: [
-      { p: "本專區引用的研究、官方建議與文章。<b>編者讀到的多半是出版單位、資料庫或媒體的摘要，沒有逐字讀完原文</b>；網站上的內容都是用自己的話轉述。要查證細節，請以原始出處為準。箭頭後面是用到它的地方。" },
+      { p: "家裡有一個寶寶、一個大一點的孩子，不用分開玩。<b>挑大孩子的活動，請他當小老師；小的那個抱在身上一起動</b>就好。下面是專區裡最適合兩個孩子一起玩的活動，點後面的按鈕可以看完整做法。" },
+      { banner: "<b>三個原則：</b><br>① 大孩子當「小老師」或「指揮」，小的跟著玩<br>② 小的抱在身上、坐在腿上，大人的動作就是他的動作<br>③ 會放進嘴巴的東西（沙鈴、小零件），只給 3 歲以上的孩子拿" },
+
+      { h3: "寶寶（0–1 歲）＋ 3–6 歲的哥哥姊姊", tier: "選" },
+      { ul: [
+        "<b>哥哥姊姊唱給寶寶聽</b>：請大孩子挑一首自己會的歌，臉對著寶寶唱，大人在旁邊一起唱。" + GO("unit-1", "單元 1"),
+        "<b>一來一往</b>：寶寶出聲，請哥哥姊姊學寶寶出聲，然後大家一起停下來，等寶寶回應。" + GO("unit-3", "單元 3"),
+        "<b>動物來了</b>：大孩子當大象、袋鼠滿地走；寶寶抱在大人身上，跟著大人重重地走、輕輕地晃。" + GO("unit-6", "單元 6"),
+        "<b>做沙鈴</b>：大孩子做、大孩子搖；寶寶只聽不拿——3 歲以下，大人搖給他聽就好。" + GO("unit-12", "單元 12")
+      ] },
+
+      { h3: "1–3 歲 ＋ 3–6 歲", tier: "選" },
+      { ul: [
+        "<b>木頭人</b>：音樂一停，大家不動。玩熟了，<b>請大孩子當按暫停的人</b>，小的和大人一起當木頭人。" + GO("unit-5", "單元 5"),
+        "<b>踏步繞圈</b>：唱〈兩隻老虎〉在家裡繞圈踏步，大孩子帶頭，小的跟在後面；唱快唱慢，隊伍跟著變。" + GO("unit-4", "單元 4"),
+        "<b>念〈天黑黑〉</b>：大孩子演阿公或阿嬤，小的負責最後「鍋子破了！」一起拍手。" + GO("unit-7", "單元 7"),
+        "<b>快慢火車</b>：大孩子當火車頭決定快慢，大人跟著唱快唱慢，小的牽著大人的手當車廂。" + GO("unit-8", "單元 8"),
+        "<b>大聲小聲指揮家</b>：大孩子用手勢指揮大聲、小聲，其他人跟著唱。" + GO("unit-9", "單元 9")
+      ] },
+
+      { h3: "要注意的地方", tier: "選" },
+      { ul: [
+        "<b>空間</b>：兩個孩子一起跳、一起走，先把地板清出一塊，光腳比穿襪子不容易滑。",
+        "<b>小零件</b>：沙鈴裡的米和豆子就是小零件。大孩子玩完，收到小的拿不到的地方。",
+        "<b>音量</b>：兩個孩子一起玩容易越來越吵，手機音量不要跟著調大。",
+        "<b>大孩子不想帶</b>：沒關係，讓他玩他自己的那一份，不用一直要他「讓弟弟妹妹」。"
+      ] },
+      { p: "其他問題（不會唱歌、孩子沒反應……）請看" + GO("p-start", "先從這裡開始") }
+    ]
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
+    id: "p-refs", icon: "參", title: "參考資料", en: "References", appendix: true, toc: true, linkRefs: true,
+    blocks: [
+      { p: "本專區引用的研究、官方建議與文章。<b>編者讀到的多半是出版單位、資料庫或媒體的摘要，沒有逐字讀完原文</b>；網站上的內容都是用自己的話轉述。要查證細節，請以原始出處為準。箭頭後面是用到它的地方，點了可以直接過去。" },
       { banner: "<b>每一段前面的標記：</b>【史】有出處的事實、研究結果或官方建議　【析】專家通說，或只有初步、相關性結果的研究　【選】編者的建議（選曲、活動設計與判斷）" },
 
       { h3: "周育如教授（國立清華大學幼兒教育學系）" },
@@ -7647,7 +7894,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       { ul: [
         "《聽寶寶說話【暢銷增訂版】：用愛塑腦，掌握0～6歲幼兒發展關鍵五力》，親子天下，2021（" + A("https://www.books.com.tw/products/E050114178", "博客來書籍頁") + "）→ 單元 3",
         "〈6種陪玩方法，取代手機養小孩〉，親子天下，2018（" + A("https://www.cosmiccare.org/Counseling/Detail/e29c288f-3867-4c3f-a771-de3f00514951", "轉載頁") + "）→ 單元 6、單元 7、放音樂前先看",
-        "清華大學新聞〈善良是可以教出來的　清華大學研究新發現〉，2025（" + A("https://www.nthu.edu.tw/hotNews/content/1209", "清華新聞") + "；" + A("https://udn.com/news/story/6928/8604744", "聯合報報導") + "）；論文：Lee 等人（2024），<i>Behavioral and Brain Functions</i> 20:32（" + A("https://pubmed.ncbi.nlm.nih.gov/39609920/", "PubMed") + "）→ 單元 5、常見說法",
+        "清華大學新聞〈善良是可以教出來的　清華大學研究新發現〉，2025（" + A("https://www.nthu.edu.tw/hotNews/content/1209", "清華新聞") + "；" + A("https://udn.com/news/story/6928/8604744", "聯合報報導") + "）；論文：Lee 等人（2024），<i>Behavioral and Brain Functions</i> 20:32（" + A("https://pubmed.ncbi.nlm.nih.gov/39609920/", "PubMed 摘要") + "）→ 單元 5、常見說法",
         "周育如、黃迺毓（2010）〈親子共讀情緒言談與幼兒情緒理解能力之關係檢視〉，《教育科學研究期刊》55(3)，33–60（" + A("https://doaj.org/article/b66d3f80f10b4a6387f3259451621aae", "DOAJ 索引") + "）→ 單元 11",
         "周育如、張鑑如（2008）〈親子共讀對幼兒敘說故事主角心智狀態的影響效果〉，《教育心理學報》40(2)，261–281（" + A("https://scholars.nthu.edu.tw/esploro/outputs/journalArticle/親子共讀對幼兒敘說故事主角心智狀態的影響效果/9957769574006774", "清華學術資料庫") + "）→ 單元 10",
         "郭羽倫、周育如〈幼兒對戴口罩同儕之情緒辨識能力與線索使用〉，151 位 3–6 歲幼兒（" + A("https://ericdata.com/tw/detail.aspx?no=531562", "摘要頁") + "）→ 單元 1",
@@ -7659,11 +7906,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       { ul: [
         "Nakata 與 Trehub（2004），<i>Infant Behavior and Development</i> 27（轉引自 " + A("https://www.frontiersin.org/articles/10.3389/fpsyg.2013.00372", "Frontiers in Psychology 2013 的文章") + "）→ 單元 1",
         "Corbeil、Trehub 與 Peretz（2016），<i>Infancy</i>（" + A("https://www.utm.utoronto.ca/node/4951", "多倫多大學新聞") + "）→ 單元 1",
-        "Kuhl、Tsao 與 Liu（2003），<i>PNAS</i>（" + A("https://pubmed.ncbi.nlm.nih.gov/12861072/", "PubMed") + "）→ 單元 1、常見說法",
+        "Kuhl、Tsao 與 Liu（2003），<i>PNAS</i>（" + A("https://pubmed.ncbi.nlm.nih.gov/12861072/", "PubMed 摘要") + "）→ 單元 1、常見說法",
         "Bainbridge 等人（2021），<i>Nature Human Behaviour</i> 5（" + A("https://www.nature.com/articles/s41562-020-00963-z", "期刊頁") + "；" + A("https://news.harvard.edu/gazette/story/2020/10/research-shows-lullabies-in-any-language-relax-babies", "哈佛公報") + "）→ 單元 2、常見說法",
-        "Christakis 等人（2009），<i>Archives of Pediatrics & Adolescent Medicine</i> 163（" + A("https://pubmed.ncbi.nlm.nih.gov/19487612/", "PubMed") + "）→ 單元 3、放音樂前先看",
-        "Gerry、Unrau 與 Trainor（2012），<i>Developmental Science</i> 15（" + A("https://pubmed.ncbi.nlm.nih.gov/22490179/", "PubMed") + "）→ 單元 4",
-        "Cirelli、Einarson 與 Trainor（2014），<i>Developmental Science</i> 17（" + A("https://pubmed.ncbi.nlm.nih.gov/25513669/", "PubMed") + "）→ 單元 4、常見說法",
+        "Christakis 等人（2009），<i>Archives of Pediatrics & Adolescent Medicine</i> 163（" + A("https://pubmed.ncbi.nlm.nih.gov/19487612/", "PubMed 摘要") + "）→ 單元 3、放音樂前先看",
+        "Gerry、Unrau 與 Trainor（2012），<i>Developmental Science</i> 15（" + A("https://pubmed.ncbi.nlm.nih.gov/22490179/", "PubMed 摘要") + "）→ 單元 4",
+        "Cirelli、Einarson 與 Trainor（2014），<i>Developmental Science</i> 17（" + A("https://pubmed.ncbi.nlm.nih.gov/25513669/", "PubMed 摘要") + "）→ 單元 4、常見說法",
         "昆士蘭科技大學 RAMSR 節奏與律動研究：2019 先導研究（" + A("https://www.sciencedaily.com/releases/2019/08/190815101544.htm", "ScienceDaily") + "）、2023 隨機分組試驗（" + A("https://qut.edu.au/news?id=190709", "QUT 新聞") + "）→ 單元 5、常見說法",
         "Kirschner 與 Tomasello（2010），<i>Evolution and Human Behavior</i> 31（" + A("https://www.eva.mpg.de/documents/Elsevier/Kirschner_Joint_EvolHumBeh_2010_1552719.pdf", "全文 PDF") + "）→ 單元 12、常見說法",
         "Baier 等人（2021），<i>Frontiers in Psychology</i>（" + A("https://www.frontiersin.org/articles/10.3389/fpsyg.2021.784255", "全文") + "）→ 單元 12、常見說法",
@@ -7672,7 +7919,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
       { h3: "莫札特效應與胎教" },
       { ul: [
-        "Rauscher、Shaw 與 Ky（1993），<i>Nature</i> 365（" + A("https://pubmed.ncbi.nlm.nih.gov/8413624/", "PubMed") + "）",
+        "Rauscher、Shaw 與 Ky（1993），<i>Nature</i> 365（" + A("https://pubmed.ncbi.nlm.nih.gov/8413624/", "PubMed 摘要") + "）",
         "Chabris（1999），<i>Nature</i> 400（" + A("https://doi.org/10.1038/23608", "期刊頁") + "）",
         "Pietschnig、Voracek 與 Formann（2010），<i>Intelligence</i> 38（" + A("https://medienportal.univie.ac.at/media/aktuelle-pressemeldungen/detailansicht/artikel/mozarts-music-does-not-make-you-smarter", "維也納大學新聞稿") + "；" + A("https://www.npr.org/2010/06/28/128104580/mozart-effect-was-just-what-we-wanted-to-hear", "NPR 報導") + "）",
         "美國喬治亞州 1998 年的新生兒古典 CD 提案（" + A("https://www.npr.org/1998/01/13/1036899/georgia-music", "NPR") + "；" + A("https://www.georgiaencyclopedia.org/articles/government-politics/zell-miller-b-1932", "New Georgia Encyclopedia") + "）",
@@ -7687,7 +7934,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         "世界衛生組織與國際電信聯盟 H.870 安全聆聽裝置標準（" + A("https://www.who.int/publications/i/item/9789241515276", "WHO") + "）；Make Listening Safe（" + A("https://www.who.int/activities/making-listening-safe", "WHO") + "）；表演場館安全聆聽標準，2022（" + A("https://www.who.int/publications/i/item/9789240043114", "WHO") + "）",
         "美國國家耳聾與溝通障礙研究所（NIDCD）：限音耳機（" + A("https://noisyplanet.nidcd.nih.gov/have-you-heard/volume-limiting-headphones-safe-for-your-child", "Noisy Planet") + "）、保護孩子的聽力（" + A("https://www.nidcd.nih.gov/health/protect-your-childs-hearing", "NIDCD") + "）",
         "Stone 等人（2019），兒童耳機「限音」功能的實測，<i>Trends in Hearing</i> 23（" + A("https://pmc.ncbi.nlm.nih.gov/articles/PMC6928536", "全文") + "）→ 放音樂前先看",
-        "Hugh 等人（2014），嬰兒助眠機的音量，<i>Pediatrics</i>（" + A("https://pubmed.ncbi.nlm.nih.gov/24590753/", "PubMed") + "）→ 單元 2",
+        "Hugh 等人（2014），嬰兒助眠機的音量，<i>Pediatrics</i>（" + A("https://pubmed.ncbi.nlm.nih.gov/24590753/", "PubMed 摘要") + "）→ 單元 2",
         "美國聽力語言學會 ASHA（" + A("https://www.asha.org/news/2022/tis-the-season-to-protect-your-hearing/", "2022") + "）；美國兒科醫學會 噪音（" + A("https://www.aap.org/en/patient-care/environmental-health/promoting-healthy-environments-for-children/noise/", "AAP") + "）；UCI Health 吵鬧玩具（" + A("https://www.ucihealth.org/blog/2017/12/noisy-toys", "2017") + "）",
         "經濟部標準檢驗局：玩具安全資料（3 歲以下玩具不得含小零件）→ 單元 12"
       ] },
@@ -7710,6 +7957,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         "〈月光光〉：" + A("https://society.huanqiu.com/article/9CaKrnJMfWi", "環球網"),
         "古典曲目的錄音多數沿用本站古典音樂課已整理的版本；新增的錄音資料主要依據唱片公司、MusicBrainz 與維基百科的條目。"
       ] },
+      { note: "<b>單元 8、9 為什麼沒有列在上面？</b>這兩個單元（快快慢慢、大聲小聲）沒有引用研究，寫的是曲子本身的事：作曲家、首演年份、曲子的由來，屬於一般的音樂史資料。其中幾首在古典音樂課有更完整的介紹：" +
+        X("classical/week-1", "第 1 週《動物狂歡節》") + " " + X("classical/week-3", "第 3 週《驚愕》") + " " +
+        X("classical/week-17", "第 17 週《皮爾金》") + " " + X("classical/week-18", "第 18 週《波麗露》") },
 
       { folds: [
         { t: "名詞速查", sub: "拍子、念謠、變奏、鋼片琴……", blocks: [
@@ -7815,7 +8065,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     theory: {},
     // 使用者從 KKBOX App「分享 → 複製連結」貼回來的正式網址，key = 搜尋字串。
     // 這種連結帶有專輯／歌曲 ID，手機上點擊會由 Universal Link 直接開啟 App。
-    links: {}
+    links: {},
+    // 上次用的是哪門課、各門課上次看到第幾單元。從主畫面圖示打開（網址沒有 #）時回到那門課，
+    // 專區首頁顯示「上次看到：第 N 單元」——原本一律打開古典課首頁，家長每次都要重找一遍。
+    lastC: "", lastU: {}
   };
   /* 每次都給一份全新的預設值。原本用 Object.assign({}, DEFAULTS) 是淺拷貝，
      S.links／S.answers 會和 DEFAULTS 指向同一個物件——之後寫進去的東西其實寫進了
@@ -7885,7 +8138,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /* ---------------- 小工具 ---------------- */
   function setFavCount() {
-    $("#favBtn").innerHTML = '★<span class="lbl"> 重聽區</span> (' + Object.keys(S.fav).length + ")";
+    // 專區叫「愛聽的歌」：「重聽區」有家長第一眼讀成耳朵「重聽」
+    var nm = L("favName", "重聽區");
+    $("#favBtn").innerHTML = '★<span class="lbl"> ' + esc(nm) + "</span> (" + Object.keys(S.fav).length + ")";
+    $("#favBtn").setAttribute("aria-label", nm);
   }
 
   var toastT;
@@ -7921,6 +8177,41 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return String(str).split("").map(function (c) { return '<span class="tier ' + c + '" title="' + esc(CORE.tiers[c] ? CORE.tiers[c].name + "：" + CORE.tiers[c].desc : "") + '">' + c + "</span>"; }).join("");
   }
   var TAGNAME = { ref: "公認代表版", period: "古樂器", modern: "現代樂器", entry: "入門友善", narrated: "附旁白", live: "現場錄音" };
+
+  /* 【史】【析】【選】點一下就跳出白話說明。原本只有滑鼠移上去才看得到 title，
+     手機上點了沒反應——檢視時好幾位家長都說看不懂這些小方框。 */
+  function tierTip(el) {
+    var c = (el.className.match(/\btier\s+(\S+)/) || [])[1];
+    var T = c && CORE.tiers && CORE.tiers[c];
+    if (!T) return;
+    var tip = $("#tiptip");
+    if (!tip) {
+      tip = document.createElement("div");
+      tip.id = "tiptip"; tip.className = "tiptip"; tip.setAttribute("role", "status");
+      document.body.appendChild(tip);
+    }
+    if (tip.classList.contains("on") && tip._for === el) { hideTip(); return; }
+    tip.innerHTML = "<b>【" + esc(c) + "】" + esc(T.name) + "</b>" + esc(T.desc) +
+      (T.verify ? '<span class="tipv">' + esc(T.verify) + "</span>" : "");
+    tip._for = el;
+    var w = Math.min(Math.round(300 * (S.fs || 1)), innerWidth - 24);
+    tip.style.width = w + "px";
+    var r = el.getBoundingClientRect();
+    tip.style.left = (Math.max(12, Math.min(r.left, innerWidth - w - 12)) + scrollX) + "px";
+    tip.style.top = (r.bottom + scrollY + 6) + "px";
+    tip.classList.add("on");
+  }
+  function hideTip() {
+    var tip = $("#tiptip");
+    if (tip && tip.classList.contains("on")) { tip.classList.remove("on"); tip._for = null; }
+  }
+  // 專區單元裡，說明區最上面的一行圖例（大人課另有〈內容性質分類〉頁）
+  function tierKeyHTML() {
+    if (!CORE.tiers) return "";
+    return '<div class="tierkey">段落前的小方框：' + Object.keys(CORE.tiers).map(function (c) {
+      return tierTags(c) + esc(CORE.tiers[c].name);
+    }).join("　") + '<span class="hint">（點一下方框，看完整說明）</span></div>';
+  }
 
   /* ---------------- 版本排序 / 過濾 ---------------- */
   var QORDER = { hires: 0, hifi: 1, historic: 2 };
@@ -7985,6 +8276,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ? '<span class="tag pinTag repo" title="內建連結——隨網站部署，所有裝置都有">🔗 內建</span>' : "";
     /* 搜尋字串與「複製／貼上釘選連結」是進階功能，一般使用者只會點播放。
        原本每個版本都攤開來，光是搜尋字串那一列全站就佔掉大量篇幅——降級到 ⋯ 裡。 */
+    if (COURSE.zone) {
+      /* 專區：音質標記只留「老錄音」（提醒會有沙沙聲），「入門友善」這類標籤拿掉；
+         「搜尋字串與釘選」改成家長看得懂的「找不到這首歌？」，不放 KKBOX 釘選。 */
+      return '<li class="v ' + v.qa + '">' +
+        "<div>" +
+          '<div class="p">' + esc(v.p) + "</div>" +
+          '<div class="sub">' + (v.qa === "historic" ? '<span class="qbadge historic" title="' + esc(q.desc) + '">' + esc(q.label) + "</span>" : "") +
+            esc(v.l) + (v.y ? " · " + v.y : "") + "</div>" +
+          (v.w ? '<div class="why">' + esc(v.w) + "</div>" : "") +
+        "</div>" +
+        '<div class="acts">' + playLinksHTML(v.q) + "</div>" +
+        '<div class="vx"><details class="vmore"><summary>找不到這首歌？</summary>' +
+          '<div class="qline">到 YouTube 或 KKBOX 搜尋這幾個字：<code>' + esc(v.q) + "</code></div>" +
+          '<div class="rowbtns"><button class="copy" data-copy="' + esc(v.q) + '">複製這幾個字</button></div>' +
+        "</details></div></li>";
+    }
     return '<li class="v ' + v.qa + (pin ? " pinned" : "") + '">' +
       "<div>" +
         '<div class="p">' + esc(v.p) + " " + pinLabel + "</div>" +
@@ -8055,11 +8362,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           taskBoxHTML(id, wk))
       : "";
 
+    var copyAll = '<div class="rowbtns"><button class="iconbtn" data-copy="' + esc(w.q) + '">' +
+      esc(L("copyAny", "都找不到？複製通用搜尋字串")) + "</button></div>";
     var restBody = rest.length
       ? '<div class="hint" style="margin-bottom:8px">都是<b>同一首曲子的不同演出</b>，選一個聽就好。</div>' +
-        '<ul class="vlist">' + rest.map(versionHTML).join("") + "</ul>" +
-        '<div class="rowbtns"><button class="iconbtn" data-copy="' + esc(w.q) + '">都找不到？複製通用搜尋字串</button></div>'
-      : '<div class="rowbtns"><button class="iconbtn" data-copy="' + esc(w.q) + '">都找不到？複製通用搜尋字串</button></div>';
+        '<ul class="vlist">' + rest.map(versionHTML).join("") + "</ul>" + copyAll
+      : copyAll;
+
+    /* 專區：播放鈕底下一行提醒。按鈕打開的是搜尋結果、不是直接播放（家長以為按了就有聲音）；
+       螢幕朝下、音量小聲這兩件事，要在按下播放的那一刻看到，而不是埋在「作品背景」裡。
+       〈山魔王〉這種越來越大聲的曲子，另外寫出要在開頭就把音量調好（works 的 vol 欄位）。 */
+    var playHint = COURSE.zone && top
+      ? '<div class="playhint">' + (w.vol ? '<div class="pvol">🔊 ' + w.vol + "</div>" : "") +
+        "按了會打開 " + (S.platform === "youtube" ? "YouTube" : "KKBOX") + " 的搜尋結果，挑一支來播。播放之後：<b>手機螢幕朝下、音量小聲</b>。</div>"
+      : "";
 
     return '<div class="work" data-work="' + esc(id) + '" data-search="' +
         esc((w.title + " " + (w.en || "") + " " + w.composer + " " + w.q + " " + (w.versions || []).map(function (v) { return v.p; }).join(" ")).toLowerCase()) + '">' +
@@ -8072,10 +8388,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       "</div>" +
       '<div class="workbd">' +
         (top ? '<ul class="vlist top">' + versionHTML(top) + "</ul>" : "") +
+        playHint +
         taskFold +
-        foldHTML("f-bg", "▸ <b>作品背景</b>", bgBody) +
-        foldHTML("f-ver", "▸ <b>其他 " + rest.length + " 個版本</b>" +
-          (S.hiresFirst && rest.length ? '<span class="hint">上面那個是建議首選</span>' : ""), restBody) +
+        foldHTML("f-bg", "▸ <b>" + esc(L("bgName", "作品背景")) + "</b>", bgBody) +
+        foldHTML("f-ver", "▸ <b>" + (COURSE.zone ? "換一個錄音聽（" + rest.length + " 個）" : "其他 " + rest.length + " 個版本") + "</b>" +
+          (S.hiresFirst && rest.length && !COURSE.zone ? '<span class="hint">上面那個是建議首選</span>' : ""), restBody) +
         (w.answer ? answerHTML(w.answer, yoursHTML(id, wk)) : "") +
       "</div></div>";
   }
@@ -8117,11 +8434,110 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!hits.length) return "";
     return '<ul class="chk">' +
       hits.map(function (i) {
-        var k = ck(wk.n) + ":" + i, on = !!S.tasks[k];
-        return '<li class="' + (i === 0 ? "must " : "") + (on ? "dn" : "") + '">' +
-          '<label><input type="checkbox" data-task="' + k + '"' + (on ? " checked" : "") + ">" +
-          "<span>" + wk.tasks[i] + "</span></label>" + aiHTML(k) + askHTML(k) + "</li>";
+        var k = ck(wk.n) + ":" + i, sp = i === 0 ? splitMust(wk.tasks[i]) : { text: wk.tasks[i], min: "" };
+        return chkItemHTML("data-task", k, sp.text, { on: !!S.tasks[k], must: i === 0, min: sp.min, after: aiHTML(k) + askHTML(k) });
       }).join("") + "</ul>";
+  }
+
+  /* 勾選項目（任務、觀察看看）。原本整段文字包在 <label> 裡，點到文字就勾上、整段變淡劃線——
+     一手抱孩子往下滑時最容易誤觸，正要照著做的步驟反而看不清楚。
+     現在只有左邊的方框能勾（觸控範圍 44px）；做過的不劃線，只在前面標「✓ 做過了」。 */
+  function markDoneLabel() { return L("markDone", "標記" + COURSE.unitWord + "完成"); }
+  var ckSeq = 0;
+  function chkItemHTML(attr, key, text, o) {
+    o = o || {};
+    var on = !!o.on, id = "ckt" + (++ckSeq);
+    return '<li class="' + (o.must ? "must " : "") + (on ? "dn" : "") + '">' +
+      '<div class="ckrow"><label class="ckbox"><input type="checkbox" ' + attr + '="' + esc(key) + '"' + (on ? " checked" : "") +
+        ' aria-labelledby="' + id + '"></label>' +
+      '<div class="cktx" id="' + id + '">' +
+        (o.must ? '<span class="mustb">' + esc(L("must", "必做")) + "</span>" : "") +
+        (o.min ? '<span class="ckmin">⏱ ' + esc(o.min) + "</span>" : "") +
+        '<span class="dntag">✓ 做過了</span>' + text + "</div></div>" +
+      (o.after || "") + "</li>";
+  }
+  /* 專區的第一項活動開頭寫著「<b>必做・5 分鐘</b>：」。標籤由上面另外畫，時間拆出來放在標籤旁邊，
+     免得畫面上同時出現「必做」標籤和「必做・5 分鐘」兩次。 */
+  function splitMust(t) {
+    var m = String(t).match(/^<b>必做・([^<]*)<\/b>[：:]\s*/);
+    return m ? { min: m[1], text: t.slice(m[0].length) } : { min: "", text: t };
+  }
+
+  /* 專區：每項活動底下標出「要不要放音樂、放哪一首」，要放的直接給一顆播放鈕——
+     原本要滑回上面的曲目卡片找，等找到，寶寶已經哭了。
+     各單元的 how 欄位與 tasks 一一對應：sing／quiet＝不用放音樂，play＝要放，
+     either＝唱或放都行，elder＝請長輩唱。要放的是哪一首，照 tw 的對應。 */
+  var HOWTXT = {
+    sing: "🎤 不用放音樂，你唱就好（哼的、念的都算）",
+    quiet: "🎤 不用放音樂",
+    play: "🎵 要放音樂",
+    either: "🎤 你唱或念；不會的話，放音樂跟著唱",
+    elder: "👵 請長輩唱或念；沒有的話，放音樂跟著學"
+  };
+  function playOneHTML(q, label) {
+    var yt = S.platform === "youtube";
+    return '<a class="play howplay' + (yt ? " yt" : " kkbox") + '" data-q="' + esc(q) + '" href="' + esc(yt ? ytUrl(q) : kk(q)) +
+      '" target="_blank" rel="noopener">▶ ' + esc(label) + "</a>";
+  }
+  function howHTML(wk, i) {
+    var hw = wk.how && wk.how[i];
+    if (!hw) return "";
+    var m = typeof hw === "string" ? hw : hw.m;
+    var txt = (typeof hw === "object" && hw.t) || HOWTXT[m] || "";
+    var btns = (m === "sing" || m === "quiet") ? "" : (wk.tw[i] || []).map(function (id) {
+      var w = WORKS[id];
+      if (!w) return "";
+      var top = sortVersions(w.versions || [])[0];
+      return playOneHTML(top ? top.q : w.q, "放" + w.title);
+    }).join("");
+    return '<div class="how"><div class="howt">' + txt + "</div>" + (btns ? '<div class="howb">' + btns + "</div>" : "") + "</div>";
+  }
+  /* 專區單元最上面的「先做這個」：一句話說今天玩什麼、要多久、要不要放音樂。
+     檢視時五位家長都卡在同一件事——打開單元先看到一整片研究，要滑兩到五個螢幕才找到要做什麼。 */
+  function quickHTML(wk) {
+    if (!wk.quick || !wk.tasks || !wk.tasks.length) return "";
+    var sp = splitMust(wk.tasks[0]);
+    return '<div class="quick"><div class="qk-h"><span class="mustb">' + esc(L("must", "必做")) + "</span>" +
+        (sp.min ? '<span class="ckmin">⏱ ' + esc(sp.min) + "</span>" : "") + "</div>" +
+      '<div class="qk-t">' + wk.quick + "</div>" + howHTML(wk, 0) +
+      '<div class="rowbtns"><button class="iconbtn" data-jump="acts-' + wk.n + '">看完整做法 ↓</button></div></div>';
+  }
+
+  /* 參考資料頁每一條後面寫著「→ 單元 3、放音樂前先看」。反過來整理成「每個單元用到哪幾條」，
+     放在單元最下面——家長想查「今天玩的這個，根據是什麼」，不必從頭滑整頁參考資料。 */
+  var REFNAMES = { "放音樂前先看": "p-safe", "常見說法": "p-myth", "先從這裡開始": "p-start" };
+  function refTail(item) { return String(item).match(/\s*→\s*([^→]*)$/); }
+  function refsByUnit() {
+    var map = {};
+    (COURSE.pages || []).forEach(function (pg) {
+      if (!pg.linkRefs) return;
+      (function walk(blocks) {
+        (blocks || []).forEach(function (b) {
+          (b.ul || []).forEach(function (item) {
+            var m = refTail(item);
+            if (!m) return;
+            m[1].split("、").forEach(function (s) {
+              var n = (s.trim().match(/^單元\s*(\d+)$/) || [])[1];
+              if (n) (map[n] = map[n] || []).push(item.slice(0, m.index));
+            });
+          });
+          if (b.folds) b.folds.forEach(function (f) { walk(f.blocks); });
+        });
+      })(pg.blocks);
+    });
+    return map;
+  }
+  // 「→ 單元 3、放音樂前先看」裡的每一項都做成可以點的按鈕
+  function linkRefTail(item) {
+    var m = refTail(item);
+    if (!m) return item;
+    var links = m[1].split("、").map(function (s) {
+      s = s.trim();
+      var n = (s.match(/^單元\s*(\d+)$/) || [])[1];
+      var go = n ? unitView(+n) : REFNAMES[s];
+      return go ? '<button class="wlink" data-go="' + go + '">' + esc(s) + "</button>" : esc(s);
+    });
+    return item.slice(0, m.index) + ' <span class="reftail">→ ' + links.join(" ") + "</span>";
   }
 
   /* 任務摺疊列上顯示「還有幾項」，勾選後即時更新——不展開也看得到狀態。
@@ -8269,11 +8685,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      字調到「特大」以上時，c2 改成上下排、c3 改回橫向捲動，免得一欄只剩三四個字。
      t.fit：兩欄表在一般字級下第一欄不換行（短標籤用）。 */
   function tableCls(n) { return n <= 2 ? "c2" : n === 3 ? "c3" : "wide"; }
+  /* t.cards：手機上改成「一列一張卡」——第一欄當卡片標題，其餘每格前面標出欄名。
+     安全頁的螢幕時間表原本四欄，手機上只看得到兩欄，往右滑時年齡那欄也跟著滑走。 */
   function tableHTML(t) {
     var n = Math.max(t.head.length, (t.rows[0] || []).length);
-    return '<div class="tw ' + tableCls(n) + (t.fit ? " fit" : "") + '"><table><thead><tr>' + t.head.map(function (h) { return "<th>" + h + "</th>"; }).join("") +
+    var lab = t.head.map(function (x) { return String(x).replace(/<[^>]+>/g, ""); });
+    return '<div class="tw ' + (t.cards ? "cards" : tableCls(n)) + (t.fit ? " fit" : "") + '"><table><thead><tr>' + t.head.map(function (h) { return "<th>" + h + "</th>"; }).join("") +
       "</tr></thead><tbody>" + t.rows.map(function (r) {
-        return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>";
+        return "<tr>" + r.map(function (c, i) {
+          return "<td" + (t.cards ? ' data-label="' + esc(lab[i] || "") + '"' : "") + ">" + c + "</td>"; }).join("") + "</tr>";
       }).join("") + "</tbody></table></div>";
   }
 
@@ -8321,23 +8741,34 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     h += '<div class="card" id="week-' + wk.n + '">';
     h += '<div class="eyebrow">' + esc(mod.label) + " · " + esc(mod.title) + "</div>";
     h += "<h2>第 " + wk.n + " " + COURSE.unitWord + "｜" + esc(wk.title) + (wk.flag ? '<span class="flag">' + esc(wk.flag) + "</span>" : "") + "</h2>";
-    h += '<div class="enttl">' + esc(wk.en || "") + "</div>";
+    // 專區不放英文副標：看到英文，家長通常直接跳過，還以為自己看不懂
+    var zone = !!COURSE.zone;
+    if (!zone) h += '<div class="enttl">' + esc(wk.en || "") + "</div>";
+    /* 專區：開場的一段話和「先做這個」留在外面，研究與出處收進下面預設關著的說明區。
+       實測手機標準字級，原本要往下滑 1,656–2,529px 才看到活動，超大字級要滑五個螢幕。 */
+    if (zone) {
+      if (wk.banner) h += '<div class="banner">' + wk.banner + "</div>";
+      h += quickHTML(wk);
+      // 「記住這一句」也留在外面：是做法的要領（例如第 2 單元「手一定托住頭和脖子」），不是研究
+      if (wk.key) h += '<div class="zkey"><span class="zkeyl">記住這一句</span>' + wk.key + "</div>";
+    }
 
     /* 概念與背景放進可摺疊區。課程要求每首曲目重複聽 4–6 次，同一週會回訪多次，
        概念只在第一次要讀；不摺疊的話每次都得滑過最多 1,365px 才看到播放鈕。
        用原生 <details> 而非自製摺疊，因為 <summary> 本身就可聚焦、可用 Enter/Space 開合。 */
     var thy = "";
+    if (zone) thy += tierKeyHTML();
     // 時期概覽（模組首週）
     if (mod.period && mod.weeks[0] === wk.n) thy += periodHTML(CORE.periods[mod.period]);
-    if (mod.goal && mod.weeks[0] === wk.n) thy += '<div class="banner"><b>本模組目標：</b>' + esc(mod.goal) + "</div>";
-    if (wk.banner) thy += '<div class="banner">' + wk.banner + "</div>";
+    if (mod.goal && mod.weeks[0] === wk.n) thy += '<div class="banner"><b>' + esc(L("goal", "本模組目標")) + "：</b>" + esc(mod.goal) + "</div>";
+    if (wk.banner && !zone) thy += '<div class="banner">' + wk.banner + "</div>";
 
     if (wk.concept && wk.concept.length) {
       thy += "<h3>" + L("concept", "本" + COURSE.unitWord + "核心概念") + "</h3>";
       wk.concept.forEach(function (c) { thy += "<p>" + tierTags(c.tier) + c.t + "</p>"; });
     }
     if (wk.table) thy += tableHTML(wk.table);
-    if (wk.key) thy += '<div class="banner">' + wk.key + "</div>";
+    if (wk.key && !zone) thy += '<div class="banner">' + wk.key + "</div>";
     if (wk.note) thy += '<div class="note">' + tierTags(wk.note.tier) + wk.note.t + "</div>";
     if (wk.cross) thy += crossHTML(wk.cross);
     // 深入一點：收在概念區最後面的摺疊裡，不加長預設畫面（資料見 data-deep.js）。
@@ -8345,8 +8776,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var dp = deepFor(wk);
     if (dp) thy += thy ? foldHTML("f-deep", "▸ <b>深入一點</b>" + '<span class="hint">' + deepCount(wk) + " 則延伸筆記</span>", dp) : dp;
     if (thy) {
-      h += '<details class="theory" data-theory="' + ck(wk.n) + '"' + (S.theory[ck(wk.n)] === false ? "" : " open") + ">" +
-        "<summary>" + L("theory", "本" + COURSE.unitWord + "概念與背景") + "<span class=\"hint\">（重聽時可收起，直接跳到曲目）</span></summary>" +
+      /* 大人的課：預設打開（第一次讀概念是課程的一部分），收起來的記在 S.theory[n] = false。
+         專區：預設關著，打開的記在 S.theory[n] = true。 */
+      var thOpen = zone ? S.theory[ck(wk.n)] === true : S.theory[ck(wk.n)] !== false;
+      h += '<details class="theory' + (zone ? " zt" : "") + '" data-theory="' + ck(wk.n) + '"' + (zone ? ' data-zone="1"' : "") + (thOpen ? " open" : "") + ">" +
+        "<summary>" + L("theory", "本" + COURSE.unitWord + "概念與背景") +
+          (zone ? "" : "<span class=\"hint\">（重聽時可收起，直接跳到曲目）</span>") + "</summary>" +
         thy + "</details>";
     }
 
@@ -8383,21 +8818,29 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     if (wk.yt) h += musecowHTML(wk.yt);
     if (wk.tasks && wk.tasks.length) {
-      h += "<h3>" + L("tasks", "聆聽任務總覽") + "</h3>";
-      h += '<div class="hint" style="margin-bottom:8px">與各曲目下方的任務是<b>同一份</b>，勾選會同步。這裡列出全部，方便一次檢視本' + COURSE.unitWord + '要做的事。</div>';
+      h += '<h3 class="jumpto" id="acts-' + wk.n + '">' + L("tasks", "聆聽任務總覽") + "</h3>";
+      h += zone
+        ? '<div class="hint" style="margin-bottom:8px">做過的可以打勾，下次打開就知道做到哪裡。' +
+            '<button class="wlink safelink" data-go="p-safe">⚠ 放音樂前先看：音量、螢幕 →</button></div>'
+        : '<div class="hint" style="margin-bottom:8px">與各曲目下方的任務是<b>同一份</b>，勾選會同步。這裡列出全部，方便一次檢視本' + COURSE.unitWord + '要做的事。</div>';
+      var uDone = !!S.done[ck(wk.n)];
       h += '<ul class="chk">';
       h += wk.tasks.map(function (t, i) {
-        var k = ck(wk.n) + ":" + i, on = !!S.tasks[k];
-        return '<li class="' + (i === 0 ? "must " : "") + (on ? "dn" : "") + '">' +
-          '<label><input type="checkbox" data-task="' + k + '"' + (on ? " checked" : "") + "><span>" + t + "</span></label>" +
-          aiHTML(k) + askHTML(k) + "</li>";
+        var k = ck(wk.n) + ":" + i, sp = i === 0 ? splitMust(t) : { text: t, min: "" };
+        // 專區：勾完「先做這個」，旁邊出現「這個單元做完了」——網站自己說做第一個就好，
+        // 原本卻要滑到最底按「標記單元完成」才算，選單進度一直是 0
+        var mk = zone && i === 0
+          ? '<button class="iconbtn mkdone' + (uDone ? " on" : "") + '" data-done="' + ck(wk.n) + '">' + (uDone ? "✓ 已完成" : "✓ 這個單元做完了") + "</button>"
+          : "";
+        return chkItemHTML("data-task", k, sp.text, { on: !!S.tasks[k], must: i === 0, min: sp.min,
+          after: (zone ? howHTML(wk, i) : "") + mk + aiHTML(k) + askHTML(k) });
       }).join("") + "</ul>";
     }
     if (wk.checks && wk.checks.length) {
       h += "<h3>" + L("checks", "自我檢核") + "</h3><ul class=\"chk\">";
       h += wk.checks.map(function (t, i) {
-        var k = ck(wk.n) + ":" + i, on = !!S.checks[k];
-        return '<li class="' + (on ? "dn" : "") + '"><label><input type="checkbox" data-check="' + k + '"' + (on ? " checked" : "") + "><span>" + t + "</span></label></li>";
+        var k = ck(wk.n) + ":" + i;
+        return chkItemHTML("data-check", k, t, { on: !!S.checks[k] });
       }).join("") + "</ul>";
     }
     // 「沒有涵蓋的東西」講的是課程之外的延伸，不是本單元要做的事——收起來
@@ -8419,11 +8862,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         "：買票、座位、什麼時候拍手 →</button></div>";
     }
 
+    // 專區：這個單元用到的出處（從參考資料頁整理過來）
+    if (zone) {
+      var refs = refsByUnit()[wk.n] || [];
+      if (refs.length) {
+        h += foldHTML("f-page f-src", "▸ <b>這個單元的出處</b><span class=\"hint\">" + refs.length + " 條</span>",
+          "<ul>" + refs.map(function (r) { return "<li>" + r + "</li>"; }).join("") + "</ul>" +
+          '<div class="rowbtns"><button class="wlink" data-go="p-refs">看全部參考資料 →</button></div>');
+      }
+    }
+
     // 底部操作
     var done = !!S.done[ck(wk.n)];
     h += '<div class="rowbtns">' +
-      '<button class="iconbtn' + (done ? " on" : "") + '" data-done="' + ck(wk.n) + '">' + (done ? "✓ 已完成" : "標記" + COURSE.unitWord + "完成") + "</button>" +
-      (wk.works && wk.works.length ?
+      '<button class="iconbtn' + (done ? " on" : "") + '" data-done="' + ck(wk.n) + '">' + (done ? "✓ 已完成" : markDoneLabel()) + "</button>" +
+      (wk.works && wk.works.length && !zone ?
         '<button class="iconbtn" data-copyweek="' + wk.n + '">複製本' + COURSE.unitWord + '全部搜尋字串' +
           (COURSE.id === "classical" ? "（建 W" + (wk.n < 10 ? "0" : "") + wk.n + " 播放清單用）" : "") + "</button>" : "") +
       "</div>";
@@ -8537,9 +8990,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var taskFold = (next.tasks && next.tasks.length)
         ? foldHTML("f-task" + (done0 ? " done" : ""),
             done0 ? "✓ <b>必做任務</b>　已完成" : "▸ <b>必做任務</b>　還有 1 項",
-            '<ul class="chk"><li class="must' + (done0 ? " dn" : "") + '">' +
-              '<label><input type="checkbox" data-task="' + k0 + '"' + (done0 ? " checked" : "") + ">" +
-              "<span>" + next.tasks[0] + "</span></label>" + askHTML(k0) + "</li></ul>")
+            '<ul class="chk">' + chkItemHTML("data-task", k0, splitMust(next.tasks[0]).text,
+              { on: done0, must: true, min: splitMust(next.tasks[0]).min, after: askHTML(k0) }) + "</ul>")
         : "";
       h += '<div class="tw-work"><div class="tw-label">本' + COURSE.unitWord + '核心必聽' +
         (homeSpec().coreNote || "") + "</div>" +
@@ -8571,9 +9023,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       $hires: Object.keys(WORKS).reduce(function (a, k) {
         return a + (WORKS[k].versions || []).filter(function (v) { return v.qa === "hires"; }).length; }, 0)
     };
-    var h = H.ages ? agesHTML(H.ages) : thisWeekHTML();
+    /* 大人課首頁最上面一行：家裡有小小孩的人（例如兒子用 LINE 傳來網站首頁的阿嬤），
+       第一眼就看得到專區。原本專區卡片在古典課首頁的第 5 個螢幕。 */
+    // 剛從專區過來的（最上面已經有「← 回學齡前專區」那一條），就不再重複
+    var h = COURSE.zone || zoneReturn() ? "" : zoneList().map(function (id) {
+      var z = COURSES[id];
+      return '<button class="zline" data-course="' + id + '"><span class="ci">' + z.icon + "</span>" +
+        "家裡有 0–6 歲的小小孩？<b>" + esc(z.tab || z.label) + " →</b></button>";
+    }).join("");
+    h += H.ages ? agesHTML(H.ages) : thisWeekHTML();
     h += '<div class="card"><h2>' + esc(CORE.meta.title) + "</h2>" +
-      '<div class="enttl">' + esc(CORE.meta.subtitle) + " · " + esc(CORE.meta.version) + "</div>";
+      '<div class="enttl">' + esc(CORE.meta.subtitle) + (COURSE.zone ? "" : " · " + esc(CORE.meta.version)) + "</div>";
     if (H.intro) h += "<p>" + H.intro + "</p>";
     if (H.stats) {
       h += '<div class="stats">' + H.stats.map(function (st) {
@@ -8587,7 +9047,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }).join("") + "</div>";
     }
     if (H.note) h += '<div class="note">' + H.note + "</div>";
+    if (H.share) h += shareHTML(H.share);
     return h + otherCoursesHTML() + deviceHelpHTML() + "</div>";
+  }
+
+  /* 把專區傳給家人。專區有自己的分享網址（kids/），LINE 預覽會顯示專區的標題和圖，
+     而不是「古典音樂 24 週」——阿嬤點開才不會以為兒子傳錯。 */
+  function shareHTML(sh) {
+    return '<div class="sharebox"><div class="devhelp-hd">' + esc(sh.title) + "</div>" +
+      '<div class="rowbtns"><button class="iconbtn on" data-share="' + esc(sh.path) + '">' + esc(sh.btn) + "</button></div>" +
+      (sh.hint ? '<div class="hint">' + sh.hint + "</div>" : "") + "</div>";
   }
 
   /* 其他課程。原本古典課首頁寫死一個「另一門課：台灣傳統音樂」橫幅，
@@ -8618,14 +9087,35 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* 專區首頁的第一張卡片：問孩子幾歲，直接帶到那個年齡段的第一個單元。
      課程首頁的「接下來：第 N 單元」在這裡不適用——家裡是四歲的孩子，不必從「0–1 歲」走起。 */
   function agesHTML(ages) {
+    var H = homeSpec();
+    // 上次看到哪個單元：在捷運上先看好、回家打開就接得上
+    var last = S.lastU && S.lastU[COURSE.id];
+    var lw = last && WEEKS.filter(function (w) { return w.n === last; })[0];
     return '<div class="card thisweek"><div class="eyebrow">從這裡開始</div><h2>孩子現在幾歲？</h2>' +
-      '<div class="agegrid">' + ages.map(function (a) {
-        var n = unitNum(a[0]), done = n && S.done[ck(n)];
-        return '<button class="agebtn" data-go="' + esc(a[0]) + '"><b>' + esc(a[1]) + "</b>" +
-          (a[2] ? "<span>" + esc(a[2]) + "</span>" : "") + (done ? '<span class="agedone">✓ 做過了</span>' : "") + "</button>";
-      }).join("") + "</div>" +
-      (homeSpec().agesNote ? '<div class="hint" style="margin-top:10px">' + homeSpec().agesNote + "</div>" : "") +
+      (lw ? '<div class="rowbtns lastu"><button class="iconbtn on" data-go="' + unitView(lw.n) + '">上次看到：第 ' + lw.n + " " +
+        COURSE.unitWord + "　" + esc(lw.title) + " →</button></div>" : "") +
+      agesGridHTML(ages) +
+      (H.agesMore ? '<div class="rowbtns agesmore">' + H.agesMore.map(function (b) {
+        return '<button class="iconbtn" data-go="' + esc(b[0]) + '">' + esc(b[1]) + "</button>";
+      }).join("") + "</div>" : "") +
+      (H.agesNote ? '<div class="hint" style="margin-top:10px">' + H.agesNote + "</div>" : "") +
       "</div>";
+  }
+  /* 年齡按鈕帶到那個年齡段「還沒做過」的第一個單元，按鈕上寫做過幾個。
+     原本永遠帶到第一個單元：第 4 單元做完了，按「1–3 歲」還是回到第 4 單元。 */
+  function agesGridHTML(ages) {
+    return '<div class="agegrid">' + ages.map(function (a) {
+      var go = a[0], n = unitNum(a[0]), prog = "";
+      var mod = n && CORE.modules.filter(function (m) { return m.weeks.indexOf(n) > -1; })[0];
+      if (mod) {
+        var done = mod.weeks.filter(function (x) { return S.done[ck(x)]; });
+        var next = mod.weeks.filter(function (x) { return !S.done[ck(x)]; })[0];
+        if (next) go = unitView(next);
+        if (done.length) prog = done.length === mod.weeks.length ? "✓ 全部做過了" : "做過 " + done.length + "／" + mod.weeks.length;
+      }
+      return '<button class="agebtn" data-go="' + esc(go) + '"><b>' + esc(a[1]) + "</b>" +
+        (a[2] ? "<span>" + esc(a[2]) + "</span>" : "") + (prog ? '<span class="agedone">' + prog + "</span>" : "") + "</button>";
+    }).join("") + "</div>";
   }
   /* 「在這台裝置上」三顆按鈕：字級、加到主畫面、搬家。
      三件事都跟課程內容無關，卻決定了能不能順手用下去，所以集中放在首頁一處，
@@ -8787,7 +9277,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* ---------------- 導覽列 ---------------- */
   function navHTML() {
     // 課程切換器。一次只看一門課，側邊欄才不會被兩門課的單元灌爆。
-    var h = '<div class="cswitch" role="group" aria-label="切換課程">' +
+    var sw = '<div class="cswitch" role="group" aria-label="切換課程">' +
       adultCourses().map(function (id) {
         var c = COURSES[id];
         return '<button class="cbtn' + (id === COURSE.id ? " on" : "") + '" data-course="' + id + '"' +
@@ -8795,18 +9285,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           esc(c.tab || c.label) + "</button>";
       }).join("") + "</div>";
     // 專區各一整列：名稱後面帶一句「給誰用」，一眼就知道它和上面三門課不同
-    h += zoneList().map(function (id) {
+    var zb = zoneList().map(function (id) {
       var c = COURSES[id];
       return '<button class="zbtn' + (id === COURSE.id ? " on" : "") + '" data-course="' + id + '"' +
         (id === COURSE.id ? ' aria-current="true"' : "") + '><span class="ci">' + c.icon + "</span>" +
         "<b>" + esc(c.tab || c.label) + "</b>" + (c.tabSub ? "<small>" + esc(c.tabSub) + "</small>" : "") + "</button>";
     }).join("");
+    /* 在專區裡，三門大人的課移到選單最下面：原本就在專區按鈕正上方，
+       老花眼、一手抱孩子的家長一按錯就整個網站換成大人的課，還看不出來。 */
+    var h = COURSE.zone ? zb : sw + zb;
 
     h += '<button class="navitem" data-go="home"><span class="wn"><span>◎</span></span><span class="tx">' +
       esc(COURSE.homeLabel || "課程總覽") + "</span></button>";
     var dataPages = function (ap) {
       return (COURSE.pages || []).filter(function (pg) { return !!pg.appendix === ap; })
-        .map(function (pg) { return [pg.id, pg.icon, pg.title]; });
+        .map(function (pg) { return [pg.id, pg.icon, pg.nav || pg.title, pg.top]; });
     };
     var navItem = function (r) {
       h += '<button class="navitem" data-go="' + r[0] + '"><span class="wn"><span>' + esc(r[1]) +
@@ -8819,10 +9312,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
          ["p-method", "法", "課程設計原則"], ["p-kkbox", "K", "KKBOX 操作實務"],
          ["p-geo", "圖", "音樂地圖（地理軸）"], ["p-inst", "演", "樂器的演變（樂器軸）"]]
       : dataPages(false);
-    refs.filter(function (r) { return r[0] === "p-start"; }).forEach(navItem);
+    // 「先從這裡開始」和標了 top 的頁面（專區的安全須知）放在單元前面
+    refs.filter(function (r) { return r[0] === "p-start" || r[3]; }).forEach(navItem);
 
     CORE.modules.forEach(function (m) {
-      h += '<div class="navmod"><span>' + esc(m.label) + "</span> " + esc(m.title) + "</div>";
+      // 專區：每個年齡段後面寫做了幾個（整門課「已完成 0 / 12」對只用得到三個單元的家長沒有意義）
+      var prog = "";
+      if (COURSE.zone) {
+        var dn = m.weeks.filter(function (n) { return S.done[ck(n)]; }).length;
+        prog = '<em class="navprog">' + dn + "／" + m.weeks.length + "</em>";
+      }
+      h += '<div class="navmod"><span>' + esc(m.label) + "</span> " + esc(m.title) + prog + "</div>";
       m.weeks.forEach(function (n) {
         var wk = WEEKS.filter(function (w) { return w.n === n; })[0];
         if (!wk) return;
@@ -8832,7 +9332,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       });
     });
 
-    var more = refs.filter(function (r) { return r[0] !== "p-start"; });
+    var more = refs.filter(function (r) { return r[0] !== "p-start" && !r[3]; });
     if (more.length) { h += '<div class="navmod">參考</div>'; more.forEach(navItem); }
 
     h += '<div class="navmod">附錄</div>';
@@ -8847,6 +9347,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (window.LIVE && !COURSE.zone) h += '<button class="navitem" data-go="' + window.LIVE.id + '"><span class="wn"><span>' + esc(window.LIVE.icon) +
       '</span></span><span class="tx">' + esc(window.LIVE.title) + "</span></button>";
     h += '<button class="navitem" data-go="all"><span class="wn"><span>全</span></span><span class="tx">顯示全部（列印用）</span></button>';
+    if (COURSE.zone) h += '<div class="navmod">大人自己的課</div>' + sw;
     return h;
   }
 
@@ -8856,7 +9357,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return '<div class="cross"><h4>' + esc(L("cross", "另外兩門課的同一件事")) + '</h4><ul>' + list.map(function (x) {
       var c = COURSES[x.c];
       if (!c) return "";
-      return '<li><a class="xlink" href="#' + x.c + "/" + x.v + '">' + esc(c.icon) + " " + esc(c.label) + "｜" + esc(x.to) + " →</a>" +
+      // 專區連到大人的課：寫明會離開專區（到了那邊，最上面有一條「← 回學齡前專區」）
+      return '<li><a class="xlink" href="#' + x.c + "/" + x.v + '">' + esc(c.icon) + " " + esc(c.label) + "｜" + esc(x.to) + " →" +
+        (COURSE.zone ? '<span class="xnote">（到大人的課）</span>' : "") + "</a>" +
         "<div>" + x.t + "</div></li>";
     }).join("") + "</ul></div>";
   }
@@ -8867,16 +9370,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       "<div><dt>不像在哪裡</dt><dd>" + c.diff + "</dd></div></dl>";
   }
 
-  /* 資料驅動的參考頁渲染器。blocks 可巢狀，讓長篇說明能收進摺疊列。 */
-  function blocksHTML(arr) {
+  /* 資料驅動的參考頁渲染器。blocks 可巢狀，讓長篇說明能收進摺疊列。
+     pg 是所在的頁面：頁面標了 toc 的，每個 h3 編號當目錄的跳轉點；標了 linkRefs 的，
+     清單每一條後面的「→ 單元 3」做成按鈕。 */
+  function blocksHTML(arr, pg) {
     var h = "";
     (arr || []).forEach(function (b) {
-      if (b.h3) h += "<h3>" + b.h3 + (b.tier ? " " + tierTags(b.tier) : "") + "</h3>";
+      if (b.h3) {
+        var hid = pg && pg.toc ? ' class="jumpto" id="' + esc(pg.id) + "-s" + (pg._h3 = (pg._h3 || 0) + 1) + '"' : "";
+        h += "<h3" + hid + ">" + b.h3 + (b.tier ? " " + tierTags(b.tier) : "") + "</h3>";
+      }
       if (b.p) h += "<p>" + (b.tier && !b.h3 ? tierTags(b.tier) : "") + b.p + "</p>";
       if (b.banner) h += '<div class="banner">' + b.banner + "</div>";
       if (b.note) h += '<div class="note">' + b.note + "</div>";
-      if (b.ul) h += "<ul>" + b.ul.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>";
+      if (b.ul) h += "<ul" + (b.cls ? ' class="' + esc(b.cls) + '"' : "") + ">" + b.ul.map(function (t) {
+        return "<li>" + (pg && pg.linkRefs ? linkRefTail(t) : t) + "</li>"; }).join("") + "</ul>";
       if (b.ol) h += "<ol>" + b.ol.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ol>";
+      // 年齡按鈕（專區〈先從這裡開始〉讀完，直接選孩子的年齡）
+      if (b.ages && homeSpec().ages) h += agesGridHTML(homeSpec().ages);
       if (b.table) h += tableHTML(b.table);
       if (b.cmp) h += cmpHTML(b.cmp);
       if (b.instcards) h += instCardsHTML();
@@ -8894,16 +9405,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       // 長篇說明收成摺疊列——參考頁原本是一整面文字牆，掃不動
       if (b.folds) h += b.folds.map(function (f) {
         return foldHTML("f-page", "▸ <b>" + esc(f.t) + "</b>" +
-          (f.sub ? '<span class="hint">' + f.sub + "</span>" : ""), blocksHTML(f.blocks));
+          (f.sub ? '<span class="hint">' + f.sub + "</span>" : ""), blocksHTML(f.blocks, pg && { id: pg.id, linkRefs: pg.linkRefs }), { open: f.open });
       }).join("");
     });
     return h;
   }
 
   function pageHTML(pg) {
+    pg._h3 = 0;
+    var body = blocksHTML(pg.blocks, pg);
+    // 目錄：參考資料這種長頁面，手機上有六千多 px，最上面列出各節，點了直接跳過去
+    var toc = "";
+    if (pg.toc) {
+      var n = 0;
+      toc = '<div class="rowbtns toc">' + (pg.blocks || []).filter(function (b) { return b.h3; }).map(function (b) {
+        n++;
+        return '<button class="wlink" data-jump="' + esc(pg.id) + "-s" + n + '">' + b.h3.replace(/<[^>]+>/g, "") + "</button>";
+      }).join("") + "</div>";
+    }
     return '<div class="card" id="' + esc(pg.id) + '"><h2>' + esc(pg.title) + "</h2>" +
-      (pg.en ? '<div class="enttl">' + esc(pg.en) + "</div>" : "") +
-      blocksHTML(pg.blocks) + "</div>";
+      (pg.en && !COURSE.zone ? '<div class="enttl">' + esc(pg.en) + "</div>" : "") +
+      toc + body + "</div>";
   }
 
   /* 樂器線稿卡片。改用卡片而非表格：加了圖之後表格在手機上會變成必須橫向捲動
@@ -9033,7 +9555,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   function viewFromHash() {
     var pr = parseHash();
-    if (pr.course !== COURSE.id) { useCourse(pr.course); applyCourseDefaults(); setBrand(); }
+    if (pr.course !== COURSE.id) { noteZoneLeave(pr.course); useCourse(pr.course); applyCourseDefaults(); setBrand(); }
     var h = pr.view, c = COURSE;
     if (!h) return "home";
     if (h === "all") return "all";
@@ -9056,33 +9578,103 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   function setView(v, opts) {
     opts = opts || {};
+    if (!opts.fromHash) rememberScroll();
     view = v;
     viewCourse = COURSE.id;
-    if (!opts.fromHash) {
-      var target = hashFor(v);
-      if (location.hash !== target) {
-        if (target) location.hash = target.slice(1);
-        else history.replaceState(null, "", location.pathname + location.search);
-      }
-    }
+    if (!opts.fromHash) goHash(hashFor(v));
     render();
-    if (!opts.keepScroll) window.scrollTo(0, 0);
+    if (!opts.keepScroll) jumpTo(0);
     closeMenu();
+  }
+  /* 換頁後直接跳到位置，不要平滑捲動：整頁內容已經換掉了，從舊位置「滑」到新位置，
+     看起來像新的那一頁在往上溜。（html 設了 scroll-behavior:smooth，這裡暫時關掉。） */
+  function jumpTo(y) {
+    var de = document.documentElement, old = de.style.scrollBehavior;
+    de.style.scrollBehavior = "auto";
+    void getComputedStyle(de).scrollBehavior;   // 先讓樣式生效，否則這一次捲動仍然是平滑的
+    window.scrollTo(0, y);
+    de.style.scrollBehavior = old;
+  }
+
+  /* 換網址的唯一入口。選單或面板開著的時候，歷史紀錄最上面是開啟時多推的那一筆（見 pushOverlay），
+     這時候換頁要「取代」那一筆，不能再往上疊——否則之後按上一頁，會先退到一筆同樣的網址，
+     看起來像按了沒反應。 */
+  function goHash(target) {
+    var url = target || location.pathname + location.search;
+    var same = (location.hash || "") === (target || "");
+    if (overlayPushed) {
+      if (same) { popOverlay(); return; }
+      overlayPushed = false;
+      history.replaceState(null, "", url);
+      return;
+    }
+    if (same) return;
+    if (target) location.hash = target.slice(1);
+    else history.replaceState(null, "", url);
   }
 
   // 切換課程：跳到該課程首頁，並套用該課程的預設（例如台灣課預設 YouTube 優先）
   function switchCourse(id) {
     if (!COURSES[id] || id === COURSE.id) return;
+    rememberScroll();
+    noteZoneLeave(id);
     useCourse(id);
     applyCourseDefaults();
     if ($("#q").value) $("#q").value = "";
-    location.hash = hashFor("home", id).slice(1) || " ";
-    if (!location.hash || location.hash === "# ") {
-      history.replaceState(null, "", location.pathname + location.search);
-    }
-    view = "home"; render(); window.scrollTo(0, 0);
+    view = "home"; viewCourse = COURSE.id;
+    goHash(hashFor("home", id));
+    render(); jumpTo(0);
     closeMenu();
     setBrand();
+  }
+
+  /* 從專區點到大人的課（單元裡「大人想自己多聽一點」的連結、選單最下面的三門課），
+     記下是從專區的哪裡離開的；到了大人的課，每一頁最上面都有一條「← 回學齡前專區」。
+     阿嬤點了連結跑到爵士樂，原本只能靠瀏覽器的上一頁回來。 */
+  var ZRET = "cmc.zret";
+  function noteZoneLeave(to) {
+    try {
+      if (COURSES[to] && COURSES[to].zone) sessionStorage.removeItem(ZRET);
+      else if (COURSE.zone) sessionStorage.setItem(ZRET, JSON.stringify({ c: COURSE.id, v: view }));
+    } catch (e) {}
+  }
+  function zoneReturn() {
+    try { var z = JSON.parse(sessionStorage.getItem(ZRET) || "null"); return z && COURSES[z.c] ? z : null; }
+    catch (e) { return null; }
+  }
+  function zretHTML() {
+    var z = !COURSE.zone && zoneReturn();
+    if (!z) return "";
+    var zc = COURSES[z.c], n = unitNum(z.v || "");
+    return '<div class="zret"><button class="iconbtn on" data-zret="1">← 回' + esc(zc.tab || zc.label) +
+      (n ? "（第 " + n + " " + esc(zc.unitWord) + "）" : "") + "</button>" +
+      '<button class="iconbtn zretx" data-zretx="1" aria-label="不用了，關掉這一條">✕</button></div>';
+  }
+
+  /* 按上一頁回到剛才那一頁時，回到剛才捲到的位置、剛才展開的曲目也展開。
+     原本一律回到最上面，曲目全部收起——在單元和「放音樂前先看」之間來回，每次都要重找。
+     點連結、點選單換頁則照舊從最上面開始。 */
+  var scrollMem = {};
+  function rememberScroll() {
+    var c = $("#content");
+    if (!c || !view) return;
+    scrollMem[viewCourse + "/" + view] = {
+      y: window.scrollY || window.pageYOffset || 0,
+      works: $$(".work.open", c).map(function (w) { return w.getAttribute("data-work"); }),
+      det: $$("details", c).map(function (d, i) { return d.open ? i : -1; }).filter(function (i) { return i > -1; })
+    };
+  }
+  function restoreScroll() {
+    var m = scrollMem[COURSE.id + "/" + view];
+    if (!m) { jumpTo(0); return; }
+    var c = $("#content"), ds = $$("details", c);
+    m.det.forEach(function (i) { if (ds[i] && !ds[i].open) ds[i].open = true; });
+    m.works.forEach(function (id) {
+      var w = c.querySelector('.work[data-work="' + id + '"]');
+      if (w) { w.classList.add("open"); var tt = w.querySelector(".ttl"); if (tt) tt.setAttribute("aria-expanded", "true"); }
+    });
+    markScrollables();
+    jumpTo(m.y);
   }
 
   /* 每門課的合理預設不同，但使用者改過的就不再覆蓋（記在 S.touched）。
@@ -9103,7 +9695,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   function FOOT() {
-    return '<div class="foot">' + esc(COURSE.brand) + " · " + esc(CORE.meta.version) +
+    return '<div class="foot">' + esc(COURSE.brand) + (COURSE.zone ? "" : " · " + esc(CORE.meta.version)) +
       "<br>" + COURSE.foot + "</div>";
   }
 
@@ -9120,6 +9712,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* ---------------- 主渲染 ---------------- */
   function render() {
     $("#nav").innerHTML = navHTML();
+    $("#nav").classList.toggle("znav", !!COURSE.zone);
     var body;
     if (view === "search") {
       body = searchHTML();
@@ -9132,7 +9725,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var tail = (COURSE.id === "classical" ? pTiersHTML() + pGlossaryHTML() + pCaveatsHTML() : "") +
         (window.LIVE ? pageHTML(window.LIVE) : "");
       body = '<div class="banner" style="margin-bottom:16px"><b>顯示全部</b>：整門課程在同一頁，適合一路瀏覽或列印。' +
-        "要回到單" + COURSE.unitWord + "檢視，點左側任一" + COURSE.unitWord + "次即可。</div>" +
+        // 「單元次」不是中文，手機上選單也不在左側
+        (COURSE.id === "classical" ? "要回到一次只看一週，從選單點任一週就可以。" :
+          "要回到一次只看一個" + COURSE.unitWord + "，從選單點任一個" + COURSE.unitWord + "就可以。") + "</div>" +
         extras + WEEKS.map(weekHTML).join("") + tail;
     } else if (unitNum(view) !== null) {
       var n = unitNum(view);
@@ -9141,13 +9736,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     } else {
       body = (PAGE(view) || homeHTML)();
     }
-    $("#content").innerHTML = body + FOOT();
+    hideTip();
+    $("#content").innerHTML = zretHTML() + body + FOOT();
     updateProgress();
+    noteLast();
+    setFavCount();
+    fitSearch();
     $$(".navitem").forEach(function (el) {
       el.classList.toggle("active", el.getAttribute("data-go") === view);
     });
     markScrollables();
     setTitle();
+  }
+
+  function noteLast() {
+    var n = unitNum(view), ch = false;
+    if (S.lastC !== COURSE.id) { S.lastC = COURSE.id; ch = true; }
+    if (n !== null && view !== "all") {
+      S.lastU = S.lastU || {};
+      if (S.lastU[COURSE.id] !== n) { S.lastU[COURSE.id] = n; ch = true; }
+    }
+    if (ch) save();
   }
 
   /* 分頁標題跟著頁面變：書籤、瀏覽紀錄、分頁列上才分得出是哪一週、哪一門課 */
@@ -9229,10 +9838,29 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       // 「深入一點」也搜得到：搜 rubato、卡農這類詞，應該找到講它的那一週
       var t = (w.title + " " + (w.en || "") + " " +
         (w.concept || []).map(function (c) { return c.t; }).join(" ") + " " +
-        deepItems(w).map(function (d) { return d.h + " " + d.t; }).join(" ")).toLowerCase();
+        deepItems(w).map(function (d) { return d.h + " " + d.t; }).join(" ") +
+        (COURSE.zone ? " " + zoneUnitText(w) : "")).toLowerCase();
       return searchHit(qs, t);
     });
-    return { works: works, weeks: weeks };
+    // 專區的說明頁（放音樂前先看、常見說法…）也搜得到：原本搜「螢幕」「安全」只找到單元，找不到安全須知
+    var pages = COURSE.zone ? (COURSE.pages || []).filter(function (pg) {
+      return searchHit(qs, (pg.title + " " + pageText(pg.blocks)).toLowerCase());
+    }) : [];
+    return { works: works, weeks: weeks, pages: pages };
+  }
+  function strip(h) { return String(h || "").replace(/<[^>]+>/g, " "); }
+  // 專區單元：活動、觀察看看、開場那段話也搜得到（家長搜的是「睡前」「拍手」，不是曲名）
+  function zoneUnitText(w) {
+    var mod = CORE.modules.filter(function (m) { return m.id === w.m; })[0];
+    return strip([w.banner, w.key, w.quick, (w.tasks || []).join(" "), (w.checks || []).join(" "),
+      mod ? mod.label + " " + mod.title : ""].join(" "));
+  }
+  function pageText(blocks) {
+    return (blocks || []).map(function (b) {
+      return strip([b.h3, b.p, b.banner, b.note, (b.ul || []).join(" "), (b.ol || []).join(" "),
+        b.table ? b.table.head.join(" ") + " " + b.table.rows.map(function (r) { return r.join(" "); }).join(" ") : "",
+        (b.folds || []).map(function (f) { return f.t + " " + pageText(f.blocks); }).join(" ")].join(" "));
+    }).join(" ");
   }
 
   // 另一門課裡有沒有命中？搜尋是最容易撞見跨課程關聯的地方，不該讓它靜默。
@@ -9255,16 +9883,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   function searchHTML() {
     var q = ($("#q").value || "").trim();
-    var r = runSearch(q), u = COURSE.unitWord;
+    var r = runSearch(q), u = COURSE.unitWord, zone = !!COURSE.zone;
+    // 「單元次」不是中文；古典課叫「週次」，其餘就叫「單元」
+    var uu = COURSE.id === "classical" ? "週次" : u;
     var h = '<div class="card"><h2>在「' + esc(COURSE.label) + "」中搜尋「" + esc(q) + "」</h2>" +
-      '<div class="enttl">曲目 ' + r.works.length + " 首　·　" + u + "次 " + r.weeks.length + " 個</div>" +
+      '<div class="enttl">' + (zone ? "歌 " : "曲目 ") + r.works.length + " 首　·　" + uu + " " + r.weeks.length + " 個" +
+        (r.pages.length ? "　·　說明頁 " + r.pages.length + " 頁" : "") + "</div>" +
       '<div class="rowbtns"><button class="iconbtn" id="searchClear">✕ 清除搜尋，回到原本的頁面</button></div>';
     var other = otherHits(q);
-    if (!r.works.length && !r.weeks.length) {
-      h += '<p class="hint">這門課裡沒有符合的結果。試試作曲家或演奏者姓名、樂種名稱（南管、歌仔戲）、' +
-        "或中文曲名關鍵字。</p>";
+    if (!r.works.length && !r.weeks.length && !r.pages.length) {
+      h += zone
+        ? '<p class="hint">專區裡沒有符合的結果。試試歌名（小星星、天黑黑）、要做的事（睡前、拍手、走路）、' +
+          "或孩子的年齡（1–3 歲）。</p>"
+        : '<p class="hint">這門課裡沒有符合的結果。試試作曲家或演奏者姓名、樂種名稱（南管、歌仔戲）、' +
+          "或中文曲名關鍵字。</p>";
     }
-    if (other.length) {
+    if (other.length && zone) {
+      // 專區：大人課的結果只用一行小字帶過，不要搶走專區自己的結果
+      h += '<div class="hint othr">大人的課裡也找得到：' + other.map(function (o) {
+        return '<button class="wlink" data-course="' + o.course.id + '">' + esc(o.course.label) + " " + o.n + " 首</button>";
+      }).join(" ") + "</div>";
+    } else if (other.length) {
       h += '<div class="banner" style="margin-top:12px"><b>另一門課有結果：</b>' +
         other.map(function (o) {
           return '<button class="iconbtn on" data-course="' + o.course.id + '" style="margin-left:6px">' +
@@ -9273,8 +9912,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<div class="hint" style="margin-top:8px">切過去之後再搜一次同一個關鍵字即可。</div></div>';
     }
     if (r.weeks.length) {
-      h += "<h3>" + u + "次</h3><div class=\"rowbtns\">" + r.weeks.map(function (w) {
+      h += "<h3>" + uu + "</h3><div class=\"rowbtns\">" + r.weeks.map(function (w) {
         return '<button class="iconbtn" data-go="' + unitView(w.n) + '">第 ' + w.n + " " + u + "　" + esc(w.title) + "</button>";
+      }).join("") + "</div>";
+    }
+    if (r.pages.length) {
+      h += "<h3>說明頁</h3><div class=\"rowbtns\">" + r.pages.map(function (pg) {
+        return '<button class="iconbtn" data-go="' + esc(pg.id) + '">' + esc(pg.icon || "") + " " + esc(pg.nav || pg.title) + "</button>";
       }).join("") + "</div>";
     }
     h += "</div>";
@@ -9304,7 +9948,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (view !== "search") searchReturn = view;
       view = "search";
       render();
-      window.scrollTo(0, 0);
+      jumpTo(0);
     }, 160);
   }
 
@@ -9313,6 +9957,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      各課的曲目分組顯示，各自標明課程。 */
   function favHTML() {
     var ids = Object.keys(S.fav).filter(function (k) { return S.fav[k] && findWork(k); });
+    if (!ids.length && COURSE.zone && L("favEmpty")) return '<p class="hint">' + L("favEmpty") + "</p>";
     if (!ids.length) return '<p class="hint">還沒有收藏。點任一曲目左邊的 ☆ 就會加進來。<br><br>建議用法：課程進行中凡是聽了有感覺的曲目立即收藏，最後統計哪個時期／樂種／作曲家佔比最高——那就是你的品味起點。<br><br><b>所有課程的收藏會放在一起</b>，所以你可以直接看出自己在' + adultCourses().map(function (id) { return COURSES[id].label; }).join('、') + '之間偏向哪一邊。</p>';
     var h = '<div class="rowbtns"><button class="iconbtn" id="favCopy">複製全部搜尋字串（' + ids.length + " 首）</button>" +
       '<button class="iconbtn" id="favClear">清空</button></div>';
@@ -9324,14 +9969,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         esc(c.label) + "　" + mine.length + " 首</div>";
       h += '<ul class="vlist">' + mine.map(function (id) {
         var w = c.works[id], top = sortVersions(w.versions || [])[0];
+        // 收藏的歌一鍵回到它所在的單元：家長收的是「孩子愛聽的歌」，要玩的時候得知道怎麼玩
+        var un = firstUnitOf(c, id);
         return '<li class="v ' + (top ? top.qa : "hifi") + '"><div>' +
           '<div class="p">' + esc(w.title) + "</div>" +
-          '<div class="sub">' + esc(w.composer) + (top ? " ｜ 推薦：" + esc(top.p) : "") + "</div></div>" +
+          '<div class="sub">' + esc(w.composer) + (top ? " ｜ 推薦：" + esc(top.p) : "") + "</div>" +
+          (un ? '<button class="wlink" data-gofav="' + cid + "|" + (cid === "classical" ? "week-" : "unit-") + un + '">' +
+            (c.zone ? "看玩法：" : "") + "第 " + un + " " + esc(c.unitWord) + " →</button>" : "") + "</div>" +
           '<div class="acts">' + playLinksHTML(top ? top.q : w.q, { short: true }) +
           '<button class="copy" data-unfav="' + esc(id) + '">移除</button></div></li>';
       }).join("") + "</ul>";
     });
     return h;
+  }
+  function firstUnitOf(c, id) {
+    var w = (c.weeks || []).filter(function (x) { return [].concat(x.works || [], x.extraWorks || []).indexOf(id) > -1; })[0];
+    return w ? w.n : null;
   }
   function favText() {
     return Object.keys(S.fav).filter(function (k) { return S.fav[k] && findWork(k); }).map(function (k) {
@@ -9370,14 +10023,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<div class="fld"><label>主要平台</label><select id="setPlatform">' +
         opt("kkbox", S.platform, "KKBOX") + opt("youtube", S.platform, "YouTube") + "</select>" +
         '<div class="hint"><b>兩個平台的連結永遠都在</b>，這裡只決定哪一個排在前面、用明顯的按鈕樣式。<br>' +
+        // 專區的家長不需要知道音質標記；一句話說清楚就好
+        (COURSE.zone ? "沒有 KKBOX 的話選 YouTube，不需要帳號就能聽；這個專區的歌用 YouTube 就夠了。</div></div>" :
         "沒有 KKBOX 訂閱的話選 YouTube——不需要帳號就能聽，古典音樂的完整錄音覆蓋率相當高，" +
         "<b>KKBOX 沒有的歷史錄音反而常常只有 YouTube 有</b>。<br>" +
-        "代價是 YouTube 沒有音質標記，本站的 Hi-Res／Hi-Fi 標示只對 KKBOX 有意義。</div></div>" +
+        "代價是 YouTube 沒有音質標記，本站的 Hi-Res／Hi-Fi 標示只對 KKBOX 有意義。</div></div>") +
+      // 版本排序是大人課的事（Hi-Res、單聲道），專區的家長用不到，也看不懂
+      (COURSE.zone ? "" :
       "<h3>版本排序</h3>" +
       '<div class="fld"><label><input type="checkbox" id="setHires"' + (S.hiresFirst ? " checked" : "") + '> 高解析優先排序（Hi-Res → Hi-Fi → 歷史錄音）</label>' +
         '<div class="hint">少數曲目的編者首選（例如 Kleiber 的布拉姆斯第四號）不論怎麼排都在第一個。關閉後，其餘版本照編者推薦的順序排列。</div></div>' +
       '<div class="fld"><label><input type="checkbox" id="setHideH"' + (S.hideHistoric ? " checked" : "") + '> 隱藏歷史錄音（單聲道）</label>' +
-        '<div class="hint">歷史錄音的音質先天受限，但多為詮釋史上的關鍵版本。若你只在意音質，可以關掉它們。</div></div>' +
+        '<div class="hint">歷史錄音的音質先天受限，但多為詮釋史上的關鍵版本。若你只在意音質，可以關掉它們。</div></div>') +
       "<h3>外觀</h3>" +
       '<div class="fld"><label>主題</label><select id="setTheme">' +
         opt("auto", S.theme, "跟隨系統") + opt("light", S.theme, "淺色") + opt("dark", S.theme, "深色") + "</select></div>" +
@@ -9458,7 +10115,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function openDrawer(which) {
     var d = $("#drawer");
     var body = which === "fav"
-      ? '<h3>★ 重聽區</h3><p class="hint">聽了有感覺的曲目都收在這裡。可以一鍵複製全部搜尋字串，到 KKBOX 建一份自己的「重聽區」播放清單。</p>' + favHTML()
+      ? "<h3>★ " + esc(L("favName", "重聽區")) + '</h3><p class="hint">' +
+          L("favIntro", "聽了有感覺的曲目都收在這裡。可以一鍵複製全部搜尋字串，到 KKBOX 建一份自己的「重聽區」播放清單。") + "</p>" + favHTML()
       : which === "install" ? installHTML()
       : which === "sync" ? syncOutHTML()
       : which === "syncin" ? syncInHTML()
@@ -9468,6 +10126,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ? '<button class="iconbtn" data-open="settings">← 回到設定</button>' : "";
     d.innerHTML = '<button class="iconbtn" id="drawerClose" style="float:right">✕ 關閉</button>' + back + body;
     var wasOpen = d.classList.contains("open");
+    if (!wasOpen) pushOverlay();
     d.classList.add("open"); $("#scrim").classList.add("on");
     d.setAttribute("data-which", which);
     d.setAttribute("aria-hidden", "false");
@@ -9476,9 +10135,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var c = $("#drawerClose"); if (c && !wasOpen) c.focus({ preventScroll: true });
   }
   var drawerReturn = null;
-  function closeDrawer() {
+  // fromPop：使用者按了手機的返回鍵（歷史紀錄已經退了一筆，不要再退）
+  function closeDrawer(fromPop) {
     var d = $("#drawer");
     if (!d.classList.contains("open")) return;
+    if (!fromPop) popOverlay();
     d.classList.remove("open"); $("#scrim").classList.remove("on");
     d.setAttribute("aria-hidden", "true");
     if (drawerReturn && drawerReturn.focus && document.contains(drawerReturn)) drawerReturn.focus({ preventScroll: true });
@@ -9490,17 +10151,38 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      打開時把目前所在的那一週捲到選單中間，不必從頭往下找。 */
   function openMenu() {
     var side = $("#side");
+    pushOverlay();
     side.classList.add("open"); $("#scrim").classList.add("on");
     $("#menuBtn").setAttribute("aria-expanded", "true");
     var act = $("#nav .navitem.active");
     if (act) side.scrollTop = Math.max(0, act.offsetTop - side.clientHeight / 2);
   }
-  function closeMenu() {
+  function closeMenu(fromPop) {
     if (!$("#side").classList.contains("open")) return;
+    if (!fromPop) popOverlay();
     $("#side").classList.remove("open");
     $("#menuBtn").setAttribute("aria-expanded", "false");
     if (!$("#drawer").classList.contains("open")) $("#scrim").classList.remove("on");
   }
+
+  /* 手機的返回鍵先關掉選單或面板，而不是直接離開這一頁。
+     打開時多推一筆同樣網址的歷史紀錄，按返回鍵退掉的就是那一筆；用 ✕、遮罩、Esc 關掉時自己退掉它。 */
+  var overlayPushed = false;
+  function pushOverlay() {
+    if (overlayPushed || !history.pushState) return;
+    try { history.pushState({ ov: 1 }, "", location.href); overlayPushed = true; } catch (e) {}
+  }
+  function popOverlay() {
+    if (!overlayPushed) return;
+    overlayPushed = false;
+    history.back();
+  }
+  window.addEventListener("popstate", function (e) {
+    if (e.state && e.state.ov) return;   // 按「下一頁」又回到那一筆：什麼都不做
+    if (!overlayPushed) return;
+    overlayPushed = false;
+    closeDrawer(true); closeMenu(true);
+  });
 
   /* ---------------- 在手機上使用：加到主畫面、搬到另一台裝置 ---------------- */
   // 網站的正式網址。從單一檔案版（dist/）或本機檔案開啟時，搬家連結與 QR code
@@ -9808,6 +10490,39 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!t || typeof t.closest !== "function") return;
     var find = function (a) { return t.closest("[" + a + "]"); };
 
+    // 【史】【析】【選】：點一下跳出說明，點別的地方收起
+    var tg = t.closest(".tier");
+    if (tg) { e.preventDefault(); tierTip(tg); return; }
+    hideTip();
+    // 同一頁裡往下跳（「看完整做法 ↓」、參考資料的目錄）
+    var jp = find("data-jump");
+    if (jp) {
+      var jt = document.getElementById(jp.getAttribute("data-jump"));
+      if (jt) { jt.scrollIntoView({ block: "start", behavior: "smooth" }); if (jt.focus) jt.focus({ preventScroll: true }); }
+      return;
+    }
+    var shb = find("data-share");
+    if (shb) { shareSite(shb.getAttribute("data-share"), shb); return; }
+    if (find("data-zret")) {
+      var z = zoneReturn();
+      if (z) { wantRestore = true; rememberScroll(); goHash(hashFor(z.v || "home", z.c)); onHash(); }
+      return;
+    }
+    if (find("data-zretx")) {
+      try { sessionStorage.removeItem(ZRET); } catch (err) {}
+      var zb = t.closest(".zret"); if (zb) zb.parentNode.removeChild(zb);
+      return;
+    }
+    var gf = find("data-gofav");
+    if (gf) {
+      var gp = gf.getAttribute("data-gofav").split("|");
+      closeDrawer(true);   // 不退歷史紀錄：下面換頁時直接取代開面板時多推的那一筆
+      rememberScroll();
+      goHash(hashFor(gp[1], gp[0]));
+      onHash();
+      return;
+    }
+
     // 開啟 KKBOX 時順手把關鍵字放進剪貼簿：萬一搜尋頁是空的，直接貼上即可
     var pn = find("data-pin");
     if (pn) {
@@ -9900,11 +10615,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var wn = dn.getAttribute("data-done");
       S.done[wn] = !S.done[wn]; if (!S.done[wn]) delete S.done[wn];
       save();
-      dn.classList.toggle("on", !!S.done[wn]);
-      dn.textContent = S.done[wn] ? "✓ 已完成" : "標記" + COURSE.unitWord + "完成";
-      var nav = $('.navitem[data-week="' + wn + '"]');
+      // 同一個單元有兩顆完成鈕（專區的「先做這個」旁邊一顆、最底下一顆），一起更新
+      $$('[data-done="' + wn + '"]').forEach(function (b) {
+        b.classList.toggle("on", !!S.done[wn]);
+        b.textContent = S.done[wn] ? "✓ 已完成" : (b.classList.contains("mkdone") ? "✓ 這個單元做完了" : markDoneLabel());
+      });
+      var wnum = wn.split(":").pop();
+      var nav = $('.navitem[data-week="' + wnum + '"]');
       if (nav) nav.classList.toggle("done", !!S.done[wn]);
+      if (COURSE.zone) refreshNavProg();
       updateProgress();
+      if (S.done[wn]) toast(COURSE.zone ? "記下來了：這個單元做過了" : "已標記完成");
       return;
     }
     /* 用 closest 而非 t.id：★／⚙ 兩顆按鈕內含 <span class="lbl">，
@@ -9961,9 +10682,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return;
     }
     if (t.id === "scrim" || t.id === "drawerClose") { closeDrawer(); closeMenu(); return; }
-    if (t.id === "menuBtn") { if ($("#side").classList.contains("open")) closeMenu(); else openMenu(); return; }
-    if (t.id === "sideClose") { closeMenu(); return; }
-    if (t.id === "searchClear") { $("#q").value = ""; onSearchInput(); return; }
+    if (t.closest("#menuBtn")) { if ($("#side").classList.contains("open")) closeMenu(); else openMenu(); return; }
+    if (t.closest("#sideClose")) { closeMenu(); return; }
+    if (t.id === "searchClear") { $("#q").value = ""; $(".topbar").classList.remove("sopen"); onSearchInput(); return; }
     if (t.id === "favCopy") { var txt = favText(); if (txt) { copyText(txt); toast("已複製，可貼進 KKBOX 或 YouTube 逐首搜尋"); } return; }
     if (t.id === "favClear") { if (confirm("清空重聽區？")) { S.fav = {}; save(); render(); openDrawer("fav");
       setFavCount(); } return; }
@@ -10030,6 +10751,36 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
   });
 
+  // 點的是頁面裡的 # 連結（跨課程連結）：這是「往前走」，不是按上一頁，到了新頁面從最上面開始
+  var linkNav = false, wantRestore = false, linkNavT;
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented) return;
+    linkNav = true; clearTimeout(linkNavT);
+    linkNavT = setTimeout(function () { linkNav = false; }, 1500);
+  });
+
+  // 專區選單上每個年齡段的「做了幾個」
+  function refreshNavProg() {
+    var nav = $("#nav"), act = $("#nav .navitem.active"), go = act && act.getAttribute("data-go");
+    var st = $("#side").scrollTop;
+    nav.innerHTML = navHTML();
+    if (go) $$(".navitem", nav).forEach(function (el) { el.classList.toggle("active", el.getAttribute("data-go") === go); });
+    $("#side").scrollTop = st;
+  }
+
+  /* 把專區傳給家人：手機上叫出系統的分享（LINE、訊息…），電腦上就複製網址。
+     傳的是專區自己的網址（kids/），預覽卡片是專區的，打開也直接進專區。 */
+  function shareSite(path, btn) {
+    var url = SITE_URL + (path || "");
+    var H = homeSpec(), sh = H.share || {};
+    if (navigator.share) {
+      navigator.share({ title: sh.shareTitle || document.title, text: sh.shareText || "", url: url }).catch(function () {});
+    } else {
+      copyText(url, null, function () { toast("已複製網址，貼到 LINE 或訊息裡傳出去"); });
+    }
+  }
+
   /* 跳到〈認識演奏家〉的某一位：展開他所在的那一組，捲到他的卡片並短暫標示。
      「顯示全部」模式下頁面已經在同一頁上，不切換檢視。 */
   function showArtist(id) {
@@ -10064,7 +10815,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (d.classList.contains("f-adv")) advOpen = d.open;
     if (!d.hasAttribute("data-theory")) return;
     var n = d.getAttribute("data-theory");
-    if (d.open) delete S.theory[n]; else S.theory[n] = false;
+    // 專區的說明區預設關著，記的是「打開了」；大人的課預設打開，記的是「收起來了」
+    if (d.hasAttribute("data-zone")) { if (d.open) S.theory[n] = true; else delete S.theory[n]; }
+    else if (d.open) delete S.theory[n]; else S.theory[n] = false;
     save();
   }, true);
 
@@ -10107,16 +10860,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
+    hideTip();
     if ($("#drawer").classList.contains("open")) closeDrawer(); else closeMenu();
   });
   /* 手機上完整的提示文字塞不下，會被 ★ 按鈕蓋住一半，看起來像壞掉。
      Esc 清除本來就只有實體鍵盤用得到，窄螢幕直接拿掉那段。 */
-  (function () {
-    var el = $("#q"), full = el.getAttribute("placeholder");
-    function fit() { el.setAttribute("placeholder", innerWidth < 560 ? "搜尋曲目、作曲家…" : full); }
-    fit();
-    window.addEventListener("resize", fit);
-  })();
+  var qFull = $("#q").getAttribute("placeholder");
+  function fitSearch() {
+    var el = $("#q");
+    el.setAttribute("placeholder", COURSE.zone ? "搜尋歌名、活動…" : innerWidth < 560 ? "搜尋曲目、作曲家…" : qFull);
+  }
+  window.addEventListener("resize", fitSearch);
+  /* 大字級的窄螢幕：搜尋框平常縮成一顆 🔍（原本被擠到只剩 66px 寬，打不了幾個字），
+     點了才展開，展開時先把 ★ 和 ⚙ 讓出來。 */
+  $("#q").addEventListener("focus", function () { $(".topbar").classList.add("sopen"); });
+  $("#q").addEventListener("blur", function () { if (!this.value) $(".topbar").classList.remove("sopen"); });
 
   $("#q").addEventListener("input", onSearchInput);
   $("#q").addEventListener("keydown", function (e) {
@@ -10139,13 +10897,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   window.addEventListener("pagehide", flushAnswers);
   document.addEventListener("visibilitychange", function () { if (document.hidden) flushAnswers(); });
 
-  window.addEventListener("hashchange", function () {
+  function onHash() {
+    var restore = wantRestore || !linkNav;
+    wantRestore = false; linkNav = false;
+    var pv = view, pc = viewCourse;
+    rememberScroll();
     var v = viewFromHash();   // 會順帶切換 COURSE，所以課程也要一起比對
-    if (v !== view || COURSE.id !== viewCourse) {
-      if ($("#q").value) $("#q").value = "";
-      setView(v, { fromHash: true });
+    if (v !== pv || COURSE.id !== pc) {
+      if ($("#q").value) { $("#q").value = ""; $(".topbar").classList.remove("sopen"); }
+      setView(v, { fromHash: true, keepScroll: true });
+      if (restore) restoreScroll(); else jumpTo(0);
     }
-  });
+  }
+  window.addEventListener("hashchange", onHash);
   if (window.matchMedia) {
     var mq = window.matchMedia("(prefers-color-scheme: dark)");
     (mq.addEventListener ? mq.addEventListener.bind(mq, "change") : mq.addListener.bind(mq))(function () { if (S.theme === "auto") applyTheme(); });
@@ -10169,6 +10933,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }, { passive: true });
 
   /* ---------------- 啟動 ---------------- */
+  // 從主畫面圖示或首頁網址打開（網址沒有 #）：回到上次用的那門課
+  if (!location.hash && S.lastC && S.lastC !== "classical" && COURSES[S.lastC] && !/[?&]sync=/.test(location.search)) {
+    try { history.replaceState(null, "", location.pathname + location.search + "#" + S.lastC + "/"); } catch (e) {}
+  }
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   useCourse(parseHash().course);
   applyCourseDefaults();
   setBrand();
@@ -10178,6 +10947,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   viewCourse = COURSE.id;   // 直接從 #taiwan/… 開啟時，之後換回古典課同名檢視才會重繪
   render();
   setFavCount();
+  // 重新整理時回到原本捲到的位置（scrollRestoration 改成手動之後，瀏覽器不再代勞）
+  try {
+    var ry = JSON.parse(sessionStorage.getItem("cmc.y") || "null");
+    var nt = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if (ry && ry.h === location.hash && nt && (nt.type === "reload" || nt.type === "back_forward")) jumpTo(ry.y);
+  } catch (e) {}
+  window.addEventListener("pagehide", function () {
+    try { sessionStorage.setItem("cmc.y", JSON.stringify({ h: location.hash, y: window.scrollY || 0 })); } catch (e) {}
+  });
   if (takeSyncFromURL()) openDrawer("syncin");
 
   // 離線快取只能在 http(s) 上註冊；本機直接開檔或單一檔案版會安靜地略過
