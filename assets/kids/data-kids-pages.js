@@ -34,7 +34,7 @@
       { h3: "五個原則" },
       { folds: [
         { t: "1. 你的聲音最重要：錄音是給大人學旋律的", blocks: [
-          { tier: "史選", p: "寶寶看人唱歌時，比看人說話專注得更久（Nakata 與 Trehub，2004）；語言研究也發現，寶寶從真人身上學得到的，從錄影、錄音學不到（Kuhl 等人，2003）。所以本專區的錄音，是給大人學旋律用的：聽一兩遍，然後換你唱。" } ] },
+          { tier: "史選", p: "寶寶看媽媽唱歌的錄影，比看媽媽說話的錄影專注得更久（Nakata 與 Trehub，2004）；語言研究也發現，寶寶從真人身上學得到的，從錄影、錄音學不到（Kuhl 等人，2003）。所以本專區的錄音，是給大人學旋律用的：聽一兩遍，然後換你唱。" } ] },
         { t: "2. 一起唱、一起動，比只在旁邊放音樂好", blocks: [
           { tier: "史", p: "大家一起參與的親子音樂課，比只在旁邊放音樂，寶寶的溝通手勢和社交表現比較好（Gerry 等人，2012）；被抱著一起跟拍子動的寶寶，之後比較願意幫忙（Cirelli 等人，2014）。都是小型研究，效果不大，但方向一致。" } ] },
         { t: "3. 重複是好事：一直要聽同一首，就一直玩", blocks: [
@@ -42,7 +42,7 @@
         { t: "4. 跟著孩子的反應走：累了就停，笑了就再一次", blocks: [
           { tier: "選", p: "孩子轉開頭、揉眼睛、開始鬧，就停；他笑著要「再一次」，就再一次。<b>沒反應也沒關係</b>——可能只是累了，或正在用自己的方式聽。" } ] },
         { t: "5. 聽聲音，不看螢幕：放音樂時手機螢幕朝下", blocks: [
-          { tier: "史", p: "世界衛生組織不建議 2 歲以下的孩子看螢幕；衛福部也建議 2 歲以下不看、2 歲以上每天不超過 1 小時。要放音樂時，<b>大人先找好、按下播放，再把手機螢幕朝下</b>。" } ] }
+          { tier: "史", p: "世界衛生組織不建議未滿 2 歲的孩子看螢幕；衛福部也建議 2 歲以下避免看、2 歲以上每天不超過 1 小時。要放音樂時，<b>大人先找好、按下播放，再把手機螢幕朝下</b>。" } ] }
       ] },
 
       { h3: "三首先試試", tier: "選" },
@@ -59,7 +59,7 @@
           { p: "想學新歌：放錄音聽一兩遍，先記住第一句就好，下次再學第二句。" } ] },
         { t: "孩子都沒反應，是不是不喜歡？", blocks: [
           { tier: "選", p: "很多孩子聽音樂時<b>看起來沒在聽，其實有</b>：他可能停下手上的動作、盯著你看，或過幾天突然自己哼出來。也可能那天累了、餓了。換個時間再試，或換一首。" },
-          { tier: "史", p: "如果你擔心的是<b>聽力</b>，而不是喜不喜歡音樂：兒童健康手冊的家長紀錄事項裡，2 歲以下有「聽力簡易居家行為量表」，家長可以自己勾；勾「否」超過 3 項，衛福部建議帶去做聽力篩檢。也可以直接問小兒科醫師。" } ] },
+          { tier: "史", p: "如果你擔心的是<b>聽力</b>，而不是喜不喜歡音樂：兒童健康手冊的家長紀錄事項裡，2 歲以下有「嬰幼兒聽力簡易居家行為量表」，家長可以自己勾；<b>「否」有 3 項或更多，請儘快看耳鼻喉科或做聽力檢查</b>。也可以直接問小兒科醫師。" } ] },
         { t: "家裡有不同年紀的孩子", blocks: [
           { tier: "選", p: "挑大孩子的活動，請他當「小老師」帶弟弟妹妹——3–6 歲的孩子很喜歡示範。小的孩子抱在身上一起動就好。〈兩隻老虎〉〈天黑黑〉這種全家都會的歌，最適合一起玩。" },
           { p: GO("p-together", "哪些活動適合兩個孩子一起玩") } ] },
@@ -92,15 +92,15 @@
       { folds: [
         { t: "音量：大人不用提高聲音說話，就是對的音量", sub: "耳機、助眠機、玩具、音樂會", blocks: [
           { tier: "選", p: "在家裡不用去量分貝。簡單的判斷法：<b>大人不用提高聲音就能說話，就是適合的音量。</b>放之前先在最小聲的段落調好，之後就不要再調大。" },
-          { tier: "史", p: "世界衛生組織與國際電信聯盟訂的安全聆聽標準（H.870，2019），<b>兒童的建議上限比成人更低</b>：每週 40 小時、平均 75 分貝（成人是 80 分貝），並建議聽音樂的裝置提供家長控制音量的功能。" },
+          { tier: "史", p: "世界衛生組織與國際電信聯盟訂的安全聆聽標準（H.870，2019 年發布、2022 年修訂），<b>兒童的建議上限比成人更低</b>：每週 40 小時、平均 75 分貝（成人是 80 分貝），並建議聽音樂的裝置提供家長控制音量的功能。" },
           { folds: [
             { t: "耳機：0–6 歲建議不要戴", sub: "編者判斷", blocks: [
               { tier: "選", p: "編者沒有找到官方「幾歲以下不能戴耳機」的明文，官方指引多半談的是音量上限。但本專區建議 0–6 歲<b>不要戴耳機聽音樂</b>：聲音直接進耳朵，大人不知道實際有多大聲，孩子也不會說「太大聲了」。用喇叭小聲放、大家一起聽，本來就比較好玩。" },
-              { tier: "史", p: "一定要用的時候（例如長途搭機）：美國國家耳聾與溝通障礙研究所（NIDCD）提醒，即使是標示「限音」的兒童耳機，大人仍要注意音量和使用時間；一項實測 6 款兒童耳機的研究也發現，標示「限音」的耳機接上筆電或 CD 音響時，有的音量仍然遠超過 85 分貝（Stone 等人，2019）。" } ] },
+              { tier: "史", p: "一定要用的時候（例如長途搭機）：美國國家耳聾與溝通障礙研究所（NIDCD）提醒，即使是標示「限音」的兒童耳機，大人仍要看著孩子用、顧好音量。<b>簡單的測試：站在一個手臂遠的地方問話，孩子要聽得到；聽不到，就先休息，再調小聲。</b>一項實測 6 款兒童耳機的研究也發現，標示「限音」的耳機接上筆電或 CD 音響、開到最大聲時，有的仍然遠超過 85 分貝（Stone 等人，2019）。" } ] },
             { t: "白噪音機、助眠機：離床遠一點、最小聲", blocks: [
-              { tier: "史", p: "美國一項研究測試市售的嬰兒助眠機：<b>開到最大聲時，在 30 公分處都超過 50 分貝</b>。研究者建議：放得離嬰兒床遠一點、不要放在床裡、用最小聲、不要長時間開著（Hugh 等人，2014）。" } ] },
+              { tier: "史", p: "加拿大多倫多大學的研究測試 14 台嬰兒助眠機：<b>開到最大聲時，在 30 公分處都超過 50 分貝</b>。研究者建議：離嬰兒床越遠越好、不要放在床裡或床欄上、用最小聲、不要長時間開著（Hugh 等人，2014）。" } ] },
             { t: "會發出聲音的玩具：挑能調音量的", blocks: [
-              { tier: "析", p: "有些玩具樂器、發聲玩具其實很大聲，孩子又常把它拿得很近。美國聽力語言學會（ASHA）建議挑可以調音量或有開關的玩具，太吵的可以在喇叭上貼膠帶；美國加州大學爾灣分校醫療中心（UCI Health）的文章建議，用手臂伸直的距離試聽玩具的音量。" } ] },
+              { tier: "史", p: "有些玩具樂器、發聲玩具其實很大聲，孩子又常把它拿得很近。美國國家耳聾與溝通障礙研究所（NIDCD）建議：買之前先試聽，<b>挑能調音量的，只開最小聲</b>；太吵的，在喇叭上貼膠帶。試聽時，把玩具拿在大約孩子手臂長度的距離（美國加州大學爾灣分校醫療中心）。" } ] },
             { t: "音樂會、演唱會：挑親子場次，太吵就離開", blocks: [
               { tier: "史", p: "世界衛生組織 2022 年為表演場館訂了安全聆聽的建議，包括控制音量、提供聽力保護、設置安靜區。美國兒科醫學會建議，太吵的場合就離開，或讓孩子戴耳罩；美國聽力語言學會也建議兒童用<b>耳罩，不要用耳塞</b>——耳塞是小東西，有噎到的風險。" },
               { tier: "選", p: "第一次帶孩子聽現場，<b>挑專為幼兒或親子設計的場次</b>：時間短，有的可以隨時進出。坐在走道旁，孩子累了、怕了就離開。很吵的演唱會、跨年晚會，建議等孩子大一點再說。" } ] }
@@ -109,25 +109,26 @@
 
         { t: "螢幕：放音樂時，手機螢幕朝下", sub: "各單位的螢幕時間建議", blocks: [
           { tier: "選", p: "本專區的做法：<b>大人先找好、按下播放，再把手機螢幕朝下</b>（或放在孩子看不到的高處）；關掉 YouTube 的自動播放；廣告出現時先調小聲。孩子一直想搶手機看畫面，就換成你自己唱。" },
-          { p: "YouTube 會播影片，也會自動播放下一支。各單位對幼兒看螢幕的建議整理如下（這些建議談的是<b>看螢幕</b>的時間）：" },
+          { p: "YouTube 會播影片，也會自動播放下一支。各單位對幼兒看螢幕的建議如下（談的是<b>看螢幕</b>的時間；2027 年 1 月核對）：" },
           { table: { cards: true,
-            head: ["年齡", "衛福部", "世界衛生組織（2019）", "美國兒科醫學會（2016）"],
+            head: ["年齡", "衛福部", "世界衛生組織（2019）", "美國兒科醫學會（2026）"],
             rows: [
-              ["未滿 1 歲半", "2 歲以下不看螢幕", "不建議看螢幕", "避免看螢幕（視訊通話除外）"],
-              ["1 歲半到 2 歲", "2 歲以下不看螢幕", "不建議看螢幕", "要看的話，挑優質的內容，大人陪著看"],
-              ["2–5 歲", "每天不超過 1 小時；看 30 分鐘休息 10 分鐘", "每天不超過 1 小時，越少越好（指引涵蓋到 4 歲）", "每天不超過 1 小時，大人陪著看"]
+              ["未滿 1 歲半", "2 歲以下避免看螢幕", "不建議看螢幕", "寶寶從螢幕學不到東西；視訊通話以外，頂多偶爾看一小段優質影片"],
+              ["1 歲半到 2 歲", "2 歲以下避免看螢幕", "不建議看螢幕", "每天不到 1 小時，挑優質的內容，大人陪著看"],
+              ["2–5 歲", "每天不超過 1 小時；每用眼 30 分鐘休息 10 分鐘", "每天不超過 1 小時，越少越好（指引涵蓋到 4 歲）", "每天不到 1 小時，挑優質的內容；先顧好睡眠、玩、活動和閱讀"]
             ] } },
+          { tier: "選", p: "說法不一樣的地方（美國的新版比較寬），<b>本專區照比較嚴格的：2 歲以下避免看螢幕。</b>" },
           { tier: "史", p: "電視開著當背景也有影響：一項用錄音器材記錄家中整天聲音的研究發現，電視聲音出現時，大人對孩子說的話、孩子自己發出的聲音、一來一往的對話都比較少（Christakis 等人，2009）。沒人在看，就關掉。" },
           { tier: "析", p: "清華大學周育如教授在親子天下的文章〈6種陪玩方法，取代手機養小孩〉中提到，用手機影片哄孩子，會讓孩子變成被動的接收者；她建議的替代方式裡，包括聽音樂這類感官遊戲（依轉載文章的摘要）。" }
         ] },
 
         { t: "抱著搖：輕輕搖可以，劇烈搖晃不行", sub: "「3不2要」", blocks: [
-          { tier: "史", p: "衛福部引述兒科醫學會的說明：<b>日常抱著輕輕搖、和寶寶玩時的輕微晃動，通常不會造成傷害</b>；會造成腦傷的是劇烈搖晃。國民健康署提醒安撫哭鬧寶寶的「<b>3不2要</b>」：<b>不亂晃</b>（不要抓著腋下猛搖、不要放在大腿上劇烈晃動）、<b>不拋接</b>、<b>不撞擊</b>；<b>要支撐</b>（抱起時雙手托住頭和脖子）、<b>要耐心</b>（安撫不了時換人接手，或用寶寶喜歡的玩具、音樂轉移注意力）。" },
+          { tier: "史", p: "衛福部和臺灣兒科醫學會的說明：<b>正常地抱著搖、玩的時候頭晃了一下，一般不會造成傷害</b>；會造成腦傷的是劇烈搖晃。國民健康署提醒安撫哭鬧寶寶的「<b>3不2要</b>」：<b>不亂晃</b>（不要抓著腋下猛搖、不要放在大腿上劇烈晃動）、<b>不拋接</b>（也不要大力丟到床上）、<b>不撞擊</b>（不要打臉或頭）；<b>要支撐</b>（抱起時雙手托住頭和脖子）、<b>要耐心</b>（安撫不了時換人接手，或用寶寶喜歡的玩具、音樂轉移注意力）。" },
           { tier: "選", p: "跟著音樂搖或顛的時候，動作<b>小而慢</b>，手一直扶著孩子。不拋高、不甩。自己覺得快受不了的時候，先把寶寶放在安全的床上，或請別人接手。" }
         ] },
 
         { t: "自製樂器：封牢、大人在旁邊；3 歲以下大人搖", sub: "沙鈴裡的米和豆子就是小零件", blocks: [
-          { tier: "史", p: "經濟部標準檢驗局的玩具安全資料指出：<b>給 3 歲以下孩子的玩具，不得含有小零件</b>，因為可能被吞下或噎到；3 歲以上的玩具如果含有小零件，要標示警語。" },
+          { tier: "史", p: "經濟部標準檢驗局的玩具安全資料指出：<b>給 3 歲以下孩子的玩具，不得含有小零件</b>（官方叫「小物件」），因為可能被吞下或噎到；3 到 8 歲的玩具如果有小零件，要標示警語。" },
           { tier: "選", p: "本專區的做法：" },
           { ul: [
             "沙鈴裡的米、豆子、珠子<b>就是小零件</b>：瓶蓋旋緊，再用膠帶繞幾圈封牢。",
@@ -139,12 +140,12 @@
         ] },
 
         { t: "聽力與說話：叫名字很少反應、說話明顯慢，就問醫師", sub: "兒童預防保健、居家量表", blocks: [
-          { tier: "史", p: "台灣的新生兒聽力篩檢，自民國 101 年起由國民健康署全面補助（出生未滿 3 個月）。衛福部提醒，<b>通過篩檢，也不代表以後一定沒問題</b>——有些聽力損失是後來才出現的。" },
+          { tier: "史", p: "台灣的新生兒聽力篩檢由國民健康署全面補助（本國籍、出生未滿 3 個月）；<b>建議出生 72 小時內、還在住院時就做，1 個月內做完。</b>衛福部提醒，<b>通過篩檢，也不代表以後一定沒問題</b>——有些聽力損失是後來才出現的。" },
           { ul: [
             "<b>兒童預防保健</b>：未滿 7 歲有 9 次兒童預防保健（民國 115 年 7 月起由 7 次增為 9 次）和 6 次兒童發展篩檢，可以順便問醫師聽力和說話的問題。",
-            "<b>兒童健康手冊</b>：2 歲以下有「聽力簡易居家行為量表」，家長可以自己勾；勾「否」超過 3 項，建議做聽力篩檢。衛福部也建議 3–4 歲再做一次聽力篩檢。",
+            "<b>兒童健康手冊</b>：2 歲以下有「嬰幼兒聽力簡易居家行為量表」，家長可以自己勾；<b>同一個年齡階段的「否」有 3 項或更多，請儘快看耳鼻喉科或做聽力檢查</b>。衛福部也建議 3–4 歲再做一次聽力篩檢。",
             "<b>叫名字很少有反應、說話明顯比同齡孩子慢、說不清楚</b>：請帶去看醫師。",
-            "醫師認為需要進一步評估時，會轉介到<b>兒童發展聯合評估中心</b>（民國 114 年國健署補助全國 88 家）。"
+            "醫師認為需要進一步評估時，會轉介到<b>兒童發展聯合評估中心</b>（民國 115 年國健署補助全國 89 家：" + A("https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=1602&pid=548", "各縣市名單") + "）。"
           ] }
         ] }
       ] },
@@ -160,15 +161,15 @@
       { banner: "<b>一句話版本：</b>沒有哪一首曲子能讓孩子變聰明。研究看到的好處，多半來自<b>大人和孩子一起唱、一起動</b>——而且效果不大。所以放輕鬆，好玩最重要。" },
       { folds: [
         { t: "「聽莫札特會變聰明」", sub: "莫札特效應", blocks: [
-          { tier: "史", p: "這個說法來自 1993 年刊在《自然》期刊的一項研究：36 位<b>大學生</b>聽了 10 分鐘莫札特的雙鋼琴奏鳴曲後，一項空間推理作業的成績短暫進步，效果只維持大約 10–15 分鐘（Rauscher 等人，1993）。研究對象不是嬰兒，測的也不是智力。" },
+          { tier: "史", p: "這個說法來自 1993 年刊在《自然》期刊的一項研究：36 位<b>大學生</b>聽了 10 分鐘莫札特的雙鋼琴奏鳴曲後，一項空間推理作業的成績短暫進步，效果只維持大約 10–15 分鐘（Rauscher 等人，1993）。研究對象不是嬰兒，測的是空間推理，不是整體的智力。" },
           { tier: "史", p: "之後很多研究者重做，結果不一致。1999 年的整合分析認為效果很小（Chabris，1999）；2010 年維也納大學的研究者整合更多研究，結論是<b>沒有可靠的證據支持莫札特效應</b>（Pietschnig 等人，2010）。" },
-          { tier: "史", p: "但這個說法當時傳得很快：1998 年，美國喬治亞州州長提議編列預算，送每個新生兒一張古典音樂 CD。" },
+          { tier: "史", p: "但這個說法當時傳得很快：1998 年，美國喬治亞州州長提議編列預算，送每個新生兒一份古典音樂的卡帶或 CD；後來由唱片公司出錢，真的送了。" },
           { tier: "選", p: "莫札特的音樂很好聽，值得聽——<b>理由是好聽，不是變聰明。</b>" } ] },
         { t: "「懷孕時要聽胎教音樂」", blocks: [
           { tier: "史", p: "寶寶在肚子裡確實聽得到聲音。芬蘭的一項研究讓媽媽在懷孕最後幾個月常放〈小星星〉，寶寶出生後和 4 個月大時，腦波對這首歌的反應和沒聽過的寶寶不一樣（Partanen 等人，2013）。也就是說，寶寶會「記得」聽過的聲音。不過樣本很小，也沒有證明這對之後的發展有什麼好處。" },
           { tier: "選", p: "編者沒有找到官方建議孕婦聽特定的胎教音樂。喜歡的話，<b>唱歌、跟肚子裡的寶寶說話</b>就很好。不建議把耳機貼在肚子上放音樂：沒有證據說有幫助，也沒辦法知道寶寶聽到多大聲。" } ] },
         { t: "「樂器要越早學越好」", blocks: [
-          { tier: "析", p: "教育部的《幼兒園教保活動課程大綱》把「美感」列為六大領域之一，重點是探索、表現和欣賞，不是技巧訓練；也有教學資料特別提醒，美感領域不等於才藝課。（編者讀到的是研究與教學資料的摘要，不是大綱原文。）" },
+          { tier: "析", p: "教育部的《幼兒園教保活動課程大綱》把「美感」列為六大領域之一，重點是探索與覺察、表現與創作、回應與賞析，不是技巧訓練；也有教學資料特別提醒，美感領域不等於才藝課。（編者讀到的是研究與教學資料的摘要，不是大綱原文。）" },
           { tier: "選", p: "學齡前的孩子，<b>玩音樂比學樂器重要</b>：唱歌、跟著拍子動、敲敲打打、聽音樂故事。孩子自己對某個樂器有興趣，再找適合的老師就好。" } ] },
         { t: "「一直放音樂，孩子就會有音感」", blocks: [
           { tier: "史", p: "語言研究發現，9 個月大的寶寶從真人身上學得到外語的語音，只聽錄音或看錄影就學不到（Kuhl 等人，2003）；電視開著當背景時，家裡的對話也會變少（Christakis 等人，2009）。這些不是音樂的研究，但提醒我們：<b>聲音一直開著，不等於孩子在學。</b>" },
@@ -228,18 +229,18 @@
   {
     id: "p-refs", icon: "參", title: "參考資料", en: "References", appendix: true, toc: true, linkRefs: true,
     blocks: [
-      { p: "本專區引用的研究、官方建議與文章。<b>編者讀到的多半是出版單位、資料庫或媒體的摘要，沒有逐字讀完原文</b>；網站上的內容都是用自己的話轉述。要查證細節，請以原始出處為準。箭頭後面是用到它的地方，點了可以直接過去。" },
+      { p: "本專區引用的研究、官方建議與文章。<b>編者讀到的多半是出版單位、資料庫或媒體的摘要，沒有逐字讀完原文</b>；網站上的內容都是用自己的話轉述。要查證細節，請以原始出處為準。官方建議會更新，最近一次核對是 2027 年 1 月。箭頭後面是用到它的地方，點了可以直接過去。" },
       { banner: "<b>每一段前面的標記：</b>【史】有出處的事實、研究結果或官方建議　【析】專家通說，或只有初步、相關性結果的研究　【選】編者的建議（選曲、活動設計與判斷）" },
 
       { h3: "周育如教授（國立清華大學幼兒教育學系）" },
       { note: "周教授的研究和文章談的多半是親子共讀、對話與陪玩（只有少數幾處提到聽音樂、念謠），本專區把同樣的互動原則用在一起聽音樂、唱歌上——這是編者的延伸，不是她的說法。本專區未經周教授審閱，也不代表她推薦本站。" },
       { ul: [
         "《聽寶寶說話【暢銷增訂版】：用愛塑腦，掌握0～6歲幼兒發展關鍵五力》，親子天下，2021（" + A("https://www.books.com.tw/products/E050114178", "博客來書籍頁") + "）→ 單元 3",
-        "〈6種陪玩方法，取代手機養小孩〉，親子天下，2018（" + A("https://www.cosmiccare.org/Counseling/Detail/e29c288f-3867-4c3f-a771-de3f00514951", "轉載頁") + "）→ 單元 6、單元 7、放音樂前先看",
-        "清華大學新聞〈善良是可以教出來的　清華大學研究新發現〉，2025（" + A("https://www.nthu.edu.tw/hotNews/content/1209", "清華新聞") + "；" + A("https://udn.com/news/story/6928/8604744", "聯合報報導") + "）；論文：Lee 等人（2024），<i>Behavioral and Brain Functions</i> 20:32（" + A("https://pubmed.ncbi.nlm.nih.gov/39609920/", "PubMed 摘要") + "）→ 單元 5、常見說法",
+        "〈6種陪玩方法，取代手機養小孩〉，親子天下，2018（" + A("https://www.parenting.com.tw/article/5076320", "原文，要登入") + "；" + A("https://www.cosmiccare.org/Counseling/Detail/e29c288f-3867-4c3f-a771-de3f00514951", "轉載頁") + "）→ 單元 6、單元 7、放音樂前先看",
+        "清華大學新聞〈善良是可以教出來的　清華大學研究新發現〉，2025（" + A("https://www.nthu.edu.tw/hotNews/content/1209", "清華新聞") + "；" + A("https://udn.com/news/story/6928/8604744", "聯合報報導") + "）；論文：Lee 等人（2024），<i>Behavioral and Brain Functions</i> 20:32（" + A("https://pmc.ncbi.nlm.nih.gov/articles/PMC11605964/", "全文") + "）→ 單元 5、常見說法",
         "周育如、黃迺毓（2010）〈親子共讀情緒言談與幼兒情緒理解能力之關係檢視〉，《教育科學研究期刊》55(3)，33–60（" + A("https://doaj.org/article/b66d3f80f10b4a6387f3259451621aae", "DOAJ 索引") + "）→ 單元 11",
         "周育如、張鑑如（2008）〈親子共讀對幼兒敘說故事主角心智狀態的影響效果〉，《教育心理學報》40(2)，261–281（" + A("https://scholars.nthu.edu.tw/esploro/outputs/journalArticle/親子共讀對幼兒敘說故事主角心智狀態的影響效果/9957769574006774", "清華學術資料庫") + "）→ 單元 10",
-        "郭羽倫、周育如〈幼兒對戴口罩同儕之情緒辨識能力與線索使用〉，151 位 3–6 歲幼兒（" + A("https://ericdata.com/tw/detail.aspx?no=531562", "摘要頁") + "）→ 單元 1",
+        "郭羽倫、周育如〈幼兒對戴口罩同儕之情緒辨識能力與線索使用〉，《教育心理學報》56(2)，2024，151 位 3–6 歲幼兒（" + A("https://ericdata.com/tw/detail.aspx?no=531562", "摘要頁") + "）→ 單元 1",
         "親子天下線上學校的周育如課程（" + A("https://learning.parenting.com.tw/categories/master-chou", "課程列表") + "）——背景參考，編者只讀到課程介紹",
         "作者介紹：" + A("https://gdece.site.nthu.edu.tw/p/404-1587-259091.php?Lang=zh-tw", "清華大學幼兒教育學系師資頁") + "、" + A("https://www.parenting.com.tw/author/117", "親子天下作者頁")
       ] },
@@ -249,7 +250,7 @@
         "Nakata 與 Trehub（2004），<i>Infant Behavior and Development</i> 27（轉引自 " + A("https://www.frontiersin.org/articles/10.3389/fpsyg.2013.00372", "Frontiers in Psychology 2013 的文章") + "）→ 單元 1",
         "Corbeil、Trehub 與 Peretz（2016），<i>Infancy</i>（" + A("https://www.utm.utoronto.ca/node/4951", "多倫多大學新聞") + "）→ 單元 1",
         "Kuhl、Tsao 與 Liu（2003），<i>PNAS</i>（" + A("https://pubmed.ncbi.nlm.nih.gov/12861072/", "PubMed 摘要") + "）→ 單元 1、常見說法",
-        "Bainbridge 等人（2021），<i>Nature Human Behaviour</i> 5（" + A("https://www.nature.com/articles/s41562-020-00963-z", "期刊頁") + "；" + A("https://news.harvard.edu/gazette/story/2020/10/research-shows-lullabies-in-any-language-relax-babies", "哈佛公報") + "）→ 單元 2、常見說法",
+        "Bainbridge 等人（2021），<i>Nature Human Behaviour</i> 5（" + A("https://pmc.ncbi.nlm.nih.gov/articles/PMC8220405/", "全文") + "；" + A("https://news.harvard.edu/gazette/story/2020/10/research-shows-lullabies-in-any-language-relax-babies", "哈佛公報") + "）→ 單元 2、常見說法",
         "Christakis 等人（2009），<i>Archives of Pediatrics & Adolescent Medicine</i> 163（" + A("https://pubmed.ncbi.nlm.nih.gov/19487612/", "PubMed 摘要") + "）→ 單元 3、放音樂前先看",
         "Gerry、Unrau 與 Trainor（2012），<i>Developmental Science</i> 15（" + A("https://pubmed.ncbi.nlm.nih.gov/22490179/", "PubMed 摘要") + "）→ 單元 4",
         "Cirelli、Einarson 與 Trainor（2014），<i>Developmental Science</i> 17（" + A("https://pubmed.ncbi.nlm.nih.gov/25513669/", "PubMed 摘要") + "）→ 單元 4、常見說法",
@@ -261,45 +262,45 @@
 
       { h3: "莫札特效應與胎教" },
       { ul: [
-        "Rauscher、Shaw 與 Ky（1993），<i>Nature</i> 365（" + A("https://pubmed.ncbi.nlm.nih.gov/8413624/", "PubMed 摘要") + "）",
-        "Chabris（1999），<i>Nature</i> 400（" + A("https://doi.org/10.1038/23608", "期刊頁") + "）",
-        "Pietschnig、Voracek 與 Formann（2010），<i>Intelligence</i> 38（" + A("https://medienportal.univie.ac.at/media/aktuelle-pressemeldungen/detailansicht/artikel/mozarts-music-does-not-make-you-smarter", "維也納大學新聞稿") + "；" + A("https://www.npr.org/2010/06/28/128104580/mozart-effect-was-just-what-we-wanted-to-hear", "NPR 報導") + "）",
-        "美國喬治亞州 1998 年的新生兒古典 CD 提案（" + A("https://www.npr.org/1998/01/13/1036899/georgia-music", "NPR") + "；" + A("https://www.georgiaencyclopedia.org/articles/government-politics/zell-miller-b-1932", "New Georgia Encyclopedia") + "）",
+        "Rauscher、Shaw 與 Ky（1993），<i>Nature</i> 365（" + A("https://pubmed.ncbi.nlm.nih.gov/8413624/", "PubMed 書目，沒有摘要") + "；人數與時間據 " + A("https://www.npr.org/2010/06/28/128104580/mozart-effect-was-just-what-we-wanted-to-hear", "NPR 報導") + "）",
+        "Chabris（1999），<i>Nature</i> 400（" + A("https://link.springer.com/article/10.1038/23608", "摘要") + "）",
+        "Pietschnig、Voracek 與 Formann（2010），<i>Intelligence</i> 38（" + A("https://www.sciencedaily.com/releases/2010/05/100510075415.htm", "維也納大學新聞稿，ScienceDaily 轉載") + "）",
+        "美國喬治亞州 1998 年送新生兒古典音樂（" + A("https://www.npr.org/1998/01/13/1036899/georgia-music", "NPR") + "；" + A("https://www.georgiaencyclopedia.org/articles/government-politics/zell-miller-b-1932", "New Georgia Encyclopedia") + "；" + A("https://www.edweek.org/leadership/music-on-the-mind/1998/04", "Education Week") + "）",
         "Partanen 等人（2013），<i>PLoS ONE</i>（" + A("https://pmc.ncbi.nlm.nih.gov/articles/PMC3813619", "全文") + "）"
       ] },
 
       { h3: "官方與專業建議" },
       { ul: [
         "世界衛生組織（2019）五歲以下兒童身體活動、久坐與睡眠指引（" + A("https://www.who.int/publications/i/item/9789241550536", "WHO") + "；" + A("https://www.who.int/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more", "新聞稿") + "）",
-        "美國兒科醫學會（2016）Media and Young Minds，<i>Pediatrics</i>（" + A("https://www.sciencedaily.com/releases/2016/10/161021121843.htm", "ScienceDaily 報導") + "）",
-        "衛生福利部：3C 產品使用建議（" + A("https://mohw.gov.tw/cp-2704-21201-1.html", "衛福部") + "）",
-        "世界衛生組織與國際電信聯盟 H.870 安全聆聽裝置標準（" + A("https://www.who.int/publications/i/item/9789241515276", "WHO") + "）；Make Listening Safe（" + A("https://www.who.int/activities/making-listening-safe", "WHO") + "）；表演場館安全聆聽標準，2022（" + A("https://www.who.int/publications/i/item/9789240043114", "WHO") + "）",
-        "美國國家耳聾與溝通障礙研究所（NIDCD）：限音耳機（" + A("https://noisyplanet.nidcd.nih.gov/have-you-heard/volume-limiting-headphones-safe-for-your-child", "Noisy Planet") + "）、保護孩子的聽力（" + A("https://www.nidcd.nih.gov/health/protect-your-childs-hearing", "NIDCD") + "）",
+        "美國兒科醫學會（2026）Digital Ecosystems, Children, and Adolescents，<i>Pediatrics</i>，2016 年建議的更新版（" + A("https://pmc.ncbi.nlm.nih.gov/articles/PMC13122503/", "全文") + "；" + A("https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/discussing-screen-time-with-parents/", "學會的問答") + "）→ 單元 1、放音樂前先看",
+        "衛生福利部：螢幕與用眼時間建議，民國 114 年（" + A("https://www.mohw.gov.tw/cp-16-81253-1.html", "新聞稿") + "）",
+        "世界衛生組織與國際電信聯盟 H.870 安全聆聽裝置標準（" + A("https://www.who.int/publications/i/item/9789241515276", "WHO，2019") + "；" + A("https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=14953&lang=en", "ITU，2022 修訂版") + "）；Make Listening Safe（" + A("https://www.who.int/activities/making-listening-safe", "WHO") + "）；表演場館安全聆聽標準，2022（" + A("https://www.who.int/publications/i/item/9789240043114", "WHO") + "）→ 單元 9、放音樂前先看",
+        "美國國家耳聾與溝通障礙研究所（NIDCD）：限音耳機（" + A("https://noisyplanet.nidcd.nih.gov/have-you-heard/volume-limiting-headphones-safe-for-your-child", "Noisy Planet") + "）、挑玩具的音量（" + A("https://www.noisyplanet.nidcd.nih.gov/parents/quick-tips-for-a-quieter-home", "居家提醒") + "、" + A("https://www.noisyplanet.nidcd.nih.gov/have-you-heard/season-to-protect-your-hearing", "買玩具的提醒") + "）→ 單元 12、放音樂前先看",
         "Stone 等人（2019），兒童耳機「限音」功能的實測，<i>Trends in Hearing</i> 23（" + A("https://pmc.ncbi.nlm.nih.gov/articles/PMC6928536", "全文") + "）→ 放音樂前先看",
-        "Hugh 等人（2014），嬰兒助眠機的音量，<i>Pediatrics</i>（" + A("https://pubmed.ncbi.nlm.nih.gov/24590753/", "PubMed 摘要") + "）→ 單元 2",
-        "美國聽力語言學會 ASHA（" + A("https://www.asha.org/news/2022/tis-the-season-to-protect-your-hearing/", "2022") + "）；美國兒科醫學會 噪音（" + A("https://www.aap.org/en/patient-care/environmental-health/promoting-healthy-environments-for-children/noise/", "AAP") + "）；UCI Health 吵鬧玩具（" + A("https://www.ucihealth.org/blog/2017/12/noisy-toys", "2017") + "）",
-        "經濟部標準檢驗局：玩具安全資料（3 歲以下玩具不得含小零件）→ 單元 12"
+        "Hugh 等人（2014），嬰兒助眠機的音量，<i>Pediatrics</i>（" + A("https://pubmed.ncbi.nlm.nih.gov/24590753/", "PubMed 摘要") + "）→ 單元 2、放音樂前先看",
+        "美國聽力語言學會 ASHA：耳罩與玩具（" + A("https://www.asha.org/news/2022/tis-the-season-to-protect-your-hearing/", "2022") + "）、耳塞噎到的風險（" + A("https://www.asha.org/about/press-room/tis-the-season-for-hearing-protection/", "ASHA") + "）；美國兒科醫學會 噪音（" + A("https://www.aap.org/en/patient-care/environmental-health/promoting-healthy-environments-for-children/noise/", "AAP") + "）；UCI Health 吵鬧玩具（" + A("https://www.ucihealth.org/blog/2017/12/noisy-toys", "2017") + "）",
+        "經濟部標準檢驗局：3 歲以下的玩具不得含小物件（" + A("https://www.bsmi.gov.tw/wSite/public/Data/f1737018164988.pdf", "玩具常見危害及使用手冊") + "）→ 單元 12、放音樂前先看"
       ] },
 
       { h3: "台灣的資源" },
       { ul: [
-        "新生兒聽力篩檢與兒童預防保健（衛福部：" + A("https://mohw.gov.tw/cp-2704-85326-1.html", "新聞稿") + "；兒童預防保健由 7 次增為 9 次：" + A("https://mohw.gov.tw/cp-2704-85990-1.html", "新聞稿") + "）",
-        "聽力簡易居家行為量表、3–4 歲再篩檢（衛福部：" + A("https://mohw.gov.tw/cp-16-49244-1.html", "新聞稿") + "）",
-        "兒童發展聯合評估中心（衛福部：" + A("https://mohw.gov.tw/cp-2704-82154-1.html", "新聞稿") + "）",
-        "嬰兒搖晃與「3不2要」（衛福部：" + A("https://mohw.gov.tw/cp-16-74773-1.html", "新聞稿") + "、" + A("https://mohw.gov.tw/cp-2704-80314-1.html", "新聞稿") + "）→ 單元 2",
-        "閱讀起步走：教育部的嬰幼兒閱讀推廣，由各縣市公共圖書館辦理（例如" + A("https://www.library.taichung.gov.tw/df_ufiles/public/閱讀從0歲開始-父母手冊.pdf", "臺中市立圖書館父母手冊") + "）",
-        "教育部《幼兒園教保活動課程大綱》（全國教保資訊網）——編者未讀到原文，只讀到相關資料的摘要"
+        "新生兒聽力篩檢與兒童預防保健（衛福部：" + A("https://mohw.gov.tw/cp-2704-85326-1.html", "新聞稿") + "；補助到未滿 3 個月：" + A("https://www.mohw.gov.tw/cp-2704-23016-1.html", "新聞稿") + "；72 小時、1 個月內：" + A("https://www.mohw.gov.tw/cp-6560-75826-1.html", "新聞稿") + "；兒童預防保健由 7 次增為 9 次：" + A("https://mohw.gov.tw/cp-2704-85990-1.html", "新聞稿") + "）",
+        "嬰幼兒聽力簡易居家行為量表（國健署：" + A("https://health99.hpa.gov.tw/storage/files/articles/%E3%80%90%E6%96%B0%E8%81%9E%E7%A8%BF-%E9%99%84%E4%BB%B6%E3%80%911110819%E5%81%A5%E5%BA%B7%E7%BD%B2-%E3%80%8C%E8%BF%919%E6%88%909%E7%9A%84%E6%96%B0%E7%94%9F%E5%85%92%E5%AE%8C%E6%88%90%E8%81%BD%E5%8A%9B%E7%AF%A9%E6%AA%A2%E3%80%80%E6%9C%89%E8%81%B2%E5%8B%9D%E7%84%A1%E8%81%B2%20%20%E8%81%B2%E8%81%B2%E4%B8%8D%E6%81%AF%E3%80%8D.pdf", "量表") + "、" + A("https://mammy.hpa.gov.tw/Home/NewsKBContent?id=3596&type=01", "說明") + "）；3–4 歲再篩檢（衛福部：" + A("https://mohw.gov.tw/cp-16-49244-1.html", "新聞稿") + "）",
+        "兒童發展聯合評估中心（國健署：" + A("https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=1602&pid=548", "各縣市名單") + "）",
+        "嬰兒搖晃與「3不2要」（衛福部：" + A("https://mohw.gov.tw/cp-16-74773-1.html", "新聞稿") + "、" + A("https://mohw.gov.tw/cp-2704-80314-1.html", "新聞稿") + "；正常的搖抱一般不會造成傷害：" + A("https://mohw.gov.tw/dl-50288-cb294df9-d861-45c5-b0a9-2835f1ea27d2.html", "醫事人員工作手冊") + "）→ 單元 2、放音樂前先看",
+        "閱讀起步走：教育部的嬰幼兒閱讀推廣，各縣市公共圖書館都有辦，請問住家附近的圖書館（例如" + A("https://www.taichung.gov.tw/3305369/post", "臺中市 2026 年的活動") + "）",
+        "教育部《幼兒園教保活動課程大綱》，民國 106 年 8 月起生效（" + A("https://edu.law.moe.gov.tw/LawContent.aspx?id=GL001586", "教育部法規網站") + "、" + A("https://www.ece.moe.edu.tw/ch/preschool/course/curriculum_framework/", "全國教保資訊網") + "）——編者未讀到原文，只讀到相關資料的摘要"
       ] },
 
       { h3: "曲目資料" },
       { ul: [
-        "〈搖嬰仔歌〉：" + A("https://www.thenewslens.com/article/181534", "關鍵評論網") + "、" + A("http://www.laijohn.com/archives/pc/Lu/Lu,Cseng/songs/enn-a/story/Loa,Hna.htm", "賴永祥長老史料庫"),
+        "〈搖嬰仔歌〉：" + A("https://www.ntso.gov.tw/News_Publish_Content.aspx?n=2345&s=99348", "國立臺灣交響樂團") + "、" + A("http://www.laijohn.com/archives/pc/Lu/Lu,Cseng/songs/enn-a/story/Loa,Hna.htm", "賴永祥長老史料庫") + "、" + A("https://www.thenewslens.com/article/181534", "關鍵評論網"),
         "〈點仔膠〉：" + A("https://news.ltn.com.tw/news/life/paper/655737", "自由時報"),
-        "〈天黑黑〉：" + A("https://zh.wikipedia.org/wiki/%E5%A4%A9%E7%83%8F%E7%83%8F", "維基百科〈天烏烏〉") + "；林福裕介紹：" + A("https://www.books.com.tw/web/sys_av_persona/0000007328", "博客來"),
-        "〈月光光〉：" + A("https://society.huanqiu.com/article/9CaKrnJMfWi", "環球網"),
+        "〈天黑黑〉：" + A("https://audio.nmth.gov.tw/audio/%E5%A4%A9%E9%BB%91%E9%BB%91/", "國立臺灣歷史博物館「臺灣音聲100年」") + "、" + A("https://core.ac.uk/download/41691387.pdf", "林仁昱的〈天烏烏〉研究（2007）") + "；作曲的林福裕：" + A("https://www.books.com.tw/web/sys_av_persona/0000007328", "博客來介紹"),
+        "〈月光光〉：" + A("https://ir.lib.ncu.edu.tw/handle/987654321/5811", "中央大學論文") + "、" + A("https://ws.hl.gov.tw/001/Upload/475/ebook/ebook_228396//pdf/full.pdf", "花蓮縣政府客家刊物"),
         "古典曲目的錄音多數沿用本站古典音樂課已整理的版本；新增的錄音資料主要依據唱片公司、MusicBrainz 與維基百科的條目。"
       ] },
-      { note: "<b>單元 8、9 為什麼沒有列在上面？</b>這兩個單元（快快慢慢、大聲小聲）沒有引用研究，寫的是曲子本身的事：作曲家、首演年份、曲子的由來，屬於一般的音樂史資料。其中幾首在古典音樂課有更完整的介紹：" +
+      { note: "<b>單元 8、9 為什麼幾乎沒有列在上面？</b>這兩個單元（快快慢慢、大聲小聲）沒有引用研究，寫的是曲子本身的事：作曲家、首演年份、曲子的由來，屬於一般的音樂史資料（單元 9 的音量標準除外）。其中幾首在古典音樂課有更完整的介紹：" +
         X("classical/week-1", "第 1 週《動物狂歡節》") + " " + X("classical/week-3", "第 3 週《驚愕》") + " " +
         X("classical/week-17", "第 17 週《皮爾金》") + " " + X("classical/week-18", "第 18 週《波麗露》") },
 

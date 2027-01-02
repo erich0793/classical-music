@@ -275,6 +275,20 @@ let html = read("index.html");
       (b.folds || []).forEach((f) => walkRef(f.blocks));
     });
     for (const pg of K.pages) if (pg.linkRefs) walkRef(pg.blocks);
+    // 單元裡提到的官方單位與研究（「Hugh 等人，2014」），最下面「這個單元的出處」都要找得到。
+    // 2027 年 1 月核對時發現單元 1、9、12 提到官方建議，參考資料卻沒有標到那個單元。
+    const refText = {};
+    for (const pg of K.pages) if (pg.linkRefs) for (const b of pg.blocks) for (const item of b.ul || []) {
+      const m = /\s*→\s*([^→]*)$/.exec(item);
+      if (m) for (const x of m[1].matchAll(/單元\s*(\d+)/g)) refText[x[1]] = (refText[x[1]] || "") + item;
+    }
+    const orgs = [/美國兒科醫學會/, /NIDCD/, /ASHA/, /標準檢驗局/, /衛福部|國民健康署|國健署/, /世界衛生組織/];
+    for (const u of K.weeks) {
+      const t = JSON.stringify([u.concept, u.tasks, u.note]), r = refText[u.n] || "";
+      for (const re of orgs) if (re.test(t) && !re.test(r)) problems.push(`kids/單元 ${u.n}：提到「${re.source}」，參考資料卻沒有標「→ 單元 ${u.n}」的出處`);
+      for (const m of t.matchAll(/（([A-Z][A-Za-z]+)[^（）]{0,60}?，(\d{4})）/g))
+        if (!r.includes(m[1]) || !r.includes(m[2])) problems.push(`kids/單元 ${u.n}：引用「${m[0]}」，參考資料卻沒有標「→ 單元 ${u.n}」的出處`);
+    }
     const walkW = (blocks, where) => (blocks || []).forEach((b) => {
       for (const id of b.works || []) if (!K.works[id]) problems.push(`kids/${where}：引用了不存在的曲目 "${id}"`);
       (b.folds || []).forEach((f) => walkW(f.blocks, where + " › " + f.t));
